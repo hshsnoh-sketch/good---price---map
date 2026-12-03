@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101828">
+<title>천안·아산 착한가격업소 15% · 온누리상품권 지도</title>
+<meta name="description" content="천안·아산 착한가격업소(천안사랑카드·아산페이 최대 15%)와 온누리상품권 가맹 시장·상점가를 지도에서 한 번에. 대표메뉴·가격·길찾기 제공.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101828'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 18.5 13 2.5 2.5 0 0 1 16 15.5Z' fill='%23ffb066'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="banner">
+  <div class="banner-in">
+    <div class="banner-lead">
+      <p class="kicker"><span class="dot"></span>2026년 12월 · 천안 · 아산</p>
+      <h1>지역화폐 <b>최대 15%</b> · 온누리상품권 지도</h1>
+      <p class="sub">착한가격업소는 천안사랑카드·아산페이로 <b>10%+5%</b> · 온누리상품권은 가맹 시장·상점가에서 (디지털 충전 <b id="onnuriRate">7%</b>)</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<section class="controls" id="controls">
+  <div class="controls-in">
+    <div class="chips" role="tablist" aria-label="혜택 필터">
+      <button class="chip is-on" data-benefit="all" role="tab" aria-selected="true">전체</button>
+      <button class="chip chip--chakhan" data-benefit="chakhan" role="tab" aria-selected="false">
+        <i class="sw sw--chakhan"></i>착한가격 15%<span class="chip-n" id="nChakhan"></span>
+      </button>
+      <button class="chip chip--onnuri" data-benefit="onnuri" role="tab" aria-selected="false">
+        <i class="sw sw--onnuri"></i>온누리 앱<span class="chip-n" id="nOnnuri"></span>
+      </button>
+    </div>
+
+    <div class="row2">
+      <div class="seg" role="tablist" aria-label="지역">
+        <button class="seg-b is-on" data-city="all">전체</button>
+        <button class="seg-b" data-city="천안시">천안</button>
+        <button class="seg-b" data-city="아산시">아산</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>
+        <input id="q" type="search" placeholder="가게명 · 동네 · 메뉴 검색" autocomplete="off" aria-label="검색">
+        <button id="qClear" class="q-clear" hidden aria-label="검색 지우기">✕</button>
+      </div>
+      <select id="cat" aria-label="업종">
+        <option value="all">업종 전체</option>
+        <option value="한식">한식</option>
+        <option value="중식·일식·양식">중식·일식</option>
+        <option value="분식·카페">분식·카페</option>
+        <option value="미용·세탁·기타">미용·세탁·기타</option>
+      </select>
+      <button id="near" class="btn btn--ghost" title="브라우저 위치 권한을 사용합니다">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg>
+        <span id="nearLabel">내 주변 거리순</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<main class="layout" id="layout">
+  <aside class="list-pane" id="listPane">
+    <div class="list-head">
+      <p id="resultLine" class="result-line"></p>
+      <p class="notice" id="notice"></p>
+      <div class="legend">
+        <span><i class="sw sw--chakhan"></i>착한가격 15%</span>
+        <span><i class="sw sw--onnuri"></i>온누리 구역</span>
+        <span><i class="sw sw--both"></i>중복 매장</span>
+      </div>
+    </div>
+    <div id="list" class="list"></div>
+    <footer class="foot">
+      <details id="notes">
+        <summary>데이터 출처·기준일·주의사항</summary>
+        <div id="notesBody"></div>
+      </details>
+      <p class="made">가격·영업 여부는 바뀔 수 있습니다. 결제 전 가게에 확인하세요.</p>
+    </footer>
+  </aside>
+  <div class="map-pane">
+    <div id="map" role="application" aria-label="천안·아산 착한가격업소·온누리상품권 지도"></div>
+    <button id="viewToggle" class="map-fab only-mobile" type="button">지도 크게</button>
+    <div class="map-hint" id="mapHint">핀을 누르면 상세 정보가 열립니다</div>
+  </div>
+</main>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
