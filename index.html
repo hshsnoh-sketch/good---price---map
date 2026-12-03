@@ -14,6 +14,16 @@
 </head>
 <body class="mode-money">
 <header class="banner">
+  <nav class="modes" role="tablist" aria-label="지도 모드">
+   <div class="modes-in">
+    <button class="mode is-on" type="button" data-mode="money" role="tab" aria-selected="true">
+      <span class="mode-e">💸</span><span class="mode-t">돈아끼는 지도</span><span class="mode-s">할인·지역화폐</span>
+    </button>
+    <button class="mode" type="button" data-mode="tasty" role="tab" aria-selected="false">
+      <span class="mode-e">🍴</span><span class="mode-t">맛있는 지도</span><span class="mode-s">검증 맛집</span>
+    </button>
+   </div>
+  </nav>
   <div class="banner-in">
     <div class="banner-lead" data-panel="money">
       <p class="era">2026년 12월 · 천안·아산</p>
@@ -37,17 +47,6 @@
     <div class="stats" id="statsTasty" hidden></div>
   </div>
 </header>
-
-<nav class="modes" role="tablist" aria-label="지도 모드">
- <div class="modes-in">
-  <button class="mode is-on" type="button" data-mode="money" role="tab" aria-selected="true">
-    <span class="mode-e">💸</span><span class="mode-t">돈아끼는 지도</span><span class="mode-s">할인·지역화폐</span>
-  </button>
-  <button class="mode" type="button" data-mode="tasty" role="tab" aria-selected="false">
-    <span class="mode-e">🍴</span><span class="mode-t">맛있는 지도</span><span class="mode-s">검증 맛집</span>
-  </button>
- </div>
-</nav>
 
 <section class="controls" id="controls">
   <!-- 💸 돈아끼는 지도 -->

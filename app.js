@@ -139,7 +139,9 @@
   function hideHintSoon() { $('#mapHint')?.classList.add('is-hidden'); }
 
   function measureControls() {
-    const h = $('#controls')?.offsetHeight || 150;
+    // '지도 크게'(map-large)에서 지도 상단 고정 위치 = 모드 바 + 필터 영역
+    const barH = document.querySelector('.modes')?.offsetHeight || 0;
+    const h = ($('#controls')?.offsetHeight || 150) + barH;
     document.documentElement.style.setProperty('--controls-h', h + 'px');
   }
 
