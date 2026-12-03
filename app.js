@@ -1,4 +1,4 @@
-/* 천안·아산 혜택 지도 (v2.1) — 착한가격 · 온누리 · 통신사 · 다자녀·임산부 · 전통·백년가게 */
+/* 천안·아산 돈아끼는 지도 (v2.2) — 착한가격 · 온누리(개별 좌표) · 통신사 · 다자녀·임산부 · 전통·백년가게 */
 (() => {
   'use strict';
 
@@ -25,9 +25,12 @@
     cenLimit: LIST_PAGE
   };
 
-  let DATA, STORES, ZONES, FAMILY, CENTURY, MARKETS, TEL;
-  let map, storeLayer, zoneLayer, familyLayer, centuryLayer, userLayer;
+  let DATA, STORES, ZONES, FAMILY, CENTURY, MARKETS, TEL, PINS;
+  let map, storeLayer, zoneLayer, onnuriLayer, familyLayer, centuryLayer, userLayer, zoneCircleLayer;
   const markers = new Map();   // id -> marker
+  const ZONE_BY_ID = new Map();
+  const PIN_BY_ID = new Map();
+  let zoneCircle = null;
   let didFit = false;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -78,11 +81,18 @@
       attribution: '지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'
     }).addTo(map);
 
-    storeLayer = L.markerClusterGroup(clusterOpts(''));
+    storeLayer = L.markerClusterGroup(Object.assign(clusterOpts(''), { clusterPane: 'storePane' }));
+    map.createPane('storePane');
+    map.getPane('storePane').style.zIndex = 640;
     map.createPane('zonePane');
-    map.getPane('zonePane').style.zIndex = 610;
+    map.getPane('zonePane').style.zIndex = 616;
     zoneLayer = L.markerClusterGroup(Object.assign(clusterOpts(' cluster--zone'), {
       clusterPane: 'zonePane', maxClusterRadius: 46, disableClusteringAtZoom: 14
+    }));
+    map.createPane('onnuriPane');
+    map.getPane('onnuriPane').style.zIndex = 615;
+    onnuriLayer = L.markerClusterGroup(Object.assign(clusterOpts(' cluster--onnuri'), {
+      clusterPane: 'onnuriPane', maxClusterRadius: 46, disableClusteringAtZoom: 18
     }));
     map.createPane('familyPane');
     map.getPane('familyPane').style.zIndex = 620;
@@ -95,13 +105,16 @@
       clusterPane: 'centuryPane', maxClusterRadius: 44
     }));
     userLayer = L.layerGroup();
+    zoneCircleLayer = L.layerGroup();
     map.addLayer(zoneLayer);
+    map.addLayer(onnuriLayer);
     map.addLayer(centuryLayer);
     map.addLayer(familyLayer);
     map.addLayer(storeLayer);
+    map.addLayer(zoneCircleLayer);
     map.addLayer(userLayer);
 
-    map.on('click', () => setActive(null));
+    map.on('click', () => { setActive(null); hideZoneCircle(); });
     map.on('zoomend moveend', hideHintSoon);
   }
 
@@ -140,10 +153,13 @@
     const gold = z.hasChakhan ? ' pin--gold' : '';
     return L.divIcon({
       className: 'pin pin--zone' + gold,
-      html: `<span>${z.n}</span>`,
+      html: `<span>${z.pu != null ? z.pu : z.n}</span>`,
       iconSize: [30, 22], iconAnchor: [15, 11], popupAnchor: [0, -11]
     });
   }
+  const onnuriIcon = () => L.divIcon({
+    className: 'pin pin--onnuri', html: '<i></i>', iconSize: [12, 12], iconAnchor: [6, 6], popupAnchor: [0, -6]
+  });
   const familyIcon = () => L.divIcon({
     className: 'pin pin--family', html: '<i></i>', iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -8]
   });
@@ -217,6 +233,32 @@
       if (zn.includes(t)) { hits++; score += 8; }
     }
     return { hits, score };
+  }
+
+  // 개별 좌표(온누리 점포 핀) 검색: 가게명·품목·도로명주소·상점가
+  function pinMatch(p, T) {
+    const name = norm(p.name);
+    const fields = [[norm(p.item), 30], [norm(p.addr), 18], [norm(p.zone.name), 12], [norm(p.zone.cat), 8]];
+    let hits = 0, score = 0;
+    for (const t of T) {
+      const nsc = hitScore(name, t);
+      if (nsc) { hits++; score += nsc; continue; }
+      for (const [h, w] of fields) {
+        if (h.includes(t)) { hits++; score += w; break; }
+      }
+    }
+    return { hits, score };
+  }
+
+  // 온누리 점포명·품목 키워드 분류(빌드 스크립트와 같은 규칙)
+  const KID_RE = /키즈|어린이|유아|아동/;
+  const FUEL_RE = /주유소|주유|충전소|LPG/;
+  function TagsOfPin(p) {
+    const t = [];
+    const text = (p.name || '') + ' ' + (p.item || '');
+    if (!/유아산|포유/.test(text) && KID_RE.test(text)) t.push('키즈');
+    if (FUEL_RE.test(text)) t.push('주유소');
+    return t;
   }
 
   // ── 필터 ───────────────────────────────────────────────
@@ -302,6 +344,16 @@
       }
     }
 
+    const pins = PINS
+      .filter(p => {
+        if (!showZones()) return false;
+        if (S.city !== 'all' && p.zone.city !== S.city) return false;
+        if (isTagCat(S.cat) && !(p.tags || []).includes(S.cat)) return false;
+        return true;
+      })
+      .map(p => ({ p, m: searching ? pinMatch(p, T) : { hits: 0, score: 0 } }))
+      .filter(o => !searching || o.m.hits > 0);
+
     // 온누리 점포 단위 결과: 검색어가 있거나 키즈/주유소 업종일 때
     const shopMode = searching || isTagCat(S.cat);
     let shopHits = [];
@@ -311,6 +363,7 @@
         if (S.cat === '키즈' && !z.nk) continue;
         if (S.cat === '주유소' && !z.nf) continue;
         for (const sh of z.shops) {
+          if (sh.m) continue;                       // 개별 좌표가 있는 점포는 핀으로
           if (S.cat === '키즈' && !(sh.t || []).includes('키즈')) continue;
           if (S.cat === '주유소' && !(sh.t || []).includes('주유소')) continue;
           const m = searching ? shopMatch(z, sh, T) : { hits: 0, score: 0 };
@@ -322,10 +375,18 @@
         || a.sh.n.localeCompare(b.sh.n, 'ko'));
     }
 
+    if (searching) {
+      pins.sort((a, b) => b.m.hits - a.m.hits || b.m.score - a.m.score
+        || a.p.name.localeCompare(b.p.name, 'ko'));
+    } else {
+      pins.sort((a, b) => a.p.name.localeCompare(b.p.name, 'ko'));
+    }
+
     const zoneMap = new Map(zones.map(o => [o.z.id, o.z]));
     shopHits.forEach(h => { if (!zoneMap.has(h.z.id)) zoneMap.set(h.z.id, h.z); });
+    pins.forEach(o => { if (!zoneMap.has(o.p.zone.id)) zoneMap.set(o.p.zone.id, o.p.zone); });
 
-    return { T, searching, stores, zones, family, century, telHits, shopHits, mapZones: [...zoneMap.values()] };
+    return { T, searching, stores, zones, family, century, telHits, shopHits, pins, mapZones: [...zoneMap.values()] };
   }
 
   // ── 렌더 ───────────────────────────────────────────────
@@ -341,9 +402,9 @@
 
   function renderNotice() {
     const map = {
-      all: '<b>15%</b>는 카드 가맹 등록 업소만 · <b>온누리</b> 구역 내 모든 점포가 가맹점은 아님 · <b>다자녀·백년가게</b>는 증빙·방문 전 확인',
+      all: '<b>15%</b>는 카드 가맹 등록 업소만 · <b>온누리</b> 2,068곳은 건물 위치 · 주소 미확인 1,057곳은 구역 핀 + 반경 200m · <b>다자녀·백년가게</b>는 방문 전 확인',
       chakhan: '<b>15%</b>는 천안사랑카드·아산페이 가맹 등록 업소만 받습니다(조건부).',
-      onnuri: '<b>온누리</b> 구역 안 모든 점포가 가맹점은 아닙니다. 점포 명단은 2026-07-31 기준.',
+      onnuri: '<b>온누리</b> 2,068곳은 건물 단위 핀 · 주소를 확인하지 못한 1,057곳은 구역 핀(반경 200m 원)으로 안내합니다. 점포 명단은 2026-07-31 기준.',
       telecom: '<b>등급별 할인율·조건</b>은 2026-12-03 공식 멤버십 페이지 기준입니다. 결제 전 앱에서 내 등급 기준을 확인하세요.',
       family: '<b>다자녀·임산부</b> 할인은 대부분 증빙서류(주민등록등본·가족관계증명서·산모수첩)가 필요합니다.',
       century: '<b>백년가게 12곳</b>은 2026-08-20 지정 명단입니다. 20~30% 할인 행사(농할·수산대전)는 12-02 종료되어 지금은 온누리 7%만 적용됩니다.'
@@ -351,6 +412,7 @@
     $('#notice').innerHTML = map[S.benefit] || '';
     const hint = {
       telecom: '통신사 혜택은 전국 브랜드라 지도에 찍지 않습니다',
+      onnuri: '주황 점 = 점포 위치 · 숫자 = 주소 미확인 점포 수(반경 200m)',
       family: '분홍 핀 = 다자녀·임산부 우대 시설',
       century: '초록 핀 = 중기부 지정 백년가게'
     }[S.benefit];
@@ -362,33 +424,29 @@
 
   function renderLegend() {
     const on = [];
-    if (S.benefit !== 'onnuri' && S.benefit !== 'telecom' && S.benefit !== 'family' && S.benefit !== 'century') {
+    if (S.benefit === 'all' || S.benefit === 'chakhan') {
       on.push('<span><i class="sw sw--chakhan"></i>착한가격(조건부 15%)</span>');
     }
     if (S.benefit === 'all' || S.benefit === 'onnuri') {
-      on.push('<span><i class="sw sw--onnuri"></i>온누리 구역</span>');
+      on.push('<span><i class="sw sw--onnuri"></i>온누리 점포·구역</span>');
     }
-    if (S.benefit === 'all') on.push('<span><i class="sw sw--both"></i>중복 매장</span>');
     if (S.benefit === 'all' || S.benefit === 'family') {
       on.push('<span><i class="sw sw--family"></i>다자녀·임산부</span>');
     }
     if (S.benefit === 'all' || S.benefit === 'century') {
       on.push('<span><i class="sw sw--century"></i>백년가게</span>');
     }
-    if (S.benefit === 'telecom') {
-      $('.legend').innerHTML = '';
-      return;
-    }
-    $('.legend').innerHTML = on.join('');
+    $('.legend').innerHTML = (S.benefit === 'telecom') ? '' : on.join('');
   }
 
   function renderChipCounts() {
     const cityStores = STORES.filter(s => S.city === 'all' || s.city === S.city);
     const cityZones = ZONES.filter(z => S.city === 'all' || z.city === S.city);
+    const cityPins = PINS.filter(p => S.city === 'all' || p.zone.city === S.city);
     const cityFam = FAMILY.filter(f => S.city === 'all' || f.city === S.city);
     const cityCen = CENTURY.filter(c => S.city === 'all' || c.city === S.city);
     $('#nChakhan').textContent = nf.format(cityStores.length);
-    $('#nOnnuri').textContent = nf.format(cityZones.length) + '구역';
+    $('#nOnnuri').textContent = nf.format(cityPins.length) + '곳';
     $('#nTelecom').textContent = nf.format(DATA.meta.counts.telecomBrands) + '브랜드';
     $('#nFamily').textContent = nf.format(cityFam.length) + '곳';
     $('#nCentury').textContent = nf.format(cityCen.length) + '곳';
@@ -398,9 +456,12 @@
     const bits = [];
     const keep = (n) => n > 0 || !R.searching;   // 검색 중에는 0건 항목을 숨깁니다
     if (showStores() && keep(R.stores.length)) bits.push(`<b>착한가격 ${nf.format(R.stores.length)}</b>곳`);
-    if (showZones() && keep(R.shopHits.length || R.zones.length)) {
-      if (R.shopHits.length) bits.push(`<b>온누리 점포 ${nf.format(R.shopHits.length)}</b>곳`);
-      else bits.push(`<b>온누리 구역 ${nf.format(R.zones.length)}</b>곳`);
+    if (showZones() && keep(R.shopHits.length || R.pins.length || R.zones.length)) {
+      if (R.searching || isTagCat(S.cat)) {
+        bits.push(`<b>온누리 점포 ${nf.format(R.pins.length + R.shopHits.length)}</b>곳`);
+      } else {
+        bits.push(`<b>온누리 ${nf.format(R.zones.length)}</b>구역 · 점포 ${nf.format(R.zones.reduce((a, o) => a + o.z.n, 0))} (개별 확인 ${nf.format(R.pins.length)})`);
+      }
     }
     if (showFamily() && keep(R.family.length)) bits.push(`<b>다자녀·임산부 ${nf.format(R.family.length)}</b>곳`);
     if (showCentury() && keep(R.century.length)) bits.push(`<b>백년가게 ${nf.format(R.century.length)}</b>곳`);
@@ -464,7 +525,7 @@
         <p class="c-meta"><span>${esc(z.addr)}</span>${d != null ? `<span class="c-dist">${fmtDist(d)}</span>` : ''}</p>
         <div class="c-price">${nf.format(z.n)}<small>가맹점 · 디지털 ${nf.format(z.nd)}</small></div>
       </div>
-      <p class="warn">구역 안 모든 점포가 온누리 가맹점은 아닙니다</p>
+      <p class="warn">${z.pu ? `개별 주소 미확인 ${nf.format(z.pu)}곳 · 상권 중심 반경 200m 범위` : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
       <div class="card-acts">
         <button class="act" data-zone="${z.id}">${open ? '접기' : '점포 목록'}</button>
         <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버 지도</a>
@@ -579,14 +640,15 @@
       <div class="zone-summary">
         <span class="zs">가맹점 <b>${nf.format(z.n)}</b>곳</span>
         <span class="zs">디지털(앱) <b>${nf.format(z.nd)}</b>곳</span>
-        <span class="zs">${esc(z.cat)}</span>
+        <span class="zs">개별 위치 <b>${nf.format(z.pm)}</b>곳</span>
+        <span class="zs">미확인 <b>${nf.format(z.pu)}</b>곳</span>
       </div>
       <div class="zone-tools">
         <input type="search" placeholder="이 구역에서 점포명·품목 검색" value="${esc(f.q)}" data-zsearch="${z.id}">
         <button class="toggle${f.digital ? ' is-on' : ''}" data-ztoggle="${z.id}">디지털만</button>
       </div>
       <div class="zone-listwrap" data-zlist="${z.id}">${zoneShopList(z, f)}</div>
-      <p class="zs zs--note">가맹점 명단은 2026-07-31 기준입니다. 구역 안 모든 점포가 가맹점은 아닙니다.</p>
+      <p class="zs zs--note">‘좌표’ 점포는 도로명주소·건물 위치가 확인된 곳입니다. ‘반경 200m’ 점포는 구역 중심에서 200m 범위로만 안내합니다. 가맹점 명단은 2026-07-31 기준이며 구역 안 모든 점포가 가맹점은 아닙니다.</p>
     </div>`;
   }
 
@@ -597,12 +659,32 @@
     if (q) list = list.filter(s => norm(s.n).includes(q) || norm(s.i || '').includes(q));
     const shown = list.slice(0, f.limit);
     const restN = list.length - shown.length;
-    const rows = shown.map(s => `
-      <li><span class="sn">${esc(s.n)}</span>
+    const rows = shown.map(s => {
+      const inner = `<span class="sn">${esc(s.n)}</span>
         <span class="badge ${s.d ? 'badge--digital' : 'badge--paper'}">${s.d ? '디지털' : '지류만'}</span>
-        <span class="si">${esc(s.i || '')}</span></li>`).join('');
+        <span class="badge ${s.m ? 'badge--pin' : 'badge--zoneonly'}">${s.m ? '좌표' : '반경 200m'}</span>
+        <span class="si">${esc(s.i || '')}</span>`;
+      return s.m
+        ? `<li><button class="shop-pin" type="button" data-pin="${s.pid}" title="지도에서 이 점포 위치 보기">${inner}</button></li>`
+        : `<li>${inner}</li>`;
+    }).join('');
     return `<ul class="shop-list">${rows || '<li>조건에 맞는 점포가 없습니다</li>'}</ul>`
       + (restN > 0 ? `<button class="shop-more" data-zmore="${z.id}">${restN}곳 더 보기</button>` : '');
+  }
+
+  function pinRows(hits) {
+    return `<ul class="pin-list">${hits.map(o => {
+      const p = o.p;
+      return `<li class="prow">
+        <button class="prow-b" type="button" data-pin="${p.id}" title="지도에서 이 점포 위치 보기">
+          <span class="pr-n">${esc(p.name)}</span>
+          <span class="badge ${p.digital ? 'badge--digital' : 'badge--paper'}">${p.digital ? '디지털' : '지류만'}</span>
+          <span class="pr-i">${esc(p.item || '')}</span>
+          <span class="pr-go" aria-hidden="true">지도</span>
+        </button>
+        <span class="pr-a">${p.kind === 'jibun' ? '지번 ' : ''}${esc(p.addr || '주소 미확인')} · ${esc(p.zone.name)}</span>
+      </li>`;
+    }).join('')}</ul>`;
   }
 
   function shopGroups(hits) {
@@ -675,6 +757,7 @@
     // all / chakhan / onnuri
     const shopMode = R.searching || isTagCat(S.cat);
     const limited = shopMode;
+    const listPins = shopMode || S.benefit === 'onnuri';
 
     if (S.benefit === 'all' && !R.searching) {
       html += `<div class="jump jump--sections">
@@ -685,13 +768,15 @@
       </div>`;
     }
 
-    if (R.searching) {
+    if (R.searching || (S.benefit === 'onnuri' && !R.searching)) {
       const parts = [];
-      if (R.stores.length) parts.push(`<button type="button" data-jump="sec-stores">착한가격 <b>${nf.format(R.stores.length)}</b></button>`);
-      if (R.shopHits.length) parts.push(`<button type="button" data-jump="sec-shops">온누리 점포 <b>${nf.format(R.shopHits.length)}</b></button>`);
-      if (R.family.length) parts.push(`<button type="button" data-jump="sec-family">다자녀 <b>${nf.format(R.family.length)}</b></button>`);
-      if (R.century.length) parts.push(`<button type="button" data-jump="sec-century">백년가게 <b>${nf.format(R.century.length)}</b></button>`);
-      if (parts.length > 1) html += `<div class="jump">${parts.join('')}</div>`;
+      if (R.stores.length && R.searching) parts.push(`<button type="button" data-jump="sec-stores">착한가격 <b>${nf.format(R.stores.length)}</b></button>`);
+      if (R.pins.length) parts.push(`<button type="button" data-jump="sec-pins">온누리 점포 <b>${nf.format(R.pins.length)}</b></button>`);
+      if (R.shopHits.length) parts.push(`<button type="button" data-jump="sec-shops">구역 단위 <b>${nf.format(R.shopHits.length)}</b></button>`);
+      if (R.zones.length) parts.push(`<button type="button" data-jump="sec-zones">구역 <b>${nf.format(R.zones.length)}</b></button>`);
+      if (R.family.length && R.searching) parts.push(`<button type="button" data-jump="sec-family">다자녀 <b>${nf.format(R.family.length)}</b></button>`);
+      if (R.century.length && R.searching) parts.push(`<button type="button" data-jump="sec-century">백년가게 <b>${nf.format(R.century.length)}</b></button>`);
+      if (parts.length > 1) html += `<div class="jump jump--sections">${parts.join('')}</div>`;
     }
 
     if (showStores() && R.stores.length) {
@@ -703,9 +788,20 @@
       if (rest > 0) html += `<button class="more" data-more-store>${nf.format(rest)}곳 더 보기</button>`;
     }
 
+    if (listPins && R.pins.length) {
+      const title = isTagCat(S.cat) && !R.searching ? `온누리 점포 · ${S.cat}` : '온누리 점포 · 개별 위치 확인';
+      html += `<div class="sec" id="sec-pins"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.pins.length)}곳</span></div>`;
+      html += `<p class="info-note">도로명주소·건물 좌표가 확인된 점포입니다. 이름을 누르면 지도에서 정확한 위치로 이동합니다.</p>`;
+      const shown = R.pins.slice(0, S.shopLimit);
+      html += pinRows(shown);
+      const rest = R.pins.length - shown.length;
+      if (rest > 0) html += `<button class="more" data-more-pin>${nf.format(rest)}곳 더 보기</button>`;
+    }
+
     if (shopMode && R.shopHits.length) {
-      const title = isTagCat(S.cat) && !R.searching ? `온누리 점포 · ${S.cat}` : '온누리 점포 검색 결과';
+      const title = isTagCat(S.cat) && !R.searching ? `구역 단위 점포 · ${S.cat}` : '온누리 점포 · 구역 단위 (주소 미확인)';
       html += `<div class="sec" id="sec-shops"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.shopHits.length)}곳</span></div>`;
+      html += `<p class="info-note">개별 주소를 확인하지 못한 점포입니다. 구역 이름을 눌러 지도에서 <b>반경 200m 원</b>을 확인하세요.</p>`;
       const shown = R.shopHits.slice(0, S.shopLimit);
       html += shopGroups(shown);
       const rest = R.shopHits.length - shown.length;
@@ -754,7 +850,9 @@
 
   // ── 지도 마커 ──────────────────────────────────────────
   function renderMarkers(R) {
+    hideZoneCircle();
     zoneLayer.clearLayers();
+    onnuriLayer.clearLayers();
     storeLayer.clearLayers();
     familyLayer.clearLayers();
     centuryLayer.clearLayers();
@@ -764,8 +862,18 @@
       const m = L.marker([z.lat, z.lng], { icon: zoneIcon(z), title: z.name, pane: 'zonePane' });
       m.bindPopup(zonePopup(z), { maxWidth: 300, minWidth: 260 });
       m.__id = z.id;
+      m.on && m.on('click', () => showZoneCircle(z));
       m.addTo(zoneLayer);
       markers.set(z.id, m);
+    });
+
+    R.pins.forEach(o => {
+      const p = o.p;
+      const m = L.marker([p.lat, p.lng], { icon: onnuriIcon(), title: p.name, pane: 'onnuriPane' });
+      m.bindPopup(pinPopup(p), { maxWidth: 300, minWidth: 260 });
+      m.__id = p.id;
+      m.addTo(onnuriLayer);
+      markers.set(p.id, m);
     });
 
     R.stores.forEach(o => {
@@ -813,6 +921,22 @@
     map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15 });
   }
 
+  // 구역 대표 핀: 개별 주소를 모르는 점포 안내용 반경 200m 원
+  function showZoneCircle(z) {
+    hideZoneCircle();
+    if (!z || !z.pu) return;
+    zoneCircle = L.circle([z.lat, z.lng], {
+      radius: 200, color: '#ea580c', weight: 2, opacity: .85,
+      fillColor: '#ea580c', fillOpacity: .1, dashArray: '5 4'
+    });
+    zoneCircleLayer.addLayer(zoneCircle);
+  }
+
+  function hideZoneCircle() {
+    if (zoneCircleLayer) zoneCircleLayer.clearLayers();
+    zoneCircle = null;
+  }
+
   function storePopup(s) {
     const tel = s.tel ? telHref(s.tel) : '';
     return `
@@ -848,11 +972,37 @@
         ${z.nf ? `<span class="badge badge--digital">주유소 ${z.nf}</span>` : ''}
       </div>
       <p class="p-sub">${esc(zArea(z))} · ${esc(z.cat)} · ${esc(z.addr)}</p>
-      <p class="p-warn">구역 안 모든 점포가 온누리 가맹점은 아닙니다</p>
       <div class="p-row"><span>가맹점</span><b>${nf.format(z.n)}곳 (디지털 ${nf.format(z.nd)}곳)</b></div>
+      <div class="p-row"><span>개별 위치 확인</span><b>${nf.format(z.pm)}곳</b></div>
+      <p class="p-warn">${z.pu ? `개별 주소 미확인 점포 ${nf.format(z.pu)}곳 · 상권 중심 반경 200m 범위` : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
       <div class="p-acts">
         <button class="act" data-open-zone="${z.id}">점포 목록 보기</button>
         <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버</a>
+      </div>
+    </div>`;
+  }
+
+  function pinPopup(p) {
+    const z = p.zone;
+    const srcName = p.src === 'ledger' ? '소상공인 상가(상권)정보 2026-09'
+      : p.src === 'poi' ? '지도 POI 대조'
+      : p.src === 'coupon' ? '온누리 전자상품권 가맹점' : '온누리 가맹점 명단';
+    return `
+    <div class="pop">
+      <h3>${esc(p.name)}</h3>
+      <div class="p-badges">
+        <span class="badge badge--onnuri">온누리 ${ONNURI_RATE}%</span>
+        <span class="badge ${p.digital ? 'badge--digital' : 'badge--paper'}">${p.digital ? '디지털(앱)' : '지류만'}</span>
+        ${p.item ? `<span class="badge badge--paper">${esc(p.item)}</span>` : ''}
+      </div>
+      <div class="p-row"><span>소속 상점가</span><b>${esc(z ? z.name : '')}</b></div>
+      <div class="p-row"><span>${p.kind === 'jibun' ? '지번주소' : '도로명주소'}</span><b>${esc(p.addr || '확인 안 됨')}</b></div>
+      <div class="p-row"><span>출처</span><b>${esc(srcName)}</b></div>
+      <p class="p-warn">건물 좌표로 표시합니다. 가맹 여부·영업은 결제 전 확인하세요.</p>
+      <div class="p-acts">
+        <a class="act act--nav" href="${naverUrl(p.name, p.addr)}" target="_blank" rel="noopener">네이버</a>
+        <a class="act act--kakao" href="${kakaoUrl(p.name, p.lat, p.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        ${z ? `<button class="act" data-open-zone="${z.id}">구역 점포</button>` : ''}
       </div>
     </div>`;
   }
@@ -909,10 +1059,13 @@
     const m = markers.get(id);
     if (!m) return;
     setActive(id);
+    const zone = ZONE_BY_ID.get(id);
+    if (zone) showZoneCircle(zone); else hideZoneCircle();
     const isSmall = FAMILY.some(f => f.id === id) || CENTURY.some(c => c.id === id);
     const isStore = STORES.some(s => s.id === id);
+    const isPin = PIN_BY_ID.has(id);
     const ll = m.getLatLng();
-    const zoom = Math.max(map.getZoom(), isStore ? 18 : isSmall ? 17 : 16);
+    const zoom = Math.max(map.getZoom(), (isStore || isPin) ? 18 : isSmall ? 17 : 16);
     map.flyTo(ll, zoom, { duration: .6 });
 
     const open = () => { try { m.openPopup(); } catch (e) { /* noop */ } };
@@ -928,8 +1081,12 @@
   function setActive(id) {
     S.active = id;
     $$('.card.is-active').forEach(c => c.classList.remove('is-active'));
+    $$('.prow.is-active').forEach(c => c.classList.remove('is-active'));
     const key = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(id) : id;
-    if (id) $(`.card[data-id="${key}"]`)?.classList.add('is-active');
+    if (id) {
+      $(`.card[data-id="${key}"]`)?.classList.add('is-active');
+      $(`.prow[data-id="${key}"]`)?.classList.add('is-active');
+    }
   }
 
   function clearSearch() {
@@ -953,7 +1110,7 @@
     if (opening && scroll) {
       $(`.card[data-id="${id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (opening) focusOn(id);
+    if (opening) focusOn(id); else hideZoneCircle();
   }
 
   function updateZone(id, patch) {
@@ -1001,11 +1158,16 @@
       const focusBtn = ev.target.closest('[data-focus]');
       if (focusBtn) { focusOn(focusBtn.dataset.focus); return; }
 
+      const pinBtn = ev.target.closest('[data-pin]');
+      if (pinBtn) { ev.preventDefault(); focusOn(pinBtn.dataset.pin); return; }
+
       const zbtn = ev.target.closest('[data-zone]');
       if (zbtn) { ev.preventDefault(); expandZone(zbtn.dataset.zone, true); return; }
 
       const openZ = ev.target.closest('[data-open-zone]');
       if (openZ) { map.closePopup(); expandZone(openZ.dataset.openZone, true); return; }
+
+      if (ev.target.closest('[data-open-src]')) { openModal(); return; }
 
       const zt = ev.target.closest('[data-ztoggle]');
       if (zt) {
@@ -1023,6 +1185,7 @@
       }
       if (ev.target.closest('[data-more-store]')) { S.storeLimit += LIST_PAGE; render(); return; }
       if (ev.target.closest('[data-more-shop]')) { S.shopLimit += LIST_PAGE; render(); return; }
+      if (ev.target.closest('[data-more-pin]')) { S.shopLimit += LIST_PAGE; render(); return; }
       if (ev.target.closest('[data-more-family]')) { S.famLimit += LIST_PAGE; render(); return; }
       if (ev.target.closest('[data-more-century]')) { S.cenLimit += LIST_PAGE; render(); return; }
       const jump = ev.target.closest('[data-jump]');
@@ -1101,12 +1264,12 @@
     });
 
     const modal = $('#srcModal');
-    const openModal = () => { modal.hidden = false; $('#srcClose')?.focus(); };
-    const closeModal = () => { modal.hidden = true; };
+    const openModal = () => { if (!modal) return; modal.hidden = false; $('#srcClose')?.focus(); };
+    const closeModal = () => { if (modal) modal.hidden = true; };
     $('#srcMore')?.addEventListener('click', openModal);
     $('#srcClose')?.addEventListener('click', closeModal);
     modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
 
     window.addEventListener('resize', () => { measureControls(); map && map.invalidateSize(); });
     if (window.ResizeObserver && $('#controls')) {
@@ -1156,7 +1319,7 @@
     const c = DATA.meta.counts;
     $('#stats').innerHTML = `
       <span class="stat stat--chakhan"><b>${nf.format(c.stores)}</b>곳 착한가격</span>
-      <span class="stat stat--onnuri"><b>${nf.format(c.zones)}</b>구역 온누리</span>
+      <span class="stat stat--onnuri"><b>${nf.format(c.onnuriMatched != null ? c.onnuriMatched : c.onnuriShops)}</b>곳 온누리 점포</span>
       <span class="stat stat--tel"><b>${nf.format(c.telecomBrands)}</b>개 통신사 혜택</span>
       <span class="stat stat--family"><b>${nf.format(c.family + c.century)}</b>곳 다자녀·백년가게</span>`;
   }
@@ -1169,7 +1332,7 @@
     $('#notesBody').innerHTML = `
       <ul>
         <li><b>착한가격업소 ${nf.format(c.stores)}곳</b> (천안 ${c.storesCheonan} · 아산 ${c.storesAsan}) — 행정안전부 공개 좌표·대표메뉴·가격 그대로.</li>
-        <li><b>온누리 구역 ${nf.format(c.zones)}곳 · 가맹점 ${nf.format(c.onnuriShops)}곳</b> (천안 ${c.zonesCheonan}구역/${nf.format(c.onnuriShopsCheonan)}곳 · 아산 ${c.zonesAsan}구역/${nf.format(c.onnuriShopsAsan)}곳, 디지털 ${nf.format(c.onnuriDigital)}곳) — 원본에 점포 주소가 없어 구역 단위로 표시.</li>
+        <li><b>온누리 구역 ${nf.format(c.zones)}곳 · 가맹점 ${nf.format(c.onnuriShops)}곳</b> (천안 ${c.zonesCheonan}구역/${nf.format(c.onnuriShopsCheonan)}곳 · 아산 ${c.zonesAsan}구역/${nf.format(c.onnuriShopsAsan)}곳, 디지털 ${nf.format(c.onnuriDigital)}곳) — 그중 <b>${nf.format(c.onnuriMatched)}곳</b>은 도로명주소·건물 좌표를 확인해 개별 핀으로(천안 ${nf.format(c.onnuriMatchedCheonan)} · 아산 ${nf.format(c.onnuriMatchedAsan)}), <b>${nf.format(c.onnuriUnmatched)}곳</b>은 구역 대표 핀의 <b>반경 200m 원</b>으로 안내합니다.</li>
         <li><b>통신사 제휴 ${nf.format(c.telecomBrands)}개</b> (SKT·KT·LG U+ 각 14~16개) — 2026-12-03 공식 멤버십 페이지에서 확인한 대표 오프라인 브랜드만 실었습니다. 전국 공통이라 지도에 점을 찍지 않습니다.</li>
         <li><b>다자녀·임산부 ${c.family}곳</b> — 천안시·아산시가 할인율을 공개한 공공시설만 지도에 표시. 카드 가맹점(행복키움카드·임신부 우대 스토어)은 개별 명단이 공개되지 않아 제도 안내로만 실었습니다.</li>
         <li><b>백년가게 ${c.century}곳</b> (천안 6 · 아산 6) — 소상공인시장진흥공단 2026-08-20 지정 명단(전국 1,512곳)에서 주소로 골랐습니다. 원본에 업종·좌표·전화가 없어 지도에서 확인한 값을 붙였습니다.</li>
@@ -1179,6 +1342,7 @@
         <li>${esc(m.notes[3] || '')}</li>
         <li>${esc(m.notes[4] || '')}</li>
       </ul>
+      <p style="margin:10px 0 0"><button type="button" class="open-src" data-open-src>157·158·154 숫자 차이 · 기준 표 보기</button></p>
       <p style="margin:10px 0 0"><b>출처</b></p>
       <ul>${src}</ul>`;
   }
@@ -1198,14 +1362,26 @@
     STORES = DATA.stores.map(s => s);
     ZONES = DATA.zones.map(z => {
       z.hasChakhan = STORES.some(s => s.onnuri && s.onnuri.zoneId === z.id);
+      if (z.pm == null) z.pm = 0;
+      if (z.pu == null) z.pu = z.n;
+      ZONE_BY_ID.set(z.id, z);
       return z;
+    });
+    PINS = (DATA.onnuriPins || []).map(p => {
+      const pin = {
+        id: p.id, zoneId: p.z, name: p.n, item: p.i, digital: !!p.d,
+        lat: p.la, lng: p.ln, addr: p.a, kind: p.k || 'road', src: p.s, zone: ZONE_BY_ID.get(p.z)
+      };
+      pin.tags = TagsOfPin(pin);
+      PIN_BY_ID.set(pin.id, pin);
+      return pin;
     });
     FAMILY = DATA.family || [];
     CENTURY = DATA.century || [];
     MARKETS = DATA.markets || [];
     TEL = DATA.telecom || { carriers: [], asOf: '', note: '' };
     const rateEl = $('#onnuriRate');
-    if (rateEl) rateEl.textContent = ONNURI_RATE + '%';
+    if (rateEl) rateEl.textContent = String(ONNURI_RATE);
     renderStats();
     renderNotes();
     render();

@@ -141,6 +141,55 @@ def main():
     if dup_s:
         warns.append(f"착한가격업소 좌표 중복 {len(dup_s)}건(같은 건물 다점포 가능)")
 
+    # ── v2.2: 온누리 개별 좌표 ──
+    if data.get('version') != '2.2':
+        errors.append(f"버전이 2.2가 아님({data.get('version')})")
+    if (data.get('meta') or {}).get('title') != '천안·아산 돈아끼는 지도':
+        errors.append(f"meta.title 오류({(data.get('meta') or {}).get('title')})")
+    pins = data.get('onnuriPins') or []
+    if len(pins) != c.get('onnuriMatched'):
+        errors.append(f"onnuriPins 수 불일치 {len(pins)} != {c.get('onnuriMatched')}")
+    if c.get('onnuriMatched', 0) + c.get('onnuriUnmatched', 0) != c.get('onnuriShops'):
+        errors.append("온누리 좌표 확인+미확인 합이 전체 점포 수와 다름")
+    zids = {z['id'] for z in zones}
+    pin_ids = set()
+    for p in pins:
+        for k in ('id', 'z', 'n', 'la', 'ln', 'a'):
+            if p.get(k) in (None, ''):
+                errors.append(f"온누리 핀 필수값 없음 {p.get('n')} / {k}")
+        if p.get('z') not in zids:
+            errors.append(f"온누리 핀 구역 id 없음 {p.get('n')} {p.get('z')}")
+        if not coord_ok({'lat': p['la'], 'lng': p['ln']}):
+            errors.append(f"온누리 핀 좌표 범위 밖 {p['n']} {p['la']},{p['ln']}")
+        if p.get('k') not in ('road', 'jibun'):
+            errors.append(f"온누리 핀 주소 종류 오류 {p.get('n')} {p.get('k')}")
+        if p.get('id') in pin_ids:
+            errors.append(f"온누리 핀 id 중복 {p.get('id')}")
+        pin_ids.add(p.get('id'))
+    shop_pids = set()
+    for z in zones:
+        pm = sum(1 for s in z['shops'] if s.get('m'))
+        if z.get('pm') != pm:
+            errors.append(f"구역 개별 위치 수 불일치 {z['name']} {z.get('pm')} != {pm}")
+        if z.get('pu') != z['n'] - pm or (z.get('pm', 0) + z.get('pu', 0)) != z['n']:
+            errors.append(f"구역 미확인 수 불일치 {z['name']} pm={z.get('pm')} pu={z.get('pu')} n={z['n']}")
+        for s in z['shops']:
+            if s.get('m') and not s.get('pid'):
+                errors.append(f"좌표 점포에 pid 없음 {z['name']} {s['n']}")
+            if s.get('pid'):
+                if s['pid'] not in pin_ids:
+                    errors.append(f"pid에 해당하는 핀 없음 {s['pid']} {s['n']}")
+                if s['pid'] in shop_pids:
+                    errors.append(f"pid 중복 {s['pid']}")
+                shop_pids.add(s['pid'])
+    if len(shop_pids) != len(pins):
+        errors.append(f"점포 pid와 핀 수 불일치 {len(shop_pids)} != {len(pins)}")
+    for k in ('onnuriMatchedCheonan', 'onnuriMatchedAsan'):
+        if not isinstance(c.get(k), int):
+            errors.append(f"meta.{k} 없음")
+    if c.get('onnuriMatchedCheonan', 0) + c.get('onnuriMatchedAsan', 0) != len(pins):
+        errors.append("meta 천안·아산 개별 위치 합이 전체와 다름")
+
     # 정적 자산
     html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     for m in re.finditer(r'(?:href|src)="([^"]+)"', html):
@@ -160,11 +209,43 @@ def main():
         if label not in html:
             errors.append(f"index.html 탭 라벨 없음: {label}")
 
+    # ── v2.2: 제목·배지·부제·범례 ──
+    if '<title>천안·아산 돈아끼는 지도' not in html:
+        errors.append('index.html <title>에 새 제목 없음')
+    if '<h1>천안·아산 돈아끼는 지도</h1>' not in html:
+        errors.append('index.html 헤더 제목 오류')
+    if '2026년 12월 · 천안·아산' not in html:
+        errors.append('index.html 상단 2026년 12월 배지 없음')
+    if '천안사랑카드 · 아산페이(최대 15%) · 온누리(' not in html:
+        errors.append('index.html 부제(할인 항목) 없음')
+    if '통신사(SKT·KT·LG) · 다자녀·백년가게 한눈에' not in html:
+        errors.append('index.html 부제 뒷부분 없음')
+    head = html.split('<section class="controls"')[0]
+    if '157·158·154' in head:
+        errors.append('메인 상단에 157·158·154 버튼이 남아 있음')
+    modal_part = html.split('<div class="modal" id="srcModal"')[1] if 'id="srcModal"' in html else ''
+    if '157 · 158 · 154 차이' not in modal_part:
+        errors.append('기준·출처 모달에 157·158·154 안내 없음')
+    if modal_part.count('2,068') < 2 or '1,057' not in modal_part:
+        errors.append('모달에 온누리 개별 좌표 수 안내 없음')
+    for cls in ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--century'):
+        if html.count(cls) < 1:
+            errors.append(f"index.html 범례 색상 없음: {cls}")
+    if 'class="map-legend"' not in html:
+        errors.append('index.html 지도 색상 범례 없음')
+    css = open(os.path.join(ROOT, 'style.css'), encoding='utf-8').read()
+    for name, hexv in (('--chakhan', '#2563eb'), ('--onnuri', '#ea580c'),
+                       ('--family', '#db2777'), ('--century', '#16a34a')):
+        if f'{name}:{hexv}' not in css:
+            errors.append(f"style.css 색상 값 오류: {name} {hexv}")
+
     print('── 수집 현황 ──────────────────────────────')
     print(f"착한가격업소   {c['stores']}곳  (천안 {c['storesCheonan']} · 아산 {c['storesAsan']})")
     print(f"  가격 확인     {sum(1 for s in stores if s['price'] is not None)}곳 / {len(stores)}곳")
     print(f"  영업시간 보유  {sum(1 for s in stores if s['hours'])}곳 (원본에 값 없으면 미제공 표기)")
     print(f"온누리 구역    {c['zones']}곳  (천안 {c['zonesCheonan']} · 아산 {c['zonesAsan']}) · 가맹점 {c['onnuriShops']}곳")
+    print(f"  개별 좌표 확인 {c['onnuriMatched']}곳 (천안 {c['onnuriMatchedCheonan']} · 아산 {c['onnuriMatchedAsan']})")
+    print(f"  구역 반경 200m {c['onnuriUnmatched']}곳 (천안 {c['onnuriUnmatchedCheonan']} · 아산 {c['onnuriUnmatchedAsan']} · 모호 {c.get('onnuriAmbiguous', 0)})")
     print(f"  키즈/주유소    {c.get('onnuriKids', 0)}곳 / {c.get('onnuriFuel', 0)}곳 (온누리 명단 키워드)")
     print(f"통신사 제휴    {len(carriers)}사 {total_brands}개 브랜드  " +
           ' · '.join(f"{x['name']} {len(x['brands'])}" for x in carriers))

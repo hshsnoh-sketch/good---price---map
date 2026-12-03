@@ -64,6 +64,7 @@ globalThis.clearTimeout = ()=>{};
 globalThis.navigator = {};
 globalThis.Intl = { NumberFormat: function(){ this.format = (n)=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); } };
 globalThis.__ERRORS = [];
+globalThis.__pinCount = () => (globalThis.__mapLayers||[]).reduce((a,l)=>a+((l._layers||[]).length),0);
 globalThis.__chips = ['all','chakhan','onnuri','telecom','family','century'].map(b=>{
   const e = new El('button'); e.dataset = {benefit:b}; return e;
 });
@@ -85,11 +86,13 @@ globalThis.__fire = (t, ev) => { (docListeners[t]||[]).forEach(f=>f(ev||{})); };
 globalThis.__target = (map) => ({ closest:(sel)=> map[sel] || null, id: map.__id || '' });
 
 function Marker(latlng, opts){ this._ll=latlng; this.opts=opts||{}; this._popup=null;
+  this.on=()=>this;
   this.getLatLng=()=>latlng; this.bindPopup=(h)=>{this._popup=h; return this;};
   this.openPopup=()=>{ this.opened=true; }; this.addTo=(g)=>{ g._layers.push(this); return this; }; }
 function LayerGroup(){ this._layers=[];
   this.addLayer=()=>{}; this.clearLayers=()=>{this._layers=[];}; this.addTo=()=>this; }
-const mapObj = { setView(){return this;}, fitBounds(){return this;}, flyTo(){return this;}, addLayer(){},
+const mapObj = { setView(){return this;}, fitBounds(){return this;}, flyTo(){return this;},
+  addLayer(l){ (globalThis.__mapLayers=globalThis.__mapLayers||[]).push(l); },
   on(){}, once(){}, invalidateSize(){}, closePopup(){}, getZoom(){return 11;}, setZoom(){}, zoomToShowLayer(){},
   createPane(){ return {style:{}}; }, getPane(){ return {style:{}}; } };
 globalThis.L = {
@@ -140,8 +143,11 @@ def main():
     check('전체 렌더: 백년가게 카드 12개', html.count('data-kind="century"') == 12, html.count('data-kind="century"'))
     check('통계 배너 렌더', ctx.eval("document.querySelector('#stats').innerHTML.length") > 50)
     check('출처/주의 렌더', ctx.eval("document.querySelector('#notesBody').innerHTML.length") > 500)
-    check('범례에 5종 표시', ctx.eval("document.querySelector('.legend').innerHTML").count('<span>') == 5,
-          ctx.eval("document.querySelector('.legend').innerHTML").count('<span>'))
+    _lg = ctx.eval("document.querySelector('.legend').innerHTML")
+    check('범례 4색 표시', _lg.count('<span>') == 4, _lg.count('<span>'))
+    check('범례 4색: 착한가격·온누리·다자녀·백년가게', all(x in _lg for x in
+          ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--century')), _lg[:200])
+    check('초기 지도 핀 2,356개(225+44+2,068+7+12)', ctx.eval("__pinCount()") == 2356, ctx.eval("__pinCount()"))
     check('네이버 링크 포함', 'map.naver.com/p/search/' in html)
     check('카카오 길찾기 링크 포함', 'map.kakao.com/link/to/' in html)
 
@@ -151,6 +157,10 @@ def main():
     h2 = lst()
     check('온누리 필터: 착한가격 카드 없음', h2.count('data-kind="store"') == 0, h2.count('data-kind="store"'))
     check('온누리 필터: 구역 44개', h2.count('data-kind="zone"') == 44, h2.count('data-kind="zone"'))
+    check('온누리 필터: 개별 점포 핀 2,068 + 구역 44', ctx.eval("__pinCount()") == 2112, ctx.eval("__pinCount()"))
+    check('온누리 필터: 개별 점포 목록 50곳', h2.count('class="prow"') == 50, h2.count('class="prow"'))
+    check('온누리 필터: 도로명주소 표시', '충청남도' in h2 and 'pr-a' in h2)
+    check('온누리 결과줄: 개별 확인 2,068', '개별 확인 2,068' in line(), line())
     check('온누리 필터: 다자녀·백년가게 숨김',
           h2.count('data-kind="family"') == 0 and h2.count('data-kind="century"') == 0)
 
@@ -240,6 +250,8 @@ def main():
     pump(ctx)
     h5 = lst()
     check('구역 펼치면 점포 목록 표시', 'shop-list' in h5 and 'zone-tools' in h5)
+    check('구역 점포: 좌표/반경 200m 구분 배지', 'badge--pin' in h5 and '반경 200m' in h5)
+    check('구역 카드: 미확인 반경 200m 안내', '상권 중심 반경 200m' in h5)
 
     # 디지털만 토글
     ctx.eval("__fire('click', {target: __target({'[data-ztoggle]': {dataset:{ztoggle:'%s'}, classList:{toggle(){},add(){},remove(){}}}}), preventDefault(){}})" % zid)
@@ -251,7 +263,9 @@ def main():
     ctx.eval("__fire('input', {target:{id:'q', value:'국밥', closest:()=>null}})")
     pump(ctx)
     h6 = lst()
-    check('검색: 온누리 점포 검색 결과 섹션', '온누리 점포 검색 결과' in h6)
+    check('검색: 온누리 개별 점포 섹션', '온누리 점포 · 개별 위치 확인' in h6, h6[:80])
+    check('검색: 개별 점포 행 표시', h6.count('class="prow"') > 0, h6.count('class="prow"'))
+    check('검색: 온누리 구역 단위 섹션', '구역 단위' in h6)
     check('검색: 온누리 점포 행 펼침', h6.count('class="srow"') > 0, h6.count('class="srow"'))
     _m = __import__('re').search(r'<span class="sr-n">([^<]+)</span>', h6)
     check('검색: 관련도순 첫 점포가 이름 매칭', bool(_m) and '국밥' in _m.group(1), _m.group(1) if _m else 'none')
@@ -262,7 +276,9 @@ def main():
     ctx.eval("__setCat('키즈')")
     pump(ctx)
     h7 = lst()
-    check('키즈 필터: 온누리 점포 19곳', h7.count('class="srow"') == 19, h7.count('class="srow"'))
+    check('키즈 필터: 온누리 키즈 점포 19곳(개별 10 + 구역 9)',
+          h7.count('class="prow"') == 10 and h7.count('class="srow"') == 9,
+          (h7.count('class="prow"'), h7.count('class="srow"')))
     check('키즈 필터: 다자녀 키즈시설 6곳', h7.count('data-kind="family"') == 6, h7.count('data-kind="family"'))
     check('키즈 필터: 안내 문구에 0곳 표기', '착한가격 0' in line(), line())
 
