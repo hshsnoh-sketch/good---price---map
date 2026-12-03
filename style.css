@@ -371,8 +371,6 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
   .chip{font-size:12.5px;padding:6px 11px}
   .banner-in{padding:11px 14px 10px;display:block}
   .modes{padding:6px 0}
-  .modes-in{padding:0 14px;gap:6px}
-  .mode{font-size:13px;padding:7px 10px}
   .stats{justify-content:flex-start;margin-top:10px}
   .layout{display:flex;flex-direction:column}
   .list-pane{overflow:visible;border-right:0}
@@ -451,6 +449,9 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 .modes-in{
   display:flex;align-items:center;gap:6px;max-width:1360px;margin:0 auto;padding:0 18px;
 }
+/* 탭 묶음(돈아끼는·맛있는)은 tablist 역할만 두고 배치는 3개가 한 줄에서 같은 폭으로 나눈다 */
+.modes-tabs{display:contents}
+.mode--go{text-decoration:none}
 .mode{
   flex:1 1 0;min-width:0;max-width:330px;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -542,3 +543,19 @@ body.mode-money .legend--tasty{display:none}
 .card--tasty .card-main{grid-template-columns:1fr}
 .card--tasty .c-sub,.card--tasty .c-meta{white-space:normal}
 .card--tasty .t-menu,.card--tasty .t-reason,.card--tasty .t-rate,.card--tasty .t-disc{grid-column:1}
+
+/* ══ v3.3 ── 최상단 3개 지도 탭: 좁은 화면에서도 한 줄에 다 들어가게 ══
+   (v3.0 .mode 정의 뒤에 와야 덮어쓰이지 않는다) */
+@media (max-width:900px){
+  .modes .modes-in{padding:0 12px;gap:5px}
+  .modes .mode{flex:1 1 0;font-size:12.5px;padding:7px 8px;gap:5px}
+}
+@media (max-width:480px){
+  .modes .modes-in{padding:0 8px;gap:4px}
+  .modes .mode{flex:1 1 auto;font-size:12px;padding:7px 5px;gap:4px}
+  .modes .mode-e{font-size:13.5px}
+}
+@media (max-width:360px){
+  .modes .mode{font-size:11px;padding:6px 4px;gap:3px}
+  .modes .mode-e{font-size:12.5px}
+}

@@ -327,6 +327,20 @@ def main():
         if label not in html:
             errors.append(f"index.html 탭 라벨 없음: {label}")
 
+    # ── v3.3: 최상단 3개 지도 탭 + ?mode=tasty ──
+    js = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    if 'https://hshsnoh-sketch.github.io/edu-map/' not in html:
+        errors.append('index.html 상단 탭에 🎓 내 아이 교육지도 링크 없음')
+    if '<span class="mode-t">내 아이 교육지도</span>' not in html:
+        errors.append('index.html 상단 탭에 🎓 내 아이 교육지도 라벨 없음')
+    _i_edu = html.find('edu-map/')
+    _i_tasty = html.find('data-mode="tasty"')
+    if _i_tasty < 0 or _i_edu < 0 or _i_edu < _i_tasty:
+        errors.append('3개 지도 탭 순서가 돈아끼는 → 맛있는 → 교육이 아님')
+    if 'modeFromUrl' not in js or "location.search" not in js:
+        errors.append('app.js에 ?mode=tasty URL 지원 없음')
+    if js.count('if (!b.dataset.mode) return;') < 2:
+        errors.append('app.js가 링크 탭(🎓)을 모드 전환으로 착각함')
     # ── v2.2: 제목·배지·부제·범례 ──
     if '<title>천안·아산 돈아끼는 지도' not in html:
         errors.append('index.html <title>에 새 제목 없음')

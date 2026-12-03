@@ -420,6 +420,37 @@ def main():
     check('돈아끼는 지도 복귀: 맛집 카드 없음', tm2.count('data-kind="tasty"') == 0)
     check('맛있는 지도 전체 동작 오류 없음', ctx.eval("__ERRORS.length") == 0, ctx.eval("JSON.stringify(__ERRORS)"))
 
+    # ── v3.3 URL 모드: ?mode=tasty · #tasty · ?mode=money ──
+    def boot(search='', hash_=''):
+        c = quickjs.Context()
+        c.eval(MOCK.replace('__DATA__', json.dumps(DATA)).replace('__TASTY__', json.dumps(TASTY)))
+        c.eval("globalThis.location = { hash: %s, search: %s };" % (json.dumps(hash_), json.dumps(search)))
+        c.eval(src)
+        c.eval("__fire('DOMContentLoaded')")
+        pump(c)
+        return c
+
+    c1 = boot('?mode=tasty')
+    h1t = c1.eval("document.querySelector('#list').innerHTML")
+    check('?mode=tasty: 처음부터 맛있는 지도', c1.eval("document.body.classList.contains('mode-tasty')") is True)
+    check('?mode=tasty: 맛집 컨트롤 열림', c1.eval("document.querySelector('#controlsTasty').hidden") is False)
+    check('?mode=tasty: 맛집 카드 60개', h1t.count('data-kind="tasty"') == 60, h1t.count('data-kind="tasty"'))
+    check('?mode=tasty: 맛있는 지도 버튼 active',
+          c1.eval("document.querySelectorAll('.mode').filter(b=>b.dataset.mode==='tasty')[0].classList.contains('is-on')") is True)
+    check('?mode=tasty: 오류 없음', c1.eval("__ERRORS.length") == 0, c1.eval("JSON.stringify(__ERRORS)"))
+
+    c2 = boot('', '#tasty')
+    check('#tasty: 처음부터 맛있는 지도', c2.eval("document.body.classList.contains('mode-tasty')") is True)
+
+    c3 = boot('?mode=money')
+    check('?mode=money: 돈아끼는 지도 컨트롤', c3.eval("document.querySelector('#controlsMoney').hidden") is False
+          and c3.eval("document.body.classList.contains('mode-tasty')") is False)
+    check('?mode=money: 착한가격 225', c3.eval("document.querySelector('#list').innerHTML").count('data-kind="store"') == 225)
+
+    c4 = boot('?utm=x')
+    check('알 수 없는 파라미터: 기본 돈아끼는 지도', c4.eval("document.body.classList.contains('mode-tasty')") is False
+          and c4.eval("document.querySelector('#list').innerHTML").count('data-kind="store"') == 225)
+
     print()
     print('실패:', len(fails), fails if fails else '')
     return 1 if fails else 0

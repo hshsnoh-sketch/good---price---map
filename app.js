@@ -1855,6 +1855,7 @@
     document.body.classList.toggle('mode-tasty', tasty);
     document.body.classList.toggle('mode-money', !tasty);
     $$('.mode').forEach(b => {
+      if (!b.dataset.mode) return;   // 🎓 내 아이 교육지도 — 다른 사이트로 가는 링크
       const on = b.dataset.mode === mode;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -1897,10 +1898,30 @@
     setTimeout(measureControls, 60);
   }
 
+  // 다른 지도에서 건너올 때 ?mode=tasty · ?mode=money · #tasty 로 바로 열기
+  function modeFromUrl() {
+    if (typeof location === 'undefined') return null;
+    const q = String(location.search || '');
+    const h = String(location.hash || '');
+    const raw = q.replace(/^\?/, '') + '&' + h.replace(/^#/, '');
+    for (const kv of raw.split('&')) {
+      const i = kv.indexOf('=');
+      const k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i)).toLowerCase();
+      const v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1)).toLowerCase();
+      if (k === 'mode' && (v === 'tasty' || v === 'money')) return v;
+      if (k === 'tasty' || k === 'money') return k;   // #tasty · #money
+    }
+    return null;
+  }
+
   function initModes() {
-    $$('.mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    $$('.mode').forEach(b => {
+      if (!b.dataset.mode) return;   // 링크 탭은 눌리면 그냥 이동
+      b.addEventListener('click', () => setMode(b.dataset.mode));
+    });
     bindTasty();
-    if (typeof location !== 'undefined' && location.hash === '#tasty') setMode('tasty');
+    const fromUrl = modeFromUrl();
+    if (fromUrl) setMode(fromUrl);
   }
 
   document.addEventListener('DOMContentLoaded', init);
