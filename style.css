@@ -152,6 +152,17 @@ select#cat{
 .list-pane{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg)}
 .list-pane{overflow-y:auto;overscroll-behavior:contain}
 .map-pane{position:relative;min-height:0;height:100%}
+/* 통신사 탭: 전국 브랜드라 지도를 잠시 접고 리스트만 넓게 */
+body.is-list .map-pane{display:none}
+body.is-list .layout{grid-template-columns:1fr}
+body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
+@media (min-width:1080px){
+  body.is-list .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;padding:0 14px 10px}
+  body.is-list .list>*{min-width:0}
+  body.is-list .list>.sec,body.is-list .list>.tel-guide,body.is-list .list>.tel-grades,body.is-list .list>.empty,body.is-list .list>.jump{grid-column:1 / -1}
+  body.is-list .list>.sec{margin:8px 0 0}
+  body.is-list .card{margin:0}
+}
 #map{position:absolute;inset:0;background:#e8eaed}
 .map-hint{
   position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:500;

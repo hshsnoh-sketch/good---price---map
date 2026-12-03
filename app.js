@@ -344,9 +344,9 @@
       all: '<b>15%</b>는 카드 가맹 등록 업소만 · <b>온누리</b> 구역 내 모든 점포가 가맹점은 아님 · <b>다자녀·백년가게</b>는 증빙·방문 전 확인',
       chakhan: '<b>15%</b>는 천안사랑카드·아산페이 가맹 등록 업소만 받습니다(조건부).',
       onnuri: '<b>온누리</b> 구역 안 모든 점포가 가맹점은 아닙니다. 점포 명단은 2026-07-31 기준.',
-      telecom: '통신사 제휴는 <b>전국 브랜드 공통</b>입니다. 매장별 적용·중복 여부는 결제 전 확인하세요.',
+      telecom: '<b>등급별 할인율·조건</b>은 2026-12-03 공식 멤버십 페이지 기준입니다. 결제 전 앱에서 내 등급 기준을 확인하세요.',
       family: '<b>다자녀·임산부</b> 할인은 대부분 증빙서류(주민등록등본·가족관계증명서·산모수첩)가 필요합니다.',
-      century: '<b>백년가게 12곳</b>은 2026-08-20 지정 명단입니다. 영업 여부·메뉴는 방문 전 확인하세요.'
+      century: '<b>백년가게 12곳</b>은 2026-08-20 지정 명단입니다. 20~30% 할인 행사(농할·수산대전)는 12-02 종료되어 지금은 온누리 7%만 적용됩니다.'
     };
     $('#notice').innerHTML = map[S.benefit] || '';
     const hint = {
@@ -376,7 +376,8 @@
       on.push('<span><i class="sw sw--century"></i>백년가게</span>');
     }
     if (S.benefit === 'telecom') {
-      on.push('<span><i class="sw sw--tel"></i>전국 브랜드 혜택(지도 미표시)</span>');
+      $('.legend').innerHTML = '';
+      return;
     }
     $('.legend').innerHTML = on.join('');
   }
@@ -628,7 +629,7 @@
   function telList(R) {
     const cars = TEL.carriers.filter(c => S.carrier === 'all' || c.id === S.carrier);
     let html = `<div class="tel-guide">
-      <b>${esc(carrierLabel(S.carrier))}</b> ${nf.format(R.telHits.length)}개 · 매장은 카드의 ‘천안·아산 매장 찾기’로 확인하세요.
+      전국 브랜드 공통 혜택입니다. 매장은 카드의 ‘천안·아산 매장 찾기’로 확인하세요.
       <span class="tel-asof">기준 ${esc(TEL.asOf)} · 공식 멤버십 페이지</span>
     </div>`;
     for (const car of cars) {
@@ -985,10 +986,14 @@
     S.benefit = b;
     if (b !== 'telecom') S.carrier = 'all';
     $('#telSub').hidden = b !== 'telecom';
+    document.body.classList.toggle('is-list', b === 'telecom');
     syncChips();
     resetLimits();
     S.openZone = null;
-    render(); refit();
+    render();
+    if (b === 'telecom') return;
+    // 지도 영역이 돌아온 뒤 크기를 다시 잡아야 핀이 제자리에 찍힌다
+    setTimeout(() => { map.invalidateSize(); refit(); }, 80);
   }
 
   function bindEvents() {
