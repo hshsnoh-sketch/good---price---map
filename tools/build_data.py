@@ -21,6 +21,31 @@ SRC = os.environ.get('GP_SRC', os.path.abspath(os.path.join(HERE, '..', '..', 'g
 
 CITY_PREFIX = ('충청남도 천안시', '충청남도 아산시')
 
+# 업종 필터에 추가하는 키워드 분류 (원본에 업종 코드가 따로 없어 이름·품목으로만 판별)
+KID_RE = re.compile(r'키즈|어린이|유아|아동')
+FUEL_RE = re.compile(r'주유소|주유|충전소|LPG')
+
+# 주소에 없는 구역 동 이름 보완(원본 지번주소 기준). '아산시장'은 아산시가 아니라
+# 천안시 서북구 쌍용동 254에 있는 전통시장이라 이름만으로는 오해하기 쉽다.
+ZONE_ENRICH = {
+    '아산시장': {'dong': '쌍용동', 'gu': '서북구'},
+}
+
+
+def kid_match(text):
+    if '유아산' in text or '포유' in text:   # 씨유아산점·올포유아산 같은 상호 오검출 방지
+        return False
+    return bool(KID_RE.search(text))
+
+
+def tags_of(name, item=''):
+    t = []
+    if kid_match(f'{name} {item}'):
+        t.append('키즈')
+    if FUEL_RE.search(f'{name} {item}'):
+        t.append('주유소')
+    return t
+
 # 업종 → 앱 필터 카테고리
 CATEGORY = {
     '한식_일반': '한식', '한식_육류': '한식', '한식_면류': '한식', '한식_기타': '한식',
@@ -119,6 +144,10 @@ def main():
                   'i': (x['취급품목'] or '').strip(),
                   'd': x['디지털형 가맹 여부'] == 'Y',
                   'y': x['가맹 등록년도']} for x in items]
+        for sh in shops:
+            tg = tags_of(sh['n'], sh['i'])
+            if tg:
+                sh['t'] = tg
         shops.sort(key=lambda x: x['n'])
         display_name = re.sub(r',\s*전통시장\s*\)', ')', name).replace('  ', ' ').strip()
         core = re.sub(r'\(.*', '', display_name).strip()
@@ -128,10 +157,15 @@ def main():
             geo = '표준데이터'
             if saddr:
                 addr = saddr
+        gm = re.search(r'(동남구|서북구)', addr)
+        dm = re.search(r'\s([가-힣0-9]+(?:동|읍|면))\s', addr)
+        en = ZONE_ENRICH.get(core, {})
         zones.append({
             'id': 'z' + m['id'],
             'name': display_name,
             'city': city,
+            'gu': en.get('gu') or (gm.group(1) if gm else ''),
+            'dong': en.get('dong') or (dm.group(1) if dm else ''),
             'cat': m['cat'],
             'addr': addr,
             'geo': geo,
@@ -139,6 +173,8 @@ def main():
             'lng': round(lng, 6),
             'n': len(shops),
             'nd': sum(1 for s in shops if s['d']),
+            'nk': sum(1 for s in shops if '키즈' in (s.get('t') or [])),
+            'nf': sum(1 for s in shops if '주유소' in (s.get('t') or [])),
             'items': m['items'],
             'shops': shops,
             'src': 'market',
@@ -165,15 +201,20 @@ def main():
         if i.get('menuPc'):
             digits = re.sub(r'[^0-9]', '', i['menuPc'])
             price = int(digits) if digits else None
+        name = htmllib.unescape(htmllib.unescape(i['bsshNm'].strip()))
+        menu = htmllib.unescape((i.get('menuNm') or '').strip())
         stores.append({
             'id': 's' + i['bsshSn'],
-            'name': htmllib.unescape(htmllib.unescape(i['bsshNm'].strip())),
+            'name': name,
             'city': city,
             'district': district,
+            'region': ('천안 ' + district) if district else ('천안' if city == '천안시' else '아산'),
             'dong': dong,
+            'hours': None,   # goodprice 원본 bsnHr 225곳 전부 빈 값(2026-12-03 확인) → 지어내지 않음
+            'tags': tags_of(name, menu),
             'induty': i['indutyNm'],
             'cat': CATEGORY.get(i['indutyNm'], '미용·세탁·기타'),
-            'menu': htmllib.unescape((i.get('menuNm') or '').strip()),
+            'menu': menu,
             'price': price,
             'tel': (i.get('bsshTelno') or '').strip(),
             'addr': addr,
@@ -229,12 +270,16 @@ def main():
                 'onnuriShopsCheonan': sum(z['n'] for z in zones if z['city'] == '천안시'),
                 'onnuriShopsAsan': sum(z['n'] for z in zones if z['city'] == '아산시'),
                 'onnuriDigital': sum(z['nd'] for z in zones),
+                'onnuriKids': sum(z['nk'] for z in zones),
+                'onnuriFuel': sum(z['nf'] for z in zones),
                 'overlap': matched,
             },
             'notes': [
                 '착한가격업소 15%: 천안은 천안사랑카드 기본 10% + 착한가격업소 5%(2026.12.31까지, 시 발표 기준 가맹 등록 업소 154곳 대상, 월 50만원 한도), 아산은 아산페이 기본 10% 선할인 + 착한가격업소 5%(2026.12.31까지, 예산 소진 시 조기 종료).',
                 '온누리상품권: 원본 가맹점 자료에는 점포별 주소가 없어 시장·상점가 구역 단위로 지도에 표시했습니다. 구역 안의 모든 점포가 가맹점은 아닙니다.',
                 '대표메뉴·가격은 지정 당시 값이며 영업 여부와 가격은 바뀔 수 있습니다.',
+                '영업시간: 착한가격업소 원본(goodprice.go.kr)의 영업시간(bsnHr) 항목이 225곳 모두 비어 있어, 영업시간을 지어내지 않고 "미제공"으로 표시합니다.',
+                '아산시장: 아산시가 아니라 천안시 서북구 쌍용동 254(서부대로 405)에 있는 전통시장입니다.',
             ],
         },
         'stores': stores,

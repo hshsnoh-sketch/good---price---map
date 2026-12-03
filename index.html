@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101828">
-<title>천안·아산 착한가격업소 15% · 온누리상품권 지도</title>
-<meta name="description" content="천안·아산 착한가격업소(천안사랑카드·아산페이 최대 15%)와 온누리상품권 가맹 시장·상점가를 지도에서 한 번에. 대표메뉴·가격·길찾기 제공.">
+<title>천안·아산 혜택 지도 — 착한가격 · 온누리 · 통신사 · 다자녀 · 백년가게</title>
+<meta name="description" content="천안·아산 착한가격업소(지역화폐 가맹 시 최대 15%), 온누리상품권(7%), 통신사 멤버십 제휴, 다자녀·임산부 우대, 백년가게를 한 화면에서. 대표메뉴·가격·길찾기 제공.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101828'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 18.5 13 2.5 2.5 0 0 1 16 15.5Z' fill='%23ffb066'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
@@ -17,8 +17,13 @@
   <div class="banner-in">
     <div class="banner-lead">
       <p class="kicker"><span class="dot"></span>2026년 12월 · 천안 · 아산</p>
-      <h1>지역화폐 <b>최대 15%</b> · 온누리상품권 지도</h1>
-      <p class="sub">착한가격업소는 천안사랑카드·아산페이로 <b>10%+5%</b> · 온누리상품권은 가맹 시장·상점가에서 (디지털 충전 <b id="onnuriRate">7%</b>)</p>
+      <h1>착한가격 · 온누리상품권 지도</h1>
+      <p class="sub">착한가격업소는 <b>지역화폐 가맹 시 최대 15%</b> · 온누리상품권은 가맹 시장·상점가에서 (디지털 충전 <b id="onnuriRate">7%</b>)<span class="sub-sep"> · </span><br class="sub-br">통신사 멤버십 · 다자녀·임산부 · 백년가게까지 탭으로 나눠 봅니다</p>
+      <p class="srcbar">
+        <span class="srcbar-k">기준</span>
+        <span class="srcbar-i">행안부 2026-11-30(225곳)</span><span class="srcbar-i">온누리 2026-07-31(44구역)</span><span class="srcbar-i">통신사 · 다자녀 2026-12-03</span>
+        <button id="srcMore" class="srcbar-b" type="button" aria-haspopup="dialog">157·158·154 차이</button>
+      </p>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -29,11 +34,28 @@
     <div class="chips" role="tablist" aria-label="혜택 필터">
       <button class="chip is-on" data-benefit="all" role="tab" aria-selected="true">전체</button>
       <button class="chip chip--chakhan" data-benefit="chakhan" role="tab" aria-selected="false">
-        <i class="sw sw--chakhan"></i>착한가격 15%<span class="chip-n" id="nChakhan"></span>
+        <i class="sw sw--chakhan"></i>착한가격 (최대 15%)<span class="chip-n" id="nChakhan"></span>
       </button>
       <button class="chip chip--onnuri" data-benefit="onnuri" role="tab" aria-selected="false">
-        <i class="sw sw--onnuri"></i>온누리 앱<span class="chip-n" id="nOnnuri"></span>
+        <i class="sw sw--onnuri"></i>온누리 앱 (7%)<span class="chip-n" id="nOnnuri"></span>
       </button>
+      <button class="chip chip--telecom" data-benefit="telecom" role="tab" aria-selected="false">
+        <i class="sw sw--tel"></i>통신사 할인<span class="chip-n" id="nTelecom"></span>
+      </button>
+      <button class="chip chip--family" data-benefit="family" role="tab" aria-selected="false">
+        <i class="sw sw--family"></i>다자녀·임산부 (5~50%·무료)<span class="chip-n" id="nFamily"></span>
+      </button>
+      <button class="chip chip--century" data-benefit="century" role="tab" aria-selected="false">
+        <i class="sw sw--century"></i>전통·백년가게 (7~30%)<span class="chip-n" id="nCentury"></span>
+      </button>
+    </div>
+
+    <div class="subchips" id="telSub" hidden>
+      <span class="subchips-k">통신사</span>
+      <button class="tel-b is-on" data-carrier="all">전체</button>
+      <button class="tel-b" data-carrier="skt">SKT</button>
+      <button class="tel-b" data-carrier="kt">KT</button>
+      <button class="tel-b" data-carrier="lgu">LG U+</button>
     </div>
 
     <div class="row2">
@@ -44,15 +66,21 @@
       </div>
       <div class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>
-        <input id="q" type="search" placeholder="가게명 · 동네 · 메뉴 검색" autocomplete="off" aria-label="검색">
+        <input id="q" type="search" placeholder="가게명 · 동네 · 메뉴 · 시장 · 브랜드 검색" autocomplete="off" aria-label="검색">
         <button id="qClear" class="q-clear" hidden aria-label="검색 지우기">✕</button>
       </div>
       <select id="cat" aria-label="업종">
         <option value="all">업종 전체</option>
-        <option value="한식">한식</option>
-        <option value="중식·일식·양식">중식·일식</option>
-        <option value="분식·카페">분식·카페</option>
-        <option value="미용·세탁·기타">미용·세탁·기타</option>
+        <optgroup label="업종">
+          <option value="한식">한식</option>
+          <option value="중식·일식·양식">중식·일식</option>
+          <option value="분식·카페">분식·카페</option>
+          <option value="미용·세탁·기타">미용·세탁·기타</option>
+        </optgroup>
+        <optgroup label="키워드">
+          <option value="키즈">키즈</option>
+          <option value="주유소">주유소</option>
+        </optgroup>
       </select>
       <button id="near" class="btn btn--ghost" title="브라우저 위치 권한을 사용합니다">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 14.5 9 2.5 2.5 0 0 1 12 11.5Z"/></svg>
@@ -67,11 +95,7 @@
     <div class="list-head">
       <p id="resultLine" class="result-line"></p>
       <p class="notice" id="notice"></p>
-      <div class="legend">
-        <span><i class="sw sw--chakhan"></i>착한가격 15%</span>
-        <span><i class="sw sw--onnuri"></i>온누리 구역</span>
-        <span><i class="sw sw--both"></i>중복 매장</span>
-      </div>
+      <div class="legend"></div>
     </div>
     <div id="list" class="list"></div>
     <footer class="foot">
@@ -79,15 +103,42 @@
         <summary>데이터 출처·기준일·주의사항</summary>
         <div id="notesBody"></div>
       </details>
-      <p class="made">가격·영업 여부는 바뀔 수 있습니다. 결제 전 가게에 확인하세요.</p>
+      <p class="made">가격·영업 여부·할인 조건은 바뀔 수 있습니다. 결제 전 가게에 확인하세요.</p>
     </footer>
   </aside>
   <div class="map-pane">
-    <div id="map" role="application" aria-label="천안·아산 착한가격업소·온누리상품권 지도"></div>
+    <div id="map" role="application" aria-label="천안·아산 혜택 지도"></div>
     <button id="viewToggle" class="map-fab only-mobile" type="button">지도 크게</button>
     <div class="map-hint" id="mapHint">핀을 누르면 상세 정보가 열립니다</div>
   </div>
 </main>
+
+<div class="modal" id="srcModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="srcTitle">
+    <button class="modal-x" id="srcClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="srcTitle">데이터 기준과 숫자 차이</h2>
+    <table class="src-table">
+      <tbody>
+        <tr><th>천안 착한가격</th><td>행안부 공개 <b>157곳</b> · 시 발표 <b>158곳</b> · 카드 가맹 <b>154곳</b>(15% 대상)</td></tr>
+        <tr><th>아산 착한가격</th><td><b>68곳</b> (아산페이 가맹 여부는 공개자료 없음)</td></tr>
+        <tr><th>온누리상품권</th><td><b>44구역 · 3,125점포</b> (2026-07-31, 디지털 2,949곳)</td></tr>
+        <tr><th>통신사 할인</th><td><b>3사 42개 브랜드</b> · 전국 공통(지도 미표시) · 2026-12-03 공식 페이지 확인</td></tr>
+        <tr><th>다자녀·임산부</th><td><b>7곳</b> 공공시설 + 제도 4건 (카드 가맹점 명단은 비공개)</td></tr>
+        <tr><th>백년가게</th><td><b>12곳</b> (천안 6 · 아산 6) · 2026-08-20 지정 명단</td></tr>
+      </tbody>
+    </table>
+    <ul class="src-notes">
+      <li><b>15%</b>는 천안사랑카드·아산페이 <b>가맹 등록 업소만</b> 받습니다. 매장별 가맹 여부는 공개자료에 없어 카드 배지에 ‘조건부’로 표기했습니다.</li>
+      <li>온누리 원본에는 점포별 주소가 없어 <b>구역 단위</b>로 표시합니다. <b>구역 안 모든 점포가 가맹점은 아닙니다.</b></li>
+      <li>영업시간은 착한가격업소 원본에 값이 없어(225곳 전부) <b>‘미제공’</b>으로 표시합니다.</li>
+      <li>통신사 혜택은 <b>브랜드·등급별 조건</b>이 달라 결제 전 앱에서 내 등급 기준을 확인해야 합니다.</li>
+      <li>다자녀·임산부 할인은 대부분 <b>증빙서류</b>가 필요합니다. 카드 가맹점은 개별 명단이 공개되지 않아 제도 안내만 실었습니다.</li>
+      <li>백년가게는 <b>지정 명단</b>이며, 온누리 가맹 여부는 점포별로 확인해야 합니다. 김장철 농할·수산대전 환급은 <b>2026-12-02·11-29 종료</b>되었습니다.</li>
+      <li>‘아산시장’은 아산시가 아니라 <b>천안시 서북구 쌍용동</b>(서부대로 405)에 있는 전통시장입니다.</li>
+      <li>온누리 디지털 할인은 <b>2026-12 현재 7%</b>(월 100만원 한도)입니다.</li>
+    </ul>
+  </div>
+</div>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet/leaflet.markercluster.js"></script>
