@@ -9,6 +9,7 @@
   const LIST_PAGE = 50;          // 검색 결과 한 번에 보여 줄 최대 건수
 
   const S = {
+    mode: 'money',       // money | tasty  (상단 2대 모드)
     benefit: 'all',      // all | chakhan | onnuri | telecom | family | century
     carrier: 'all',      // all | skt | kt | lgu  (통신사 서브탭)
     city: 'all',         // all | 천안시 | 아산시
@@ -391,6 +392,7 @@
 
   // ── 렌더 ───────────────────────────────────────────────
   function render() {
+    if (S.mode !== 'money') return;
     const R = compute();
     renderList(R);
     renderMarkers(R);
@@ -1130,6 +1132,7 @@
   }
 
   function refit() {
+    if (S.mode === 'tasty') { fitTasty(); return; }
     const R = compute();
     fitAll({
       stores: R.stores.map(o => o.s),
@@ -1386,7 +1389,516 @@
     renderNotes();
     render();
     measureControls();
+    initModes();
     setTimeout(() => { measureControls(); map.invalidateSize(); }, 200);
+  }
+
+  // ════════════════════════════════════════════════════════
+  // 🍴 맛있는 지도 (v3.0) — 천안·아산 검증 맛집
+  // ════════════════════════════════════════════════════════
+  const TS = {
+    cert: 'all', city: 'all', cat: 'all', sort: 'cert', q: '',
+    near: false, pos: null, limit: 60, active: null, reason: null
+  };
+  let TASTY = null, tastyMeta = null, tastyLayer = null, tastyReady = false;
+  const TASTY_ID = new Map();
+
+  const CERT_BADGE = {
+    tv: ['badge--tv', '📺 TV·유튜브'],
+    cheonan_matjip: ['badge--matjip', '천안맛집'],
+    cheonan_bbangso: ['badge--matjip', '천안빵소'],
+    asan_best: ['badge--best', '모범음식점'],
+    blue_ribbon: ['badge--blue', '블루리본'],
+    century: ['badge--blue', '백년가게'],
+    mfds_grade: ['badge--hyg', '위생등급'],
+    mfds_ansim: ['badge--ansim', '식품안심업소'],
+    chakhan: ['badge--chakhan', '착한가격']
+  };
+  const DISC_LABEL = {
+    chakhan: '착한가격업소 (지역화폐 가맹 시 최대 15%)',
+    onnuri: '온누리상품권 가맹 (7%)',
+    century: '백년가게 (온누리 가맹 시 7%)'
+  };
+
+  function hmatch(hay, t) { return String(hay || '').toLowerCase().includes(t); }
+
+  function tTokens() { return norm(TS.q).trim().split(/\s+/).filter(Boolean); }
+
+  function tHits(r, T) {
+    let hits = 0;
+    for (const t of T) {
+      const hay = [r.name, r.menu, r.dong, r.addr, r.cat, (r.reason || []).join(' ')].map(norm).join(' ');
+      if (hay.includes(t)) hits++;
+    }
+    return hits;
+  }
+
+  function tCertOk(r, c) {
+    if (c === 'all') return true;
+    if (c === 'matjip') return r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso');
+    if (c === 'best') return r.certs.includes('asan_best');
+    if (c === 'hyg') return r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim');
+    if (c === 'blue') return r.certs.includes('blue_ribbon') || r.certs.includes('century');
+    if (c === 'tv') return r.certs.includes('tv');
+    if (c === 'disc') return (r.discount || []).length > 0;
+    return true;
+  }
+
+  const tDist = (r) => (TS.pos && r.lat) ? dist(TS.pos, [r.lat, r.lng]) : null;
+
+  function computeTasty() {
+    const T = tTokens();
+    let list = TASTY.filter(r => tCertOk(r, TS.cert));
+    if (TS.city !== 'all') list = list.filter(r => r.city === TS.city);
+    if (TS.cat !== 'all') list = list.filter(r => r.cat === TS.cat);
+    if (T.length) list = list.filter(r => tHits(r, T) > 0);
+
+    const byName = (a, b) => a.name.localeCompare(b.name, 'ko');
+    const st = (r) => (r.stars == null ? -1 : r.stars);
+    const rv = (r) => Math.max(r.kakaoReviews || 0, r.starsCount || 0);
+    const sorted = list.slice();
+    if (T.length && TS.sort === 'cert') {
+      sorted.sort((a, b) => tHits(b, T) - tHits(a, T) || b.certs.length - a.certs.length || byName(a, b));
+    } else if (TS.sort === 'stars') {
+      sorted.sort((a, b) => st(b) - st(a) || rv(b) - rv(a) || byName(a, b));
+    } else if (TS.sort === 'reviews') {
+      sorted.sort((a, b) => rv(b) - rv(a) || st(b) - st(a) || byName(a, b));
+    } else if (TS.sort === 'near' && TS.pos) {
+      sorted.sort((a, b) => (tDist(a) ?? 1e12) - (tDist(b) ?? 1e12) || byName(a, b));
+    } else {
+      sorted.sort((a, b) => b.certs.length - a.certs.length || st(b) - st(a) || byName(a, b));
+    }
+    return { list: sorted, searching: T.length > 0, T };
+  }
+
+  function tBadges(r, max = 4) {
+    const out = [];
+    const seen = new Set();
+    for (const c of r.certs) {
+      const m = CERT_BADGE[c];
+      if (!m || seen.has(m[1])) continue;
+      seen.add(m[1]);
+      let label = m[1];
+      let title = '';
+      if (c === 'tv') {
+        title = (r.reason || []).join(' · ');
+      }
+      if (c === 'mfds_grade') {
+        const g = (r.certDetail || []).find(x => x.code === 'mfds_grade');
+        label = g && g.grade ? `위생 ${g.grade}` : '위생등급';
+      }
+      out.push(`<span class="badge ${m[0]}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</span>`);
+    }
+    if ((r.discount || []).length) {
+      out.unshift('<span class="badge badge--disc" title="돈아끼는 지도 할인 연동">💸 할인 포함</span>');
+    }
+    if (out.length > max) {
+      const rest = out.length - max;
+      return out.slice(0, max).join('') + `<span class="badge badge--paper">+${rest}</span>`;
+    }
+    return out.join('');
+  }
+
+  function tReason(r) {
+    const lines = (r.reason || []).slice(0, 2);
+    if (!lines.length) return '<p class="t-reason">선정 배경 정보 없음</p>';
+    return `<div class="t-reason"><b>선정 배경</b> · ${esc(lines.join(' · '))}</div>`;
+  }
+
+  function tMenu(r) {
+    return r.menu
+      ? `<p class="t-menu">대표메뉴 <b>${esc(r.menu)}</b></p>`
+      : '<p class="t-menu t-menu--none">대표메뉴 미제공 · 네이버 지도에서 확인</p>';
+  }
+
+  function tRate(r) {
+    const bits = [];
+    if (r.stars != null) {
+      bits.push(`<span class="stars">★</span><span class="st">${r.stars.toFixed(1)}</span>`
+        + ` <span class="muted">구글 ${nf.format(r.starsCount || 0)}</span>`);
+    }
+    if (r.kakaoReviews != null) {
+      bits.push(`<span class="muted">카카오 리뷰 ${nf.format(r.kakaoReviews)}</span>`);
+    }
+    if (!bits.length) {
+      return `<p class="t-rate"><span class="muted">리뷰 정보 없음 ·</span>`
+        + ` <a href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버에서 보기</a></p>`;
+    }
+    return `<p class="t-rate">${bits.join('<span class="muted">·</span>')}</p>`;
+  }
+
+  function tDisc(r) {
+    const ds = r.discount || [];
+    if (!ds.length) {
+      return '<p class="t-disc"><span class="badge badge--nodel">할인 연동 없음 (일반 맛집)</span></p>';
+    }
+    const label = {
+      chakhan: '💸 착한가격 (최대 15%)',
+      onnuri: '💸 온누리 (7%)',
+      century: '💸 백년가게 (온누리 7%)'
+    };
+    return `<p class="t-disc">${ds.map(d => `<span class="badge badge--disc">${esc(label[d] || d)}</span>`).join('')}</p>`;
+  }
+
+  function tCard(r) {
+    const d = tDist(r);
+    const tel = r.tel ? telHref(r.tel) : '';
+    const area = [r.city === '아산시' ? '아산' : '천안', r.gu, r.dong].filter(Boolean).join(' ');
+    return `
+    <article class="card card--tasty${TS.active === r.id ? ' is-active' : ''}" data-id="${r.id}" data-kind="tasty">
+      <div class="card-main" role="button" tabindex="0" data-tfocus="${r.id}">
+        <div class="c-top">
+          <h3 class="c-name">${esc(r.name)}</h3>${tBadges(r)}
+        </div>
+        <p class="c-sub">${esc(r.cat)} · ${esc(area)}</p>
+        <p class="c-meta"><span>${esc(r.addr)}</span>${d != null ? `<span class="c-dist">${fmtDist(d)}</span>` : ''}</p>
+        ${tMenu(r)}
+        ${tReason(r)}
+        ${tRate(r)}
+        ${tDisc(r)}
+      </div>
+      <div class="card-acts">
+        <a class="act act--nav" href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
+      </div>
+    </article>`;
+  }
+
+  function tPopup(r) {
+    const tel = r.tel ? telHref(r.tel) : '';
+    const area = [r.city === '아산시' ? '아산' : '천안', r.gu, r.dong].filter(Boolean).join(' ');
+    return `
+    <div class="pop">
+      <h3>${esc(r.name)}</h3>
+      <div class="p-badges">${tBadges(r, 6)}</div>
+      <p class="p-sub">${esc(r.cat)} · ${esc(area)}</p>
+      <div class="p-row"><span>대표메뉴</span><b>${r.menu ? esc(r.menu) : '미제공'}</b></div>
+      <div class="p-row"><span>주소</span><b>${esc(r.addr)}</b></div>
+      ${tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(r.tel)}</a></b></div>` : ''}
+      <div class="p-row"><span>평점</span><b>${r.stars != null ? '★ ' + r.stars.toFixed(1) + ' (구글 ' + nf.format(r.starsCount || 0) + ')' : '구글 정보 없음'}</b></div>
+      <div class="p-row"><span>카카오 리뷰</span><b>${r.kakaoReviews != null ? nf.format(r.kakaoReviews) + '건' : '정보 없음'}</b></div>
+      ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(esc).join('<br>')}</p>` : ''}
+      ${(r.discount || []).length
+        ? `<p class="p-warn p-warn--ok">💸 돈아끼는 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>`
+        : '<p class="p-warn">💸 할인 연동 없음 (일반 맛집) · 지역화폐 가맹 여부는 현장 확인</p>'}
+      <div class="p-acts">
+        <a class="act act--nav" href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
+      </div>
+    </div>`;
+  }
+
+  function tastyPinIcon(r) {
+    let cls = 't-pin--hyg';
+    if (r.certs.includes('blue_ribbon') || r.certs.includes('century')) cls = 't-pin--blue';
+    else if (r.certs.includes('tv')) cls = 't-pin--tv';
+    else if (r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso')) cls = 't-pin--matjip';
+    else if (r.certs.includes('asan_best')) cls = 't-pin--best';
+    else if ((r.discount || []).length) cls = 't-pin--disc';
+    return L.divIcon({
+      className: '', html: `<span class="t-pin ${cls}"></span>`,
+      iconSize: [15, 15], iconAnchor: [7, 15], popupAnchor: [0, -14]
+    });
+  }
+
+  function fitTasty() {
+    if (!TASTY) return;
+    const list = computeTasty().list.filter(r => r.lat);
+    if (!list.length) return;
+    const pts = list.map(r => [r.lat, r.lng]);
+    if (pts.length === 1) { map.setView(pts[0], 16); return; }
+    map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15 });
+  }
+
+  function renderTasty() {
+    const R = computeTasty();
+    const el = $('#list');
+    const shown = R.list.slice(0, TS.limit);
+    let html = '';
+    if (!R.list.length) {
+      html = `<div class="empty"><b>조건에 맞는 맛집이 없습니다.</b><br>`
+        + `검색어를 줄이거나 필터를 ‘전체’로 바꿔 보세요.</div>`;
+    } else {
+      html += `<div class="tsec"><h2>${R.searching ? '검색 결과' : '검증 맛집'}</h2>`
+        + `<span class="cnt">${nf.format(R.list.length)}곳</span></div>`;
+      html += shown.map(tCard).join('');
+      if (R.list.length > shown.length) {
+        html += `<button class="tmore" type="button" data-tmore>${nf.format(R.list.length - shown.length)}곳 더 보기</button>`;
+      }
+    }
+    el.innerHTML = html;
+    renderTastyMarkers(R);
+    renderTastyLine(R);
+    renderTastyCounts();
+  }
+
+  function renderTastyMarkers(R) {
+    if (!tastyLayer) {
+      tastyLayer = L.markerClusterGroup(Object.assign(clusterOpts(' cluster--tasty'), {
+        maxClusterRadius: 46, disableClusteringAtZoom: 18
+      }));
+    }
+    tastyLayer.clearLayers();
+    TASTY_ID.clear();
+    R.list.forEach(r => {
+      if (!r.lat) return;
+      const m = L.marker([r.lat, r.lng], { icon: tastyPinIcon(r), title: r.name });
+      m.bindPopup(tPopup(r), { maxWidth: 310, minWidth: 270 });
+      m.__id = r.id;
+      tastyLayer.addLayer(m);
+      TASTY_ID.set(r.id, m);
+    });
+    if (!map.hasLayer(tastyLayer)) map.addLayer(tastyLayer);
+    if (!TS._fit && R.list.length) {
+      const pts = R.list.filter(r => r.lat).map(r => [r.lat, r.lng]);
+      if (pts.length === 1) map.setView(pts[0], 16);
+      else if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15 });
+      TS._fit = true;
+    }
+  }
+
+  function renderTastyLine(R) {
+    const c = tastyMeta.counts;
+    let line = TS.q
+      ? `🍴 <b>${nf.format(R.list.length)}</b>곳 — ‘${esc(TS.q)}’ 검색`
+      : `🍴 <b>${nf.format(R.list.length)}</b>곳${TS.city === 'all' ? ` · 천안 ${nf.format(R.list.filter(r => r.city === '천안시').length)} · 아산 ${nf.format(R.list.filter(r => r.city === '아산시').length)}` : ''}`;
+    if (TS.near && TS.pos) line += ' · 가까운 순';
+    $('#resultLine').innerHTML = line;
+    const notice = {
+      all: `공식·공공 자료로 확인된 곳만 실었습니다. <b>선정 배경</b>은 원자료에 적힌 지정 사실만 표시합니다.`,
+      matjip: '천안시가 공식 지정한 <b>「천안맛집」62곳 + 「천안빵소」23곳</b>입니다.',
+      best: '아산시가 지정한 <b>모범음식점</b> 가운데 현재 영업 중·지정 유지 중인 곳입니다.',
+      hyg: '식약처 <b>위생등급(매우우수·우수)</b>과 2026년 통합된 <b>식품안심업소</b> 지정 업소입니다.',
+      blue: '<b>블루리본 서베이 2025 서부내륙권 100선</b> 천안 8곳과 <b>중기부 백년가게</b> 음식점입니다.',
+      tv: '<b>TV·유튜브</b> 방송에서 소개된 천안·아산 맛집입니다. 프로그램·회차·방영일은 <b>선정 배경</b>에, 현재 영업 여부·주소·좌표는 카카오맵·구글 지도로 2026-12-03 다시 확인했습니다.',
+      disc: '<b>돈아끼는 지도</b>의 착한가격·온누리·백년가게와 이름·좌표(120m 이내)로 맞은 곳만 표시합니다.'
+    }[TS.cert] || '';
+    $('#notice').innerHTML = notice;
+    const h = $('#mapHint');
+    if (h) {
+      if (!R.list.length) { h.textContent = '핀을 누르면 상세 정보가 열립니다'; h.classList.remove('is-hidden'); }
+    }
+    $('#tastyLegend').innerHTML = '<span><i class="sw sw--blue"></i>블루리본·백년가게</span>'
+      + '<span><i class="sw sw--tv"></i>TV·유튜브</span>'
+      + '<span><i class="sw sw--matjip"></i>천안맛집</span><span><i class="sw sw--best"></i>모범음식점</span>'
+      + '<span><i class="sw sw--hyg"></i>위생등급</span><span><i class="sw sw--disc"></i>할인 포함</span>';
+  }
+
+  function renderTastyCounts() {
+    const cnt = (f) => TASTY.filter(f).length;
+    $('#tNAll').textContent = nf.format(TASTY.length);
+    $('#tNMatjip').textContent = nf.format(cnt(r => r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso')));
+    $('#tNBest').textContent = nf.format(cnt(r => r.certs.includes('asan_best')));
+    $('#tNHyg').textContent = nf.format(cnt(r => r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim')));
+    $('#tNBlue').textContent = nf.format(cnt(r => r.certs.includes('blue_ribbon') || r.certs.includes('century')));
+    $('#tNTv').textContent = nf.format(cnt(r => r.certs.includes('tv')));
+    $('#tNDisc').textContent = nf.format(cnt(r => (r.discount || []).length));
+  }
+
+  function renderTastyStats() {
+    const c = tastyMeta.counts;
+    $('#statsTasty').innerHTML = `
+      <span class="stat stat--chakhan"><b>${nf.format(c.total)}</b>곳 검증 맛집</span>
+      <span class="stat stat--family"><b>${nf.format(c.cheonanMatjip + c.cheonanBbangso + c.asanBest)}</b>곳 공식 지정</span>
+      <span class="stat stat--tel"><b>${nf.format(c.mfdsVeryGood + c.mfdsGood + c.mfdsAnslim)}</b>곳 위생 인증</span>
+      <span class="stat stat--onnuri"><b>${nf.format(c.discount)}</b>곳 할인 연동</span>`;
+  }
+
+  function renderTastyNotes() {
+    const m = tastyMeta;
+    const c = m.counts;
+    const src = m.sources.map(s => `<li>${esc(s.name)} — 기준 ${esc(s.asOf)} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`).join('');
+    $('#notesBody').innerHTML = `
+      <ul>
+        <li><b>전체 ${nf.format(c.total)}곳</b> (천안 ${nf.format(c.cheonan)} · 아산 ${nf.format(c.asan)}) — 중복 제거 후 좌표 확인 <b>${nf.format(c.coord)}곳</b>(${Math.round(c.coord / c.total * 1000) / 10}%).</li>
+        <li><b>천안맛집 ${c.cheonanMatjip}곳 · 천안빵소 ${c.cheonanBbangso}곳</b> — 천안시 공식 지정(업소명·주소·연락처·대표메뉴).</li>
+        <li><b>아산 모범음식점 ${c.asanBest}곳</b> — 행안부 모범음식점정보(2025-11-27) 중 영업 중·지정 유지 업소.</li>
+        <li><b>위생등급 ${c.mfdsVeryGood + c.mfdsGood}곳</b>(매우우수 ${c.mfdsVeryGood} · 우수 ${c.mfdsGood}) + <b>식품안심업소 ${c.mfdsAnslim}곳</b> — 식약처 공개 명단.</li>
+        <li><b>블루리본 ${c.blueRibbon}곳 · 백년가게 ${c.century}곳</b> — 2025 서부내륙권 100선(천안 8곳), 중기부 지정.</li>
+        <li><b>할인 연동 ${c.discount}곳</b>(착한가격 ${c.chakhan} · 온누리 ${c.onnuri} · 백년가게 포함) — 이름과 좌표(120m 이내)로 교차 확인.</li>
+        <li><b>대표메뉴 ${nf.format(c.menu)}곳 · 전화 ${nf.format(c.tel)}곳</b> — 원자료에 있는 값만. 없으면 ‘대표메뉴 미제공’.</li>
+        <li><b>별점 ${c.stars}곳(구글) · 리뷰수 ${nf.format(c.kakao)}곳(카카오)</b> — 네이버 플레이스는 자동 접근 차단으로 미수집.</li>
+      </ul>
+      <p style="margin:10px 0 0"><b>출처</b></p><ul>${src}</ul>`;
+  }
+
+  function tFocusOn(id) {
+    const m = TASTY_ID.get(id);
+    if (!m) return;
+    TS.active = id;
+    $$('.card.is-active').forEach(c => c.classList.remove('is-active'));
+    const card = document.querySelector(`.card[data-id="${id}"]`);
+    if (card) card.classList.add('is-active');
+    const ll = m.getLatLng();
+    map.flyTo(ll, Math.max(map.getZoom(), 18), { duration: .6 });
+    const open = () => { try { m.openPopup(); } catch (e) { /* noop */ } };
+    map.once('moveend', () => setTimeout(open, 120));
+    setTimeout(() => { if (!m.isPopupOpen || !m.isPopupOpen()) open(); }, 1100);
+    if (window.innerWidth <= 900) {
+      document.body.classList.remove('map-large');
+      $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function tLocate() {
+    if (!navigator.geolocation) {
+      alert('이 브라우저에서는 위치를 쓸 수 없습니다.');
+      TS.sort = 'cert'; const s = $('#tsort'); if (s) s.value = 'cert';
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        TS.pos = [p.coords.latitude, p.coords.longitude];
+        TS.near = true;
+        if (userLayer) {
+          userLayer.clearLayers();
+          L.circle(TS.pos, { radius: Math.min(p.coords.accuracy || 50, 300), color: '#2563eb', weight: 1, fillColor: '#2563eb', fillOpacity: .1 }).addTo(userLayer);
+          L.marker(TS.pos, { icon: L.divIcon({ className: 'pin pin--user', html: '', iconSize: [16, 16], iconAnchor: [8, 8] }), title: '내 위치' }).addTo(userLayer);
+        }
+        TS._fit = false;
+        renderTasty();
+      },
+      () => {
+        alert('위치를 가져오지 못했습니다. 브라우저의 위치 권한을 허용해 주세요.');
+        TS.sort = 'cert'; const s = $('#tsort'); if (s) s.value = 'cert';
+      },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    );
+  }
+
+  function bindTasty() {
+    document.addEventListener('click', (ev) => {
+      const tf = ev.target.closest('[data-tfocus]');
+      if (tf) { tFocusOn(tf.dataset.tfocus); return; }
+      if (ev.target.closest('[data-tmore]')) { TS.limit += 60; renderTasty(); return; }
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const t = ev.target.closest('.card-main');
+      if (!t || !t.dataset.tfocus) return;
+      ev.preventDefault();
+      tFocusOn(t.dataset.tfocus);
+    });
+    document.addEventListener('input', (ev) => {
+      if (ev.target.id !== 'tq') return;
+      TS.q = ev.target.value;
+      $('#tqClear').hidden = !TS.q;
+      TS.limit = 60;
+      clearTimeout(bindTasty._t);
+      bindTasty._t = setTimeout(() => { renderTasty(); }, 180);
+    });
+    $$('.tchip').forEach(b => b.addEventListener('click', () => {
+      TS.cert = b.dataset.cert;
+      $$('.tchip').forEach(x => {
+        const on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      TS.limit = 60; TS._fit = false;
+      renderTasty();
+      if (window.innerWidth <= 900) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }));
+    $$('.tseg').forEach(b => b.addEventListener('click', () => {
+      TS.city = b.dataset.city;
+      $$('.tseg').forEach(x => {
+        const on = x === b;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      TS.limit = 60; TS._fit = false;
+      renderTasty();
+    }));
+    $('#tcat').addEventListener('change', (e) => { TS.cat = e.target.value; TS.limit = 60; TS._fit = false; renderTasty(); });
+    $('#tsort').addEventListener('change', (e) => {
+      TS.sort = e.target.value;
+      TS.limit = 60;
+      if (TS.sort === 'near') { tLocate(); return; }
+      renderTasty();
+    });
+    $('#tqClear').addEventListener('click', () => {
+      TS.q = ''; $('#tq').value = ''; $('#tqClear').hidden = true;
+      TS.limit = 60; renderTasty();
+    });
+  }
+
+  async function loadTasty() {
+    if (tastyReady) return;
+    const res = await fetch('data/tasty.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    const d = await res.json();
+    TASTY = d.restaurants;
+    tastyMeta = d.meta;
+    tastyReady = true;
+    renderTastyStats();
+    renderTastyNotes();
+    renderTastyCounts();
+    const row = $('#srcTastyRow');
+    if (row) {
+      const c = tastyMeta.counts;
+      const hyg = TASTY.filter(r => r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim')).length;
+      row.innerHTML = `<b>천안맛집 ${c.cheonanMatjip} · 천안빵소 ${c.cheonanBbangso} · 아산 모범음식점 ${c.asanBest}`
+        + ` · 위생등급(매우우수·우수) ${c.mfdsVeryGood + c.mfdsGood} · 식품안심업소 ${c.mfdsAnslim}`
+        + ` · 블루리본 ${c.blueRibbon} · 백년가게 ${c.century} · 착한가격 ${c.chakhan}</b>`
+        + `<br>중복 제거 후 <b>${nf.format(c.total)}곳</b> · 좌표 확인 ${nf.format(c.coord)}곳(${Math.round(c.coord / c.total * 1000) / 10}%)`
+        + ` · 위생 인증 ${nf.format(hyg)}곳`;
+    }
+  }
+
+  function setMode(mode) {
+    if (S.mode === mode) return;
+    S.mode = mode;
+    const tasty = mode === 'tasty';
+    document.body.classList.toggle('mode-tasty', tasty);
+    document.body.classList.toggle('mode-money', !tasty);
+    $$('.mode').forEach(b => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== mode; });
+    $('#stats').hidden = tasty;
+    $('#statsTasty').hidden = !tasty;
+    $('#controlsMoney').hidden = tasty;
+    $('#controlsTasty').hidden = !tasty;
+    $('.legend').hidden = tasty;
+    $('#tastyLegend').hidden = !tasty;
+    $('#mapLegend').hidden = tasty;
+    $('#mapLegendTasty').hidden = !tasty;
+    document.body.classList.remove('is-list', 'map-large');
+    const vt = $('#viewToggle'); if (vt) vt.textContent = '지도 크게';
+    hideZoneCircle();
+
+    const moneyLayers = [storeLayer, zoneLayer, onnuriLayer, familyLayer, centuryLayer, userLayer];
+    if (tasty) {
+      moneyLayers.forEach(l => l && map.removeLayer(l));
+      map.closePopup();
+      (async () => {
+        try { await loadTasty(); }
+        catch (e) {
+          $('#list').innerHTML = '<div class="empty"><b>맛있는 지도 데이터를 불러오지 못했습니다.</b><br>'
+            + '인터넷 주소(http)로 열었는지 확인해 주세요.</div>';
+          return;
+        }
+        TS._fit = false;
+        renderTasty();
+        setTimeout(() => { measureControls(); map.invalidateSize(); }, 60);
+      })();
+    } else {
+      if (tastyLayer) map.removeLayer(tastyLayer);
+      map.closePopup();
+      moneyLayers.forEach(l => l && map.addLayer(l));
+      render();
+      setTimeout(() => { measureControls(); map.invalidateSize(); refit(); }, 80);
+    }
+    setTimeout(measureControls, 60);
+  }
+
+  function initModes() {
+    $$('.mode').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    bindTasty();
+    if (typeof location !== 'undefined' && location.hash === '#tasty') setMode('tasty');
   }
 
   document.addEventListener('DOMContentLoaded', init);

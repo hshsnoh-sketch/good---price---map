@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101828">
-<title>천안·아산 돈아끼는 지도 — 착한가격 · 온누리 · 통신사 · 다자녀 · 백년가게</title>
-<meta name="description" content="천안·아산 돈아끼는 지도. 착한가격업소(지역화폐 가맹 시 최대 15%), 온누리상품권(7%), 통신사 멤버십, 다자녀·임산부 우대, 백년가게를 한 화면에서. 온누리 가맹점 2,068곳은 건물 단위 정밀 좌표로 표시합니다.">
+<title>천안·아산 돈아끼는 지도 · 맛있는 지도 — 착한가격 · 온누리 · 맛집 · 위생등급</title>
+<meta name="description" content="천안·아산 지도 두 개를 한 화면에서. 💸 돈아끼는 지도(착한가격 15%·온누리 7%·통신사·다자녀·백년가게)와 🍴 맛있는 지도(천안맛집·아산 모범음식점·식약처 위생등급·블루리본·백년가게)를 탭으로 전환하며 건물 단위 좌표로 확인합니다.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101828'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 18.5 13 2.5 2.5 0 0 1 16 15.5Z' fill='%23ffb066'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="mode-money">
 <header class="banner">
   <div class="banner-in">
-    <div class="banner-lead">
+    <div class="banner-lead" data-panel="money">
       <p class="era">2026년 12월 · 천안·아산</p>
       <h1>천안·아산 돈아끼는 지도</h1>
       <p class="sub">천안사랑카드 · 아산페이(최대 15%) · 온누리(<b id="onnuriRate">7</b>%) · 통신사(SKT·KT·LG) · 다자녀·백년가게 한눈에</p>
@@ -24,12 +24,34 @@
         <span class="srcbar-i">행안부 2026-11-30(225곳)</span><span class="srcbar-i">온누리 2026-07-31(3,125점포)</span><span class="srcbar-i">통신사 · 다자녀 2026-12-03</span>
       </p>
     </div>
+    <div class="banner-lead" data-panel="tasty" hidden>
+      <p class="era">2026년 12월 · 천안·아산</p>
+      <h1>천안·아산 맛있는 지도</h1>
+      <p class="sub">천안맛집 · 아산 모범음식점 · 식약처 위생등급 · 블루리본 · 백년가게 · 착한가격까지 한눈에</p>
+      <p class="srcbar">
+        <span class="srcbar-k">기준</span>
+        <span class="srcbar-i">천안시 「천안맛집·천안빵소」</span><span class="srcbar-i">행안부 모범음식점 2025-11-27</span><span class="srcbar-i">식약처 위생등급 2026-08-24</span><span class="srcbar-i">블루리본 2025 서부내륙권</span>
+      </p>
+    </div>
     <div class="stats" id="stats"></div>
+    <div class="stats" id="statsTasty" hidden></div>
   </div>
 </header>
 
+<nav class="modes" role="tablist" aria-label="지도 모드">
+ <div class="modes-in">
+  <button class="mode is-on" type="button" data-mode="money" role="tab" aria-selected="true">
+    <span class="mode-e">💸</span><span class="mode-t">돈아끼는 지도</span><span class="mode-s">할인·지역화폐</span>
+  </button>
+  <button class="mode" type="button" data-mode="tasty" role="tab" aria-selected="false">
+    <span class="mode-e">🍴</span><span class="mode-t">맛있는 지도</span><span class="mode-s">검증 맛집</span>
+  </button>
+ </div>
+</nav>
+
 <section class="controls" id="controls">
-  <div class="controls-in">
+  <!-- 💸 돈아끼는 지도 -->
+  <div class="controls-in" id="controlsMoney">
     <div class="chips" role="tablist" aria-label="혜택 필터">
       <button class="chip is-on" data-benefit="all" role="tab" aria-selected="true">전체</button>
       <button class="chip chip--chakhan" data-benefit="chakhan" role="tab" aria-selected="false">
@@ -87,6 +109,58 @@
       </button>
     </div>
   </div>
+
+  <!-- 🍴 맛있는 지도 -->
+  <div class="controls-in" id="controlsTasty" hidden>
+    <div class="chips" role="tablist" aria-label="맛집 인증 필터">
+      <button class="tchip is-on" data-cert="all" role="tab" aria-selected="true">전체<span class="chip-n" id="tNAll"></span></button>
+      <button class="tchip tchip--matjip" data-cert="matjip" role="tab" aria-selected="false">
+        <i class="sw sw--matjip"></i>천안·아산맛집<span class="chip-n" id="tNMatjip"></span>
+      </button>
+      <button class="tchip tchip--best" data-cert="best" role="tab" aria-selected="false">
+        <i class="sw sw--best"></i>모범음식점<span class="chip-n" id="tNBest"></span>
+      </button>
+      <button class="tchip tchip--hyg" data-cert="hyg" role="tab" aria-selected="false">
+        <i class="sw sw--hyg"></i>위생우수<span class="chip-n" id="tNHyg"></span>
+      </button>
+      <button class="tchip tchip--blue" data-cert="blue" role="tab" aria-selected="false">
+        <i class="sw sw--blue"></i>블루리본·백년가게<span class="chip-n" id="tNBlue"></span>
+      </button>
+      <button class="tchip tchip--tv" data-cert="tv" role="tab" aria-selected="false">
+        <i class="sw sw--tv"></i>📺 TV·유튜브<span class="chip-n" id="tNTv"></span>
+      </button>
+      <button class="tchip tchip--disc" data-cert="disc" role="tab" aria-selected="false">
+        💸 할인 포함만<span class="chip-n" id="tNDisc"></span>
+      </button>
+    </div>
+
+    <div class="row2">
+      <div class="seg" role="tablist" aria-label="지역">
+        <button class="tseg is-on" data-city="all" role="tab" aria-selected="true">전체</button>
+        <button class="tseg" data-city="천안시" role="tab" aria-selected="false">천안</button>
+        <button class="tseg" data-city="아산시" role="tab" aria-selected="false">아산</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>
+        <input id="tq" type="search" placeholder="가게명 · 동네 · 대표메뉴 검색" autocomplete="off" aria-label="맛집 검색">
+        <button id="tqClear" class="q-clear" hidden aria-label="검색 지우기">✕</button>
+      </div>
+      <select id="tcat" aria-label="업종">
+        <option value="all">업종 전체</option>
+        <option value="한식">한식</option>
+        <option value="중식·일식">중식·일식</option>
+        <option value="양식·분식">양식·분식</option>
+        <option value="카페·베이커리">카페·베이커리</option>
+        <option value="주점·기타">주점·기타</option>
+      </select>
+      <select id="tsort" aria-label="정렬">
+        <option value="cert">기본 (인증 많은 순)</option>
+        <option value="stars">별점 순</option>
+        <option value="reviews">리뷰 많은 순</option>
+        <option value="near">가까운 순 (내 위치)</option>
+      </select>
+    </div>
+  </div>
 </section>
 
 <main class="layout" id="layout">
@@ -95,6 +169,7 @@
       <p id="resultLine" class="result-line"></p>
       <p class="notice" id="notice"></p>
       <div class="legend"></div>
+      <div class="legend legend--tasty" id="tastyLegend" hidden></div>
     </div>
     <div id="list" class="list"></div>
     <footer class="foot">
@@ -106,12 +181,20 @@
     </footer>
   </aside>
   <div class="map-pane">
-    <div id="map" role="application" aria-label="천안·아산 돈아끼는 지도"></div>
+    <div id="map" role="application" aria-label="천안·아산 지도"></div>
     <div class="map-legend" id="mapLegend" aria-label="핀 색상 범례">
       <span><i class="sw sw--chakhan"></i>착한가격</span>
       <span><i class="sw sw--onnuri"></i>온누리</span>
       <span><i class="sw sw--family"></i>다자녀·임산부</span>
       <span><i class="sw sw--century"></i>전통·백년가게</span>
+    </div>
+    <div class="map-legend map-legend--tasty" id="mapLegendTasty" aria-label="맛집 핀 범례" hidden>
+      <span><i class="sw sw--tv"></i>TV·유튜브</span>
+      <span><i class="sw sw--blue"></i>블루리본</span>
+      <span><i class="sw sw--matjip"></i>천안맛집</span>
+      <span><i class="sw sw--best"></i>모범음식점</span>
+      <span><i class="sw sw--hyg"></i>위생등급</span>
+      <span><i class="sw sw--disc"></i>할인 포함</span>
     </div>
     <button id="viewToggle" class="map-fab only-mobile" type="button">지도 크게</button>
     <div class="map-hint" id="mapHint">핀을 누르면 상세 정보가 열립니다</div>
@@ -130,6 +213,7 @@
         <tr><th>통신사 할인</th><td><b>3사 42개 브랜드</b> · 전국 공통(지도 미표시) · 2026-12-03 공식 페이지 확인</td></tr>
         <tr><th>다자녀·임산부</th><td><b>7곳</b> 공공시설 + 제도 4건 (카드 가맹점 명단은 비공개)</td></tr>
         <tr><th>백년가게</th><td><b>12곳</b> (천안 6 · 아산 6) · 2026-08-20 지정 명단</td></tr>
+        <tr><th>맛있는 지도</th><td id="srcTastyRow">불러오는 중…</td></tr>
       </tbody>
     </table>
     <ul class="src-notes">
@@ -137,8 +221,10 @@
       <li>온누리 점포 <b>2,068곳</b>은 상가업소 도로명주소·건물 좌표로 개별 표시하고, 주소를 확인하지 못한 <b>1,057곳</b>은 구역 대표 핀을 눌렀을 때 뜨는 <b>반경 200m 원</b> 안에서 찾으시면 됩니다. <b>구역 안 모든 점포가 가맹점은 아닙니다.</b></li>
       <li>영업시간은 착한가격업소 원본에 값이 없어(225곳 전부) <b>‘미제공’</b>으로 표시합니다.</li>
       <li>통신사 혜택은 <b>브랜드·등급별 조건</b>이 달라 결제 전 앱에서 내 등급 기준을 확인해야 합니다.</li>
-      <li>다자녀·임산부 할인은 대부분 <b>증빙서류</b>가 필요합니다. 카드 가맹점은 개별 명단이 공개되지 않아 제도 안내만 실었습니다.</li>
-      <li>백년가게는 <b>지정 명단</b>이며, 온누리 가맹 여부는 점포별로 확인해야 합니다. 김장철 농할·수산대전 환급은 <b>2026-12-02·11-29 종료</b>되었습니다.</li>
+      <li>맛있는 지도의 <b>선정 배경</b>은 원자료에 적힌 지정 사실만 적었습니다. 확인되지 않은 이유는 쓰지 않았습니다.</li>
+      <li>천안시 모범음식점은 2024년 <b>「천안맛집」으로 전환</b>되며 기존 지정이 모두 해제되어(행안부 원본에 지정취소일자 존재), 천안은 시 공식 <b>「천안맛집·천안빵소」</b> 명단을 씁니다.</li>
+      <li>식약처 위생등급은 <b>2026-03-16부터 「식품안심업소 적합」으로 통합</b>되었습니다. 2026-02-20 기준 등급(매우우수·우수)이 확인되는 곳은 등급을, 그 뒤 신규 지정은 <b>식품안심업소</b>로 표기합니다.</li>
+      <li>별점은 <b>구글 지도</b>, 리뷰수는 <b>카카오맵</b> 값입니다. 네이버 플레이스는 자동 접근이 차단되어 수집하지 못했고, 값이 없는 곳은 <b>‘리뷰 정보 없음’</b>으로 표시합니다.</li>
       <li>‘아산시장’은 아산시가 아니라 <b>천안시 서북구 쌍용동</b>(서부대로 405)에 있는 전통시장입니다.</li>
       <li>온누리 디지털 할인은 <b>2026-12 현재 7%</b>(월 100만원 한도)입니다.</li>
     </ul>

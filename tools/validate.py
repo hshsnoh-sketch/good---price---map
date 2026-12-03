@@ -6,7 +6,7 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAT = (36.6, 37.0)
-LNG = (126.8, 127.4)
+LNG = (126.8, 127.45)   # 천안 동면 화덕리(127.4146)·아산 서쪽 끝(126.88)까지 포함
 errors, warns = [], []
 
 
@@ -142,8 +142,8 @@ def main():
         warns.append(f"착한가격업소 좌표 중복 {len(dup_s)}건(같은 건물 다점포 가능)")
 
     # ── v2.2: 온누리 개별 좌표 ──
-    if data.get('version') != '2.2':
-        errors.append(f"버전이 2.2가 아님({data.get('version')})")
+    if data.get('version') not in ('2.2', '3'):
+        errors.append(f"버전이 2.2/3이 아님({data.get('version')})")
     if (data.get('meta') or {}).get('title') != '천안·아산 돈아끼는 지도':
         errors.append(f"meta.title 오류({(data.get('meta') or {}).get('title')})")
     pins = data.get('onnuriPins') or []
@@ -190,6 +190,112 @@ def main():
     if c.get('onnuriMatchedCheonan', 0) + c.get('onnuriMatchedAsan', 0) != len(pins):
         errors.append("meta 천안·아산 개별 위치 합이 전체와 다름")
 
+
+    # ── v3.0: 🍽️ 맛있는 지도 ──
+    tp = os.path.join(ROOT, 'data', 'tasty.json')
+    if not os.path.exists(tp):
+        errors.append('data/tasty.json 없음')
+        tasty = None
+    else:
+        tasty = json.load(open(tp, encoding='utf-8'))
+    if tasty:
+        rs = tasty.get('restaurants') or []
+        tm = tasty.get('meta') or {}
+        tc = tm.get('counts') or {}
+        if tasty.get('version') != '3.1':
+            errors.append(f"맛있는 지도 버전이 3.1이 아님({tasty.get('version')})")
+        if tm.get('title') != '천안·아산 맛있는 지도':
+            errors.append(f"맛있는 지도 제목 오류({tm.get('title')})")
+        if len(rs) < 300:
+            errors.append(f"맛있는 지도 수록이 너무 적음({len(rs)})")
+        CERT_OK = {'tv', 'cheonan_matjip', 'cheonan_bbangso', 'asan_best', 'mfds_grade',
+                   'mfds_ansim', 'blue_ribbon', 'century', 'chakhan'}
+        DISC_OK = {'chakhan', 'onnuri', 'century'}
+        seen = set()
+        coord_n = menu_n = tel_n = star_n = kakao_n = 0
+        for r in rs:
+            nm = r.get('name')
+            for k in ('id', 'name', 'city', 'cat', 'addr'):
+                if r.get(k) in (None, ''):
+                    errors.append(f"맛집 필수값 없음 {nm} / {k}")
+            if r.get('id') in seen:
+                errors.append(f"맛집 id 중복 {r.get('id')}")
+            seen.add(r.get('id'))
+            if r.get('city') not in ('천안시', '아산시'):
+                errors.append(f"맛집 지역 값 오류 {nm} {r.get('city')}")
+            if r.get('cat') not in ('한식', '중식·일식', '양식·분식', '카페·베이커리', '주점·기타'):
+                errors.append(f"맛집 업종 값 오류 {nm} {r.get('cat')}")
+            if not (r.get('certs') or []):
+                errors.append(f"맛집 인증 없음 {nm}")
+            for _c in r.get('certs') or []:
+                if _c not in CERT_OK:
+                    errors.append(f"알 수 없는 인증 {nm} {_c}")
+            for _d in r.get('discount') or []:
+                if _d not in DISC_OK:
+                    errors.append(f"알 수 없는 할인 연동 {nm} {_d}")
+            if not (r.get('reason') or []):
+                errors.append(f"선정 배경 없음 {nm}")
+            if r.get('lat') is not None:
+                coord_n += 1
+                if not coord_ok(r):
+                    errors.append(f"맛집 좌표 범위 밖 {nm} {r.get('lat')},{r.get('lng')}")
+            if r.get('menu'):
+                menu_n += 1
+            if r.get('tel'):
+                tel_n += 1
+            if r.get('stars') is not None:
+                star_n += 1
+                if not (0 <= float(r['stars']) <= 5):
+                    errors.append(f"별점 범위 오류 {nm} {r.get('stars')}")
+            if r.get('kakaoReviews') is not None:
+                kakao_n += 1
+                if int(r['kakaoReviews']) < 0:
+                    errors.append(f"카카오 리뷰수 오류 {nm}")
+        checks_t = [
+            ('total', len(rs)),
+            ('cheonan', sum(1 for r in rs if r['city'] == '천안시')),
+            ('asan', sum(1 for r in rs if r['city'] == '아산시')),
+            ('cheonanMatjip', sum(1 for r in rs if 'cheonan_matjip' in r['certs'])),
+            ('cheonanBbangso', sum(1 for r in rs if 'cheonan_bbangso' in r['certs'])),
+            ('asanBest', sum(1 for r in rs if 'asan_best' in r['certs'])),
+            ('blueRibbon', sum(1 for r in rs if 'blue_ribbon' in r['certs'])),
+            ('century', sum(1 for r in rs if 'century' in r['certs'])),
+            ('chakhan', sum(1 for r in rs if 'chakhan' in r['certs'])),
+            ('tv', sum(1 for r in rs if 'tv' in r['certs'])),
+            ('onnuri', sum(1 for r in rs if 'onnuri' in (r.get('discount') or []))),
+            ('discount', sum(1 for r in rs if (r.get('discount') or []))),
+            ('coord', coord_n), ('menu', menu_n), ('tel', tel_n),
+            ('stars', star_n), ('kakao', kakao_n),
+        ]
+        for k, v in checks_t:
+            if tc.get(k) != v:
+                errors.append(f"맛집 meta.{k} 불일치 {tc.get(k)} != {v}")
+        if tc.get('cheonan', 0) + tc.get('asan', 0) != tc.get('total'):
+            errors.append('맛집 천안·아산 합이 전체와 다름')
+        if tc.get('coord', 0) / max(1, tc.get('total', 1)) < 0.9:
+            errors.append(f"맛집 좌표 확인률 낮음({tc.get('coord')}/{tc.get('total')})")
+        for s in tm.get('sources') or []:
+            if not str(s.get('url', '')).startswith('https://'):
+                errors.append(f"맛집 출처 URL 오류 {s.get('name')}")
+        if len(tm.get('sources') or []) < 6:
+            errors.append('맛집 출처가 6개 미만')
+        # v3.1: 📺 TV·유튜브 — 방송 확인 업소는 선정 배경이 📺로 시작하고 좌표가 있어야 함
+        tvrs = [r for r in rs if 'tv' in (r.get('certs') or [])]
+        if len(tvrs) < 10:
+            errors.append(f"TV·유튜브 맛집이 너무 적음({len(tvrs)})")
+        progs = ('생활의 달인', '백반기행', '또간집', '먹을텐데', '전현무계획', '3대천왕', '님아 그 시장을 가오')
+        for r in tvrs:
+            rr = r.get('reason') or []
+            if not rr or not rr[0].startswith('📺 '):
+                errors.append(f"TV·유튜브 선정 배경이 📺로 시작하지 않음 {r['name']}")
+                continue
+            if not any(p in rr[0] for p in progs):
+                errors.append(f"TV·유튜브 프로그램명 없음 {r['name']}")
+            if r.get('lat') is None:
+                errors.append(f"TV·유튜브 좌표 없음 {r['name']}")
+        if len({r['city'] for r in tvrs}) < 2:
+            errors.append('TV·유튜브가 천안·아산 두 지역에 모두 없음')
+
     # 정적 자산
     html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     for m in re.finditer(r'(?:href|src)="([^"]+)"', html):
@@ -202,6 +308,18 @@ def main():
               'vendor/leaflet/leaflet.markercluster.js', 'app.js', 'style.css'):
         if not os.path.exists(os.path.join(ROOT, f)):
             errors.append(f"자산 없음: {f}")
+
+    # v3.0: 2대 모드 탭·맛있는 지도 컨트롤
+    for need in ('data-mode="money"', 'data-mode="tasty"', '돈아끼는 지도', '맛있는 지도',
+                 'id="controlsMoney"', 'id="controlsTasty"', 'id="tq"', 'id="tcat"', 'id="tsort"',
+                 'data-cert="matjip"', 'data-cert="best"', 'data-cert="hyg"', 'data-cert="blue"',
+                 'data-cert="tv"', 'id="tNTv"',
+                 'data-cert="disc"', 'id="tastyLegend"'):
+        if need not in html:
+            errors.append(f"index.html 맛있는 지도 UI 없음: {need}")
+    for lab in ('기본 (인증 많은 순)', '별점 순', '리뷰 많은 순', '가까운 순 (내 위치)'):
+        if lab not in html:
+            errors.append(f"index.html 정렬 옵션 없음: {lab}")
 
     # 탭 라벨이 index.html에 모두 있는지(요약본이 빠지지 않게)
     for label in ('착한가격 (최대 15%)', '온누리 앱 (7%)', '통신사 할인',
@@ -255,6 +373,17 @@ def main():
     print(f"온누리 시장    {len(markets)}곳 연결")
     print(f"두 혜택 중복    {c['overlap']}곳")
     print()
+    if tasty:
+        _rs = tasty['restaurants']
+        _tc = tasty['meta']['counts']
+        print(f"맛있는 지도    {_tc['total']}곳  (천안 {_tc['cheonan']} · 아산 {_tc['asan']})")
+        print(f"  공식 지정     천안맛집 {_tc['cheonanMatjip']} · 천안빵소 {_tc['cheonanBbangso']} · 아산모범 {_tc['asanBest']}")
+        print(f"  위생 인증     매우우수 {_tc['mfdsVeryGood']} · 우수 {_tc['mfdsGood']} · 식품안심 {_tc['mfdsAnslim']}")
+        print(f"  블루리본/백년  {_tc['blueRibbon']} / {_tc['century']}곳 · 착한가격 연동 {_tc['chakhan']}곳")
+        print(f"  📺 TV·유튜브   {_tc.get('tv', 0)}곳 · 할인 연동 {_tc['discount']}곳")
+        print(f"  좌표 확인     {_tc['coord']}곳 ({round(_tc['coord'] / _tc['total'] * 100, 1)}%)")
+        print(f"  대표메뉴      {_tc['menu']}곳 · 전화 {_tc['tel']}곳")
+        print(f"  별점(구글)    {_tc['stars']}곳 · 리뷰수(카카오) {_tc['kakao']}곳")
     print('── 점검 결과 ──────────────────────────────')
     for w in warns:
         print('  주의:', w)

@@ -1,0 +1,58 @@
+{
+ "sources": {
+  "cheonan_official": 85,
+  "asan_best": 79,
+  "mfds_skip": 510,
+  "mfds_grade": 266,
+  "mfds_good_skip": 12,
+  "mfds_ansim": 35,
+  "blue": 8,
+  "chakhan_store": 164,
+  "century": 7,
+  "century_skip": 5,
+  "tv": 26,
+  "merged": 11,
+  "disc_0": 450,
+  "disc_2": 22,
+  "disc_1": 163
+ },
+ "total": 635,
+ "with_coord": 635,
+ "coord_rate": 1.0,
+ "geo": {
+  "sangga-name": 288,
+  "sangga-addr": 140,
+  "official": 168,
+  "none": 0,
+  "tv-verified": 25,
+  "geocode": 14
+ },
+ "by_city": {
+  "아산시": 232,
+  "천안시": 403
+ },
+ "by_cat": {
+  "한식": 455,
+  "카페·베이커리": 78,
+  "중식·일식": 43,
+  "양식·분식": 54,
+  "주점·기타": 5
+ },
+ "by_cert": {
+  "asan_best": 79,
+  "tv": 26,
+  "mfds_grade": 260,
+  "mfds_ansim": 35,
+  "chakhan": 164,
+  "century": 7,
+  "cheonan_matjip": 62,
+  "cheonan_bbangso": 23,
+  "blue_ribbon": 8
+ },
+ "with_discount": 185,
+ "with_menu": 327,
+ "with_tel": 371,
+ "with_stars": 158,
+ "with_kakao": 427,
+ "with_any_rating": 439
+}

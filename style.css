@@ -427,3 +427,107 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 .pr-a{display:block;padding:0 11px 8px;font-size:11px;color:var(--ink-3);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .open-src{border:1px solid var(--line);background:#f8f9fb;color:var(--ink-2);font-size:11.5px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer;font-family:inherit}
 .open-src:hover{background:#f1f3f6}
+
+/* ══ v3.0 ── 2대 모드 전환 ══════════════════════════════ */
+:root{
+  --matjip:#e11d48; --matjip-soft:#fff1f4;
+  --best:#0d9488;   --best-soft:#e6f7f5;
+  --hyg:#d97706;    --hyg-soft:#fff7e6;
+  --blue:#7c3aed;   --blue-soft:#f4eeff;
+  --tv:#dc2626;     --tv-soft:#fee2e2;
+  --disc:#1d4ed8;   --disc-soft:#e8efff;
+  --tasty:#c2410c;
+}
+.modes{
+  flex:0 0 auto;background:var(--banner);padding:8px 0 0;
+}
+.modes-in{
+  display:flex;gap:8px;max-width:1360px;margin:0 auto;padding:0 14px;
+}
+body.mode-tasty .modes{background:var(--banner)}
+.mode{
+  flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 12px 10px;border:1px solid rgba(255,255,255,.16);border-bottom:0;
+  border-radius:14px 14px 0 0;background:rgba(255,255,255,.07);color:#cfd6e2;
+  font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:background .15s,color .15s;
+  position:relative;top:1px;
+}
+.mode:hover{background:rgba(255,255,255,.13);color:#fff}
+.mode.is-on{background:var(--bg);color:var(--ink);border-color:var(--line);box-shadow:0 -2px 12px -8px rgba(0,0,0,.5)}
+.mode-e{font-size:17px;line-height:1}
+.mode-t{letter-spacing:-.01em}
+.mode-s{font-size:11px;font-weight:700;color:var(--ink-3);display:none}
+.mode.is-on .mode-s{display:inline;color:var(--ink-3)}
+@media (max-width:520px){ .mode{font-size:13px;padding:10px 8px 11px;gap:6px} .mode-s{display:none !important} }
+
+/* 맛있는 지도 필터 칩 */
+.tchip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;flex:0 0 auto;transition:transform .12s,background .15s,color .15s,border-color .15s;
+}
+.tchip:active{transform:scale(.97)}
+.tchip.is-on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tchip.is-on.tchip--matjip{background:var(--matjip);border-color:var(--matjip)}
+.tchip.is-on.tchip--best{background:var(--best);border-color:var(--best)}
+.tchip.is-on.tchip--hyg{background:var(--hyg);border-color:var(--hyg)}
+.tchip.is-on.tchip--blue{background:var(--blue);border-color:var(--blue)}
+.tchip.is-on.tchip--tv{background:var(--tv);border-color:var(--tv)}
+.tchip.is-on.tchip--disc{background:var(--disc);border-color:var(--disc)}
+.tchip .sw{margin-right:0}
+.sw--matjip{background:var(--matjip)} .sw--best{background:var(--best)}
+.sw--hyg{background:var(--hyg)} .sw--blue{background:var(--blue)} .sw--disc{background:var(--disc)}
+.sw--tv{background:var(--tv)}
+
+/* 맛집 카드 */
+.card--tasty .c-top{gap:5px}
+.card--tasty .c-name{font-size:14.5px}
+.card--tasty .card-main{padding-bottom:4px}
+.t-reason{
+  margin:7px 13px 0;padding:7px 10px;background:#f8f9fb;border-left:3px solid var(--matjip);
+  border-radius:0 8px 8px 0;font-size:11.5px;color:var(--ink-2);line-height:1.45
+}
+.t-reason b{color:var(--ink);font-weight:800}
+.t-menu{margin:0;padding:0 13px;font-size:12px;color:var(--ink-2);line-height:1.5}
+.t-menu b{color:var(--ink);font-weight:700}
+.t-menu--none{color:var(--ink-3)}
+.t-rate{margin:5px 0 0;padding:0 13px;font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.t-rate .st{color:#b45309;font-weight:800}
+.t-rate .stars{color:#f59e0b;letter-spacing:-1px}
+.t-rate .muted{color:var(--ink-3);font-size:11.5px}
+.t-rate a{color:var(--disc);font-weight:700;text-decoration:none;border-bottom:1px solid #c7d2fe}
+.t-disc{margin:6px 0 0;padding:0 13px 4px;display:flex;flex-wrap:wrap;gap:4px}
+.badge--matjip{background:var(--matjip-soft);color:#9f1239}
+.badge--best{background:var(--best-soft);color:#115e59}
+.badge--hyg{background:var(--hyg-soft);color:#92400e}
+.badge--blue{background:var(--blue-soft);color:#5b21b6}
+.badge--tv{background:var(--tv-soft);color:#b91c1c}
+.badge--ansim{background:#eef2ff;color:#3730a3}
+.badge--disc{background:var(--disc-soft);color:#1e40af}
+.badge--nodel{background:#f3f4f6;color:#6b7280}
+.t-pin{display:block;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;
+  box-shadow:0 1px 4px rgba(16,24,40,.45);width:15px;height:15px;background:var(--hyg)}
+.t-pin--blue{background:var(--blue)} .t-pin--matjip{background:var(--matjip)}
+.t-pin--best{background:var(--best)} .t-pin--hyg{background:var(--hyg)}
+.t-pin--tv{background:var(--tv)}
+.t-pin--disc{background:var(--disc)}
+.legend--tasty span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)}
+.map-legend--tasty span{display:inline-flex;align-items:center;gap:4px}
+.tsec{display:flex;align-items:center;gap:8px;margin:12px 2px 2px}
+.tsec h2{margin:0;font-size:12.5px;font-weight:800;color:var(--ink)}
+.tsec .cnt{margin-left:auto;font-size:11px;color:var(--ink-3);font-weight:700}
+.tmore{display:block;width:100%;margin:8px 0 2px;padding:10px;border:1px dashed var(--line);background:#fff;
+  border-radius:10px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit}
+.tmore:hover{background:#f8f9fb}
+body.mode-tasty .map-legend{display:none}
+body.mode-tasty .map-legend--tasty{display:flex}
+body.mode-money .legend--tasty{display:none}
+.p-warn--reason{background:#f8f9fb;border-left:3px solid var(--matjip);border-radius:0 8px 8px 0;color:var(--ink-2);line-height:1.5}
+.p-warn--ok{background:#eff6ff;color:#1e40af}
+.cluster--tasty{background:#7c3aed!important;color:#fff!important}
+.legend--tasty{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+/* hidden 속성이 레이아웃 규칙(display:flex)에 밀리지 않도록 */
+[hidden]{display:none !important}
+.card--tasty .card-main{grid-template-columns:1fr}
+.card--tasty .c-sub,.card--tasty .c-meta{white-space:normal}
+.card--tasty .t-menu,.card--tasty .t-reason,.card--tasty .t-rate,.card--tasty .t-disc{grid-column:1}

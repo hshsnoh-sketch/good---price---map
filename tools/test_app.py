@@ -6,6 +6,24 @@ import quickjs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = open(os.path.join(ROOT, 'data', 'stores.json'), encoding='utf-8').read()
+TASTY = open(os.path.join(ROOT, 'data', 'tasty.json'), encoding='utf-8').read()
+_T = json.loads(TASTY)
+_C = _T['meta']['counts']
+
+
+def _has(r, t):
+    hay = ' '.join([r['name'], r['menu'], r['dong'], r['addr'], r['cat']] + r['reason']).lower()
+    return t in hay
+
+
+N_TOTAL = _C['total']
+N_DISC = _C['discount']
+N_BLUE = _C['blueRibbon'] + _C['century']
+N_TV = _C['tv']
+N_MATJIP = _C['cheonanMatjip'] + _C['cheonanBbangso']
+N_HYG = sum(1 for r in _T['restaurants'] if 'mfds_grade' in r['certs'] or 'mfds_ansim' in r['certs'])
+N_ASAN = _C['asan']
+N_SUNDAE = sum(1 for r in _T['restaurants'] if _has(r, '순대'))
 
 MOCK = r"""
 class El {
@@ -32,7 +50,9 @@ class El {
 const reg = {};
 function el(id){ return reg[id] || (reg[id]=Object.assign(new El(), {id})); }
 ['map','mapHint','stats','notesBody','resultLine','nChakhan','nOnnuri','nTelecom','nFamily','nCentury',
- 'list','q','qClear','cat','near','nearLabel','viewToggle','controls','notes','telSub','legend']
+ 'list','q','qClear','cat','near','nearLabel','viewToggle','controls','notes','telSub','legend',
+ 'statsTasty','tastyLegend','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort',
+ 'tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNTv','tNDisc','mapLegend','mapLegendTasty']
   .forEach(id=>el(id));
 el('qClear').hidden = true;
 el('telSub').hidden = true;
@@ -47,6 +67,12 @@ globalThis.document = {
   },
   querySelectorAll(sel){
     if (sel==='.chip') return globalThis.__chips;
+    if (sel==='.tchip') return globalThis.__tchips;
+    if (sel==='.mode') return globalThis.__modes;
+    if (sel==='.tseg') return globalThis.__tsegs;
+    if (sel==='[data-panel]') return [];
+    if (sel==='.legend') return [el('legend')];
+    if (sel==='.card.is-active') return [];
     if (sel==='.seg-b') return globalThis.__segs;
     if (sel==='.tel-b') return globalThis.__tels;
     if (sel==='.card.is-active') return [];
@@ -81,18 +107,28 @@ globalThis.__clickTel = (id)=>{ const c = __tels.find(x=>x.dataset.carrier===id)
 globalThis.__clickSeg = (name)=>{ const c = __segs.find(x=>x.dataset.city===name);
   (c._listeners.click||[]).forEach(f=>f({})); };
 globalThis.__setCat = (v)=>{ el('cat')._listeners.change[0]({target:{value:v}}); };
-globalThis.fetch = async () => ({ ok:true, json: async () => JSON.parse(__DATA__) });
+globalThis.location = { hash: '' };
+globalThis.fetch = async (url) => ({ ok:true, json: async () => JSON.parse(String(url).includes('tasty') ? __TASTY__ : __DATA__) });
 globalThis.__fire = (t, ev) => { (docListeners[t]||[]).forEach(f=>f(ev||{})); };
+globalThis.__modes = ['money','tasty'].map(m=>{ const e = new El('button'); e.dataset={mode:m}; return e; });
+globalThis.__tchips = ['all','matjip','best','hyg','blue','tv','disc'].map(c=>{ const e = new El('button'); e.dataset={cert:c}; return e; });
+globalThis.__tsegs = ['all','천안시','아산시'].map(c=>{ const e = new El('button'); e.dataset={city:c}; return e; });
+globalThis.__clickMode = (m)=>{ const b = __modes.find(x=>x.dataset.mode===m); (b._listeners.click||[]).forEach(f=>f({})); };
+globalThis.__clickTChip = (c)=>{ const b = __tchips.find(x=>x.dataset.cert===c); (b._listeners.click||[]).forEach(f=>f({})); };
+globalThis.__clickTSeg = (c)=>{ const b = __tsegs.find(x=>x.dataset.city===c); (b._listeners.click||[]).forEach(f=>f({})); };
+globalThis.__setTSort = (v)=>{ el('tsort')._listeners.change[0]({target:{value:v}}); };
+globalThis.__setTCat = (v)=>{ el('tcat')._listeners.change[0]({target:{value:v}}); };
 globalThis.__target = (map) => ({ closest:(sel)=> map[sel] || null, id: map.__id || '' });
 
 function Marker(latlng, opts){ this._ll=latlng; this.opts=opts||{}; this._popup=null;
   this.on=()=>this;
-  this.getLatLng=()=>latlng; this.bindPopup=(h)=>{this._popup=h; return this;};
+  this.getLatLng=()=>latlng; this.bindPopup=(h)=>{this._popup=h; (globalThis.__popups=globalThis.__popups||[]).push(h); return this;};
   this.openPopup=()=>{ this.opened=true; }; this.addTo=(g)=>{ g._layers.push(this); return this; }; }
 function LayerGroup(){ this._layers=[];
   this.addLayer=()=>{}; this.clearLayers=()=>{this._layers=[];}; this.addTo=()=>this; }
 const mapObj = { setView(){return this;}, fitBounds(){return this;}, flyTo(){return this;},
   addLayer(l){ (globalThis.__mapLayers=globalThis.__mapLayers||[]).push(l); },
+  removeLayer(){}, hasLayer(){ return true; },
   on(){}, once(){}, invalidateSize(){}, closePopup(){}, getZoom(){return 11;}, setZoom(){}, zoomToShowLayer(){},
   createPane(){ return {style:{}}; }, getPane(){ return {style:{}}; } };
 globalThis.L = {
@@ -118,7 +154,7 @@ def pump(ctx, times=40):
 def main():
     src = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
     ctx = quickjs.Context()
-    ctx.eval(MOCK.replace('__DATA__', json.dumps(DATA)))
+    ctx.eval(MOCK.replace('__DATA__', json.dumps(DATA)).replace('__TASTY__', json.dumps(TASTY)))
     ctx.eval(src)
     ctx.eval("__fire('DOMContentLoaded')")
     pump(ctx)
@@ -287,6 +323,102 @@ def main():
     pump(ctx)
     h8 = lst()
     check('한식 필터: 백년가게 포함', h8.count('data-kind="century"') >= 5, h8.count('data-kind="century"'))
+
+
+    # ── v3.0 🍴 맛있는 지도 ──
+    ctx.eval("__clickMode('tasty')")
+    pump(ctx)
+    pump(ctx)
+    th = lst()
+    check('맛있는 지도: 카드 60개(첫 페이지)', th.count('data-kind="tasty"') == 60, th.count('data-kind="tasty"'))
+    check(f'맛있는 지도: 결과줄에 {N_TOTAL}곳', f'{N_TOTAL}</b>곳' in line(), line())
+    check('맛있는 지도: 선정 배경 표기', '선정 배경' in th)
+    check('맛있는 지도: 대표메뉴 또는 미제공 표기', ('대표메뉴' in th) and ('대표메뉴 미제공' in th or '대표메뉴 <b>' in th))
+    check('맛있는 지도: 별점 표기', '★' in th and '구글' in th)
+    check('맛있는 지도: 카카오 리뷰 또는 리뷰 정보 없음', ('카카오 리뷰' in th) or ('리뷰 정보 없음' in th))
+    check('맛있는 지도: 할인 배지/일반 표기', ('💸 할인 포함' in th) or ('할인 연동 없음' in th))
+    check(f'맛있는 지도: 필터 칩 수치 {N_TOTAL}', ctx.eval("document.querySelector('#tNAll').textContent") == f'{N_TOTAL:,}',
+          ctx.eval("document.querySelector('#tNAll').textContent"))
+    _pops = json.loads(ctx.eval("JSON.stringify(__popups||[])"))
+    check('맛있는 지도: 팝업에 선정 배경 포함', any('선정 배경' in h for h in _pops), len(_pops))
+    check('맛있는 지도: 팝업에 네이버 지도 링크', any('map.naver.com/p/search/' in h for h in _pops))
+    check('맛있는 지도: 콘솔 오류 없음', ctx.eval("__ERRORS.length") == 0, ctx.eval("JSON.stringify(__ERRORS)"))
+
+    ctx.eval("__clickTChip('disc')")
+    pump(ctx)
+    td = lst()
+    check(f'할인 포함 필터: {N_DISC}곳', f'{N_DISC}</b>곳' in line(), line())
+    check('할인 포함 필터: 모든 카드에 할인 배지',
+          td.count('data-kind="tasty"') > 0 and td.count('badge--nodel') == 0,
+          (td.count('data-kind="tasty"'), td.count('badge--nodel')))
+
+    ctx.eval("__clickTChip('blue')")
+    pump(ctx)
+    tb = lst()
+    check(f'블루리본·백년가게 필터: {N_BLUE}곳', f'{N_BLUE}</b>곳' in line(), line())
+    check('블루리본·백년가게 필터: 청화집 포함', '청화집' in tb)
+
+    ctx.eval("__clickTChip('tv')")
+    pump(ctx)
+    tvl = lst()
+    check(f'📺 TV·유튜브 필터: {N_TV}곳', f'{N_TV}</b>곳' in line(), line())
+    check(f'📺 TV·유튜브 칩 건수 {N_TV}', ctx.eval("document.querySelector('#tNTv').textContent") == f'{N_TV:,}',
+          ctx.eval("document.querySelector('#tNTv').textContent"))
+    check('📺 TV·유튜브 필터: 배지 표기', '📺 TV·유튜브' in tvl)
+    check('📺 TV·유튜브 필터: 충남집순대·진주회관 포함', ('충남집순대' in tvl) and ('진주회관' in tvl), tvl[:120])
+    check('📺 TV·유튜브 필터: 선정 배경에 프로그램명', '또간집' in tvl or '백반기행' in tvl or '생활의 달인' in tvl)
+    check('📺 TV·유튜브 안내 문구', 'TV·유튜브' in ctx.eval("document.querySelector('#notice').innerHTML"))
+
+    ctx.eval("__clickTChip('matjip')")
+    pump(ctx)
+    check(f'천안·아산맛집 필터: {N_MATJIP}곳', f'{N_MATJIP}</b>곳' in line(), line())
+
+    ctx.eval("__clickTChip('hyg')")
+    pump(ctx)
+    check(f'위생우수 필터: {N_HYG}곳', f'{N_HYG}</b>곳' in line(), line())
+    check('위생우수 필터: 위생 배지 표기', '위생 매우우수' in lst() or '위생 우수' in lst())
+
+    ctx.eval("__clickTChip('all')")
+    pump(ctx)
+    ctx.eval("__setTSort('stars')")
+    pump(ctx)
+    ts = lst()
+    check('별점 순 정렬: 첫 카드에 별점', '★' in ts.split('data-kind="tasty"')[1][:600], ts[:120])
+
+    ctx.eval("__setTCat('카페·베이커리')")
+    pump(ctx)
+    tc = lst()
+    n_cafe = tc.count('data-kind="tasty"')
+    check('카페·베이커리 업종 필터 동작', 0 < n_cafe <= 60, n_cafe)
+    check('카페·베이커리 업종만', '카페·베이커리 ·' in tc)
+
+    ctx.eval("__setTCat('all')")
+    pump(ctx)
+    ctx.eval("__clickTSeg('아산시')")
+    pump(ctx)
+    ta = lst()
+    check(f'아산 지역 필터: {N_ASAN}곳', f'{N_ASAN}</b>곳' in line() and ta.count('data-kind="tasty"') == min(60, N_ASAN), line())
+    ctx.eval("__clickTSeg('all')")
+    pump(ctx)
+
+    ctx.eval("__fire('input', {target: {id:'tq', value:'순대', closest:()=>null}})")
+    pump(ctx)
+    check(f'맛집 검색(순대): {N_SUNDAE}곳', f'{N_SUNDAE}</b>곳' in line(), line())
+
+    ctx.eval("__fire('input', {target: {id:'tq', value:'', closest:()=>null}})")
+    pump(ctx)
+    ctx.eval("__setTSort('cert')")
+    pump(ctx)
+
+    # 돈아끼는 지도로 복귀 (앞 테스트에서 바꾼 업종 필터를 되돌림)
+    ctx.eval("__setCat('all')")
+    pump(ctx)
+    ctx.eval("__clickMode('money')")
+    pump(ctx)
+    tm2 = lst()
+    check('돈아끼는 지도 복귀: 착한가격 225', tm2.count('data-kind="store"') == 225, tm2.count('data-kind="store"'))
+    check('돈아끼는 지도 복귀: 맛집 카드 없음', tm2.count('data-kind="tasty"') == 0)
+    check('맛있는 지도 전체 동작 오류 없음', ctx.eval("__ERRORS.length") == 0, ctx.eval("JSON.stringify(__ERRORS)"))
 
     print()
     print('실패:', len(fails), fails if fails else '')
