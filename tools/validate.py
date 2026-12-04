@@ -302,7 +302,8 @@ def main():
         u = m.group(1)
         if u.startswith(('http', 'data:', '#')):
             continue
-        if not os.path.exists(os.path.join(ROOT, u)):
+        path = u.split('?')[0].split('#')[0]      # 캐시 무력화용 ?v= 쿼리는 파일 경로에서 뺀다
+        if not os.path.exists(os.path.join(ROOT, path)):
             errors.append(f"index.html 참조 파일 없음: {u}")
     for f in ('vendor/leaflet/images/marker-icon.png', 'vendor/leaflet/leaflet.js',
               'vendor/leaflet/leaflet.markercluster.js', 'vendor/maplibre/maplibre-gl.css',
@@ -388,6 +389,12 @@ def main():
     for provider in ('OpenFreeMap', 'OpenMapTiles', 'OpenStreetMap'):
         if provider not in attribution:
             errors.append(f'온화한 세이지 스타일 attribution에 {provider} 없음')
+    # 브라우저 캐시 때문에 예전 디자인이 보이지 않도록 자산에 버전 쿼리를 붙인다
+    for need in ('style.css?v=', 'app.js?v='):
+        if need not in html:
+            errors.append(f"index.html 캐시 무력화 쿼리 없음: {need}")
+    if "map-style-warm-sage.json?v=" not in js:
+        errors.append('app.js 벡터 스타일 경로에 캐시 무력화 쿼리 없음')
     if 'filter:saturate(.68)' in css:
         errors.append('기존 OSM 타일에 약한 색 필터가 남아 있음')
     for name, hexv in (('--chakhan', '#2f6b53'), ('--onnuri', '#c98240'),

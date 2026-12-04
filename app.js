@@ -33,6 +33,12 @@
   let zoneCircle = null;
   let didFit = false;
 
+  // 핀 정보창(팝업) 설정 — 지도 클릭으로 닫히는 처리는 app 쪽에서 직접(핀 탭 직후 오는
+  // 모바일 고스트 탭/중복 클릭에 닫히지 않도록) 한다.
+  const POPUP_OPTS = { maxWidth: 310, minWidth: 260, closeOnClick: false, autoPan: true, autoPanPadding: [18, 30] };
+  let lastPinTapAt = 0;   // 마지막으로 핀을 누른 시각 (ms)
+  let activePopup = null; // { id, popup } — 지도에 직접 띄운 정보창
+
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const nf = new Intl.NumberFormat('ko-KR');
@@ -77,7 +83,7 @@
     });
     // OpenFreeMap Positron 벡터 지도를 크림·세이지 팔레트로 재색칠합니다.
     // 스타일 attribution에 OpenFreeMap·OpenMapTiles·OpenStreetMap을 명시합니다.
-    const warmSageStyle = 'map-style-warm-sage.json';
+    const warmSageStyle = 'map-style-warm-sage.json?v=20261204-2';   // 캐시 무력화(디자인 갱신 즉시 반영)
     if (typeof window.maplibreGL === 'function') {
       window.maplibreGL({ style: warmSageStyle }).addTo(map);
     } else {
@@ -121,8 +127,55 @@
     map.addLayer(zoneCircleLayer);
     map.addLayer(userLayer);
 
-    map.on('click', () => { setActive(null); hideZoneCircle(); });
+    map.on('click', () => {
+      // 핀을 누른 직후 도착하는 지도 클릭(모바일 고스트 탭·중복 클릭)은 무시한다.
+      // 그대로 닫아 버리면 방금 연 정보창이 곧바로 사라진다.
+      if (Date.now() - lastPinTapAt < 700) return;
+      map.closePopup();
+      setActive(null);
+      hideZoneCircle();
+    });
+    map.on('popupclose', (e) => {
+      if (!activePopup || !e || e.popup === activePopup.popup) activePopup = null;
+    });
     map.on('zoomend moveend', hideHintSoon);
+  }
+
+  // ── 핀 정보창 ─────────────────────────────────────────
+  // 정보창을 마커에 bindPopup으로 매달면, 정보창이 열리며 지도가 autoPan으로 움직일 때
+  // Leaflet.MarkerCluster가 화면 밖으로 밀린 마커를 지도에서 removeLayer 하면서
+  // (markercluster _moveEnd → _recursivelyRemoveChildrenFromMap) 팝업까지 같이 닫힌다.
+  // 그래서 정보창은 마커가 아니라 지도에 직접 띄워(L.popup().openOn(map)) 마커 수명과 분리한다.
+  function bindPinPopup(m, html, opts) {
+    m.__popupHtml = html;
+    m.__popupOpts = opts || null;
+    m.on('click', () => {
+      lastPinTapAt = Date.now();
+      showPinPopup(m);
+    });
+  }
+
+  function showPinPopup(m, html) {
+    if (!m) return;
+    const id = m.__id;
+    if (activePopup && activePopup.id === id && map.hasLayer(activePopup.popup)) return;  // 이미 열려 있으면 그대로
+    const opts = Object.assign({}, POPUP_OPTS, m.__popupOpts || {});
+    map.closePopup();
+    const popup = L.popup(opts)
+      .setLatLng(m.getLatLng())
+      .setContent(html != null ? html : m.__popupHtml);
+    popup.openOn(map);
+    activePopup = { id: id, popup: popup };
+  }
+
+  // 다시 그리기(render) 뒤: 열려 있던 정보창의 마커가 사라졌으면 닫고, 아니면 그대로 둔다.
+  function prunePopup() {
+    if (!activePopup) return;
+    if (!map.hasLayer(activePopup.popup)) { activePopup = null; return; }
+    if (!markers.has(activePopup.id) && !TASTY_ID.has(activePopup.id)) {
+      map.closePopup(activePopup.popup);
+      activePopup = null;
+    }
   }
 
   function clusterOpts(extra) {
@@ -847,7 +900,7 @@
 
     R.mapZones.forEach(z => {
       const m = L.marker([z.lat, z.lng], { icon: zoneIcon(z), title: z.name, pane: 'zonePane' });
-      m.bindPopup(zonePopup(z), { maxWidth: 300, minWidth: 260 });
+      bindPinPopup(m, zonePopup(z));
       m.__id = z.id;
       m.on && m.on('click', () => showZoneCircle(z));
       m.addTo(zoneLayer);
@@ -857,7 +910,7 @@
     R.pins.forEach(o => {
       const p = o.p;
       const m = L.marker([p.lat, p.lng], { icon: onnuriIcon(), title: p.name, pane: 'onnuriPane' });
-      m.bindPopup(pinPopup(p), { maxWidth: 300, minWidth: 260 });
+      bindPinPopup(m, pinPopup(p));
       m.__id = p.id;
       m.addTo(onnuriLayer);
       markers.set(p.id, m);
@@ -866,7 +919,7 @@
     R.stores.forEach(o => {
       const s = o.s;
       const m = L.marker([s.lat, s.lng], { icon: storeIcon(s), title: s.name });
-      m.bindPopup(storePopup(s), { maxWidth: 300, minWidth: 260 });
+      bindPinPopup(m, storePopup(s));
       m.__id = s.id;
       m.addTo(storeLayer);
       markers.set(s.id, m);
@@ -875,7 +928,7 @@
     R.family.forEach(o => {
       const f = o.s;
       const m = L.marker([f.lat, f.lng], { icon: familyIcon(), title: f.name, pane: 'familyPane' });
-      m.bindPopup(familyPopup(f), { maxWidth: 300, minWidth: 260 });
+      bindPinPopup(m, familyPopup(f));
       m.__id = f.id;
       m.addTo(familyLayer);
       markers.set(f.id, m);
@@ -886,7 +939,7 @@
       R.market.forEach(o => {
         const z = o.z;
         const pm = L.marker([z.lat, z.lng], { icon: marketIcon(), title: o.mk.name, pane: 'marketPane' });
-        pm.bindPopup(zonePopup(z), { maxWidth: 300, minWidth: 260 });
+        bindPinPopup(pm, zonePopup(z));
         pm.__id = z.id;
         pm.on && pm.on('click', () => showZoneCircle(z));
         pm.addTo(marketLayer);
@@ -903,6 +956,7 @@
       });
       didFit = true;
     }
+    prunePopup();
   }
 
   function fitAll({ stores = [], zones = [], family = [], market = [] }) {
@@ -1040,9 +1094,10 @@
     const zoom = Math.max(map.getZoom(), (isStore || isPin) ? 18 : isSmall ? 17 : 16);
     map.flyTo(ll, zoom, { duration: .6 });
 
-    const open = () => { try { m.openPopup(); } catch (e) { /* noop */ } };
+    // 정보창은 마커가 아니라 지도에 직접 띄운다(마커가 클러스터로 바뀌어도 창이 유지되도록)
+    const open = () => showPinPopup(m);
     map.once('moveend', () => setTimeout(open, 120));
-    setTimeout(() => { if (!m.isPopupOpen || !m.isPopupOpen()) open(); }, 1100);
+    setTimeout(() => { if (!activePopup || activePopup.id !== id) open(); }, 1100);
 
     if (window.innerWidth <= 900) {
       document.body.classList.remove('map-large');
@@ -1613,7 +1668,7 @@
     R.list.forEach(r => {
       if (!r.lat) return;
       const m = L.marker([r.lat, r.lng], { icon: tastyPinIcon(r), title: r.name });
-      m.bindPopup(tPopup(r), { maxWidth: 310, minWidth: 270 });
+      bindPinPopup(m, tPopup(r), { minWidth: 270 });
       m.__id = r.id;
       tastyLayer.addLayer(m);
       TASTY_ID.set(r.id, m);
@@ -1625,6 +1680,7 @@
       else if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [34, 34], maxZoom: 15 });
       TS._fit = true;
     }
+    prunePopup();
   }
 
   function renderTastyLine(R) {
@@ -1701,9 +1757,10 @@
     if (card) card.classList.add('is-active');
     const ll = m.getLatLng();
     map.flyTo(ll, Math.max(map.getZoom(), 18), { duration: .6 });
-    const open = () => { try { m.openPopup(); } catch (e) { /* noop */ } };
+    // 정보창은 마커가 아니라 지도에 직접 띄운다(마커가 클러스터로 바뀌어도 창이 유지되도록)
+    const open = () => showPinPopup(m);
     map.once('moveend', () => setTimeout(open, 120));
-    setTimeout(() => { if (!m.isPopupOpen || !m.isPopupOpen()) open(); }, 1100);
+    setTimeout(() => { if (!activePopup || activePopup.id !== id) open(); }, 1100);
     if (window.innerWidth <= 900) {
       document.body.classList.remove('map-large');
       $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });

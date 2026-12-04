@@ -124,6 +124,7 @@ globalThis.__setTCat = (v)=>{ el('tcat')._listeners.change[0]({target:{value:v}}
 globalThis.__target = (map) => ({ closest:(sel)=> map[sel] || null, id: map.__id || '' });
 
 function Marker(latlng, opts){ this._ll=latlng; this.opts=opts||{}; this._popup=null;
+  (globalThis.__markers=globalThis.__markers||[]).push(this);
   this.on=()=>this;
   this.getLatLng=()=>latlng; this.bindPopup=(h)=>{this._popup=h; (globalThis.__popups=globalThis.__popups||[]).push(h); return this;};
   this.openPopup=()=>{ this.opened=true; }; this.addTo=(g)=>{ g._layers.push(this); return this; }; }
@@ -143,7 +144,9 @@ globalThis.L = {
   divIcon:(o)=>o,
   circle:()=>({addTo(){return this;}}),
   latLngBounds:(p)=>({p}),
-  popup:()=>({})
+  popup:(o)=>({ _html:'', setLatLng(){ return this; },
+    setContent(h){ this._html=h; (globalThis.__popups=globalThis.__popups||[]).push(String(h)); return this; },
+    openOn(m){ globalThis.__openPopup=this; return this; } })
 };
 """
 
@@ -186,7 +189,7 @@ def main():
     check('범례 4색 표시', _lg.count('<span>') == 4, _lg.count('<span>'))
     check('범례 4색: 착한가격·온누리·다자녀·전통시장', all(x in _lg for x in
           ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--market')), _lg[:200])
-    check('온화한 세이지 벡터 지도 스타일 선택', ctx.eval('__VECTOR_STYLE') == 'map-style-warm-sage.json',
+    check('온화한 세이지 벡터 지도 스타일 선택', ctx.eval('__VECTOR_STYLE').split('?')[0] == 'map-style-warm-sage.json',
           ctx.eval('__VECTOR_STYLE'))
     check('초기 지도 핀 2,344개(225+44+2,068+7)', ctx.eval("__pinCount()") == 2344, ctx.eval("__pinCount()"))
     check('네이버 링크 포함', 'map.naver.com/p/search/' in html)
@@ -346,7 +349,7 @@ def main():
     check('맛있는 지도: 할인 배지/일반 표기', ('💸 할인 포함' in th) or ('할인 연동 없음' in th))
     check(f'맛있는 지도: 필터 칩 수치 {N_TOTAL}', ctx.eval("document.querySelector('#tNAll').textContent") == f'{N_TOTAL:,}',
           ctx.eval("document.querySelector('#tNAll').textContent"))
-    _pops = json.loads(ctx.eval("JSON.stringify(__popups||[])"))
+    _pops = json.loads(ctx.eval("JSON.stringify((__popups||[]).concat((__markers||[]).map(m=>m.__popupHtml).filter(Boolean)))"))
     check('맛있는 지도: 팝업에 선정 배경 포함', any('선정 배경' in h for h in _pops), len(_pops))
     check('맛있는 지도: 팝업에 네이버 지도 링크', any('map.naver.com/p/search/' in h for h in _pops))
     check('맛있는 지도: 콘솔 오류 없음', ctx.eval("__ERRORS.length") == 0, ctx.eval("JSON.stringify(__ERRORS)"))
