@@ -1494,6 +1494,15 @@
     return { list: sorted, searching: T.length > 0, T };
   }
 
+  /* 표시용 다듬기: data/tasty.json의 원자료 기록은 그대로 두고,
+     화면에는 블루리본 표기에서 지역명(서부내륙권)만 뺀 '블루리본 2025'로 보여 준다. */
+  function reasonText(text) {
+    return String(text == null ? '' : text)
+      .replace(/\s*서부내륙권/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
   function tBadges(r, max = 4) {
     const out = [];
     const seen = new Set();
@@ -1504,7 +1513,7 @@
       let label = m[1];
       let title = '';
       if (c === 'tv') {
-        title = (r.reason || []).join(' · ');
+        title = (r.reason || []).map(reasonText).join(' · ');
       }
       if (c === 'mfds_grade') {
         const g = (r.certDetail || []).find(x => x.code === 'mfds_grade');
@@ -1523,7 +1532,7 @@
   }
 
   function tReason(r) {
-    const lines = (r.reason || []).slice(0, 2);
+    const lines = (r.reason || []).slice(0, 2).map(reasonText);
     if (!lines.length) return '<p class="t-reason">선정 배경 정보 없음</p>';
     return `<div class="t-reason"><b>선정 배경</b> · ${esc(lines.join(' · '))}</div>`;
   }
@@ -1601,7 +1610,7 @@
       ${tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(r.tel)}</a></b></div>` : ''}
       <div class="p-row"><span>평점</span><b>${r.stars != null ? '★ ' + r.stars.toFixed(1) + ' (구글 ' + nf.format(r.starsCount || 0) + ')' : '구글 정보 없음'}</b></div>
       <div class="p-row"><span>카카오 리뷰</span><b>${r.kakaoReviews != null ? nf.format(r.kakaoReviews) + '건' : '정보 없음'}</b></div>
-      ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(esc).join('<br>')}</p>` : ''}
+      ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(reasonText).map(esc).join('<br>')}</p>` : ''}
       ${(r.discount || []).length
         ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>`
         : '<p class="p-warn">💸 할인 연동 없음 (일반 맛집) · 지역화폐 가맹 여부는 현장 확인</p>'}
@@ -1695,7 +1704,7 @@
       matjip: '천안시가 공식 지정한 <b>「천안맛집」62곳 + 「천안빵소」23곳</b>입니다.',
       best: '아산시가 지정한 <b>모범음식점</b> 가운데 현재 영업 중·지정 유지 중인 곳입니다.',
       hyg: '식약처 <b>위생등급(매우우수·우수)</b>과 2026년 통합된 <b>식품안심업소</b> 지정 업소입니다.',
-      blue: '<b>블루리본 서베이 2025 서부내륙권 100선</b> 천안 8곳과 <b>중기부 백년가게</b> 음식점입니다.',
+      blue: '<b>블루리본 2025</b> 천안 8곳과 <b>중기부 백년가게</b> 음식점입니다.',
       tv: '<b>TV·유튜브</b> 방송에서 소개된 천안·아산 맛집입니다. 프로그램·회차·방영일은 <b>선정 배경</b>에, 현재 영업 여부·주소·좌표는 카카오맵·구글 지도로 2026-12-03 다시 확인했습니다.',
       disc: '<b>우리동네 할인 지도</b>의 착한가격·온누리와 이름·좌표(120m 이내)로 맞은 곳, 백년가게 지정 음식점을 표시합니다.'
     }[TS.cert] || '';
@@ -1733,14 +1742,14 @@
   function renderTastyNotes() {
     const m = tastyMeta;
     const c = m.counts;
-    const src = m.sources.map(s => `<li>${esc(s.name)} — 기준 ${esc(s.asOf)} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`).join('');
+    const src = m.sources.map(s => `<li>${esc(reasonText(s.name))} — 기준 ${esc(s.asOf)} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`).join('');
     $('#notesBody').innerHTML = `
       <ul>
         <li><b>전체 ${nf.format(c.total)}곳</b> (천안 ${nf.format(c.cheonan)} · 아산 ${nf.format(c.asan)}) — 중복 제거 후 좌표 확인 <b>${nf.format(c.coord)}곳</b>(${Math.round(c.coord / c.total * 1000) / 10}%).</li>
         <li><b>천안맛집 ${c.cheonanMatjip}곳 · 천안빵소 ${c.cheonanBbangso}곳</b> — 천안시 공식 지정(업소명·주소·연락처·대표메뉴).</li>
         <li><b>아산 모범음식점 ${c.asanBest}곳</b> — 행안부 모범음식점정보(2025-11-27) 중 영업 중·지정 유지 업소.</li>
         <li><b>위생등급 ${c.mfdsVeryGood + c.mfdsGood}곳</b>(매우우수 ${c.mfdsVeryGood} · 우수 ${c.mfdsGood}) + <b>식품안심업소 ${c.mfdsAnslim}곳</b> — 식약처 공개 명단.</li>
-        <li><b>블루리본 ${c.blueRibbon}곳 · 백년가게 ${c.century}곳</b> — 2025 서부내륙권 100선(천안 8곳), 중기부 지정.</li>
+        <li><b>블루리본 ${c.blueRibbon}곳 · 백년가게 ${c.century}곳</b> — 블루리본 2025(천안 8곳), 중기부 지정.</li>
         <li><b>할인 연동 ${c.discount}곳</b>(착한가격 ${c.chakhan} · 온누리 ${c.onnuri} · 백년가게 포함) — 이름과 좌표(120m 이내)로 교차 확인.</li>
         <li><b>대표메뉴 ${nf.format(c.menu)}곳 · 전화 ${nf.format(c.tel)}곳</b> — 원자료에 있는 값만. 없으면 ‘대표메뉴 미제공’.</li>
         <li><b>별점 ${c.stars}곳(구글) · 리뷰수 ${nf.format(c.kakao)}곳(카카오)</b> — 네이버 플레이스는 자동 접근 차단으로 미수집.</li>

@@ -367,6 +367,14 @@ def main():
     tb = lst()
     check(f'블루리본·백년가게 필터: {N_BLUE}곳', f'{N_BLUE}</b>곳' in line(), line())
     check('블루리본·백년가게 필터: 청화집 포함', '청화집' in tb)
+    _blue_notice = ctx.eval("document.querySelector('#notice').innerHTML")
+    check('블루리본 안내: 블루리본 2025 표기 · 서부내륙권 없음',
+          ('블루리본 2025' in _blue_notice) and ('서부내륙권' not in _blue_notice), _blue_notice)
+    _tbs = ' '.join(tb) if isinstance(tb, list) else str(tb)
+    check('블루리본 카드: 선정 배경에 서부내륙권 없음',
+          ('서부내륙권' not in _tbs) and ('블루리본' in _tbs), _tbs[:120])
+    _blue_notes = ctx.eval("document.querySelector('#notesBody').innerHTML")
+    check('맛있는 지도 출처/주의: 서부내륙권 없음', '서부내륙권' not in _blue_notes, _blue_notes[:120])
 
     ctx.eval("__clickTChip('tv')")
     pump(ctx)
