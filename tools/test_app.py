@@ -83,7 +83,10 @@ globalThis.document = {
   body: Object.assign(new El('body'), {classList:new El().classList}),
   documentElement: Object.assign(new El('html'), {style:{ setProperty(k,v){ globalThis.__CSS = globalThis.__CSS||{}; globalThis.__CSS[k]=v; } }})
 };
-globalThis.window = { innerWidth: 1280, addEventListener(){}, scrollTo(){} };
+globalThis.__VECTOR_STYLE = '';
+globalThis.window = { innerWidth: 1280, addEventListener(){}, scrollTo(){},
+  maplibreGL: (opts)=>{ globalThis.__VECTOR_STYLE=opts.style; return {addTo(){ return this; }}; }
+};
 globalThis.alert = (m)=>{ throw new Error('alert: '+m); };
 globalThis.setTimeout = (f,ms)=>{ try{ f(); }catch(e){ globalThis.__ERRORS.push(String(e)); } return 0; };
 globalThis.clearTimeout = ()=>{};
@@ -183,6 +186,8 @@ def main():
     check('범례 4색 표시', _lg.count('<span>') == 4, _lg.count('<span>'))
     check('범례 4색: 착한가격·온누리·다자녀·백년가게', all(x in _lg for x in
           ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--century')), _lg[:200])
+    check('온화한 세이지 벡터 지도 스타일 선택', ctx.eval('__VECTOR_STYLE') == 'map-style-warm-sage.json',
+          ctx.eval('__VECTOR_STYLE'))
     check('초기 지도 핀 2,356개(225+44+2,068+7+12)', ctx.eval("__pinCount()") == 2356, ctx.eval("__pinCount()"))
     check('네이버 링크 포함', 'map.naver.com/p/search/' in html)
     check('카카오 길찾기 링크 포함', 'map.kakao.com/link/to/' in html)
@@ -410,14 +415,14 @@ def main():
     ctx.eval("__setTSort('cert')")
     pump(ctx)
 
-    # 돈아끼는 지도로 복귀 (앞 테스트에서 바꾼 업종 필터를 되돌림)
+    # 우리동네 할인 지도로 복귀 (앞 테스트에서 바꾼 업종 필터를 되돌림)
     ctx.eval("__setCat('all')")
     pump(ctx)
     ctx.eval("__clickMode('money')")
     pump(ctx)
     tm2 = lst()
-    check('돈아끼는 지도 복귀: 착한가격 225', tm2.count('data-kind="store"') == 225, tm2.count('data-kind="store"'))
-    check('돈아끼는 지도 복귀: 맛집 카드 없음', tm2.count('data-kind="tasty"') == 0)
+    check('우리동네 할인 지도 복귀: 착한가격 225', tm2.count('data-kind="store"') == 225, tm2.count('data-kind="store"'))
+    check('우리동네 할인 지도 복귀: 맛집 카드 없음', tm2.count('data-kind="tasty"') == 0)
     check('맛있는 지도 전체 동작 오류 없음', ctx.eval("__ERRORS.length") == 0, ctx.eval("JSON.stringify(__ERRORS)"))
 
     # ── v3.3 URL 모드: ?mode=tasty · #tasty · ?mode=money ──
@@ -443,12 +448,12 @@ def main():
     check('#tasty: 처음부터 맛있는 지도', c2.eval("document.body.classList.contains('mode-tasty')") is True)
 
     c3 = boot('?mode=money')
-    check('?mode=money: 돈아끼는 지도 컨트롤', c3.eval("document.querySelector('#controlsMoney').hidden") is False
+    check('?mode=money: 우리동네 할인 지도 컨트롤', c3.eval("document.querySelector('#controlsMoney').hidden") is False
           and c3.eval("document.body.classList.contains('mode-tasty')") is False)
     check('?mode=money: 착한가격 225', c3.eval("document.querySelector('#list').innerHTML").count('data-kind="store"') == 225)
 
     c4 = boot('?utm=x')
-    check('알 수 없는 파라미터: 기본 돈아끼는 지도', c4.eval("document.body.classList.contains('mode-tasty')") is False
+    check('알 수 없는 파라미터: 기본 우리동네 할인 지도', c4.eval("document.body.classList.contains('mode-tasty')") is False
           and c4.eval("document.querySelector('#list').innerHTML").count('data-kind="store"') == 225)
 
     print()

@@ -3,22 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101828">
-<title>천안·아산 돈아끼는 지도 · 맛있는 지도 — 착한가격 · 온누리 · 맛집 · 위생등급</title>
-<meta name="description" content="천안·아산 지도 두 개를 한 화면에서. 💸 돈아끼는 지도(착한가격 15%·온누리 7%·통신사·다자녀·백년가게)와 🍴 맛있는 지도(천안맛집·아산 모범음식점·식약처 위생등급·블루리본·백년가게)를 탭으로 전환하며 건물 단위 좌표로 확인합니다.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101828'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 18.5 13 2.5 2.5 0 0 1 16 15.5Z' fill='%23ffb066'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#eaf2f7">
+<title>천안·아산 우리동네 할인 지도 · 맛있는 지도 — 착한가격 · 온누리 · 맛집 · 위생등급</title>
+<meta name="description" content="천안·아산 지도 두 개를 한 화면에서. 💸 우리동네 할인 지도(착한가격 15%·온누리 7%·통신사·다자녀·백년가게)와 🍴 맛있는 지도(천안맛집·아산 모범음식점·식약처 위생등급·블루리본·백년가게)를 탭으로 전환하며 건물 단위 좌표로 확인합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23286d9b'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 18.5 13 2.5 2.5 0 0 1 16 15.5Z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="mode-money">
 <header class="banner">
+  <div class="banner-stamp"><p class="era">2026년 12월 · 천안·아산</p></div>
   <nav class="modes" aria-label="지도 선택">
    <div class="modes-in">
     <div class="modes-tabs" role="tablist" aria-label="지도 모드">
      <button class="mode is-on" type="button" data-mode="money" role="tab" aria-selected="true">
-      <span class="mode-e">💸</span><span class="mode-t">돈아끼는 지도</span><span class="mode-s">할인·지역화폐</span>
+      <span class="mode-e">💸</span><span class="mode-t">우리동네 할인 지도</span><span class="mode-s">할인·지역화폐</span>
      </button>
      <button class="mode" type="button" data-mode="tasty" role="tab" aria-selected="false">
       <span class="mode-e">🍴</span><span class="mode-t">맛있는 지도</span><span class="mode-s">검증 맛집</span>
@@ -31,8 +33,7 @@
   </nav>
   <div class="banner-in">
     <div class="banner-lead" data-panel="money">
-      <p class="era">2026년 12월 · 천안·아산</p>
-      <h1>천안·아산 돈아끼는 지도</h1>
+      <h1>천안·아산 우리동네 할인 지도</h1>
       <p class="sub">천안사랑카드 · 아산페이(최대 15%) · 온누리(<b id="onnuriRate">7</b>%) · 통신사(SKT·KT·LG) · 다자녀·백년가게 한눈에</p>
       <p class="srcbar">
         <span class="srcbar-k">기준</span>
@@ -40,7 +41,6 @@
       </p>
     </div>
     <div class="banner-lead" data-panel="tasty" hidden>
-      <p class="era">2026년 12월 · 천안·아산</p>
       <h1>천안·아산 맛있는 지도</h1>
       <p class="sub">천안맛집 · 아산 모범음식점 · 식약처 위생등급 · 블루리본 · 백년가게 · 착한가격까지 한눈에</p>
       <p class="srcbar">
@@ -54,7 +54,7 @@
 </header>
 
 <section class="controls" id="controls">
-  <!-- 💸 돈아끼는 지도 -->
+  <!-- 💸 우리동네 할인 지도 -->
   <div class="controls-in" id="controlsMoney">
     <div class="chips" role="tablist" aria-label="혜택 필터">
       <button class="chip is-on" data-benefit="all" role="tab" aria-selected="true">전체</button>
@@ -236,8 +236,8 @@
   </div>
 </div>
 
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script src="app.js"></script>
+<script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
+<script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

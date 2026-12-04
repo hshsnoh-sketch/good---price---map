@@ -144,7 +144,7 @@ def main():
     # ── v2.2: 온누리 개별 좌표 ──
     if data.get('version') not in ('2.2', '3'):
         errors.append(f"버전이 2.2/3이 아님({data.get('version')})")
-    if (data.get('meta') or {}).get('title') != '천안·아산 돈아끼는 지도':
+    if (data.get('meta') or {}).get('title') != '천안·아산 우리동네 할인 지도':
         errors.append(f"meta.title 오류({(data.get('meta') or {}).get('title')})")
     pins = data.get('onnuriPins') or []
     if len(pins) != c.get('onnuriMatched'):
@@ -305,12 +305,17 @@ def main():
         if not os.path.exists(os.path.join(ROOT, u)):
             errors.append(f"index.html 참조 파일 없음: {u}")
     for f in ('vendor/leaflet/images/marker-icon.png', 'vendor/leaflet/leaflet.js',
-              'vendor/leaflet/leaflet.markercluster.js', 'app.js', 'style.css'):
+              'vendor/leaflet/leaflet.markercluster.js', 'vendor/maplibre/maplibre-gl.css',
+              'vendor/maplibre/maplibre-leaflet.js', 'map-style-warm-sage.json', 'app.js', 'style.css'):
         if not os.path.exists(os.path.join(ROOT, f)):
             errors.append(f"자산 없음: {f}")
+    worker_dir = os.path.join(ROOT, 'vendor', 'maplibre', 'assets')
+    if not os.path.isdir(worker_dir) or not any(x.startswith('maplibre-gl-worker-') and x.endswith('.js')
+                                                for x in os.listdir(worker_dir)):
+        errors.append('MapLibre 벡터 지도 worker 자산 없음')
 
     # v3.0: 2대 모드 탭·맛있는 지도 컨트롤
-    for need in ('data-mode="money"', 'data-mode="tasty"', '돈아끼는 지도', '맛있는 지도',
+    for need in ('data-mode="money"', 'data-mode="tasty"', '우리동네 할인 지도', '맛있는 지도',
                  'id="controlsMoney"', 'id="controlsTasty"', 'id="tq"', 'id="tcat"', 'id="tsort"',
                  'data-cert="matjip"', 'data-cert="best"', 'data-cert="hyg"', 'data-cert="blue"',
                  'data-cert="tv"', 'id="tNTv"',
@@ -342,9 +347,9 @@ def main():
     if js.count('if (!b.dataset.mode) return;') < 2:
         errors.append('app.js가 링크 탭(🎓)을 모드 전환으로 착각함')
     # ── v2.2: 제목·배지·부제·범례 ──
-    if '<title>천안·아산 돈아끼는 지도' not in html:
+    if '<title>천안·아산 우리동네 할인 지도' not in html:
         errors.append('index.html <title>에 새 제목 없음')
-    if '<h1>천안·아산 돈아끼는 지도</h1>' not in html:
+    if '<h1>천안·아산 우리동네 할인 지도</h1>' not in html:
         errors.append('index.html 헤더 제목 오류')
     if '2026년 12월 · 천안·아산' not in html:
         errors.append('index.html 상단 2026년 12월 배지 없음')
@@ -366,8 +371,27 @@ def main():
     if 'class="map-legend"' not in html:
         errors.append('index.html 지도 색상 범례 없음')
     css = open(os.path.join(ROOT, 'style.css'), encoding='utf-8').read()
-    for name, hexv in (('--chakhan', '#2563eb'), ('--onnuri', '#ea580c'),
-                       ('--family', '#db2777'), ('--century', '#16a34a')):
+    style_json = json.load(open(os.path.join(ROOT, 'map-style-warm-sage.json'), encoding='utf-8'))
+    if 'window.maplibreGL({ style: warmSageStyle })' not in js:
+        errors.append('app.js가 온화한 세이지 벡터 스타일을 사용하지 않음')
+    sage_layers = {x.get('id'): x for x in style_json.get('layers', [])}
+    for layer_id, prop, expected in (
+        ('background', 'background-color', '#f4f2e8'),
+        ('park', 'fill-color', '#dce8d3'), ('water', 'fill-color', '#d5e5df'),
+        ('landcover_wood', 'fill-color', '#cadcc9'), ('building', 'fill-color', '#e8e5d9')):
+        actual = sage_layers.get(layer_id, {}).get('paint', {}).get(prop)
+        if actual != expected:
+            errors.append(f'Warm Sage 지도 색상 오류: {layer_id} {actual}')
+    if 'tiles.openfreemap.org/planet' not in json.dumps(style_json.get('sources', {})):
+        errors.append('온화한 세이지 스타일에 OpenFreeMap 벡터 타일 출처 없음')
+    attribution = style_json.get('attribution', '')
+    for provider in ('OpenFreeMap', 'OpenMapTiles', 'OpenStreetMap'):
+        if provider not in attribution:
+            errors.append(f'온화한 세이지 스타일 attribution에 {provider} 없음')
+    if 'filter:saturate(.68)' in css:
+        errors.append('기존 OSM 타일에 약한 색 필터가 남아 있음')
+    for name, hexv in (('--chakhan', '#2f6b53'), ('--onnuri', '#c98240'),
+                       ('--family', '#4f9186'), ('--century', '#71845d')):
         if f'{name}:{hexv}' not in css:
             errors.append(f"style.css 색상 값 오류: {name} {hexv}")
 

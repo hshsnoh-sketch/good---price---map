@@ -1,4 +1,4 @@
-/* 천안·아산 돈아끼는 지도 (v2.2) — 착한가격 · 온누리(개별 좌표) · 통신사 · 다자녀·임산부 · 전통·백년가게 */
+/* 천안·아산 우리동네 할인 지도 (v2.2) — 착한가격 · 온누리(개별 좌표) · 통신사 · 다자녀·임산부 · 전통·백년가게 */
 (() => {
   'use strict';
 
@@ -76,11 +76,18 @@
       center: [36.815, 127.11], zoom: 11, maxZoom: 20,
       scrollWheelZoom: true, zoomControl: true, attributionControl: true
     });
-    // OSM 기본 타일: 줌 18~19에서 건물 외곽선·건물명·도로명·상호가 함께 보입니다.
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxNativeZoom: 19, maxZoom: 20, crossOrigin: true,
-      attribution: '지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'
-    }).addTo(map);
+    // OpenFreeMap Positron 벡터 지도를 크림·세이지 팔레트로 재색칠합니다.
+    // 스타일 attribution에 OpenFreeMap·OpenMapTiles·OpenStreetMap을 명시합니다.
+    const warmSageStyle = 'map-style-warm-sage.json';
+    if (typeof window.maplibreGL === 'function') {
+      window.maplibreGL({ style: warmSageStyle }).addTo(map);
+    } else {
+      // 번들을 사용할 수 없는 환경에서도 지도 기능은 유지합니다.
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxNativeZoom: 19, maxZoom: 20, crossOrigin: true,
+        attribution: '지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자'
+      }).addTo(map);
+    }
 
     storeLayer = L.markerClusterGroup(Object.assign(clusterOpts(''), { clusterPane: 'storePane' }));
     map.createPane('storePane');
@@ -139,9 +146,10 @@
   function hideHintSoon() { $('#mapHint')?.classList.add('is-hidden'); }
 
   function measureControls() {
-    // '지도 크게'(map-large)에서 지도 상단 고정 위치 = 모드 바 + 필터 영역
+    // '지도 크게'(map-large)에서 지도 상단 고정 위치 = 시기 배지 + 모드 바 + 필터 영역
+    const stampH = document.querySelector('.banner-stamp')?.offsetHeight || 0;
     const barH = document.querySelector('.modes')?.offsetHeight || 0;
-    const h = ($('#controls')?.offsetHeight || 150) + barH;
+    const h = ($('#controls')?.offsetHeight || 150) + barH + stampH;
     document.documentElement.style.setProperty('--controls-h', h + 'px');
   }
 
@@ -1492,7 +1500,7 @@
       out.push(`<span class="badge ${m[0]}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</span>`);
     }
     if ((r.discount || []).length) {
-      out.unshift('<span class="badge badge--disc" title="돈아끼는 지도 할인 연동">💸 할인 포함</span>');
+      out.unshift('<span class="badge badge--disc" title="우리동네 할인 지도 연동">💸 할인 포함</span>');
     }
     if (out.length > max) {
       const rest = out.length - max;
@@ -1582,7 +1590,7 @@
       <div class="p-row"><span>카카오 리뷰</span><b>${r.kakaoReviews != null ? nf.format(r.kakaoReviews) + '건' : '정보 없음'}</b></div>
       ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(esc).join('<br>')}</p>` : ''}
       ${(r.discount || []).length
-        ? `<p class="p-warn p-warn--ok">💸 돈아끼는 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>`
+        ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>`
         : '<p class="p-warn">💸 할인 연동 없음 (일반 맛집) · 지역화폐 가맹 여부는 현장 확인</p>'}
       <div class="p-acts">
         <a class="act act--nav" href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버 지도</a>
@@ -1675,7 +1683,7 @@
       hyg: '식약처 <b>위생등급(매우우수·우수)</b>과 2026년 통합된 <b>식품안심업소</b> 지정 업소입니다.',
       blue: '<b>블루리본 서베이 2025 서부내륙권 100선</b> 천안 8곳과 <b>중기부 백년가게</b> 음식점입니다.',
       tv: '<b>TV·유튜브</b> 방송에서 소개된 천안·아산 맛집입니다. 프로그램·회차·방영일은 <b>선정 배경</b>에, 현재 영업 여부·주소·좌표는 카카오맵·구글 지도로 2026-12-03 다시 확인했습니다.',
-      disc: '<b>돈아끼는 지도</b>의 착한가격·온누리·백년가게와 이름·좌표(120m 이내)로 맞은 곳만 표시합니다.'
+      disc: '<b>우리동네 할인 지도</b>의 착한가격·온누리·백년가게와 이름·좌표(120m 이내)로 맞은 곳만 표시합니다.'
     }[TS.cert] || '';
     $('#notice').innerHTML = notice;
     const h = $('#mapHint');

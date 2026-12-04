@@ -89,7 +89,7 @@ def main():
         d = page.evaluate(PROBE)
         print('1 데스크톱:', json.dumps(d, ensure_ascii=False))
         check(d['n'] == 3, '데스크톱: 최상단 탭 3개', d['n'])
-        check(d['labels'] == ['💸 돈아끼는 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
+        check(d['labels'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
               '데스크톱: 순서·라벨 = 돈아끼는 → 맛있는 → 교육', d['labels'])
         check(d['hrefs'][2] == EDU, '데스크톱: 🎓 탭이 edu-map 링크', d['hrefs'])
         check(d['dataModes'][:2] == ['money', 'tasty'] and d['dataModes'][2] is None,
@@ -111,7 +111,7 @@ def main():
         page.click('[data-mode=money]')
         page.wait_for_timeout(1500)
         m = page.evaluate("() => ({mode: document.body.className, on: document.querySelector('.modes .mode.is-on')?.dataset.mode})")
-        check(m['mode'].split() == ['mode-money'] and m['on'] == 'money', '데스크톱: 💸 눌러 돈아끼는 지도 복귀', m)
+        check(m['mode'].split() == ['mode-money'] and m['on'] == 'money', '데스크톱: 💸 눌러 우리동네 할인 지도 복귀', m)
         ctx.close()
 
         # ── 모바일 390 ──
