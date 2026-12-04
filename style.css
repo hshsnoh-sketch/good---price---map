@@ -145,6 +145,9 @@ select#cat,select#tcat,select#tsort{
 .btn.is-on svg{fill:#fff;opacity:1}
 .btn:disabled{opacity:.55;cursor:default}
 .only-mobile{display:none}
+.map-locate{position:absolute;right:10px;top:10px;z-index:501;border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--ink);font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:10px;box-shadow:0 2px 10px rgba(16,24,40,.18);cursor:pointer}
+.map-locate:active{transform:scale(.98)}
+.map-locate:disabled{opacity:.6;cursor:default}
 .map-fab{
   position:absolute;right:10px;top:10px;z-index:500;border:1px solid var(--line);
   background:rgba(255,255,255,.95);color:var(--ink);font-size:12.5px;font-weight:700;
@@ -339,7 +342,7 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 }
 .pin--zone.pin--gold{background:#a16207;box-shadow:0 0 0 3px rgba(250,204,21,.5),0 2px 7px rgba(16,24,40,.35)}
 .map-legend{
-  position:absolute;top:10px;right:10px;z-index:500;display:flex;gap:9px;flex-wrap:wrap;
+  position:absolute;top:54px;right:10px;z-index:500;display:flex;gap:9px;flex-wrap:wrap;
   background:rgba(255,255,255,.95);border:1px solid rgba(16,24,40,.12);border-radius:9px;
   padding:5px 9px;font-size:10.5px;font-weight:600;color:var(--ink-2);
   box-shadow:0 2px 10px rgba(16,24,40,.14);max-width:calc(100% - 20px);line-height:1.4
@@ -713,6 +716,7 @@ body.mode-money .legend--tasty{display:none}
 
 @media(max-width:900px){
   .mode{min-height:40px}
+  .map-fab{top:48px}   /* 현재 위치 버튼(우측 상단)과 겹치지 않게 아래로 */
   .banner-stamp{padding:6px 12px 0}
   .map-legend{background:rgba(255,255,255,.96)}
 }
@@ -721,4 +725,21 @@ body.mode-money .legend--tasty{display:none}
   .search input,select#cat,select#tcat,select#tsort,.btn{min-height:42px}
   .seg-b,.tseg{min-height:34px}
   .map-hint{font-size:11px}
+}
+
+/* 맛있는 지도: 목록 헤더 오른쪽에 음식 종류와 정렬을 둔다 */
+.list-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.list-head-top .result-line{flex:1 1 auto;min-width:0}
+.tasty-list-tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;margin-left:auto}
+.tasty-list-tools[hidden]{display:none!important}
+.tasty-list-tools select#tcat,.tasty-list-tools select#tsort{order:0;max-width:190px;min-width:0;font-size:11.5px;padding:8px 26px 8px 9px}
+.tasty-list-tools select#tsort{max-width:145px;margin-left:0}
+/* 맛있는 지도 업체 수는 요청에 따라 화면에 표시하지 않음 */
+#controlsTasty .chip-n{display:none!important}
+@media(max-width:480px){
+  .list-head-top{align-items:flex-start;flex-wrap:wrap}
+  .list-head-top .result-line{flex:1 1 100%}
+  .tasty-list-tools{width:100%;margin-left:0}
+  .tasty-list-tools select#tcat{flex:1 1 auto;max-width:none}
+  .tasty-list-tools select#tsort{flex:0 1 145px;max-width:145px}
 }

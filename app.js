@@ -1,4 +1,4 @@
-/* 천안·아산 우리동네 할인 지도 (v3.7) — 착한가격 · 온누리(개별 좌표) · 통신사 · 다자녀·임산부 · 전통시장 */
+/* 천안·아산 우리동네 할인 지도 (v3.8) — 착한가격 · 온누리(개별 좌표) · 통신사 · 다자녀·임산부 · 전통시장 */
 (() => {
   'use strict';
 
@@ -83,7 +83,7 @@
     });
     // OpenFreeMap Positron 벡터 지도를 크림·세이지 팔레트로 재색칠합니다.
     // 스타일 attribution에 OpenFreeMap·OpenMapTiles·OpenStreetMap을 명시합니다.
-    const warmSageStyle = 'map-style-warm-sage.json?v=20261204-2';   // 캐시 무력화(디자인 갱신 즉시 반영)
+    const warmSageStyle = 'map-style-warm-sage.json?v=20261204-4';   // 캐시 무력화(디자인 갱신 즉시 반영)
     if (typeof window.maplibreGL === 'function') {
       window.maplibreGL({ style: warmSageStyle }).addTo(map);
     } else {
@@ -326,7 +326,7 @@
 
   // ── 필터 ───────────────────────────────────────────────
   const isTagCat = (c) => c === '키즈' || c === '주유소';
-  const storeCatOk = (s) => S.cat === 'all' || s.cat === S.cat || (s.tags || []).includes(S.cat);
+  const storeCatOk = (s) => S.cat === 'all' || s.induty === S.cat || s.cat === S.cat || (s.tags || []).includes(S.cat);
   const familyCatOk = (f) => S.cat === 'all'
     || (S.cat === '키즈' ? (f.tags || []).includes('키즈') : f.cat === S.cat);
 
@@ -467,17 +467,17 @@
 
   function renderNotice() {
     const map = {
-      all: '<b>15%</b>는 카드 가맹 등록 업소만 · <b>온누리</b> 2,068곳은 건물 위치 · 주소 미확인 1,057곳은 구역 핀 + 반경 200m · <b>다자녀·임산부</b>는 방문 전 확인',
+      all: '<b>15%</b>는 카드 가맹 등록 업소만 · <b>온누리</b> 점포는 건물 위치 · 주소 미확인 점포는 구역 핀 + 반경 200m · <b>다자녀·임산부</b>는 방문 전 확인',
       chakhan: '<b>15%</b>는 천안사랑카드·아산페이 가맹 등록 업소만 받습니다(조건부).',
-      onnuri: '<b>온누리</b> 2,068곳은 건물 단위 핀 · 주소를 확인하지 못한 1,057곳은 구역 핀(반경 200m 원)으로 안내합니다. 점포 명단은 2026-07-31 기준.',
+      onnuri: '<b>온누리</b> 점포는 건물 단위 핀 · 주소를 확인하지 못한 점포는 구역 핀(반경 200m 원)으로 안내합니다. 점포 명단은 2026-07-31 기준.',
       telecom: '<b>등급별 할인율·조건</b>은 2026-12-03 공식 멤버십 페이지 기준입니다. 결제 전 앱에서 내 등급 기준을 확인하세요.',
       family: '<b>다자녀·임산부</b> 할인은 대부분 증빙서류(주민등록등본·가족관계증명서·산모수첩)가 필요합니다.',
-      market: '<b>온누리 가맹 전통시장 6곳</b>입니다. 시장 안 모든 점포가 가맹점은 아니며, 디지털 7%·지류 사용 여부는 점포에서 확인하세요.'
+      market: '<b>온누리 가맹 전통시장</b>입니다. 시장 안 모든 점포가 가맹점은 아니며, 디지털 7%·지류 사용 여부는 점포에서 확인하세요.'
     };
     $('#notice').innerHTML = map[S.benefit] || '';
     const hint = {
       telecom: '통신사 혜택은 전국 브랜드라 지도에 찍지 않습니다',
-      onnuri: '주황 점 = 점포 위치 · 숫자 = 주소 미확인 점포 수(반경 200m)',
+      onnuri: '주황 점 = 점포 위치 · 주황 원 = 주소 미확인 구역(반경 200m)',
       family: '분홍 핀 = 다자녀·임산부 우대 시설',
       market: '갈색 핀 = 온누리 가맹 전통시장'
     }[S.benefit];
@@ -505,35 +505,20 @@
   }
 
   function renderChipCounts() {
-    const cityStores = STORES.filter(s => S.city === 'all' || s.city === S.city);
-    const cityZones = ZONES.filter(z => S.city === 'all' || z.city === S.city);
-    const cityPins = PINS.filter(p => S.city === 'all' || p.zone.city === S.city);
-    const cityFam = FAMILY.filter(f => S.city === 'all' || f.city === S.city);
-    const cityMarkets = MARKETS.filter(m => {
-      const z = ZONE_BY_ID.get(m.zoneId);
-      return z && (S.city === 'all' || z.city === S.city);
-    });
-    $('#nChakhan').textContent = nf.format(cityStores.length);
-    $('#nOnnuri').textContent = nf.format(cityPins.length) + '곳';
-    $('#nTelecom').textContent = nf.format(DATA.meta.counts.telecomBrands) + '브랜드';
-    $('#nFamily').textContent = nf.format(cityFam.length) + '곳';
-    $('#nMarket').textContent = nf.format(cityMarkets.length) + '곳';
+    ['nChakhan', 'nOnnuri', 'nTelecom', 'nFamily', 'nMarket']
+      .forEach(id => { const node = $('#' + id); if (node) node.textContent = ''; });
   }
 
   function renderResultLine(R) {
     const bits = [];
     const keep = (n) => n > 0 || !R.searching;   // 검색 중에는 0건 항목을 숨깁니다
-    if (showStores() && keep(R.stores.length)) bits.push(`<b>착한가격 ${nf.format(R.stores.length)}</b>곳`);
+    if (showStores() && keep(R.stores.length)) bits.push('<b>착한가격</b>');
     if (showZones() && keep(R.shopHits.length || R.pins.length || R.zones.length)) {
-      if (R.searching || isTagCat(S.cat)) {
-        bits.push(`<b>온누리 점포 ${nf.format(R.pins.length + R.shopHits.length)}</b>곳`);
-      } else {
-        bits.push(`<b>온누리 ${nf.format(R.zones.length)}</b>구역 · 점포 ${nf.format(R.zones.reduce((a, o) => a + o.z.n, 0))} (개별 확인 ${nf.format(R.pins.length)})`);
-      }
+      bits.push('<b>온누리</b>');
     }
-    if (showFamily() && keep(R.family.length)) bits.push(`<b>다자녀·임산부 ${nf.format(R.family.length)}</b>곳`);
-    if (showMarket() && keep(R.market.length)) bits.push(`<b>전통시장 ${nf.format(R.market.length)}</b>곳`);
-    if (S.benefit === 'telecom') bits.push(`<b>${esc(carrierLabel(S.carrier))} ${nf.format(R.telHits.length)}</b>개 혜택`);
+    if (showFamily() && keep(R.family.length)) bits.push('<b>다자녀·임산부</b>');
+    if (showMarket() && keep(R.market.length)) bits.push('<b>전통시장</b>');
+    if (S.benefit === 'telecom') bits.push(`<b>${esc(carrierLabel(S.carrier))} 혜택</b>`);
 
     let line = bits.join(' · ');
     if (S.q && !bits.length) line = `‘${esc(S.q)}’ 검색 결과가 없습니다`;
@@ -586,14 +571,14 @@
           <h3 class="c-name">${esc(z.name)}</h3>
           <span class="badge badge--onnuri">온누리</span>
           ${z.hasChakhan ? '<span class="badge badge--both">착한가격 포함</span>' : ''}
-          ${z.nk ? `<span class="badge badge--digital">키즈 ${z.nk}</span>` : ''}
-          ${z.nf ? `<span class="badge badge--digital">주유소 ${z.nf}</span>` : ''}
+          ${z.nk ? '<span class="badge badge--digital">키즈 점포 포함</span>' : ''}
+          ${z.nf ? '<span class="badge badge--digital">주유소 점포 포함</span>' : ''}
         </div>
         <p class="c-sub">${esc(zArea(z))} · ${esc(z.cat)}</p>
         <p class="c-meta"><span>${esc(z.addr)}</span>${d != null ? `<span class="c-dist">${fmtDist(d)}</span>` : ''}</p>
-        <div class="c-price">${nf.format(z.n)}<small>가맹점 · 디지털 ${nf.format(z.nd)}</small></div>
+        <div class="c-price c-price--text">온누리 구역<small>점포 목록 확인</small></div>
       </div>
-      <p class="warn">${z.pu ? `개별 주소 미확인 ${nf.format(z.pu)}곳 · 상권 중심 반경 200m 범위` : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
+      <p class="warn">${z.pu ? '일부 점포의 개별 주소 미확인 · 상권 중심 반경 200m 범위' : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
       <div class="card-acts">
         <button class="act" data-zone="${z.id}">${open ? '접기' : '점포 목록'}</button>
         <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버 지도</a>
@@ -669,7 +654,7 @@
         </div>
         <p class="c-sub">${esc(zArea(z))} · ${esc(m.note)}</p>
         <p class="c-meta"><span>${esc(z.addr)}</span></p>
-        <div class="c-price">${nf.format(z.n)}<small>가맹점</small></div>
+        <div class="c-price c-price--text">전통시장<small>구역 내 점포 목록</small></div>
       </div>
       <p class="warn">농할·수산대전 환급 행사는 2026-12-02·11-29 종료 · 지금은 상시 7%만</p>
       <div class="card-acts">
@@ -682,12 +667,6 @@
   function zoneBody(z, f) {
     return `
     <div class="zone-body">
-      <div class="zone-summary">
-        <span class="zs">가맹점 <b>${nf.format(z.n)}</b>곳</span>
-        <span class="zs">디지털(앱) <b>${nf.format(z.nd)}</b>곳</span>
-        <span class="zs">개별 위치 <b>${nf.format(z.pm)}</b>곳</span>
-        <span class="zs">미확인 <b>${nf.format(z.pu)}</b>곳</span>
-      </div>
       <div class="zone-tools">
         <input type="search" placeholder="이 구역에서 점포명·품목 검색" value="${esc(f.q)}" data-zsearch="${z.id}">
         <button class="toggle${f.digital ? ' is-on' : ''}" data-ztoggle="${z.id}">디지털만</button>
@@ -714,7 +693,7 @@
         : `<li>${inner}</li>`;
     }).join('');
     return `<ul class="shop-list">${rows || '<li>조건에 맞는 점포가 없습니다</li>'}</ul>`
-      + (restN > 0 ? `<button class="shop-more" data-zmore="${z.id}">${restN}곳 더 보기</button>` : '');
+      + (restN > 0 ? `<button class="shop-more" data-zmore="${z.id}">더 보기</button>` : '');
   }
 
   function pinRows(hits) {
@@ -742,7 +721,7 @@
       <div class="sgroup">
         <button class="sgroup-h" data-open-zone="${g.z.id}" title="구역 카드 열기">
           <span class="sg-name">${esc(g.z.name)}</span>
-          <span class="sg-meta">${esc(zArea(g.z))} · ${g.items.length}곳</span>
+          <span class="sg-meta">${esc(zArea(g.z))}</span>
         </button>
         <ul class="srows">${g.items.map(h => `
           <li class="srow">
@@ -762,7 +741,7 @@
     for (const car of cars) {
       const list = R.telHits.filter(h => h.car.id === car.id);
       if (!list.length) continue;
-      html += `<div class="sec"><h2>${esc(car.name)} · ${esc(car.program)}</h2><span class="cnt">${nf.format(list.length)}개</span></div>`;
+      html += `<div class="sec"><h2>${esc(car.name)} · ${esc(car.program)}</h2></div>`;
       html += `<p class="tel-grades">등급 ${car.grades.map(g => `<span>${esc(g)}</span>`).join('')}</p>`;
       html += list.map(h => telCard(car, h.b)).join('');
     }
@@ -780,7 +759,7 @@
     }
 
     if (S.benefit === 'family') {
-      html += `<div class="sec"><h2>다자녀·임산부 공공시설</h2><span class="cnt">${nf.format(R.family.length)}곳</span></div>`;
+      html += `<div class="sec"><h2>다자녀·임산부 공공시설</h2></div>`;
       html += R.family.map(o => familyCard(o.s)).join('') || emptyBox('조건에 맞는 시설이 없습니다.');
       html += `<div class="sec"><h2>제도·카드 안내</h2></div>`;
       html += `<p class="info-note">${esc(DATA.familyInfo.note)}</p>`;
@@ -790,7 +769,7 @@
     }
 
     if (S.benefit === 'market') {
-      html += `<div class="sec"><h2>온누리 가맹 전통시장</h2><span class="cnt">${nf.format(R.market.length)}곳</span></div>`;
+      html += `<div class="sec"><h2>온누리 가맹 전통시장</h2></div>`;
       html += `<p class="info-note">${esc(DATA.marketNotice.text)}</p>`;
       html += R.market.map(o => marketCard(o.mk, o.z)).join('') || emptyBox('조건에 맞는 전통시장이 없습니다.');
       el.innerHTML = html;
@@ -804,71 +783,71 @@
 
     if (S.benefit === 'all' && !R.searching) {
       html += `<div class="jump jump--sections">
-        <button type="button" data-jump="sec-stores">착한가격 <b>${nf.format(R.stores.length)}</b></button>
-        <button type="button" data-jump="sec-zones">온누리 <b>${nf.format(R.zones.length)}</b></button>
-        <button type="button" data-jump="sec-family">다자녀 <b>${nf.format(R.family.length)}</b></button>
-        <button type="button" data-jump="sec-market">전통시장 <b>${nf.format(R.market.length)}</b></button>
+        <button type="button" data-jump="sec-stores">착한가격</button>
+        <button type="button" data-jump="sec-zones">온누리</button>
+        <button type="button" data-jump="sec-family">다자녀</button>
+        <button type="button" data-jump="sec-market">전통시장</button>
       </div>`;
     }
 
     if (R.searching || (S.benefit === 'onnuri' && !R.searching)) {
       const parts = [];
-      if (R.stores.length && R.searching) parts.push(`<button type="button" data-jump="sec-stores">착한가격 <b>${nf.format(R.stores.length)}</b></button>`);
-      if (R.pins.length) parts.push(`<button type="button" data-jump="sec-pins">온누리 점포 <b>${nf.format(R.pins.length)}</b></button>`);
-      if (R.shopHits.length) parts.push(`<button type="button" data-jump="sec-shops">구역 단위 <b>${nf.format(R.shopHits.length)}</b></button>`);
-      if (R.zones.length) parts.push(`<button type="button" data-jump="sec-zones">구역 <b>${nf.format(R.zones.length)}</b></button>`);
-      if (R.family.length && R.searching) parts.push(`<button type="button" data-jump="sec-family">다자녀 <b>${nf.format(R.family.length)}</b></button>`);
-      if (R.market.length && R.searching) parts.push(`<button type="button" data-jump="sec-market">전통시장 <b>${nf.format(R.market.length)}</b></button>`);
+      if (R.stores.length && R.searching) parts.push(`<button type="button" data-jump="sec-stores">착한가격</button>`);
+      if (R.pins.length) parts.push(`<button type="button" data-jump="sec-pins">온누리 점포</button>`);
+      if (R.shopHits.length) parts.push(`<button type="button" data-jump="sec-shops">구역 단위</button>`);
+      if (R.zones.length) parts.push(`<button type="button" data-jump="sec-zones">구역</button>`);
+      if (R.family.length && R.searching) parts.push(`<button type="button" data-jump="sec-family">다자녀</button>`);
+      if (R.market.length && R.searching) parts.push(`<button type="button" data-jump="sec-market">전통시장</button>`);
       if (parts.length > 1) html += `<div class="jump jump--sections">${parts.join('')}</div>`;
     }
 
     if (showStores() && R.stores.length) {
       const title = R.searching ? '착한가격업소 검색 결과' : (isTagCat(S.cat) ? `착한가격업소 · ${S.cat}` : '착한가격업소');
-      html += `<div class="sec" id="sec-stores"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.stores.length)}곳</span></div>`;
+      html += `<div class="sec" id="sec-stores"><h2>${esc(title)}</h2></div>`;
       const shown = limited ? R.stores.slice(0, S.storeLimit) : R.stores;
       html += shown.map(o => storeCard(o.s)).join('');
       const rest = R.stores.length - shown.length;
-      if (rest > 0) html += `<button class="more" data-more-store>${nf.format(rest)}곳 더 보기</button>`;
+      if (rest > 0) html += `<button class="more" data-more-store>더 보기</button>`;
     }
 
     if (listPins && R.pins.length) {
       const title = isTagCat(S.cat) && !R.searching ? `온누리 점포 · ${S.cat}` : '온누리 점포 · 개별 위치 확인';
-      html += `<div class="sec" id="sec-pins"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.pins.length)}곳</span></div>`;
+      html += `<div class="sec" id="sec-pins"><h2>${esc(title)}</h2></div>`;
       html += `<p class="info-note">도로명주소·건물 좌표가 확인된 점포입니다. 이름을 누르면 지도에서 정확한 위치로 이동합니다.</p>`;
       const shown = R.pins.slice(0, S.shopLimit);
       html += pinRows(shown);
       const rest = R.pins.length - shown.length;
-      if (rest > 0) html += `<button class="more" data-more-pin>${nf.format(rest)}곳 더 보기</button>`;
+      if (rest > 0) html += `<button class="more" data-more-pin>더 보기</button>`;
     }
 
     if (shopMode && R.shopHits.length) {
       const title = isTagCat(S.cat) && !R.searching ? `구역 단위 점포 · ${S.cat}` : '온누리 점포 · 구역 단위 (주소 미확인)';
-      html += `<div class="sec" id="sec-shops"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.shopHits.length)}곳</span></div>`;
+      html += `<div class="sec" id="sec-shops"><h2>${esc(title)}</h2></div>`;
       html += `<p class="info-note">개별 주소를 확인하지 못한 점포입니다. 구역 이름을 눌러 지도에서 <b>반경 200m 원</b>을 확인하세요.</p>`;
       const shown = R.shopHits.slice(0, S.shopLimit);
       html += shopGroups(shown);
       const rest = R.shopHits.length - shown.length;
-      if (rest > 0) html += `<button class="more" data-more-shop>${nf.format(rest)}곳 더 보기</button>`;
+      if (rest > 0) html += `<button class="more" data-more-shop>더 보기</button>`;
     }
 
     if (showZones() && R.zones.length) {
       const title = R.searching ? '온누리 구역' : '온누리상품권 구역';
-      html += `<div class="sec" id="sec-zones"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.zones.length)}곳 · 가맹점 ${nf.format(R.zones.reduce((a, o) => a + o.z.n, 0))}곳</span></div>`;
+      html += `<div class="sec" id="sec-zones"><h2>${esc(title)}</h2></div>`;
       html += R.zones.map(o => zoneCard(o.z)).join('');
     }
 
     if (showFamily() && R.family.length) {
       const title = R.searching ? '다자녀·임산부 검색 결과' : '다자녀·임산부 우대';
-      html += `<div class="sec" id="sec-family"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.family.length)}곳</span></div>`;
+      html += `<div class="sec" id="sec-family"><h2>${esc(title)}</h2></div>`;
       const shown = limited ? R.family.slice(0, S.famLimit) : R.family;
       html += shown.map(o => familyCard(o.s)).join('');
       const rest = R.family.length - shown.length;
-      if (rest > 0) html += `<button class="more" data-more-family>${nf.format(rest)}곳 더 보기</button>`;
+      if (rest > 0) html += `<button class="more" data-more-family>더 보기</button>`;
     }
 
     if (showMarket() && R.market.length) {
       const title = R.searching ? '전통시장 검색 결과' : '온누리 가맹 전통시장';
-      html += `<div class="sec" id="sec-market"><h2>${esc(title)}</h2><span class="cnt">${nf.format(R.market.length)}곳</span></div>`;
+      html += `<div class="sec" id="sec-market"><h2>${esc(title)}</h2></div>`;
       html += R.market.map(o => marketCard(o.mk, o.z)).join('');
     }
 
@@ -876,7 +855,7 @@
       let msg = `<b>조건에 맞는 곳이 없습니다.</b><br>검색어를 줄이거나 필터를 ‘전체’로 바꿔 보세요.`;
       if (isTagCat(S.cat)) {
         msg = `<b>착한가격업소에는 ${esc(S.cat)} 업종이 없습니다.</b><br>`
-          + `온누리 가맹점 명단 기준 ${nf.format(S.cat === '키즈' ? DATA.meta.counts.onnuriKids : DATA.meta.counts.onnuriFuel)}곳이 있습니다. `
+          + `온누리 가맹점 명단 기준 분류된 점포가 있습니다. `
           + `혜택 필터를 ‘전체’로 바꾸면 보입니다.`;
       }
       html = `<div class="empty">${msg}</div>`;
@@ -1013,13 +992,12 @@
       <div class="p-badges">
         <span class="badge badge--onnuri">온누리 구역</span>
         ${z.hasChakhan ? '<span class="badge badge--both">착한가격 포함</span>' : ''}
-        ${z.nk ? `<span class="badge badge--digital">키즈 ${z.nk}</span>` : ''}
-        ${z.nf ? `<span class="badge badge--digital">주유소 ${z.nf}</span>` : ''}
+        ${z.nk ? '<span class="badge badge--digital">키즈 점포 포함</span>' : ''}
+        ${z.nf ? '<span class="badge badge--digital">주유소 점포 포함</span>' : ''}
       </div>
       <p class="p-sub">${esc(zArea(z))} · ${esc(z.cat)} · ${esc(z.addr)}</p>
-      <div class="p-row"><span>가맹점</span><b>${nf.format(z.n)}곳 (디지털 ${nf.format(z.nd)}곳)</b></div>
-      <div class="p-row"><span>개별 위치 확인</span><b>${nf.format(z.pm)}곳</b></div>
-      <p class="p-warn">${z.pu ? `개별 주소 미확인 점포 ${nf.format(z.pu)}곳 · 상권 중심 반경 200m 범위` : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
+      <div class="p-row"><span>점포 위치</span><b>개별 위치·구역 안내</b></div>
+      <p class="p-warn">${z.pu ? '일부 점포의 개별 주소 미확인 · 상권 중심 반경 200m 범위' : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
       <div class="p-acts">
         <button class="act" data-open-zone="${z.id}">점포 목록 보기</button>
         <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버</a>
@@ -1279,6 +1257,7 @@
     });
 
     $('#near').addEventListener('click', locate);
+    $('#mapLocate').addEventListener('click', () => S.mode === 'tasty' ? tLocate() : locate());
 
     $('#viewToggle').addEventListener('click', () => {
       const large = document.body.classList.toggle('map-large');
@@ -1343,33 +1322,30 @@
 
   // ── 초기화 ─────────────────────────────────────────────
   function renderStats() {
-    const c = DATA.meta.counts;
     $('#stats').innerHTML = `
-      <span class="stat stat--chakhan"><b>${nf.format(c.stores)}</b>곳 착한가격</span>
-      <span class="stat stat--onnuri"><b>${nf.format(c.onnuriMatched != null ? c.onnuriMatched : c.onnuriShops)}</b>곳 온누리 점포</span>
-      <span class="stat stat--tel"><b>${nf.format(c.telecomBrands)}</b>개 통신사 혜택</span>
-      <span class="stat stat--family"><b>${nf.format(c.family)}</b>곳 다자녀·임산부</span>`;
+      <span class="stat stat--chakhan">착한가격</span>
+      <span class="stat stat--onnuri">온누리</span>
+      <span class="stat stat--tel">통신사 혜택</span>
+      <span class="stat stat--family">다자녀·임산부</span>`;
   }
 
   function renderNotes() {
     const m = DATA.meta;
-    const c = m.counts;
-    const src = m.sources.map(s =>
-      `<li>${esc(s.name)} — 기준일 ${esc(s.asOf)} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`).join('');
+    const src = m.sources.map(s => {
+      const name = String(s.name || '').replace(/\s*\d[\d,]*\s*(?:곳|점포|개|건|구역|명)/g, '').trim();
+      return `<li>${esc(name)} — 기준일 ${esc(s.asOf)} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`;
+    }).join('');
     $('#notesBody').innerHTML = `
       <ul>
-        <li><b>착한가격업소 ${nf.format(c.stores)}곳</b> (천안 ${c.storesCheonan} · 아산 ${c.storesAsan}) — 행정안전부 공개 좌표·대표메뉴·가격 그대로.</li>
-        <li><b>온누리 구역 ${nf.format(c.zones)}곳 · 가맹점 ${nf.format(c.onnuriShops)}곳</b> (천안 ${c.zonesCheonan}구역/${nf.format(c.onnuriShopsCheonan)}곳 · 아산 ${c.zonesAsan}구역/${nf.format(c.onnuriShopsAsan)}곳, 디지털 ${nf.format(c.onnuriDigital)}곳) — 그중 <b>${nf.format(c.onnuriMatched)}곳</b>은 도로명주소·건물 좌표를 확인해 개별 핀으로(천안 ${nf.format(c.onnuriMatchedCheonan)} · 아산 ${nf.format(c.onnuriMatchedAsan)}), <b>${nf.format(c.onnuriUnmatched)}곳</b>은 구역 대표 핀의 <b>반경 200m 원</b>으로 안내합니다.</li>
-        <li><b>통신사 제휴 ${nf.format(c.telecomBrands)}개</b> (SKT·KT·LG U+ 각 14~16개) — 2026-12-03 공식 멤버십 페이지에서 확인한 대표 오프라인 브랜드만 실었습니다. 전국 공통이라 지도에 점을 찍지 않습니다.</li>
-        <li><b>다자녀·임산부 ${c.family}곳</b> — 천안시·아산시가 할인율을 공개한 공공시설만 지도에 표시. 카드 가맹점(행복키움카드·임신부 우대 스토어)은 개별 명단이 공개되지 않아 제도 안내로만 실었습니다.</li>
-        <li><b>온누리 가맹 전통시장 ${MARKETS.length}곳</b> (천안 4 · 아산 2) — 온누리상품권 가맹 구역 가운데 시장·상점가만 골랐습니다. 시장 안 모든 점포가 가맹점은 아닙니다.</li>
-        <li>${esc(m.notes[0])}</li>
-        <li>${esc(m.notes[1])}</li>
-        <li>온누리 디지털(앱) 할인은 <b>2026-12 현재 ${ONNURI_RATE}%</b>(월 100만원 한도). 10%는 2026-11-02~06 특별할인으로 종료됐고, 2027년 전통시장 5%+5% 개편안은 확정 전입니다.</li>
-        <li>${esc(m.notes[3] || '')}</li>
-        <li>${esc(m.notes[4] || '')}</li>
+        <li><b>착한가격업소</b> — 행정안전부 공개 정보를 바탕으로 상호·업종·대표메뉴·가격·위치를 표시합니다. 가격과 영업 여부는 방문 전에 확인해 주세요.</li>
+        <li><b>온누리</b> — 주소·건물 위치가 확인된 점포와 시장·상점가 구역 위치를 구분해 표시합니다. 구역 안 모든 점포가 가맹점은 아닙니다.</li>
+        <li><b>통신사 혜택</b> — 브랜드·등급별 조건이 다르므로 결제 전 멤버십 앱에서 확인해 주세요.</li>
+        <li><b>다자녀·임산부 혜택</b> — 증빙 조건이 있을 수 있으며, 방문 전 시설에 확인해 주세요.</li>
+        <li>온누리 디지털(앱) 충전 할인은 2026.12 기준 ${ONNURI_RATE}%입니다. 할인율과 한도는 바뀔 수 있습니다.</li>
+        <li>영업시간은 공개 원자료에 없어 화면에 표시하지 않습니다.</li>
+        <li>지역화폐 가맹 여부는 업소별로 다를 수 있으니 결제 전에 확인해 주세요.</li>
       </ul>
-      <p style="margin:10px 0 0"><button type="button" class="open-src" data-open-src>157·158·154 숫자 차이 · 기준 표 보기</button></p>
+      <p style="margin:10px 0 0"><button type="button" class="open-src" data-open-src>데이터 기준 안내 보기</button></p>
       <p style="margin:10px 0 0"><b>출처</b></p>
       <ul>${src}</ul>`;
   }
@@ -1461,10 +1437,31 @@
     if (c === 'matjip') return r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso');
     if (c === 'best') return r.certs.includes('asan_best');
     if (c === 'hyg') return r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim');
-    if (c === 'blue') return r.certs.includes('blue_ribbon') || r.certs.includes('century');
+    if (c === 'blue') return r.certs.includes('blue_ribbon');
+    if (c === 'century') return r.certs.includes('century');
     if (c === 'tv') return r.certs.includes('tv');
     if (c === 'disc') return (r.discount || []).length > 0;
     return true;
+  }
+
+  function foodCategory(r) {
+    const text = `${r.name || ''} ${r.menu || ''}`.replace(/\s+/g, '');
+    const has = (re) => re.test(text);
+    if (r.cat === '카페·베이커리') return has(/베이커리|제과|빵|베이글|도넛|만주|떡집/) ? '베이커리' : '카페·디저트';
+    if (r.cat === '주점·기타') return '주점·기타';
+    if (has(/중국|중화|짜장|짬뽕|탕수육|마라|양꼬치|딤섬/)) return '중식';
+    if (has(/초밥|스시|돈까스|돈가스|라멘|우동|일식|회전초밥/)) return '일식·초밥';
+    if (has(/파스타|피자|스테이크|브런치|양식|햄버거|버거/)) return '양식·피자·파스타';
+    if (has(/김밥|떡볶이|분식|튀김|라볶이|쫄면/)) return '분식·김밥';
+    if (has(/치킨|족발|보쌈|찜닭|닭갈비|닭강정/)) return '치킨·족발';
+    if (has(/국밥|순대|곰탕|설렁탕|갈비탕|해장국|순댓국/)) return '국밥·순대';
+    if (has(/갈비|삼겹|고기|구이|오리|숯불|불고기|곱창/)) return '고기·구이';
+    if (has(/백반|한정식|정식/)) return '백반·한정식';
+    if (has(/찌개|전골|감자탕|부대찌개|샤브/)) return '찌개·전골';
+    if (has(/칼국수|냉면|막국수|국수|우동|라멘|면요리/)) return '면·칼국수';
+    if (has(/회|횟집|해물|아구|아귀|장어|쭈꾸미|주꾸미/)) return '해산물·회';
+    if (r.cat === '한식') return '한식 기타';
+    return '기타 식사';
   }
 
   const tDist = (r) => (TS.pos && r.lat) ? dist(TS.pos, [r.lat, r.lng]) : null;
@@ -1473,7 +1470,7 @@
     const T = tTokens();
     let list = TASTY.filter(r => tCertOk(r, TS.cert));
     if (TS.city !== 'all') list = list.filter(r => r.city === TS.city);
-    if (TS.cat !== 'all') list = list.filter(r => r.cat === TS.cat);
+    if (TS.cat !== 'all') list = list.filter(r => foodCategory(r) === TS.cat);
     if (T.length) list = list.filter(r => tHits(r, T) > 0);
 
     const byName = (a, b) => a.name.localeCompare(b.name, 'ko');
@@ -1494,15 +1491,6 @@
     return { list: sorted, searching: T.length > 0, T };
   }
 
-  /* 표시용 다듬기: data/tasty.json의 원자료 기록은 그대로 두고,
-     화면에는 블루리본 표기에서 지역명(서부내륙권)만 뺀 '블루리본 2025'로 보여 준다. */
-  function reasonText(text) {
-    return String(text == null ? '' : text)
-      .replace(/\s*서부내륙권/g, '')
-      .replace(/\s{2,}/g, ' ')
-      .trim();
-  }
-
   function tBadges(r, max = 4) {
     const out = [];
     const seen = new Set();
@@ -1513,7 +1501,7 @@
       let label = m[1];
       let title = '';
       if (c === 'tv') {
-        title = (r.reason || []).map(reasonText).join(' · ');
+        title = (r.reason || []).map(displayReason).join(' · ');
       }
       if (c === 'mfds_grade') {
         const g = (r.certDetail || []).find(x => x.code === 'mfds_grade');
@@ -1531,8 +1519,18 @@
     return out.join('');
   }
 
+  function displayReason(text) {
+    let x = String(text || '');
+    if (/^📺|TV·유튜브|유튜브/.test(x)) {
+      return x.replace(/\s*\([^)]*\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?[^)]*\)/g, '')
+        .replace(/\s*\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?/g, '').replace(/\s{2,}/g, ' ').trim();
+    }
+    if (/블루리본/.test(x)) return '블루리본 2025';
+    return x.replace(/(\d{4})[-./](\d{1,2})[-./]\d{1,2}/g, '$1.$2');
+  }
+
   function tReason(r) {
-    const lines = (r.reason || []).slice(0, 2).map(reasonText);
+    const lines = (r.reason || []).slice(0, 2).map(displayReason);
     if (!lines.length) return '<p class="t-reason">선정 배경 정보 없음</p>';
     return `<div class="t-reason"><b>선정 배경</b> · ${esc(lines.join(' · '))}</div>`;
   }
@@ -1610,7 +1608,7 @@
       ${tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(r.tel)}</a></b></div>` : ''}
       <div class="p-row"><span>평점</span><b>${r.stars != null ? '★ ' + r.stars.toFixed(1) + ' (구글 ' + nf.format(r.starsCount || 0) + ')' : '구글 정보 없음'}</b></div>
       <div class="p-row"><span>카카오 리뷰</span><b>${r.kakaoReviews != null ? nf.format(r.kakaoReviews) + '건' : '정보 없음'}</b></div>
-      ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(reasonText).map(esc).join('<br>')}</p>` : ''}
+      ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(displayReason).map(esc).join('<br>')}</p>` : ''}
       ${(r.discount || []).length
         ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>`
         : '<p class="p-warn">💸 할인 연동 없음 (일반 맛집) · 지역화폐 가맹 여부는 현장 확인</p>'}
@@ -1654,10 +1652,10 @@
         + `검색어를 줄이거나 필터를 ‘전체’로 바꿔 보세요.</div>`;
     } else {
       html += `<div class="tsec"><h2>${R.searching ? '검색 결과' : '검증 맛집'}</h2>`
-        + `<span class="cnt">${nf.format(R.list.length)}곳</span></div>`;
+        + `<span class="cnt" aria-hidden="true"></span></div>`;
       html += shown.map(tCard).join('');
       if (R.list.length > shown.length) {
-        html += `<button class="tmore" type="button" data-tmore>${nf.format(R.list.length - shown.length)}곳 더 보기</button>`;
+        html += `<button class="tmore" type="button" data-tmore>더 보기</button>`;
       }
     }
     el.innerHTML = html;
@@ -1693,19 +1691,18 @@
   }
 
   function renderTastyLine(R) {
-    const c = tastyMeta.counts;
     let line = TS.q
-      ? `🍴 <b>${nf.format(R.list.length)}</b>곳 — ‘${esc(TS.q)}’ 검색`
-      : `🍴 <b>${nf.format(R.list.length)}</b>곳${TS.city === 'all' ? ` · 천안 ${nf.format(R.list.filter(r => r.city === '천안시').length)} · 아산 ${nf.format(R.list.filter(r => r.city === '아산시').length)}` : ''}`;
+      ? `🍴 ‘${esc(TS.q)}’ 검색`
+      : '🍴 검증 맛집';
     if (TS.near && TS.pos) line += ' · 가까운 순';
     $('#resultLine').innerHTML = line;
     const notice = {
       all: `공식·공공 자료로 확인된 곳만 실었습니다. <b>선정 배경</b>은 원자료에 적힌 지정 사실만 표시합니다.`,
-      matjip: '천안시가 공식 지정한 <b>「천안맛집」62곳 + 「천안빵소」23곳</b>입니다.',
+      matjip: '천안시가 공식 지정한 <b>「천안맛집」</b>입니다.',
       best: '아산시가 지정한 <b>모범음식점</b> 가운데 현재 영업 중·지정 유지 중인 곳입니다.',
       hyg: '식약처 <b>위생등급(매우우수·우수)</b>과 2026년 통합된 <b>식품안심업소</b> 지정 업소입니다.',
-      blue: '<b>블루리본 2025</b> 천안 8곳과 <b>중기부 백년가게</b> 음식점입니다.',
-      tv: '<b>TV·유튜브</b> 방송에서 소개된 천안·아산 맛집입니다. 프로그램·회차·방영일은 <b>선정 배경</b>에, 현재 영업 여부·주소·좌표는 카카오맵·구글 지도로 2026-12-03 다시 확인했습니다.',
+      blue: '<b>블루리본 서베이 2025 맛집 100선</b>에 포함된 천안 8곳과 <b>중기부 백년가게</b> 음식점입니다.',
+      tv: '<b>TV·유튜브</b> 방송에서 소개된 천안·아산 맛집입니다. 프로그램·회차·방영 정보는 <b>선정 배경</b>에, 현재 영업 여부·주소·좌표는 지도에서 확인했습니다.',
       disc: '<b>우리동네 할인 지도</b>의 착한가격·온누리와 이름·좌표(120m 이내)로 맞은 곳, 백년가게 지정 음식점을 표시합니다.'
     }[TS.cert] || '';
     $('#notice').innerHTML = notice;
@@ -1713,46 +1710,46 @@
     if (h) {
       if (!R.list.length) { h.textContent = '핀을 누르면 상세 정보가 열립니다'; h.classList.remove('is-hidden'); }
     }
-    $('#tastyLegend').innerHTML = '<span><i class="sw sw--blue"></i>블루리본·백년가게</span>'
+    $('#tastyLegend').innerHTML = '<span><i class="sw sw--blue"></i>블루리본</span>'
+      + '<span><i class="sw sw--blue"></i>백년가게</span>'
       + '<span><i class="sw sw--tv"></i>TV·유튜브</span>'
       + '<span><i class="sw sw--matjip"></i>천안맛집</span><span><i class="sw sw--best"></i>모범음식점</span>'
       + '<span><i class="sw sw--hyg"></i>위생등급</span><span><i class="sw sw--disc"></i>할인 포함</span>';
   }
 
   function renderTastyCounts() {
-    const cnt = (f) => TASTY.filter(f).length;
-    $('#tNAll').textContent = nf.format(TASTY.length);
-    $('#tNMatjip').textContent = nf.format(cnt(r => r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso')));
-    $('#tNBest').textContent = nf.format(cnt(r => r.certs.includes('asan_best')));
-    $('#tNHyg').textContent = nf.format(cnt(r => r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim')));
-    $('#tNBlue').textContent = nf.format(cnt(r => r.certs.includes('blue_ribbon') || r.certs.includes('century')));
-    $('#tNTv').textContent = nf.format(cnt(r => r.certs.includes('tv')));
-    $('#tNDisc').textContent = nf.format(cnt(r => (r.discount || []).length));
+    ['tNAll', 'tNMatjip', 'tNBest', 'tNHyg', 'tNBlue', 'tNCentury', 'tNTv', 'tNDisc']
+      .forEach(id => { const node = $('#' + id); if (node) node.textContent = ''; });
   }
 
   function renderTastyStats() {
     const c = tastyMeta.counts;
     $('#statsTasty').innerHTML = `
-      <span class="stat stat--chakhan"><b>${nf.format(c.total)}</b>곳 검증 맛집</span>
-      <span class="stat stat--family"><b>${nf.format(c.cheonanMatjip + c.cheonanBbangso + c.asanBest)}</b>곳 공식 지정</span>
-      <span class="stat stat--tel"><b>${nf.format(c.mfdsVeryGood + c.mfdsGood + c.mfdsAnslim)}</b>곳 위생 인증</span>
-      <span class="stat stat--onnuri"><b>${nf.format(c.discount)}</b>곳 할인 연동</span>`;
+      <span class="stat stat--chakhan">검증 맛집</span>
+      <span class="stat stat--family">공식 지정</span>
+      <span class="stat stat--tel">위생 인증</span>
+      <span class="stat stat--onnuri">할인 연동</span>`;
   }
 
   function renderTastyNotes() {
     const m = tastyMeta;
-    const c = m.counts;
-    const src = m.sources.map(s => `<li>${esc(reasonText(s.name))} — 기준 ${esc(s.asOf)} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`).join('');
+    const src = m.sources.map(s => {
+      let name = String(s.name || '').replace(/\s*\d[\d,]*\s*(?:곳|점포|개|건|명)/g, '').trim();
+      const tv = /tv|유튜브|방송|방영/i.test(name);
+      const blue = /블루리본/i.test(name);
+      if (blue) name = name.replace(/\s*서부내륙권/g, '').trim();
+      if (tv) name = name.replace(/\s*\([^)]*\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?[^)]*\)/g, '')
+        .replace(/\s*\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?/g, '').trim();
+      const asOf = tv ? '' : (blue ? '2025' : String(s.asOf || '').replace(/(\d{4})[-./](\d{1,2})[-./]\d{1,2}/g, '$1.$2').replace(/(\d{4})-(\d{2})/g, '$1.$2'));
+      return `<li>${esc(name)}${asOf ? ` — 기준 ${esc(asOf)}` : ''} · <a href="${s.url}" target="_blank" rel="noopener">원문</a></li>`;
+    }).join('');
     $('#notesBody').innerHTML = `
       <ul>
-        <li><b>전체 ${nf.format(c.total)}곳</b> (천안 ${nf.format(c.cheonan)} · 아산 ${nf.format(c.asan)}) — 중복 제거 후 좌표 확인 <b>${nf.format(c.coord)}곳</b>(${Math.round(c.coord / c.total * 1000) / 10}%).</li>
-        <li><b>천안맛집 ${c.cheonanMatjip}곳 · 천안빵소 ${c.cheonanBbangso}곳</b> — 천안시 공식 지정(업소명·주소·연락처·대표메뉴).</li>
-        <li><b>아산 모범음식점 ${c.asanBest}곳</b> — 행안부 모범음식점정보(2025-11-27) 중 영업 중·지정 유지 업소.</li>
-        <li><b>위생등급 ${c.mfdsVeryGood + c.mfdsGood}곳</b>(매우우수 ${c.mfdsVeryGood} · 우수 ${c.mfdsGood}) + <b>식품안심업소 ${c.mfdsAnslim}곳</b> — 식약처 공개 명단.</li>
-        <li><b>블루리본 ${c.blueRibbon}곳 · 백년가게 ${c.century}곳</b> — 블루리본 2025(천안 8곳), 중기부 지정.</li>
-        <li><b>할인 연동 ${c.discount}곳</b>(착한가격 ${c.chakhan} · 온누리 ${c.onnuri} · 백년가게 포함) — 이름과 좌표(120m 이내)로 교차 확인.</li>
-        <li><b>대표메뉴 ${nf.format(c.menu)}곳 · 전화 ${nf.format(c.tel)}곳</b> — 원자료에 있는 값만. 없으면 ‘대표메뉴 미제공’.</li>
-        <li><b>별점 ${c.stars}곳(구글) · 리뷰수 ${nf.format(c.kakao)}곳(카카오)</b> — 네이버 플레이스는 자동 접근 차단으로 미수집.</li>
+        <li><b>천안·아산 공식 맛집</b> — 천안시 지정 맛집과 아산시 모범음식점 자료를 바탕으로 정리했습니다.</li>
+        <li><b>TV·유튜브</b> — 방송·영상에서 소개된 곳이며, 방송 날짜는 화면에 표시하지 않습니다.</li>
+        <li><b>블루리본 2025 · 백년가게</b> — 블루리본 서베이 2025와 중기부 지정 자료를 표시합니다.</li>
+        <li><b>모범음식점 · 위생우수</b> — 행안부·식약처 공개 자료를 바탕으로 정리했습니다.</li>
+        <li><b>별점·리뷰</b> — 별점은 구글 지도, 리뷰 수는 카카오맵 자료이며, 값이 없는 곳은 별도로 안내합니다.</li>
       </ul>
       <p style="margin:10px 0 0"><b>출처</b></p><ul>${src}</ul>`;
   }
@@ -1786,13 +1783,16 @@
       (p) => {
         TS.pos = [p.coords.latitude, p.coords.longitude];
         TS.near = true;
+        TS.sort = 'near';
+        const sortSelect = $('#tsort'); if (sortSelect) sortSelect.value = 'near';
         if (userLayer) {
           userLayer.clearLayers();
           L.circle(TS.pos, { radius: Math.min(p.coords.accuracy || 50, 300), color: '#2563eb', weight: 1, fillColor: '#2563eb', fillOpacity: .1 }).addTo(userLayer);
           L.marker(TS.pos, { icon: L.divIcon({ className: 'pin pin--user', html: '', iconSize: [16, 16], iconAnchor: [8, 8] }), title: '내 위치' }).addTo(userLayer);
         }
-        TS._fit = false;
+        TS._fit = true;
         renderTasty();
+        if (map) map.setView(TS.pos, Math.max(map.getZoom(), 15));
       },
       () => {
         alert('위치를 가져오지 못했습니다. 브라우저의 위치 권한을 허용해 주세요.');
@@ -1869,15 +1869,7 @@
     renderTastyNotes();
     renderTastyCounts();
     const row = $('#srcTastyRow');
-    if (row) {
-      const c = tastyMeta.counts;
-      const hyg = TASTY.filter(r => r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim')).length;
-      row.innerHTML = `<b>천안맛집 ${c.cheonanMatjip} · 천안빵소 ${c.cheonanBbangso} · 아산 모범음식점 ${c.asanBest}`
-        + ` · 위생등급(매우우수·우수) ${c.mfdsVeryGood + c.mfdsGood} · 식품안심업소 ${c.mfdsAnslim}`
-        + ` · 블루리본 ${c.blueRibbon} · 백년가게 ${c.century} · 착한가격 ${c.chakhan}</b>`
-        + `<br>중복 제거 후 <b>${nf.format(c.total)}곳</b> · 좌표 확인 ${nf.format(c.coord)}곳(${Math.round(c.coord / c.total * 1000) / 10}%)`
-        + ` · 위생 인증 ${nf.format(hyg)}곳`;
-    }
+    if (row) row.textContent = '천안·아산맛집 · TV·유튜브 · 블루리본 2025 · 백년가게 · 모범음식점 · 위생우수';
   }
 
   function setMode(mode) {
@@ -1897,6 +1889,7 @@
     $('#statsTasty').hidden = !tasty;
     $('#controlsMoney').hidden = tasty;
     $('#controlsTasty').hidden = !tasty;
+    $('#tastyListTools').hidden = !tasty;
     $('.legend').hidden = tasty;
     $('#tastyLegend').hidden = !tasty;
     $('#mapLegend').hidden = tasty;

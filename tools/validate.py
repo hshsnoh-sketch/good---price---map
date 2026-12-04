@@ -318,14 +318,29 @@ def main():
     # v3.0: 2대 모드 탭·맛있는 지도 컨트롤
     for need in ('data-mode="money"', 'data-mode="tasty"', '우리동네 할인 지도', '맛있는 지도',
                  'id="controlsMoney"', 'id="controlsTasty"', 'id="tq"', 'id="tcat"', 'id="tsort"',
+                 'id="tastyListTools"', 'id="tNCentury"',
                  'data-cert="matjip"', 'data-cert="best"', 'data-cert="hyg"', 'data-cert="blue"',
-                 'data-cert="tv"', 'id="tNTv"',
-                 'data-cert="disc"', 'id="tastyLegend"'):
+                 'data-cert="century"', 'data-cert="tv"', 'id="tastyLegend"', 'id="mapLocate"'):
         if need not in html:
             errors.append(f"index.html 맛있는 지도 UI 없음: {need}")
-    for lab in ('기본 (인증 많은 순)', '별점 순', '리뷰 많은 순', '가까운 순 (내 위치)'):
+    if '서부내륙권' in html:
+        errors.append('맛있는 지도 상단 표기에 서부내륙권이 남아 있음')
+    cert_order = [html.find(f'data-cert="{key}"') for key in ('matjip', 'tv', 'blue', 'century', 'best', 'hyg')]
+    if min(cert_order) < 0 or cert_order != sorted(cert_order):
+        errors.append('맛집 인증 필터 순서가 천안·아산맛집 → TV·유튜브 → 블루리본 → 백년가게 → 모범음식점 → 위생우수와 다름')
+    for lab in ('기본 순', '별점 순', '리뷰 많은 순', '가까운 순'):
         if lab not in html:
             errors.append(f"index.html 정렬 옵션 없음: {lab}")
+    _result = html.find('id="resultLine"')
+    _tools = html.find('id="tastyListTools"')
+    _notice = html.find('id="notice"')
+    if not (_result >= 0 and _result < _tools < _notice):
+        errors.append('음식 종류·정렬 선택이 음식점 목록 우측 상단에 있지 않음')
+    for category in ('국밥·순대', '고기·구이', '백반·한정식', '찌개·전골', '면·칼국수',
+                     '해산물·회', '중식', '일식·초밥', '양식·피자·파스타', '분식·김밥',
+                     '치킨·족발', '카페·디저트', '베이커리'):
+        if f'value="{category}"' not in html:
+            errors.append(f'상세 음식 종류 옵션 없음: {category}')
 
     # 탭 라벨이 index.html에 모두 있는지(요약본이 빠지지 않게)
     for label in ('착한가격 (최대 15%)', '온누리 앱 (7%)', '통신사 할인',
@@ -335,14 +350,19 @@ def main():
 
     # ── v3.3: 최상단 3개 지도 탭 + ?mode=tasty ──
     js = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    if '블루리본 서베이 2025 서부내륙권' in js:
+        errors.append('맛있는 지도 안내문에 서부내륙권이 남아 있음')
+    if "if (blue) name = name.replace(/\\s*서부내륙권/g, '').trim();" not in js:
+        errors.append('블루리본 출처 목록에서 서부내륙권을 제외하는 표시 처리가 없음')
     if 'https://hshsnoh-sketch.github.io/edu-map/' not in html:
         errors.append('index.html 상단 탭에 🎓 내 아이 교육지도 링크 없음')
     if '<span class="mode-t">내 아이 교육지도</span>' not in html:
         errors.append('index.html 상단 탭에 🎓 내 아이 교육지도 라벨 없음')
+    _i_money = html.find('data-mode="money"')
     _i_edu = html.find('edu-map/')
     _i_tasty = html.find('data-mode="tasty"')
-    if _i_tasty < 0 or _i_edu < 0 or _i_edu < _i_tasty:
-        errors.append('3개 지도 탭 순서가 돈아끼는 → 맛있는 → 교육이 아님')
+    if _i_money < 0 or _i_tasty < 0 or _i_edu < 0 or not (_i_money < _i_tasty < _i_edu):
+        errors.append('3개 지도 탭 순서가 우리동네 할인 → 맛있는 → 교육이 아님')
     if 'modeFromUrl' not in js or "location.search" not in js:
         errors.append('app.js에 ?mode=tasty URL 지원 없음')
     if js.count('if (!b.dataset.mode) return;') < 2:
@@ -362,10 +382,22 @@ def main():
     if '157·158·154' in head:
         errors.append('메인 상단에 157·158·154 버튼이 남아 있음')
     modal_part = html.split('<div class="modal" id="srcModal"')[1] if 'id="srcModal"' in html else ''
-    if '157 · 158 · 154 차이' not in modal_part:
-        errors.append('기준·출처 모달에 157·158·154 안내 없음')
-    if modal_part.count('2,068') < 2 or '1,057' not in modal_part:
-        errors.append('모달에 온누리 개별 좌표 수 안내 없음')
+    if any(term in modal_part for term in ('157 · 158 · 154 차이', '2,068', '1,057')):
+        errors.append('기준·출처 모달에 사업장/좌표 수 안내가 남아 있음')
+    notice_js = js.split('function renderNotice()')[1].split('function renderLegend()')[0]
+    if re.search(r'\d[\d,]*\s*(?:곳|점포|개)\b', notice_js):
+        errors.append('할인 지도 안내문에 점포 수량이 남아 있음')
+    money_ui = js.split('function zoneCard(z)')[1].split('function renderMarkers(R)')[0]
+    zone_popup = js.split('function zonePopup(z)')[1].split('function pinPopup(p)')[0]
+    if 'nf.format(' in money_ui or 'nf.format(' in zone_popup:
+        errors.append('할인 지도 목록·구역 안내에 집계 숫자 표기 코드가 남아 있음')
+    if re.search(r'<span class="cnt">\$\{(?:nf\.)?format\(', js):
+        errors.append('지도 목록 헤더에 숫자 집계 표기가 남아 있음')
+    tasty_count_render = js.split('function renderTastyCounts()')[1].split('function renderTastyStats()')[0]
+    if 'textContent = \'\'' not in tasty_count_render:
+        errors.append('맛있는 지도 인증 필터의 업체 수 숨김 처리가 없음')
+    if '키워드 구분' in html:
+        errors.append('할인 지도에 삭제 요청한 키워드 구분이 남아 있음')
     for cls in ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--market'):
         if html.count(cls) < 1:
             errors.append(f"index.html 범례 색상 없음: {cls}")

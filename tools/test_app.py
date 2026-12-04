@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """app.js 동작 점검용 헤드리스 하네스 (DOM/Leaflet 최소 목). v2.1 탭 확장 포함."""
-import json, os, sys
+import json, os, re, sys
 import quickjs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,9 +16,18 @@ def _has(r, t):
     return t in hay
 
 
+def no_place_count(text):
+    return not re.search(r'\d[\d,]*\s*(?:곳|점포|개)\b', str(text))
+
+
+def no_place_total(text):
+    return not re.search(r'\d[\d,]*\s*(?:곳|점포)\b', str(text))
+
+
 N_TOTAL = _C['total']
 N_DISC = _C['discount']
-N_BLUE = _C['blueRibbon'] + _C['century']
+N_BLUE = _C['blueRibbon']
+N_CENTURY = _C['century']
 N_TV = _C['tv']
 N_MATJIP = _C['cheonanMatjip'] + _C['cheonanBbangso']
 N_HYG = sum(1 for r in _T['restaurants'] if 'mfds_grade' in r['certs'] or 'mfds_ansim' in r['certs'])
@@ -51,8 +60,8 @@ const reg = {};
 function el(id){ return reg[id] || (reg[id]=Object.assign(new El(), {id})); }
 ['map','mapHint','stats','notesBody','resultLine','nChakhan','nOnnuri','nTelecom','nFamily','nMarket',
  'list','q','qClear','cat','near','nearLabel','viewToggle','controls','notes','telSub','legend',
- 'statsTasty','tastyLegend','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort',
- 'tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNTv','tNDisc','mapLegend','mapLegendTasty']
+ 'statsTasty','tastyLegend','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort','tastyListTools',
+ 'tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNCentury','tNTv','tNDisc','mapLegend','mapLegendTasty']
   .forEach(id=>el(id));
 el('qClear').hidden = true;
 el('telSub').hidden = true;
@@ -114,7 +123,7 @@ globalThis.location = { hash: '' };
 globalThis.fetch = async (url) => ({ ok:true, json: async () => JSON.parse(String(url).includes('tasty') ? __TASTY__ : __DATA__) });
 globalThis.__fire = (t, ev) => { (docListeners[t]||[]).forEach(f=>f(ev||{})); };
 globalThis.__modes = ['money','tasty'].map(m=>{ const e = new El('button'); e.dataset={mode:m}; return e; });
-globalThis.__tchips = ['all','matjip','best','hyg','blue','tv','disc'].map(c=>{ const e = new El('button'); e.dataset={cert:c}; return e; });
+globalThis.__tchips = ['all','matjip','tv','blue','century','best','hyg','disc'].map(c=>{ const e = new El('button'); e.dataset={cert:c}; return e; });
 globalThis.__tsegs = ['all','천안시','아산시'].map(c=>{ const e = new El('button'); e.dataset={city:c}; return e; });
 globalThis.__clickMode = (m)=>{ const b = __modes.find(x=>x.dataset.mode===m); (b._listeners.click||[]).forEach(f=>f({})); };
 globalThis.__clickTChip = (c)=>{ const b = __tchips.find(x=>x.dataset.cert===c); (b._listeners.click||[]).forEach(f=>f({})); };
@@ -183,6 +192,7 @@ def main():
     check('전체 렌더: 온누리 카드 44개', html.count('data-kind="zone"') == 44, html.count('data-kind="zone"'))
     check('전체 렌더: 다자녀 카드 7개', html.count('data-kind="family"') == 7, html.count('data-kind="family"'))
     check('전체 렌더: 전통시장 카드 6개', html.count('data-kind="market"') == 6, html.count('data-kind="market"'))
+    check('할인 지도 목록: 업소 수량 표기 미노출', no_place_total(html), re.search(r'\d[\d,]*\s*(?:곳|점포)\b', html))
     check('통계 배너 렌더', ctx.eval("document.querySelector('#stats').innerHTML.length") > 50)
     check('출처/주의 렌더', ctx.eval("document.querySelector('#notesBody').innerHTML.length") > 500)
     _lg = ctx.eval("document.querySelector('.legend').innerHTML")
@@ -204,7 +214,9 @@ def main():
     check('온누리 필터: 개별 점포 핀 2,068 + 구역 44', ctx.eval("__pinCount()") == 2112, ctx.eval("__pinCount()"))
     check('온누리 필터: 개별 점포 목록 50곳', h2.count('class="prow"') == 50, h2.count('class="prow"'))
     check('온누리 필터: 도로명주소 표시', '충청남도' in h2 and 'pr-a' in h2)
-    check('온누리 결과줄: 개별 확인 2,068', '개별 확인 2,068' in line(), line())
+    check('온누리 결과줄: 수량 미표시', no_place_count(line()), line())
+    check('온누리 안내: 점포 수량 미표시', no_place_count(ctx.eval("document.querySelector('#notice').innerHTML")))
+    check('온누리 지도 안내: 미확인 수량 미표시', no_place_count(ctx.eval("document.querySelector('#mapHint').textContent")))
     check('온누리 필터: 다자녀·전통시장 숨김',
           h2.count('data-kind="family"') == 0 and h2.count('data-kind="market"') == 0)
 
@@ -237,7 +249,7 @@ def main():
     hl = lst()
     check('LG U+ 서브탭: 12개', hl.count('data-kind="tel"') == 12, hl.count('data-kind="tel"'))
     check('LG U+ 서브탭: 매장 찾기 버튼', '천안·아산 매장 찾기' in hl)
-    check('통신사 탭 결과줄', '개 혜택' in line(), line())
+    check('통신사 탭 결과줄: 수량 미표시', no_place_count(line()), line())
 
     # ── v2.1 다자녀·임산부 탭 ──
     ctx.eval("__clickChip('family')")
@@ -247,7 +259,7 @@ def main():
     check('다자녀 탭: 제도 안내 4건', '행복키움카드' in hf and '임신부 우대' in hf)
     check('다자녀 탭: 구역·전통시장 없음', hf.count('data-kind="zone"') == 0 and hf.count('data-kind="market"') == 0)
     check('다자녀 탭: 지도 핀 7개', ctx.eval("__pinCount('family')") == 7 if ctx.eval("typeof __pinCount") != 'undefined' else True)
-    check('다자녀 결과줄', '다자녀·임산부 7' in line(), line())
+    check('다자녀 결과줄: 수량 미표시', no_place_count(line()), line())
 
     # ── v3.5 전통시장 탭 (백년가게는 맛있는 지도에서만) ──
     ctx.eval("__clickChip('market')")
@@ -257,7 +269,7 @@ def main():
     check('전통시장 탭: 백년가게 카드 없음', hc.count('data-kind="century"') == 0, hc.count('data-kind="century"'))
     check('전통시장 탭: 행사 종료 안내', '2026-12-02' in hc and '종료' in hc)
     check('전통시장 탭: 지도 핀 6개', ctx.eval("__pinCount()") == 6, ctx.eval("__pinCount()"))
-    check('전통시장 결과줄', '전통시장 6' in line(), line())
+    check('전통시장 결과줄: 수량 미표시', no_place_count(line()), line())
 
     # ── 검색 확장 ──
     ctx.eval("__clickChip('all')")
@@ -326,7 +338,7 @@ def main():
           h7.count('class="prow"') == 10 and h7.count('class="srow"') == 9,
           (h7.count('class="prow"'), h7.count('class="srow"')))
     check('키즈 필터: 다자녀 키즈시설 6곳', h7.count('data-kind="family"') == 6, h7.count('data-kind="family"'))
-    check('키즈 필터: 안내 문구에 0곳 표기', '착한가격 0' in line(), line())
+    check('키즈 필터: 안내 문구 수량 미표시', no_place_count(line()), line())
 
     # v3.5: 업종 한식 — 전통시장·백년가게 카드는 나오지 않음
     ctx.eval("__setCat('한식')")
@@ -340,24 +352,40 @@ def main():
     pump(ctx)
     pump(ctx)
     th = lst()
+    _th_dates = re.findall(r'\b\d{4}[-./]\d{1,2}[-./]\d{1,2}\b', th)
     check('맛있는 지도: 카드 60개(첫 페이지)', th.count('data-kind="tasty"') == 60, th.count('data-kind="tasty"'))
-    check(f'맛있는 지도: 결과줄에 {N_TOTAL}곳', f'{N_TOTAL}</b>곳' in line(), line())
+    check('맛있는 지도: 결과줄 업체 수 숨김', no_place_count(line()), line())
+    check('맛있는 지도: 목록·결과줄에 업소 수량 미표시', no_place_total(th + line()), re.search(r'\d[\d,]*\s*(?:곳|점포)\b', th + line()))
+    check('맛있는 지도: 소개에서 천안빵소 제외', '천안빵소' not in ctx.eval("document.querySelector('#notice').innerHTML"))
+    check('맛있는 지도: 통계 수량 미표시', no_place_count(ctx.eval("document.querySelector('#statsTasty').innerHTML")))
+    check('맛있는 지도: 연·월 외 전체 날짜 미표시', not _th_dates, _th_dates[:5])
+    check('맛있는 지도: 목록 상단 도구 표시', ctx.eval("document.querySelector('#tastyListTools').hidden") is False)
     check('맛있는 지도: 선정 배경 표기', '선정 배경' in th)
     check('맛있는 지도: 대표메뉴 또는 미제공 표기', ('대표메뉴' in th) and ('대표메뉴 미제공' in th or '대표메뉴 <b>' in th))
     check('맛있는 지도: 별점 표기', '★' in th and '구글' in th)
     check('맛있는 지도: 카카오 리뷰 또는 리뷰 정보 없음', ('카카오 리뷰' in th) or ('리뷰 정보 없음' in th))
     check('맛있는 지도: 할인 배지/일반 표기', ('💸 할인 포함' in th) or ('할인 연동 없음' in th))
-    check(f'맛있는 지도: 필터 칩 수치 {N_TOTAL}', ctx.eval("document.querySelector('#tNAll').textContent") == f'{N_TOTAL:,}',
-          ctx.eval("document.querySelector('#tNAll').textContent"))
+    check('맛있는 지도: 모든 필터 칩 업체 수 숨김',
+          ctx.eval("['tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNCentury','tNTv','tNDisc'].every(id => document.querySelector('#'+id).textContent === '')"))
+    _notes = ctx.eval("document.querySelector('#notesBody').innerHTML")
+    _tv_src = next((x for x in _notes.split('</li>') if 'TV·유튜브 방영 사실 확인' in x), '')
+    _blue_src = next((x for x in _notes.split('</li>') if '블루리본 서베이' in x), '')
+    check('맛있는 지도: 출처 날짜 연·월만 표기', not re.search(r'\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b', _notes))
+    check('맛있는 지도: TV·유튜브 출처 날짜 미표기', '기준' not in _tv_src, _tv_src)
+    check('맛있는 지도: 블루리본 출처는 2025만', '2025' in _blue_src and not re.search(r'2025[./]\d{1,2}', _blue_src), _blue_src)
+    check('맛있는 지도: 출처 목록에서 서부내륙권 제거', '서부내륙권' not in _blue_src, _blue_src)
     _pops = json.loads(ctx.eval("JSON.stringify((__popups||[]).concat((__markers||[]).map(m=>m.__popupHtml).filter(Boolean)))"))
     check('맛있는 지도: 팝업에 선정 배경 포함', any('선정 배경' in h for h in _pops), len(_pops))
     check('맛있는 지도: 팝업에 네이버 지도 링크', any('map.naver.com/p/search/' in h for h in _pops))
+    _tasty_surface = (ctx.eval("document.querySelector('#notice').innerHTML + document.querySelector('#notesBody').innerHTML") + th + ''.join(_pops))
+    check('맛있는 지도: 상단·안내·카드·팝업에서 서부내륙권 제거', '서부내륙권' not in _tasty_surface,
+          _tasty_surface[_tasty_surface.find('서부내륙권')-40:_tasty_surface.find('서부내륙권')+80] if '서부내륙권' in _tasty_surface else '')
     check('맛있는 지도: 콘솔 오류 없음', ctx.eval("__ERRORS.length") == 0, ctx.eval("JSON.stringify(__ERRORS)"))
 
     ctx.eval("__clickTChip('disc')")
     pump(ctx)
     td = lst()
-    check(f'할인 포함 필터: {N_DISC}곳', f'{N_DISC}</b>곳' in line(), line())
+    check('할인 포함 필터: 결과줄 업체 수 숨김', f'{N_DISC}</b>곳' not in line(), line())
     check('할인 포함 필터: 모든 카드에 할인 배지',
           td.count('data-kind="tasty"') > 0 and td.count('badge--nodel') == 0,
           (td.count('data-kind="tasty"'), td.count('badge--nodel')))
@@ -365,35 +393,36 @@ def main():
     ctx.eval("__clickTChip('blue')")
     pump(ctx)
     tb = lst()
-    check(f'블루리본·백년가게 필터: {N_BLUE}곳', f'{N_BLUE}</b>곳' in line(), line())
-    check('블루리본·백년가게 필터: 청화집 포함', '청화집' in tb)
-    _blue_notice = ctx.eval("document.querySelector('#notice').innerHTML")
-    check('블루리본 안내: 블루리본 2025 표기 · 서부내륙권 없음',
-          ('블루리본 2025' in _blue_notice) and ('서부내륙권' not in _blue_notice), _blue_notice)
-    _tbs = ' '.join(tb) if isinstance(tb, list) else str(tb)
-    check('블루리본 카드: 선정 배경에 서부내륙권 없음',
-          ('서부내륙권' not in _tbs) and ('블루리본' in _tbs), _tbs[:120])
-    _blue_notes = ctx.eval("document.querySelector('#notesBody').innerHTML")
-    check('맛있는 지도 출처/주의: 서부내륙권 없음', '서부내륙권' not in _blue_notes, _blue_notes[:120])
+    _blue_dates = re.findall(r'\b\d{4}[-./]\d{1,2}[-./]\d{1,2}\b', tb)
+    check('블루리본 필터: 수량 미표시', no_place_count(line()), line())
+    check('블루리본 필터: 별도 필터 동작', tb.count('data-kind="tasty"') == N_BLUE, tb.count('data-kind="tasty"'))
+    check('블루리본 필터: 2025 표기·전체 날짜 미표기', '2025' in tb and not _blue_dates,
+          ('2025' in tb, _blue_dates[:5]))
+
+    ctx.eval("__clickTChip('century')")
+    pump(ctx)
+    tcentury = lst()
+    check('백년가게 필터: 블루리본과 분리 동작', tcentury.count('data-kind="tasty"') == N_CENTURY, tcentury.count('data-kind="tasty"'))
 
     ctx.eval("__clickTChip('tv')")
     pump(ctx)
     tvl = lst()
-    check(f'📺 TV·유튜브 필터: {N_TV}곳', f'{N_TV}</b>곳' in line(), line())
-    check(f'📺 TV·유튜브 칩 건수 {N_TV}', ctx.eval("document.querySelector('#tNTv').textContent") == f'{N_TV:,}',
-          ctx.eval("document.querySelector('#tNTv').textContent"))
+    _tv_dates = re.findall(r'\b\d{4}[-./]\d{1,2}[-./]\d{1,2}\b', tvl)
+    check('📺 TV·유튜브 필터: 결과줄 업체 수 숨김', f'{N_TV}</b>곳' not in line(), line())
+    check('📺 TV·유튜브 칩 건수 숨김', ctx.eval("document.querySelector('#tNTv').textContent") == '')
     check('📺 TV·유튜브 필터: 배지 표기', '📺 TV·유튜브' in tvl)
     check('📺 TV·유튜브 필터: 충남집순대·진주회관 포함', ('충남집순대' in tvl) and ('진주회관' in tvl), tvl[:120])
     check('📺 TV·유튜브 필터: 선정 배경에 프로그램명', '또간집' in tvl or '백반기행' in tvl or '생활의 달인' in tvl)
+    check('📺 TV·유튜브 필터: 날짜 미표기', not _tv_dates, _tv_dates[:5])
     check('📺 TV·유튜브 안내 문구', 'TV·유튜브' in ctx.eval("document.querySelector('#notice').innerHTML"))
 
     ctx.eval("__clickTChip('matjip')")
     pump(ctx)
-    check(f'천안·아산맛집 필터: {N_MATJIP}곳', f'{N_MATJIP}</b>곳' in line(), line())
+    check('천안·아산맛집 필터: 결과줄 업체 수 숨김', f'{N_MATJIP}</b>곳' not in line(), line())
 
     ctx.eval("__clickTChip('hyg')")
     pump(ctx)
-    check(f'위생우수 필터: {N_HYG}곳', f'{N_HYG}</b>곳' in line(), line())
+    check('위생우수 필터: 결과줄 업체 수 숨김', f'{N_HYG}</b>곳' not in line(), line())
     check('위생우수 필터: 위생 배지 표기', '위생 매우우수' in lst() or '위생 우수' in lst())
 
     ctx.eval("__clickTChip('all')")
@@ -403,25 +432,35 @@ def main():
     ts = lst()
     check('별점 순 정렬: 첫 카드에 별점', '★' in ts.split('data-kind="tasty"')[1][:600], ts[:120])
 
-    ctx.eval("__setTCat('카페·베이커리')")
+    ctx.eval("__setTCat('카페·디저트')")
     pump(ctx)
-    tc = lst()
-    n_cafe = tc.count('data-kind="tasty"')
-    check('카페·베이커리 업종 필터 동작', 0 < n_cafe <= 60, n_cafe)
-    check('카페·베이커리 업종만', '카페·베이커리 ·' in tc)
+    t_cafe = lst()
+    cafe_ids = set(re.findall(r'<article[^>]+data-id="([^"]+)"', t_cafe))
+    check('카페·디저트 업종 필터 동작', 0 < len(cafe_ids) <= 60, len(cafe_ids))
+
+    ctx.eval("__setTCat('베이커리')")
+    pump(ctx)
+    t_bakery = lst()
+    bakery_ids = set(re.findall(r'<article[^>]+data-id="([^"]+)"', t_bakery))
+    check('베이커리와 카페·디저트 분리', len(bakery_ids) > 0 and bakery_ids != cafe_ids,
+          (len(bakery_ids), len(cafe_ids)))
+
+    ctx.eval("__setTCat('국밥·순대')")
+    pump(ctx)
+    check('국밥·순대 상세 업종 필터 동작', lst().count('data-kind="tasty"') > 0)
 
     ctx.eval("__setTCat('all')")
     pump(ctx)
     ctx.eval("__clickTSeg('아산시')")
     pump(ctx)
     ta = lst()
-    check(f'아산 지역 필터: {N_ASAN}곳', f'{N_ASAN}</b>곳' in line() and ta.count('data-kind="tasty"') == min(60, N_ASAN), line())
+    check('아산 지역 필터: 카드·지역 필터 동작', ta.count('data-kind="tasty"') == min(60, N_ASAN), line())
     ctx.eval("__clickTSeg('all')")
     pump(ctx)
 
     ctx.eval("__fire('input', {target: {id:'tq', value:'순대', closest:()=>null}})")
     pump(ctx)
-    check(f'맛집 검색(순대): {N_SUNDAE}곳', f'{N_SUNDAE}</b>곳' in line(), line())
+    check('맛집 검색(순대): 카드·검색 동작', lst().count('data-kind="tasty"') == min(60, N_SUNDAE), line())
 
     ctx.eval("__fire('input', {target: {id:'tq', value:'', closest:()=>null}})")
     pump(ctx)
