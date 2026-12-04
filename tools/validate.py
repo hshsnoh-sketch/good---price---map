@@ -328,7 +328,7 @@ def main():
 
     # 탭 라벨이 index.html에 모두 있는지(요약본이 빠지지 않게)
     for label in ('착한가격 (최대 15%)', '온누리 앱 (7%)', '통신사 할인',
-                  '다자녀·임산부 (5~50%·무료)', '전통·백년가게 (7~30%)'):
+                  '다자녀·임산부 (5~50%·무료)', '전통시장 (온누리 7%)'):
         if label not in html:
             errors.append(f"index.html 탭 라벨 없음: {label}")
 
@@ -355,7 +355,7 @@ def main():
         errors.append('index.html 상단 2026년 12월 배지 없음')
     if '천안사랑카드 · 아산페이(최대 15%) · 온누리(' not in html:
         errors.append('index.html 부제(할인 항목) 없음')
-    if '통신사(SKT·KT·LG) · 다자녀·백년가게 한눈에' not in html:
+    if '통신사(SKT·KT·LG) · 다자녀·임산부 한눈에' not in html:
         errors.append('index.html 부제 뒷부분 없음')
     head = html.split('<section class="controls"')[0]
     if '157·158·154' in head:
@@ -365,7 +365,7 @@ def main():
         errors.append('기준·출처 모달에 157·158·154 안내 없음')
     if modal_part.count('2,068') < 2 or '1,057' not in modal_part:
         errors.append('모달에 온누리 개별 좌표 수 안내 없음')
-    for cls in ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--century'):
+    for cls in ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--market'):
         if html.count(cls) < 1:
             errors.append(f"index.html 범례 색상 없음: {cls}")
     if 'class="map-legend"' not in html:
@@ -391,7 +391,7 @@ def main():
     if 'filter:saturate(.68)' in css:
         errors.append('기존 OSM 타일에 약한 색 필터가 남아 있음')
     for name, hexv in (('--chakhan', '#2f6b53'), ('--onnuri', '#c98240'),
-                       ('--family', '#4f9186'), ('--century', '#71845d')):
+                       ('--family', '#4f9186'), ('--market', '#8a6a3f')):
         if f'{name}:{hexv}' not in css:
             errors.append(f"style.css 색상 값 오류: {name} {hexv}")
 
@@ -407,7 +407,7 @@ def main():
           ' · '.join(f"{x['name']} {len(x['brands'])}" for x in carriers))
     print(f"다자녀·임산부  {len(family)}곳 (키즈 {c.get('familyKids', 0)})  " +
           str(dict(Counter(f['city'] for f in family))))
-    print(f"백년가게      {len(century)}곳  " + str(dict(Counter(x['city'] for x in century))))
+    print(f"백년가게 자료   {len(century)}곳 (우리동네 할인 지도에서는 숨김 · 맛있는 지도에서만 표시)")
     print(f"온누리 시장    {len(markets)}곳 연결")
     print(f"두 혜택 중복    {c['overlap']}곳")
     print()

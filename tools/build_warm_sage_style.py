@@ -34,10 +34,41 @@ def paint(layer, key, value):
     layer.setdefault('paint', {})[key] = value
 
 
+# 지명은 한글 우선. name:ko → name:nonlatin(한글 등 비라틴) → name:latin(로마자) → name:en → name.
+# 원본 Positron은 name:latin을 먼저 보여 줘 'Cheonan-si / 천안시'처럼 영문이 앞섰습니다.
+KOREAN_FIRST = [
+    'coalesce',
+    ['get', 'name:ko'],
+    ['get', 'name:nonlatin'],
+    ['get', 'name:latin'],
+    ['get', 'name:en'],
+    ['get', 'name'],
+]
+
+
+def koreanize_labels(style):
+    """text-field가 영문(name:latin/name_en)을 앞세운 심볼 레이어를 한글 우선으로 바꿉니다."""
+    changed = []
+    for layer in style.get('layers', []):
+        layout = layer.get('layout')
+        if not isinstance(layout, dict) or 'text-field' not in layout:
+            continue
+        field = layout['text-field']
+        raw = json.dumps(field, ensure_ascii=False)
+        # 지명 레이어만 대상. 도로 번호(ref) 같은 표지는 그대로 둡니다.
+        if 'name:latin' not in raw and 'name:nonlatin' not in raw and 'name_en' not in raw:
+            continue
+        layout['text-field'] = list(KOREAN_FIRST)
+        changed.append(layer.get('id'))
+    return changed
+
+
 def main():
     req = urllib.request.Request(SOURCE, headers={'User-Agent': 'WarmSageMapReview/1.0'})
     with urllib.request.urlopen(req, timeout=30) as response:
         style = json.load(response)
+
+    koreanized = koreanize_labels(style)
 
     style['name'] = 'Warm Sage · Cheonan & Asan'
     style['attribution'] = (
@@ -101,7 +132,9 @@ def main():
     with open(OUTPUT, 'w', encoding='utf-8') as f:
         json.dump(style, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
-    print(f'Wrote {OUTPUT} ({len(style.get("layers", []))} layers)')
+    print(f'Wrote {OUTPUT} ({len(style.get("layers", []))} layers, 한글 우선 {len(koreanized)}개 지명 레이어)')
+    for lid in koreanized:
+        print('  ·', lid)
 
 
 if __name__ == '__main__':

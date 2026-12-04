@@ -49,7 +49,7 @@ class El {
 }
 const reg = {};
 function el(id){ return reg[id] || (reg[id]=Object.assign(new El(), {id})); }
-['map','mapHint','stats','notesBody','resultLine','nChakhan','nOnnuri','nTelecom','nFamily','nCentury',
+['map','mapHint','stats','notesBody','resultLine','nChakhan','nOnnuri','nTelecom','nFamily','nMarket',
  'list','q','qClear','cat','near','nearLabel','viewToggle','controls','notes','telSub','legend',
  'statsTasty','tastyLegend','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort',
  'tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNTv','tNDisc','mapLegend','mapLegendTasty']
@@ -94,7 +94,7 @@ globalThis.navigator = {};
 globalThis.Intl = { NumberFormat: function(){ this.format = (n)=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); } };
 globalThis.__ERRORS = [];
 globalThis.__pinCount = () => (globalThis.__mapLayers||[]).reduce((a,l)=>a+((l._layers||[]).length),0);
-globalThis.__chips = ['all','chakhan','onnuri','telecom','family','century'].map(b=>{
+globalThis.__chips = ['all','chakhan','onnuri','telecom','family','market'].map(b=>{
   const e = new El('button'); e.dataset = {benefit:b}; return e;
 });
 globalThis.__segs = ['all','천안시','아산시'].map(c=>{
@@ -179,16 +179,16 @@ def main():
     check('전체 렌더: 착한가격 카드 225개', html.count('data-kind="store"') == 225, html.count('data-kind="store"'))
     check('전체 렌더: 온누리 카드 44개', html.count('data-kind="zone"') == 44, html.count('data-kind="zone"'))
     check('전체 렌더: 다자녀 카드 7개', html.count('data-kind="family"') == 7, html.count('data-kind="family"'))
-    check('전체 렌더: 백년가게 카드 12개', html.count('data-kind="century"') == 12, html.count('data-kind="century"'))
+    check('전체 렌더: 전통시장 카드 6개', html.count('data-kind="market"') == 6, html.count('data-kind="market"'))
     check('통계 배너 렌더', ctx.eval("document.querySelector('#stats').innerHTML.length") > 50)
     check('출처/주의 렌더', ctx.eval("document.querySelector('#notesBody').innerHTML.length") > 500)
     _lg = ctx.eval("document.querySelector('.legend').innerHTML")
     check('범례 4색 표시', _lg.count('<span>') == 4, _lg.count('<span>'))
-    check('범례 4색: 착한가격·온누리·다자녀·백년가게', all(x in _lg for x in
-          ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--century')), _lg[:200])
+    check('범례 4색: 착한가격·온누리·다자녀·전통시장', all(x in _lg for x in
+          ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--market')), _lg[:200])
     check('온화한 세이지 벡터 지도 스타일 선택', ctx.eval('__VECTOR_STYLE') == 'map-style-warm-sage.json',
           ctx.eval('__VECTOR_STYLE'))
-    check('초기 지도 핀 2,356개(225+44+2,068+7+12)', ctx.eval("__pinCount()") == 2356, ctx.eval("__pinCount()"))
+    check('초기 지도 핀 2,344개(225+44+2,068+7)', ctx.eval("__pinCount()") == 2344, ctx.eval("__pinCount()"))
     check('네이버 링크 포함', 'map.naver.com/p/search/' in html)
     check('카카오 길찾기 링크 포함', 'map.kakao.com/link/to/' in html)
 
@@ -202,8 +202,8 @@ def main():
     check('온누리 필터: 개별 점포 목록 50곳', h2.count('class="prow"') == 50, h2.count('class="prow"'))
     check('온누리 필터: 도로명주소 표시', '충청남도' in h2 and 'pr-a' in h2)
     check('온누리 결과줄: 개별 확인 2,068', '개별 확인 2,068' in line(), line())
-    check('온누리 필터: 다자녀·백년가게 숨김',
-          h2.count('data-kind="family"') == 0 and h2.count('data-kind="century"') == 0)
+    check('온누리 필터: 다자녀·전통시장 숨김',
+          h2.count('data-kind="family"') == 0 and h2.count('data-kind="market"') == 0)
 
     # 혜택 필터: 착한가격
     ctx.eval("__clickChip('chakhan')")
@@ -242,25 +242,27 @@ def main():
     hf = lst()
     check('다자녀 탭: 카드 7개', hf.count('data-kind="family"') == 7, hf.count('data-kind="family"'))
     check('다자녀 탭: 제도 안내 4건', '행복키움카드' in hf and '임신부 우대' in hf)
-    check('다자녀 탭: 구역·백년가게 없음', hf.count('data-kind="zone"') == 0 and hf.count('data-kind="century"') == 0)
+    check('다자녀 탭: 구역·전통시장 없음', hf.count('data-kind="zone"') == 0 and hf.count('data-kind="market"') == 0)
     check('다자녀 탭: 지도 핀 7개', ctx.eval("__pinCount('family')") == 7 if ctx.eval("typeof __pinCount") != 'undefined' else True)
     check('다자녀 결과줄', '다자녀·임산부 7' in line(), line())
 
-    # ── v2.1 전통·백년가게 탭 ──
-    ctx.eval("__clickChip('century')")
+    # ── v3.5 전통시장 탭 (백년가게는 맛있는 지도에서만) ──
+    ctx.eval("__clickChip('market')")
     pump(ctx)
     hc = lst()
-    check('백년가게 탭: 카드 12개', hc.count('data-kind="century"') == 12, hc.count('data-kind="century"'))
-    check('백년가게 탭: 온누리 시장 6곳', hc.count('data-kind="market"') == 6, hc.count('data-kind="market"'))
-    check('백년가게 탭: 행사 종료 안내', '2026-12-02' in hc and '종료' in hc)
-    check('백년가게 결과줄', '백년가게 12' in line(), line())
+    check('전통시장 탭: 시장 카드 6개', hc.count('data-kind="market"') == 6, hc.count('data-kind="market"'))
+    check('전통시장 탭: 백년가게 카드 없음', hc.count('data-kind="century"') == 0, hc.count('data-kind="century"'))
+    check('전통시장 탭: 행사 종료 안내', '2026-12-02' in hc and '종료' in hc)
+    check('전통시장 탭: 지도 핀 6개', ctx.eval("__pinCount()") == 6, ctx.eval("__pinCount()"))
+    check('전통시장 결과줄', '전통시장 6' in line(), line())
 
     # ── 검색 확장 ──
     ctx.eval("__clickChip('all')")
     pump(ctx)
-    ctx.eval("__fire('input', {target: {id:'q', value:'백년', closest:()=>null}})")
+    ctx.eval("__fire('input', {target: {id:'q', value:'중앙시장', closest:()=>null}})")
     pump(ctx)
-    check('검색(백년): 백년가게 카드', lst().count('data-kind="century"') == 12, lst().count('data-kind="century"'))
+    check('검색(중앙시장): 전통시장 카드 1곳', lst().count('data-kind="market"') == 1, lst().count('data-kind="market"'))
+    check('검색(중앙시장): 백년가게 카드 없음', lst().count('data-kind="century"') == 0, lst().count('data-kind="century"'))
 
     ctx.eval("__fire('input', {target: {id:'q', value:'파리바게뜨', closest:()=>null}})")
     pump(ctx)
@@ -274,7 +276,7 @@ def main():
     check('통신사 탭에서 은정 검색 0건', lst().count('data-kind="tel"') == 0)
     ctx.eval("__clickChip('all')")
     pump(ctx)
-    check('전체 탭에서 은정 검색 = 백년가게 1', lst().count('data-kind="century"') == 1, lst().count('data-kind="century"'))
+    check('전체 탭에서 은정 검색 = 백년가게 0', lst().count('data-kind="century"') == 0, lst().count('data-kind="century"'))
 
     # 검색(성성동) 기존 동작
     ctx.eval("__fire('input', {target: {id:'q', value:'성성동', closest:()=>null}})")
@@ -323,11 +325,11 @@ def main():
     check('키즈 필터: 다자녀 키즈시설 6곳', h7.count('data-kind="family"') == 6, h7.count('data-kind="family"'))
     check('키즈 필터: 안내 문구에 0곳 표기', '착한가격 0' in line(), line())
 
-    # v2.1: 업종 한식 — 백년가게 포함
+    # v3.5: 업종 한식 — 전통시장·백년가게 카드는 나오지 않음
     ctx.eval("__setCat('한식')")
     pump(ctx)
     h8 = lst()
-    check('한식 필터: 백년가게 포함', h8.count('data-kind="century"') >= 5, h8.count('data-kind="century"'))
+    check('한식 필터: 백년가게 카드 없음', h8.count('data-kind="century"') == 0, h8.count('data-kind="century"'))
 
 
     # ── v3.0 🍴 맛있는 지도 ──
