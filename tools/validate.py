@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""배포 전 점검: 데이터 문법·좌표 범위·중복·필수 필드·정적 자산 참조. (v2.1)"""
+"""배포 전 점검: 데이터 문법·좌표 범위·중복·필수 필드·정적 자산 참조. (v2.1 · 주차요금 v3.10)"""
 import json, os, re, sys
 from collections import Counter
 
@@ -396,6 +396,38 @@ def main():
             if not row.get('name') or not row.get('address') or not (36.6 <= row.get('lat', 0) <= 37.0 and 126.8 <= row.get('lng', 0) <= 127.45):
                 errors.append(f"주차 필수값·천안 좌표 확인 실패: {row.get('name')}")
                 break
+        # ── 공식 주차요금 보강 검증 (v3.10) ──
+        FEE_UNLISTED = '공식 자료에 미기재'
+        FEE_CONFIRMED = {'cheon-an-001', 'cheon-an-003', 'cheon-an-004', 'cheon-an-005', 'cheon-an-006', 'cheon-an-009', 'cheon-an-011'}
+        FEE_UNMATCHED = {'cheon-an-002', 'cheon-an-007', 'cheon-an-008', 'cheon-an-010'}
+        FEE_SOURCES = {'https://www.cauc.or.kr/_parking/main.asp?no=2', 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html'}
+        paid_rows = [x for x in parking_items if x.get('priceType') == '유료']
+        free_rows = [x for x in parking_items if x.get('priceType') == '무료']
+        if len(paid_rows) != 11 or len(free_rows) != 44:
+            errors.append(f'주차 CSV 무료·유료 구분이 원자료(무료 44·유료 11)와 다름: 무료 {len(free_rows)}·유료 {len(paid_rows)}')
+        if any('feeInfo' in x for x in free_rows):
+            errors.append('무료 주차장에 요금 정보가 임의로 붙음')
+        fee_confirmed = {x['id'] for x in paid_rows if (x.get('feeInfo') or {}).get('status') == 'confirmed'}
+        fee_unmatched = {x['id'] for x in paid_rows if (x.get('feeInfo') or {}).get('status') == 'unmatched'}
+        if fee_confirmed != FEE_CONFIRMED or fee_unmatched != FEE_UNMATCHED:
+            errors.append(f'요금 매칭 시설이 공식 대조 결과와 다름: 확인 {sorted(fee_confirmed)} · 미매칭 {sorted(fee_unmatched)}')
+        fee_meta = parking_meta.get('feeEnrichment') or {}
+        if fee_meta.get('confirmedSchedules') != 7 or fee_meta.get('unmatchedSchedules') != 4:
+            errors.append('요금 보강 요약 수치(7곳 확인·4곳 미매칭) 오류')
+        if not FEE_SOURCES.issubset(set(fee_meta.get('officialSources') or [])):
+            errors.append('주차 데이터에 공식 요금 출처 링크 누락')
+        for row in paid_rows:
+            fee = row.get('feeInfo') or {}
+            if not fee.get('sources') or not fee.get('matchNote') or not fee.get('schedule'):
+                errors.append(f'요금 근거·출처 누락: {row.get("name")}')
+            if fee.get('status') == 'unmatched' and any(fee.get(k) != FEE_UNLISTED for k in ('hourlyFee', 'dailyFee', 'monthlyFee')):
+                errors.append(f'미매칭 시설에 추정 금액이 들어감: {row.get("name")}')
+        by_id = {x['id']: x for x in parking_items}
+        if '21:00' not in ((by_id.get('cheon-an-007') or {}).get('feeInfo') or {}).get('notice', '') \
+                or '익일 09:00' not in ((by_id.get('cheon-an-007') or {}).get('feeInfo') or {}).get('notice', ''):
+            errors.append('신부 제4 야간 무료 개방 시간(21:00~익일 09:00) 안내 누락')
+        if ((by_id.get('cheon-an-011') or {}).get('feeInfo') or {}).get('monthlyFee') != FEE_UNLISTED:
+            errors.append('노태공원 월 정기권은 원자료에 없어 미기재로 남겨야 함')
     if os.path.exists(parking_html_path) and os.path.exists(parking_js_path) and os.path.exists(parking_css_path):
         parking_html = open(parking_html_path, encoding='utf-8').read()
         parking_js = open(parking_js_path, encoding='utf-8').read()
@@ -410,6 +442,17 @@ def main():
             errors.append('주차지도 700ms 고스트 탭 가드 또는 다중 선택 로직 누락')
         if '.park-marker{position:relative' not in parking_css:
             errors.append('주차 핀 위치 기준 CSS 누락')
+        for marker in ('renderFeePanel(row)', 'feeShortLabel(row)', "const CSV_URL =", "const FEE_GUIDE_URL =", "const FEE_LIST_URL ="):
+            if marker not in parking_js:
+                errors.append(f'주차 요금 표시 코드 누락: {marker}')
+        if '있음 (원자료 값' not in parking_js:
+            errors.append('이용 제한 원자료 값 표기(있음 (원자료 값 N)) 누락')
+        if 'fee-source-summary' not in parking_html or '천안도시공사 요금·정기권 운영 목록' not in parking_html:
+            errors.append('주차 요금 출처 안내 UI 누락')
+        if any(url not in parking_js and url not in parking_html for url in FEE_SOURCES):
+            errors.append('주차 요금 공식 출처 링크가 화면·코드에 없음')
+        if '.fee-panel' not in parking_css or '.result-fee' not in parking_css:
+            errors.append('주차 요금 카드·목록 요약 CSS 누락')
     # ── v2.2: 제목·배지·부제·범례 ──
     if '<title>천안·아산 우리동네 할인 지도' not in html:
         errors.append('index.html <title>에 새 제목 없음')
