@@ -743,3 +743,17 @@ body.mode-money .legend--tasty{display:none}
   .tasty-list-tools select#tcat{flex:1 1 auto;max-width:none}
   .tasty-list-tools select#tsort{flex:0 1 145px;max-width:145px}
 }
+
+/* 2026-12-05 review copy: 네 개 지도 탭을 모바일 한 줄에 유지 */
+@media (max-width:900px){
+  .modes .modes-in{flex-wrap:nowrap}
+  .modes .mode{flex:1 1 0;min-width:0;max-width:none}
+}
+@media (max-width:600px){
+  .modes .mode{font-size:11px;padding:6px 3px;gap:3px;white-space:normal}
+  .modes .mode-t{white-space:normal;text-align:center;line-height:1.12;overflow:visible;text-overflow:clip}
+}
+@media (max-width:360px){
+  .modes .mode{font-size:10px;padding:6px 2px;gap:2px}
+  .modes .mode-e{font-size:12px}
+}

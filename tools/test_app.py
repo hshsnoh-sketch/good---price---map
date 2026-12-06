@@ -168,6 +168,7 @@ def pump(ctx, times=40):
 
 def main():
     src = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    index_html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     ctx = quickjs.Context()
     ctx.eval(MOCK.replace('__DATA__', json.dumps(DATA)).replace('__TASTY__', json.dumps(TASTY)))
     ctx.eval(src)
@@ -180,6 +181,11 @@ def main():
         print(('  OK  ' if cond else ' FAIL ') + name + ('' if cond else f'   [{got}]'))
         if not cond:
             fails.append(name)
+
+    map_labels = ('우리동네 할인 지도', '맛있는 지도', '내 아이 교육지도', '편한 주차지도')
+    map_positions = [index_html.find(f'<span class="mode-t">{label}</span>') for label in map_labels]
+    check('최상단 지도 탭 4개와 순서', min(map_positions) >= 0 and map_positions == sorted(map_positions), map_positions)
+    check('지도 탭 링크(교육 절대·주차 상대)', 'href="https://hshsnoh-sketch.github.io/edu-map/"' in index_html and 'href="./parking.html"' in index_html)
 
     def lst():
         return ctx.eval("document.querySelector('#list').innerHTML")

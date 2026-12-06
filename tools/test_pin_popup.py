@@ -90,7 +90,8 @@ def main():
                     tag = f'[{mode} · {label}]'
 
                     def open_page():
-                        page.goto(url, wait_until='networkidle')
+                        page.goto(url, wait_until='domcontentloaded')
+                        page.wait_for_function('selector => document.querySelectorAll(selector).length > 0', arg=sel, timeout=30000)
                         page.wait_for_timeout(2200)
 
                     def tap(x, y):
