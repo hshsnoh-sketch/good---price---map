@@ -182,10 +182,12 @@ def main():
         if not cond:
             fails.append(name)
 
-    map_labels = ('우리동네 할인 지도', '맛있는 지도', '내 아이 교육지도', '편한 주차지도')
+    map_labels = ('할인', '맛집', '학원', '주차', '혜택')
     map_positions = [index_html.find(f'<span class="mode-t">{label}</span>') for label in map_labels]
-    check('최상단 지도 탭 4개와 순서', min(map_positions) >= 0 and map_positions == sorted(map_positions), map_positions)
-    check('지도 탭 링크(교육 절대·주차 상대)', 'href="https://hshsnoh-sketch.github.io/edu-map/"' in index_html and 'href="./parking.html"' in index_html)
+    check('최상단 지도 탭 5개와 순서', min(map_positions) >= 0 and map_positions == sorted(map_positions), map_positions)
+    check('공통 제목·부제', '천안ㆍ아산 우리동네 한곳에' in index_html and '2026.12' in index_html)
+    check('지도 탭 링크(교육 절대·주차·혜택 상대)', 'href="https://hshsnoh-sketch.github.io/edu-map/"' in index_html
+          and 'href="./parking.html"' in index_html and 'href="./benefits/"' in index_html)
 
     def lst():
         return ctx.eval("document.querySelector('#list').innerHTML")

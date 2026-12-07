@@ -355,17 +355,24 @@ def main():
     if "if (blue) name = name.replace(/\\s*서부내륙권/g, '').trim();" not in js:
         errors.append('블루리본 출처 목록에서 서부내륙권을 제외하는 표시 처리가 없음')
     if 'href="https://hshsnoh-sketch.github.io/edu-map/"' not in html:
-        errors.append('index.html 상단 탭에 🎓 내 아이 교육지도 링크 없음')
-    if '<span class="mode-t">내 아이 교육지도</span>' not in html:
-        errors.append('index.html 상단 탭에 🎓 내 아이 교육지도 라벨 없음')
+        errors.append('index.html 상단 탭에 학원 지도 링크 없음')
+    if '<span class="mode-t">학원</span>' not in html or '<span class="mode-t">혜택</span>' not in html:
+        errors.append('index.html 상단 탭에 학원·혜택 라벨 없음')
+    if '<span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>' not in html \
+            or '<span class="unified-brand-meta">2026.12</span>' not in html:
+        errors.append('index.html 공통 제목(천안ㆍ아산 우리동네 한곳에 · 2026.12) 없음')
+    if 'href="site.css?v=' not in html:
+        errors.append('index.html 공통 탭 스타일(site.css) 링크 없음')
     _i_money = html.find('data-mode="money"')
     _i_tasty = html.find('data-mode="tasty"')
     _i_edu = html.find('https://hshsnoh-sketch.github.io/edu-map/')
-    _i_parking = html.find('<span class="mode-t">편한 주차지도</span>')
-    if _i_money < 0 or _i_tasty < 0 or _i_edu < 0 or _i_parking < 0 or not (_i_money < _i_tasty < _i_edu < _i_parking):
-        errors.append('4개 지도 탭 순서가 우리동네 할인 → 맛있는 → 교육 → 편한 주차가 아님')
-    if 'href="./parking.html"' not in html:
-        errors.append('index.html 편한 주차지도 상대경로 링크 없음')
+    _i_parking = html.find('<span class="mode-t">주차</span>')
+    _i_benefits = html.find('<span class="mode-t">혜택</span>')
+    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_benefits) < 0 or not (
+            _i_money < _i_tasty < _i_edu < _i_parking < _i_benefits):
+        errors.append('5개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 혜택이 아님')
+    if 'href="./parking.html"' not in html or 'href="./benefits/"' not in html:
+        errors.append('index.html 주차·혜택 상대경로 링크 없음')
     if 'modeFromUrl' not in js or "location.search" not in js:
         errors.append('app.js에 ?mode=tasty URL 지원 없음')
     if js.count('if (!b.dataset.mode) return;') < 2:
@@ -374,8 +381,11 @@ def main():
     parking_js_path = os.path.join(ROOT, 'parking.js')
     parking_css_path = os.path.join(ROOT, 'parking.css')
     parking_data_path = os.path.join(ROOT, 'data', 'parking_cheonansi.json')
-    for required in ('parking.html', 'parking.css', 'parking.js', 'tools/build_parking_data.py',
-                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20250716.csv'):
+    for required in ('parking.html', 'parking.css', 'parking.js', 'tools/build_parking_union.py',
+                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20250716.csv',
+                     'data/source/asan-facilities-public-parking-20251231.csv',
+                     'data/source/cheonan-parking-20250716-v310.json',
+                     'benefits/index.html', 'site.css'):
         if not os.path.exists(os.path.join(ROOT, required)):
             errors.append(f'주차지도 필수 파일 없음: {required}')
     if os.path.exists(parking_data_path):
@@ -383,26 +393,49 @@ def main():
         parking_items = parking_data.get('items') or []
         parking_meta = parking_data.get('meta') or {}
         parking_counts = parking_meta.get('csvSummary') or {}
-        if not parking_items or parking_counts.get('rowCount') != len(parking_items):
-            errors.append('주차 CSV 행 수와 JSON 레코드 수 불일치')
+        if parking_counts.get('rowCount') != 55:
+            errors.append('천안 CSV 기준 행 수(55)가 meta에 없음')
         if parking_meta.get('sourceUrl') != 'https://www.data.go.kr/data/15110970/fileData.do':
             errors.append('주차 데이터 공식 출처 URL 오류')
-        for key, value in (('totalSpaces', sum(x.get('totalSpaces', 0) for x in parking_items)),
-                           ('evSpaces', sum(x.get('evSpaces', 0) for x in parking_items)),
-                           ('accessibleSpaces', sum(x.get('accessibleSpaces', 0) for x in parking_items))):
+        cheonan_rows = [x for x in parking_items if str(x.get('id', '')).startswith('cheon-an-')]
+        asan_rows = [x for x in parking_items if str(x.get('id', '')).startswith('asan-public-')]
+        operator_rows = [x for x in parking_items if x not in cheonan_rows and x not in asan_rows]
+        if len(parking_items) != 82 or len(cheonan_rows) != 55 or len(asan_rows) != 26 or len(operator_rows) != 1:
+            errors.append(f'주차 데이터 구성이 천안 55·아산 26·운영자 확인 1과 다름: 전체 {len(parking_items)} · '
+                          f'{len(cheonan_rows)}/{len(asan_rows)}/{len(operator_rows)}')
+        for key, value in (('totalSpaces', sum(x.get('totalSpaces', 0) for x in cheonan_rows)),
+                           ('evSpaces', sum(x.get('evSpaces', 0) or 0 for x in cheonan_rows)),
+                           ('accessibleSpaces', sum(x.get('accessibleSpaces', 0) or 0 for x in cheonan_rows))):
             if parking_counts.get(key) != value:
-                errors.append(f'주차 CSV 집계 {key} 불일치')
+                errors.append(f'천안 CSV 집계 {key} 불일치')
+        summary = parking_meta.get('datasetSummary') or {}
+        mapped = sum(1 for x in parking_items if x.get('lat') is not None and x.get('lng') is not None)
+        if summary.get('total') != len(parking_items) or summary.get('withCoordinates') != mapped \
+                or summary.get('asanPublic') != len(asan_rows) or summary.get('evStationConfirmed') != 12:
+            errors.append(f'주차 datasetSummary 불일치: {summary} · 좌표 {mapped}')
         for row in parking_items:
-            if not row.get('name') or not row.get('address') or not (36.6 <= row.get('lat', 0) <= 37.0 and 126.8 <= row.get('lng', 0) <= 127.45):
-                errors.append(f"주차 필수값·천안 좌표 확인 실패: {row.get('name')}")
+            if not row.get('name') or not row.get('address'):
+                errors.append(f"주차 필수값 없음: {row.get('name')}")
+                break
+            if row.get('lat') is None and row.get('lng') is None:
+                continue
+            if not (36.6 <= row.get('lat', 0) <= 37.0 and 126.8 <= row.get('lng', 0) <= 127.45):
+                errors.append(f"주차 좌표 범위 밖: {row.get('name')}")
+                break
+        for row in asan_rows:
+            if row.get('lat') is not None or row.get('lng') is not None:
+                errors.append(f"아산 미확인 좌표를 지어냄: {row.get('name')}")
+                break
+            if row.get('region') != '아산':
+                errors.append(f"아산 시설 지역 표기 오류: {row.get('name')}")
                 break
         # ── 공식 주차요금 보강 검증 (v3.10) ──
         FEE_UNLISTED = '공식 자료에 미기재'
         FEE_CONFIRMED = {'cheon-an-001', 'cheon-an-003', 'cheon-an-004', 'cheon-an-005', 'cheon-an-006', 'cheon-an-009', 'cheon-an-011'}
         FEE_UNMATCHED = {'cheon-an-002', 'cheon-an-007', 'cheon-an-008', 'cheon-an-010'}
         FEE_SOURCES = {'https://www.cauc.or.kr/_parking/main.asp?no=2', 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html'}
-        paid_rows = [x for x in parking_items if x.get('priceType') == '유료']
-        free_rows = [x for x in parking_items if x.get('priceType') == '무료']
+        paid_rows = [x for x in cheonan_rows if x.get('priceType') == '유료']
+        free_rows = [x for x in cheonan_rows if x.get('priceType') == '무료']
         if len(paid_rows) != 11 or len(free_rows) != 44:
             errors.append(f'주차 CSV 무료·유료 구분이 원자료(무료 44·유료 11)와 다름: 무료 {len(free_rows)}·유료 {len(paid_rows)}')
         if any('feeInfo' in x for x in free_rows):
@@ -432,8 +465,9 @@ def main():
         parking_html = open(parking_html_path, encoding='utf-8').read()
         parking_js = open(parking_js_path, encoding='utf-8').read()
         parking_css = open(parking_css_path, encoding='utf-8').read()
-        for need in ('편한 주차지도', 'data-filter="ev"', 'charger-subfilters', 'AC 계열 · 미연동', 'DC 계열 · 미연동',
-                     'data-filter="weekend"', 'data-filter="24h"', 'href="parking.css?v=', 'src="parking.js?v='):
+        for need in ('편한 주차지도', 'data-filter="ev"', 'data-filter="free"', 'data-filter="paid"',
+                     'charger-subfilters', 'charger-filter-options', 'href="parking.css?v=', 'src="parking.js?v=',
+                     'href="site.css?v='):
             if need not in parking_html:
                 errors.append(f'주차지도 화면 필수 UI·캐시 항목 없음: {need}')
         if 'data/parking_cheonansi.json?v=' not in parking_js or 'L.popup(' not in parking_js:
@@ -442,12 +476,13 @@ def main():
             errors.append('주차지도 700ms 고스트 탭 가드 또는 다중 선택 로직 누락')
         if '.park-marker{position:relative' not in parking_css:
             errors.append('주차 핀 위치 기준 CSS 누락')
-        for marker in ('renderFeePanel(row)', 'feeShortLabel(row)', "const CSV_URL =", "const FEE_GUIDE_URL =", "const FEE_LIST_URL ="):
+        for marker in ('renderFeePanel(row)', 'feeShortLabel(row)', "const CSV =", "const GUIDE =", "const LIST =",
+                       'hasCoordinates(row)', 'evChargerTypes(row)'):
             if marker not in parking_js:
                 errors.append(f'주차 요금 표시 코드 누락: {marker}')
         if '있음 (원자료 값' not in parking_js:
             errors.append('이용 제한 원자료 값 표기(있음 (원자료 값 N)) 누락')
-        if 'fee-source-summary' not in parking_html or '천안도시공사 요금·정기권 운영 목록' not in parking_html:
+        if '요금·정기권 운영 목록' not in parking_html or '아산시 주차포털' not in parking_html:
             errors.append('주차 요금 출처 안내 UI 누락')
         if any(url not in parking_js and url not in parking_html for url in FEE_SOURCES):
             errors.append('주차 요금 공식 출처 링크가 화면·코드에 없음')
@@ -456,10 +491,10 @@ def main():
     # ── v2.2: 제목·배지·부제·범례 ──
     if '<title>천안·아산 우리동네 할인 지도' not in html:
         errors.append('index.html <title>에 새 제목 없음')
-    if '<h1>천안·아산 우리동네 할인 지도</h1>' not in html:
+    if '<h1 class="unified-page-title">천안·아산 우리동네 할인 지도</h1>' not in html:
         errors.append('index.html 헤더 제목 오류')
-    if '2026년 12월 · 천안·아산' not in html:
-        errors.append('index.html 상단 2026년 12월 배지 없음')
+    if '2026.12' not in html:
+        errors.append('index.html 상단 2026.12 부제 없음')
     if '천안사랑카드 · 아산페이(최대 15%) · 온누리(' not in html:
         errors.append('index.html 부제(할인 항목) 없음')
     if '통신사(SKT·KT·LG) · 다자녀·임산부 한눈에' not in html:

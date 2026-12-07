@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4eb">
+  <meta name="description" content="2026년 12월 6일 기준 천안·아산 주민 대상 정부·지역 혜택 검토 미리보기">
+  <title>천안ㆍ아산 우리동네 한곳에 · 혜택</title>
+  <style>
+    :root {
+      --cream: #f6f4eb;
+      --paper: #fffefa;
+      --paper-2: #fbfaf5;
+      --sage: #708b78;
+      --sage-deep: #344e41;
+      --sage-soft: #e8eee6;
+      --teal: #cfe3df;
+      --teal-deep: #497a73;
+      --ink: #25352e;
+      --muted: #77827b;
+      --line: #e7e8df;
+      --amber: #bd7a30;
+      --amber-soft: #fff2de;
+      --rose: #9d5d5c;
+      --rose-soft: #f8e9e5;
+      --blue: #557f8b;
+      --blue-soft: #e8f1f2;
+      --shadow: 0 18px 50px rgba(45, 66, 53, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+      letter-spacing: -.015em;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(79, 104, 85, .12);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.045em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px;
+      background: var(--sage-deep); color: #f9f8ef; font-size: 17px; font-weight: 800;
+      box-shadow: 0 6px 12px rgba(52, 78, 65, .18);
+    }
+    .brand-name { font-size: 16px; }
+    .top-meta { color: var(--muted); font-size: 12px; font-weight: 650; display: flex; align-items: center; gap: 9px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #8aa78e; box-shadow: 0 0 0 4px rgba(138,167,142,.15); }
+    .hero {
+      position: relative; overflow: hidden; min-height: 335px; margin: 26px 0 18px; padding: 42px 48px;
+      border: 1px solid rgba(99, 127, 103, .14); border-radius: 30px;
+      background: linear-gradient(112deg, #eff2e8 0%, #e6efea 53%, #dcebe7 100%);
+      box-shadow: var(--shadow); display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; align-items: center;
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; }
+    .hero::before { width: 330px; height: 330px; right: -112px; top: -142px; background: rgba(255,255,255,.33); }
+    .hero::after { width: 230px; height: 230px; right: 30%; bottom: -176px; background: rgba(174, 204, 194, .26); }
+    .hero-copy, .hero-side { position: relative; z-index: 1; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--teal-deep); font-size: 11px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1 { margin: 16px 0 13px; color: #2d4438; font-size: clamp(34px, 4vw, 48px); letter-spacing: -.065em; line-height: 1.18; font-weight: 850; }
+    .hero-copy p { max-width: 530px; margin: 0; color: #607168; font-size: 15px; line-height: 1.8; }
+    .hero-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 24px; }
+    .date-pill, .static-pill { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 8px 12px; font-size: 11px; font-weight: 800; }
+    .date-pill { color: #f9faf3; background: var(--sage-deep); }
+    .static-pill { color: #5d7065; background: rgba(255,255,255,.68); border: 1px solid rgba(83,111,91,.13); }
+    .hero-side { min-height: 235px; display: flex; align-items: center; justify-content: flex-end; }
+    .spotlight {
+      width: min(100%, 365px); padding: 22px; border: 1px solid rgba(255,255,255,.75); border-radius: 22px;
+      background: rgba(255,254,250,.82); box-shadow: 0 18px 42px rgba(50,73,57,.12); backdrop-filter: blur(12px);
+    }
+    .spotlight-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 13px; }
+    .spotlight-kicker { color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .spotlight h2 { margin: 3px 0 0; font-size: 19px; letter-spacing: -.045em; }
+    .spotlight-count { min-width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: var(--sage-soft); color: var(--sage-deep); font-size: 18px; font-weight: 850; }
+    .spotlight-list { display: grid; gap: 9px; }
+    .spot-item { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; background: #f7f7f0; }
+    .spot-item strong { display: block; color: #32473b; font-size: 12px; }
+    .spot-item small { display: block; margin-top: 2px; color: #78847c; font-size: 10px; }
+    .spot-date { white-space: nowrap; border-radius: 999px; padding: 5px 8px; color: #986323; background: var(--amber-soft); font-size: 10px; font-weight: 850; }
+    .spot-empty { padding: 14px; border-radius: 14px; color: #68786e; background: #f7f7f0; font-size: 12px; }
+    .notice {
+      display: flex; align-items: flex-start; gap: 12px; margin: 17px 0 23px; padding: 14px 17px;
+      border: 1px solid #e7e6d8; border-radius: 16px; color: #66736a; background: rgba(255,254,250,.63); font-size: 12px;
+    }
+    .notice-mark { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #879881; font-size: 12px; font-weight: 900; }
+    .notice strong { color: #43574b; }
+    .notice p { margin: 0; }
+    .tabs-wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 24px 0 13px; }
+    .tabs { display: inline-flex; gap: 4px; padding: 5px; border: 1px solid #e4e5dc; border-radius: 15px; background: rgba(255,254,250,.82); }
+    .tab {
+      min-width: 82px; border: 0; border-radius: 11px; padding: 10px 17px; color: #78837c; background: transparent;
+      cursor: pointer; font-size: 13px; font-weight: 800; transition: .18s ease;
+    }
+    .tab:hover { color: var(--sage-deep); background: #f1f3eb; }
+    .tab[aria-selected="true"] { color: #fffefa; background: var(--sage-deep); box-shadow: 0 4px 9px rgba(52,78,65,.15); }
+    .region-caption { color: var(--muted); font-size: 11px; font-weight: 650; text-align: right; }
+    .summary-row { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 19px; }
+    .summary-chip { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: #748078; background: rgba(255,254,250,.6); font-size: 11px; font-weight: 750; }
+    .summary-chip b { margin-left: 4px; color: #3f5848; }
+    .filters {
+      margin: 0 0 21px; padding: 18px 19px 15px; border: 1px solid #e7e7de; border-radius: 20px;
+      background: rgba(255,254,250,.82); box-shadow: 0 7px 24px rgba(49,70,55,.035);
+    }
+    .filter-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 13px; }
+    .filter-title { font-size: 13px; font-weight: 850; color: #455a4c; }
+    .filter-title small { display: block; margin-top: 2px; color: #87928a; font-size: 10px; font-weight: 600; }
+    .clear-btn { border: 0; padding: 5px 2px; color: #6d8574; background: transparent; cursor: pointer; font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .filter-row { display: grid; grid-template-columns: 73px 1fr; gap: 10px; align-items: start; padding: 10px 0; }
+    .filter-row + .filter-row { border-top: 1px solid #efefe9; }
+    .filter-label { padding-top: 7px; color: #859087; font-size: 10px; font-weight: 850; letter-spacing: .02em; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-chip { border: 1px solid #e5e8df; border-radius: 999px; padding: 6px 10px; color: #738078; background: #fffefa; cursor: pointer; font-size: 10px; font-weight: 750; transition: .16s ease; }
+    .filter-chip:hover { border-color: #b5c6b6; color: var(--sage-deep); }
+    .filter-chip[aria-pressed="true"] { border-color: #a3b8a4; color: #355141; background: #eaf0e8; }
+    .filter-chip.status-chip[aria-pressed="true"] { border-color: #cfd7ce; background: #f0f3ec; }
+    .search-box { position: relative; width: min(100%, 260px); }
+    .search-box input { width: 100%; border: 1px solid #e7e8df; border-radius: 12px; padding: 10px 14px 10px 36px; outline: none; color: var(--ink); background: #fffefa; font-size: 11px; }
+    .search-box input:focus { border-color: #9eb5a2; box-shadow: 0 0 0 3px rgba(126,157,132,.13); }
+    .search-icon { position: absolute; left: 13px; top: 8px; color: #8b9990; font-size: 15px; pointer-events: none; }
+    .list-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 26px 0 13px; }
+    .list-heading h2 { margin: 0; color: #30473a; font-size: 21px; letter-spacing: -.045em; }
+    .list-heading p { margin: 4px 0 0; color: #87918a; font-size: 11px; }
+    .result-count { white-space: nowrap; color: #66766b; font-size: 11px; font-weight: 750; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-bottom: 38px; }
+    .benefit-card {
+      position: relative; display: flex; flex-direction: column; min-height: 282px; padding: 18px 18px 16px;
+      border: 1px solid #e8e8df; border-radius: 19px; background: var(--paper); box-shadow: 0 7px 21px rgba(48,67,54,.035);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .benefit-card:hover { transform: translateY(-2px); border-color: #cbd8ca; box-shadow: 0 12px 28px rgba(48,67,54,.075); }
+    .benefit-card.is-open { border-color: #d7ddc9; background: linear-gradient(180deg,#fffefa 0%,#fcfbf5 100%); }
+    .benefit-card.is-open::before { position: absolute; content: ""; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 5px 5px 0; background: #78957e; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .category-label { color: #789081; font-size: 10px; font-weight: 850; letter-spacing: .02em; }
+    .status-badge { display: inline-flex; align-items: center; white-space: nowrap; border-radius: 999px; padding: 5px 9px; font-size: 9px; font-weight: 850; }
+    .status-badge::before { content: ""; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background: currentColor; }
+    .status-접수중 { color: #37624a; background: #e5efe3; }
+    .status-상시 { color: #527963; background: #edf3eb; }
+    .status-기간-한정 { color: #9a692b; background: #fff1d9; }
+    .status-마감 { color: #9a6864; background: #f8eae5; }
+    .status-예정 { color: #4d7783; background: #e8f1f2; }
+    .status-상태-미확인 { color: #777d7a; background: #eff0ed; }
+    .benefit-card h3 { margin: 12px 0 12px; color: #2e4036; font-size: 17px; line-height: 1.35; letter-spacing: -.04em; }
+    .amount { margin: 0 0 12px; padding: 10px 11px; border-radius: 12px; color: #355642; background: #f0f4ed; font-size: 12px; font-weight: 850; line-height: 1.5; }
+    .is-open .amount { background: #edf3e9; }
+    .facts { display: grid; gap: 8px; margin: 0; }
+    .fact { display: grid; grid-template-columns: 50px 1fr; gap: 8px; font-size: 10px; line-height: 1.55; }
+    .fact dt { color: #98a099; font-weight: 800; }
+    .fact dd { min-width: 0; margin: 0; color: #68756c; }
+    .card-note { margin: 11px 0 0; padding: 9px 10px; border-left: 2px solid #d9c597; border-radius: 0 9px 9px 0; color: #8a7149; background: #fbf7ed; font-size: 10px; line-height: 1.55; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 13px; }
+    .source-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .source-link { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #e6e9e2; border-radius: 999px; padding: 5px 8px; color: #536e5d; background: #fffefa; font-size: 9px; font-weight: 800; text-decoration: none; }
+    .source-link:hover { border-color: #abc0ae; background: #f3f6ef; }
+    .source-link::after { content: "↗"; color: #8ba392; font-size: 9px; }
+    .source-missing { color: #969c96; font-size: 9px; line-height: 1.4; }
+    .checked { flex: 0 0 auto; color: #9ba29c; font-size: 9px; text-align: right; }
+    .empty-state { grid-column: 1 / -1; padding: 44px 20px; border: 1px dashed #cdd6ca; border-radius: 20px; color: #7d8980; background: rgba(255,254,250,.6); text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: #53695b; font-size: 15px; }
+    .map-note { display: grid; grid-template-columns: 38px 1fr; gap: 13px; align-items: center; margin: 7px 0 38px; padding: 18px 20px; border: 1px solid #dfe7e2; border-radius: 17px; background: #edf3ef; }
+    .map-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: #477169; background: #d9e9e3; font-size: 18px; }
+    .map-note strong { display: block; color: #40594b; font-size: 12px; }
+    .map-note p { margin: 3px 0 0; color: #75847a; font-size: 10px; line-height: 1.65; }
+    footer { padding: 19px 0 32px; border-top: 1px solid rgba(79,104,85,.13); color: #8a958d; font-size: 10px; }
+    .footer-line { display: flex; justify-content: space-between; align-items: start; gap: 18px; }
+    .footer-line strong { color: #64756a; }
+    .footer-note { max-width: 700px; line-height: 1.8; }
+    .small-mark { white-space: nowrap; font-weight: 800; color: #62786a; }
+    @media (max-width: 900px) {
+      .shell { width: min(100% - 32px, 760px); }
+      .hero { grid-template-columns: 1fr .8fr; padding: 34px 30px; gap: 18px; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .shell { width: calc(100% - 28px); }
+      .topbar { height: 63px; }
+      .brand-name { font-size: 14px; }
+      .top-meta { font-size: 10px; }
+      .hero { display: block; margin-top: 14px; padding: 27px 21px 18px; border-radius: 23px; }
+      .eyebrow { font-size: 9px; letter-spacing: .06em; }
+      h1 { margin: 14px 0 10px; font-size: 34px; }
+      .hero-copy p { font-size: 13px; }
+      .hero-foot { margin-top: 17px; }
+      .hero-side { min-height: unset; margin-top: 19px; }
+      .spotlight { width: 100%; padding: 16px; }
+      .spotlight h2 { font-size: 16px; }
+      .spotlight-count { min-width: 34px; height: 34px; }
+      .notice { margin: 13px 0 18px; padding: 12px 13px; font-size: 10px; }
+      .tabs-wrap { display: block; margin: 20px 0 10px; }
+      .tabs { display: flex; width: 100%; }
+      .tab { flex: 1; min-width: 0; padding: 9px 7px; font-size: 12px; }
+      .region-caption { margin-top: 9px; text-align: left; font-size: 10px; }
+      .summary-row { gap: 6px; margin-bottom: 14px; }
+      .summary-chip { padding: 6px 9px; font-size: 10px; }
+      .filters { padding: 14px 13px 10px; border-radius: 17px; }
+      .filter-top { align-items: flex-start; }
+      .filter-row { grid-template-columns: 56px 1fr; gap: 7px; }
+      .filter-label { font-size: 9px; }
+      .filter-chip { padding: 6px 9px; font-size: 9px; }
+      .search-box { width: 100%; margin-top: 12px; }
+      .list-heading { align-items: flex-end; margin: 21px 0 11px; }
+      .list-heading h2 { font-size: 18px; }
+      .list-heading p { font-size: 10px; }
+      .result-count { font-size: 10px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 10px; padding-bottom: 25px; }
+      .benefit-card { min-height: unset; padding: 16px 15px 14px; border-radius: 17px; }
+      .benefit-card h3 { font-size: 16px; }
+      .fact { grid-template-columns: 47px 1fr; font-size: 10px; }
+      .map-note { grid-template-columns: 34px 1fr; gap: 10px; margin-bottom: 25px; padding: 14px; }
+      .map-icon { width: 34px; height: 34px; }
+      .footer-line { display: block; }
+      .small-mark { display: block; margin-top: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+  <link rel="stylesheet" href="../site.css?v=20261207-4">
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar unified-brand">
+      <span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>
+      <span class="unified-brand-meta">2026.12</span>
+    </div>
+    <nav class="modes" aria-label="지도 선택">
+      <div class="modes-in">
+        <a class="mode" href="../index.html" title="할인 지도"><span class="mode-t">할인</span></a>
+        <a class="mode" href="../index.html?mode=tasty" title="맛집 지도"><span class="mode-t">맛집</span></a>
+        <a class="mode" href="https://hshsnoh-sketch.github.io/edu-map/" title="학원 지도"><span class="mode-t">학원</span></a>
+        <a class="mode" href="../parking.html" title="주차 지도"><span class="mode-t">주차</span></a>
+        <a class="mode is-on" href="./index.html" aria-current="page" title="지역 혜택 안내"><span class="mode-t">혜택</span></a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">LOCAL BENEFIT GUIDE · CHEONAN &amp; ASAN</div>
+        <h1 class="unified-page-title">받을 수 있는 혜택,<br>차분히 한눈에.</h1>
+        <p>정부와 천안·아산의 지원을 신청 상태와 분야별로 살펴보세요. 대상과 금액은 공식 안내에서 확인한 범위로만 정리했어요.</p>
+        <div class="hero-foot"><span class="date-pill">● 기준일 2026.12.06</span><span class="static-pill">정적 검토 페이지 · 신청 기능 없음</span></div>
+      </div>
+      <div class="hero-side"><div class="spotlight" id="spotlight" aria-live="polite"></div></div>
+    </header>
+
+    <div class="notice"><span class="notice-mark" aria-hidden="true">i</span><p><strong>먼저 확인해 주세요.</strong> 이 페이지는 2026년 12월 6일 기준 정적 미리보기입니다. 실시간 자격 판정·신청은 제공하지 않으며, 실제 대상·지급액·예산·접수 여부는 공식 안내와 담당기관에서 다시 확인해 주세요.</p></div>
+
+    <nav class="tabs-wrap" aria-label="혜택 지역 선택">
+      <div class="tabs" role="tablist" aria-label="지역">
+        <button class="tab" role="tab" id="tab-gov" aria-selected="true" data-area="정부">정부</button>
+        <button class="tab" role="tab" id="tab-cheonan" aria-selected="false" data-area="천안">천안</button>
+        <button class="tab" role="tab" id="tab-asan" aria-selected="false" data-area="아산">아산</button>
+      </div>
+      <div class="region-caption" id="region-caption">천안·아산 주민이 공통으로 확인할 수 있는 전국 사업</div>
+    </nav>
+
+    <div class="summary-row" id="summary-row" aria-live="polite"></div>
+
+    <section class="filters" aria-label="혜택 필터">
+      <div class="filter-top">
+        <div class="filter-title">필요한 혜택만 골라보기<small>분야와 상태는 여러 개를 함께 선택할 수 있어요.</small></div>
+        <button class="clear-btn" id="clear-filters" type="button">필터 초기화</button>
+      </div>
+      <div class="filter-row"><div class="filter-label">분야</div><div class="chip-list" id="category-filters"></div></div>
+      <div class="filter-row"><div class="filter-label">상태</div><div class="chip-list" id="status-filters"></div></div>
+      <div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="혜택 이름이나 대상 검색" aria-label="혜택 이름이나 대상 검색"></div>
+    </section>
+
+    <div class="list-heading">
+      <div><h2 id="list-title">정부 혜택</h2><p id="list-subtitle">접수중 혜택을 먼저 보여드려요.</p></div>
+      <div class="result-count" id="result-count" aria-live="polite"></div>
+    </div>
+    <section class="cards-grid" id="benefit-list" aria-live="polite" aria-label="혜택 목록"></section>
+
+    <aside class="map-note">
+      <div class="map-icon" aria-hidden="true">⌖</div>
+      <div><strong>전국 혜택은 핀 대신 목록으로 정리했어요.</strong><p>이 시안은 혜택 자체를 지도 위치처럼 표시하지 않습니다. 추후 지도에 연결한다면 읍·면·동 행정복지센터, 보건소 등 실제 신청처 위치만 별도 레이어로 표시하는 구성이 적절합니다.</p></div>
+    </aside>
+
+    <footer>
+      <div class="footer-line"><div class="footer-note"><strong>안내 기준 · 2026.12.06</strong><br>공식 안내에서 확인한 정보만 수록했습니다. 접수중 사업은 예산 소진·자격심사·지역별 공급 상황에 따라 조기 종료될 수 있고, 마감·상태 미확인 사업은 신청 가능으로 표시하지 않았습니다. 개인별 심사 결과와 실제 지급액은 달라질 수 있습니다.</div><div class="small-mark">천안 · 아산 혜택 미리보기</div></div>
+    </footer>
+  </div>
+
+  <script>
+    const programs = [
+      {area:'정부', category:'에너지', status:'접수중', title:'에너지바우처', eligible:'생계·의료·주거·교육급여 수급 세대 중 노인·영유아·장애인·임산부·한부모·다자녀 등 세대원 특성을 충족하는 가구', amount:'1인 295,200원 · 2인 407,500원 · 3인 532,700원 · 4인 이상 701,300원', how:'주민센터 · 복지로 · 직권신청 가능', deadline:'신청 2026.12.31까지 · 사용 2027.05.31까지', checked:'2026.12.06', note:'자격과 세대원 특성 확인 필요. 예산·심사에 따라 달라질 수 있어요.', sources:[['에너지바우처 안내','https://www.energyv.or.kr/info/apl_info.do'],['지원내용','https://www.energyv.or.kr/info/support_info.do']]},
+      {area:'정부', category:'소상공인', status:'접수중', title:'소상공인 경영안정 바우처', eligible:'2025년 매출 0원 초과 1억 400만원 미만, 2025.12.31 이전 개업하고 신청일 현재 영업 중인 소상공인', amount:'업체당 최대 25만원 한도', how:'소상공인24 · 전용 누리집', deadline:'2026.12.18 18:00까지 · 예산 소진 시 조기 마감', checked:'2026.12.06', note:'공과금·4대보험·사업용 차량 연료비·전통시장 화재공제료 등에 사용.', sources:[['전용 신청 누리집','https://voucher.sbiz24.kr/'],['시행공고','https://credit.sbiz24.kr/pdf/notice.pdf']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'첫만남이용권', eligible:'2022년 1월 1일 이후 출생해 주민등록된 아동', amount:'첫째 200만원 · 둘째 이상 300만원 1회 전자바우처 (2024.1.1 이후 출생아부터 적용)', how:'읍·면·동 · 정부24 행복출산 · 복지로', deadline:'상시 신청 · 2024년 이후 출생아는 생년월일로부터 2년, 그 전 출생아는 1년 내 사용', checked:'2026.12.06', note:'출생신고와 함께 신청할 수 있고, 지급·사용 세부조건을 확인하세요.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004656'],['정부24 행복출산','https://www.gov.kr/portal/onestopSvc/happyBirth']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'부모급여', eligible:'0~23개월 아동 · 소득기준 없음', amount:'0세 월 100만원 · 1세 월 50만원', how:'주민센터 · 복지로 · 정부24 행복출산', deadline:'상시 신청 · 2세 생일 전 달까지 최대 24개월', checked:'2026.12.06', note:'어린이집 이용 시 지급방식과 차액이 달라질 수 있어요.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10711030600'],['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004657']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'아동수당', eligible:'대한민국 국적·주민등록이 있는 만 9세 미만 아동', amount:'월 10만~13만원 · 천안·아산 우대액·지역화폐 적용은 별도 확인 필요', how:'주민센터 · 복지로 · 정부24 행복출산', deadline:'상시 신청 · 별도 신청기간 없음', checked:'2026.12.06', note:'지역별 추가 지급 여부와 실제 적용액은 확인이 필요합니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10711030100'],['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001171']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'가정양육수당', eligible:'어린이집·유치원·종일제 아이돌봄을 이용하지 않는 24~86개월 미만 미취학 아동', amount:'일반 월 10만원 · 농어촌 24~35개월 15만6천원/36~47개월 12만9천원/48~86개월 미만 10만원 · 장애아 24~35개월 20만원, 이후 월 10만원', how:'복지로 · 정부24 · 읍·면·동 행정복지센터', deadline:'상시 신청 · 취학년도 2월까지', checked:'2026.12.06', note:'농어촌·장애아 유형별 금액이 다릅니다. 보육서비스 변경 시 신청 시점에 따라 지원월이 달라질 수 있습니다.', sources:[['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf'],['복지로','https://www.bokjiro.go.kr/ssis-teu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003253']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'아이돌봄서비스', eligible:'생후 3개월~12세 이하 아동 등 · 양육공백·소득 요건 적용', amount:'시간제·영아종일제 방문돌봄 · 유형·소득·시간별 정부지원 차등', how:'아이돌봄 홈페이지 · 주민센터·복지로 정부지원 판정', deadline:'상시·수시 신청 · 예산·제공기관 여건에 따라 다름', checked:'2026.12.06', note:'현금 지급이 아니라 방문 돌봄 서비스입니다.', sources:[['아이돌봄서비스','https://idolbom.go.kr/'],['이용안내','https://idolbom.go.kr/front/srvcUtztnGuide']]},
+      {area:'정부', category:'주거', status:'상시', title:'주거급여', eligible:'소득인정액이 2026년 기준중위소득 48% 이하인 가구', amount:'임차급여 또는 수선유지급여 · 가구·지역·임차료·주택상태별 산정', how:'읍·면·동 · 시·군·구 방문·우편 · 정부24', deadline:'상시 신청 · 별도 마감 없음', checked:'2026.12.06', note:'2026 소득인정액 기준 예: 1인 1,230,834원 · 4인 3,117,474원. 실제 금액은 심사 후 결정.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-teu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003201'],['정부24','https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=16130000040']]},
+      {area:'정부', category:'주거', status:'상시', title:'긴급복지 주거지원', eligible:'갑작스러운 위기로 생계가 곤란한 저소득 가구 · 소득 기준중위소득 75% 이하 등', amount:'임시거소 또는 주거비를 일시·신속 지원 · 2026 고정액·최대기간은 확인 자료에서 불명', how:'129(24시간) · 읍·면·동 · 시·군·구', deadline:'위기 발생 시 상시 요청·신고', checked:'2026.12.06', note:'긴급 상황과 가구별 요건을 담당기관에서 확인하세요.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000917'],['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10708010100']]},
+      {area:'정부', category:'청년·일자리', status:'상시', title:'국민취업지원제도', eligible:'근로능력·구직의사가 있는 15~69세 구직자 · 유형별 소득·재산·취업경험 심사', amount:'I유형 구직촉진수당 월 60만~100만원, 6개월 · 취업지원·훈련 연계', how:'관할 고용센터 · 고용24', deadline:'상시 신청 · 기한 없음', checked:'2026.12.06', note:'유형 판정과 지급액은 개인별 심사에 따라 달라집니다.', sources:[['정부24','https://www.gov.kr/portal/rcvfvrSvc/dtlEx/149200005007'],['고용24','https://www.work24.go.kr/']]},
+      {area:'정부', category:'생계·저소득', status:'상시', title:'생계급여', eligible:'소득인정액이 2026년 생계급여 선정기준(기준중위소득 32%) 이하인 가구', amount:'소득인정액을 뺀 차액을 월 지급 · 4인 가구 선정기준상 최대 2,078,316원', how:'읍·면·동 · 정부24 사회보장급여', deadline:'상시 신청 · 연중', checked:'2026.12.06', note:'표시액은 4인 가구 선정기준상 최대치이며 실제 지급액과 다를 수 있습니다.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001132'],['정부24','https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000275']]},
+      {area:'정부', category:'생계·저소득', status:'상시', title:'긴급복지지원', eligible:'사망·실직·중한 질병·화재 등 위기상황으로 생계가 곤란한 가구', amount:'2026 생계지원 월 1인 756,000원 · 2인 1,249,000원 · 3인 1,608,000원 · 4인 1,872,700원 등', how:'129(24시간) · 읍·면·동 · 시·군·구', deadline:'위기 발생 후 상시 요청', checked:'2026.12.06', note:'의료·주거 등 다른 지원과 연계될 수 있습니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10708010100']]},
+      {area:'정부', category:'생계·저소득', status:'상시', title:'기초연금', eligible:'만 65세 이상 · 2026년 선정기준액 이하', amount:'기준연금액 월 349,700원 · 감액·국민연금 등에 따라 실제액 변동', how:'읍·면·동 · 국민연금공단 · 복지로', deadline:'상시 신청 · 연중', checked:'2026.12.06', note:'기준연금액은 개인별 실제 지급액과 같지 않을 수 있습니다.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001164']]},
+      {area:'정부', category:'생계·저소득', status:'상시', title:'장애인연금', eligible:'만 18세 이상 등록 중증장애인 · 소득인정액 기준 이하', amount:'2026 기초급여 최대 월 349,700원 · 부가급여 월 30,000~439,700원', how:'읍·면·동 · 복지로', deadline:'상시 신청 · 연중 수시', checked:'2026.12.06', note:'실제 금액은 소득과 가구 상황에 따라 결정됩니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10710030100']]},
+      {area:'정부', category:'에너지', status:'상시', title:'전기요금 복지할인', eligible:'기초생활수급자·차상위·중증장애인·유공자·다자녀·출산가구 등 해당 요건 충족 가구', amount:'대상별 월 한도 예: 최대 16,000원(여름 20,000원) · 주거·교육급여 10,000원 등', how:'한전ON · 한전 사업소·123 · 주민센터 등', deadline:'상시 신청 · 마감 없음', checked:'2026.12.06', note:'일부 대상은 요금의 30% 할인 등 적용 방식이 다릅니다.', sources:[['정부24','https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003'],['한국전력','https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00107.jsp']]},
+      {area:'정부', category:'건강·돌봄', status:'상시', title:'의료·요양 등 지역 돌봄 통합지원', eligible:'노인·장애인 등 의료·요양·돌봄 통합지원이 필요한 사람', amount:'조사·판정 후 의료·요양·돌봄 서비스를 연계 · 현금지원 아님', how:'읍·면·동 · 시·군·구', deadline:'상시 신청 · 별도 마감 없음', checked:'2026.12.06', note:'개인별 서비스와 지원액은 조사·판정 후 정해집니다.', sources:[['정부24','https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13520000099'],['보건복지부 통합돌봄','https://www.mohw.go.kr/integratedcare']]},
+      {area:'정부', category:'건강·돌봄', status:'상시', title:'노인맞춤돌봄서비스', eligible:'만 65세 이상 기초생활수급자·차상위·기초연금수급자 중 돌봄이 필요한 노인', amount:'안전확인·사회참여·외출·식사·청소관리 등 · 이용자 부담금 무료', how:'읍·면·동 · 본인·친족·이해관계인 신청', deadline:'상시 신청 · 별도 마감 없음', checked:'2026.12.06', note:'서비스 제공 범위는 상담과 지역 수행기관 여건에 따라 다를 수 있습니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10712010400'],['정부24','https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13520000045']]},
+      {area:'정부', category:'건강·돌봄', status:'상시', title:'장애인활동지원', eligible:'만 6세 이상~65세 미만 등록장애인 · 종합조사 등급 요건', amount:'2026 월 한도 1,004,000~8,293,000원 전자바우처 · 특별지원 월 349,000원 또는 1,385,000원', how:'읍·면·동 · 복지로', deadline:'상시 신청 · 특별지원은 사유별 별도 기한', checked:'2026.12.06', note:'이용 가능한 시간과 본인부담은 개인별 판정에 따라 달라집니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10710040800'],['복지로','https://www.bokjiro.go.kr/ssis-teu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003260']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'산모·신생아 건강관리 지원', eligible:'수급·차상위 또는 기준중위소득 150% 이하 등 출산가정', amount:'방문 건강관리 전자바우처 5~40일 · 2026 정부지원금 세부액은 확인 자료에서 불명', how:'보건소 · 복지로', deadline:'예정일 40일 전부터 출산 후 60일까지', checked:'2026.12.06', note:'확인된 세부 지원금 표는 2025년 자료여서 2026 금액으로 사용하지 않았습니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10711020100'],['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001188']]},
+      {area:'정부', category:'교육·문화', status:'상시', title:'교육급여', eligible:'기준중위소득 50% 이하 가구의 초·중·고 학생', amount:'2026 교육활동지원비: 초 502,000원 · 중 699,000원 · 고 860,000원', how:'주민센터 · 복지로 · 교육비 원클릭 · 선정 후 바우처 별도 신청', deadline:'상시 신청 · 집중기간은 종료됐으나 연중 신청 가능', checked:'2026.12.06', note:'교육급여 결정 후 교육급여 바우처를 별도로 신청해야 합니다.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001089'],['교육부','https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105459&lev=0&m=020402']]},
+      {area:'정부', category:'청년·일자리', status:'마감', title:'청년월세 지원 (2026 신규수혜자)', eligible:'만 19~34세 독립거주 무주택 청년', amount:'월 최대 20만원 · 최장 24개월', how:'복지로 · 국토교통부 안내', deadline:'접수 마감 2026.05.29 16:00', checked:'2026.12.06', note:'이번 신규수혜자 접수는 종료된 것으로 확인됐습니다.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004661'],['국토교통부','https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?lcmspage=10&id=95091798']]},
+      {area:'정부', category:'주거', status:'마감', title:'LH 신혼·신생아 I 매입임대 (대전충남 특정 공고)', eligible:'2026년 9월 특정 공고 · 모집지역에 천안시·아산시 포함', amount:'시중임대료의 약 30% 수준 · 최장 20년', how:'LH청약플러스', deadline:'접수 마감 · 서류제출 2026.10.20~10.22', checked:'2026.12.06', note:'해당 공고만 마감 상태로 표시했습니다. 다른 공고의 모집 여부를 뜻하지 않습니다.', sources:[['LH청약플러스 공고','https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020761&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026']]},
+      {area:'정부', category:'교육·문화', status:'마감', title:'통합문화이용권 (문화누리카드 2026 발급)', eligible:'만 6세 이상 기초생활수급자·차상위계층', amount:'1인 연 150,000원', how:'문화누리 누리집 · 주민센터', deadline:'발급·신규·재충전 마감 2026.11.30 18:00 · 사용은 12.31까지', checked:'2026.12.06', note:'2026년 신규 발급·재충전 신청은 종료됐습니다.', sources:[['문화누리','https://www.mnuri.kr/munhwa/introduceNuri.do']]},
+      {area:'정부', category:'교육·문화', status:'마감', title:'유·청소년 스포츠강좌이용권 (2027년)', eligible:'만 5~18세 취약계층 청소년', amount:'월 최대 105,000원 · 최대 12개월', how:'스포츠강좌이용권 누리집', deadline:'2027년 이용분 신청 마감 2026.11.27 23:59', checked:'2026.12.06', note:'신청은 마감됐고 이용기간은 2027년 1~12월 예정입니다.', sources:[['국민체육진흥공단','https://svoucher.kspo.or.kr/svoucher/bbs/B0000051/view.do?menuNo=20&topMenuNo=5&nttId=64394']]},
+      {area:'정부', category:'출산·양육', status:'예정', title:'아이맞이 지원금·아동기본수당 개편', eligible:'보건복지부 발표 기준 2027.07.01 이후 출생아부터 적용 예정', amount:'시행 전 · 금액·세부 신청방식 미확정', how:'공식 시행 안내 추후 확인', deadline:'2027.07.01 이후 시행 예정', checked:'2026.12.06', note:'현재 첫만남이용권·부모급여를 대체하는 제도로 반영하지 않았습니다.', sources:[]},
+      {area:'정부', category:'청년·일자리', status:'상태 미확인', title:'청년일자리도약장려금 (비수도권 장기근속 인센티브)', eligible:'2026 채용·인센티브 기준은 확인됐으나 기준일 예산 잔액·접수상태 불명', amount:'현재 지원액·접수 가능 여부를 이 페이지에서 확정하지 않음', how:'공식 공고·고용24에서 최신 상태 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'청년·일자리', status:'상태 미확인', title:'청년도전지원사업', eligible:'제도는 확인됐으나 천안·아산 개인의 기준일 모집·접수상태 미확인', amount:'현행 금액·지역 모집 여부 확정 불가', how:'지역 수행기관·공식 모집공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'현재 신청 가능 여부를 확인하지 못했습니다.', sources:[]},
+      {area:'정부', category:'청년·일자리', status:'상태 미확인', title:'해외취업 지원', eligible:'사업은 확인됐으나 천안·아산 개인의 기준일 모집·접수상태 미확인', amount:'현행 금액·모집 여부 확정 불가', how:'공식 사업 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'청년·일자리', status:'상태 미확인', title:'청년내일채움공제', eligible:'제도·대상 및 기준일 모집상태를 이번 조사에서 확정하지 못함', amount:'현행 모집·금액 확인 필요', how:'공식 사업 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'과거 공고를 현재 신청 가능 근거로 사용하지 않았습니다.', sources:[]},
+      {area:'정부', category:'소상공인', status:'상태 미확인', title:'소상공인 정책자금 융자', eligible:'2026 자금·금리·신청처는 확인했으나 개별자금 잔여예산·접수 여부 불명', amount:'개별 자금·금리·잔여예산 확인 필요', how:'공식 자금별 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'소상공인', status:'상태 미확인', title:'소상공인 고용보험료 지원', eligible:'2026 사업과 일부 지원비율은 확인 · 신청기간·등급별 금액·현재 상태 불명', amount:'정확한 등급별 지원액 확인 필요', how:'공식 사업 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'현재 접수 여부를 확인하지 못했습니다.', sources:[]},
+      {area:'정부', category:'소상공인', status:'상태 미확인', title:'희망리턴패키지 원스톱 폐업지원', eligible:'사업 내용은 확인됐으나 2026 접수기간·금액·현재 상태 불명', amount:'현행 금액 확인 필요', how:'공식 사업 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'2025년 철거비 기준을 현행 정보로 사용하지 않았습니다.', sources:[]},
+      {area:'정부', category:'에너지', status:'상태 미확인', title:'저소득층 에너지효율개선', eligible:'사업·대상은 확인됐으나 2026 접수상태 확인 불가', amount:'2026 현행 지원액 확인 필요', how:'지역 수행기관·공식 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'에너지', status:'상태 미확인', title:'주택용 도시가스요금 경감', eligible:'사업은 확인됐으나 2026 접수상태·현행 금액을 직접 확인하지 못함', amount:'대상별 현행 할인액 확인 필요', how:'도시가스사·공식 안내 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'개별 자격과 요금 적용 여부 확인이 필요합니다.', sources:[]},
+      {area:'정부', category:'생계·저소득', status:'상태 미확인', title:'장애수당', eligible:'제도와 2026 기준은 확인했으나 공식 페이지에서 기준일 접수상태를 별도 확인하지 못함', amount:'현재 자료에서 지급액 확정하지 않음', how:'읍·면·동 · 복지로 공식 안내 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'건강·돌봄', status:'상태 미확인', title:'노인장기요양보험', eligible:'제도와 2026 기준은 확인했으나 기준일 현재 상태 별도 확인 불가', amount:'개인별 인정등급·서비스에 따라 다름', how:'국민건강보험공단 공식 안내 확인', deadline:'기준일 상태 미확인', checked:'2026.12.06', note:'장기요양 인정 신청·이용 절차는 공단에 확인하세요.', sources:[]},
+      {area:'정부', category:'교육·문화', status:'상태 미확인', title:'평생교육이용권', eligible:'전국사업·공고 일부 확인 · 천안·아산 기준일 신청상태·현행 금액 확정 불가', amount:'현행 금액·지역 모집 여부 확인 필요', how:'공식 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'교육·문화', status:'상태 미확인', title:'국가장학금', eligible:'사업·공고 일부 확인 · 기준일 현재 개인 신청상태와 금액 확정 불가', amount:'학자금·소득구간별 확인 필요', how:'공식 장학금 신청 안내 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'학기별 신청기간을 별도로 확인해야 합니다.', sources:[]},
+      {area:'정부', category:'교육·문화', status:'상태 미확인', title:'장애인스포츠강좌이용권', eligible:'전국사업·공고 일부 확인 · 천안·아산 기준일 신청상태·금액 확정 불가', amount:'현행 금액·지역 모집 여부 확인 필요', how:'공식 공고 확인', deadline:'기준일 접수상태 미확인', checked:'2026.12.06', note:'신청 가능으로 분류하지 않았습니다.', sources:[]},
+      {area:'정부', category:'건강·돌봄', status:'상태 미확인', title:'긴급돌봄 지원사업', eligible:'2026 단가·최대시간은 확인됐지만 지역별 수행·현재 접수 여부 불명', amount:'지역별 제공·단가 확인 필요', how:'천안·아산 수행기관·공식 안내 확인', deadline:'기준일 지역별 접수상태 미확인', checked:'2026.12.06', note:'지역에서 실제 운영 중인지 먼저 확인하세요.', sources:[]},
+      {area:'천안', category:'출산·양육', status:'상시', title:'천안 임산부 교통비', eligible:'신청일 기준 천안 6개월 이상 계속 거주 · 임신 12주 이상 또는 출산 후 3개월 이내', amount:'1인 50만원 교통비 이용권 · 택시·유류비 등에 사용 · 지급일부터 1년', how:'정부24 · 읍·면·동 행정복지센터', deadline:'상시 신청 · 임신·출산 요건 기간 내', checked:'2026.12.06', note:'온라인 신청은 정부24, 방문 신청은 주소지 행정복지센터에서 확인하세요.', sources:[['정부24 혜택 상세','https://www.gov.kr/portal/rcvfvrSvc/dtlEx/449000000153?administOrgCd=']]},
+      {area:'천안', category:'출산·양육', status:'상시', title:'아빠 육아휴직 장려금', eligible:'육아휴직 중인 남성근로자 · 신청일 기준 천안 1년 이상 계속 거주 · 육아휴직 대상 아동도 신청일 기준 천안 주민등록 · 고용보험법상 육아휴직급여 요건 충족(모두 충족)', amount:'월 30만원 · 최대 6개월(최대 180만원)', how:'천안시청 온라인 신청(육아휴직자 본인) · 주소지 읍·면·동 행정복지센터(본인·배우자·동일세대 직계가족)', deadline:'육아휴직 시작 1개월 이후부터 종료 후 12개월 이내 · 해당 월마다 신청', checked:'2026.12.06', note:'천안시 장려금입니다. 공무원·교사·교직원 등은 제외될 수 있고, 6+6 부모육아휴직제·한부모 특례는 특례기간 종료 후 신청 가능 여부를 확인하세요. 지급결정통지서 등 제출서류 필요.', sources:[['천안시 안내','https://www.cheonan.go.kr/kor/sub06_05_10_01.do'],['온라인 신청','https://www.cheonan.go.kr/prog/caDclcsbAplcnt/kor/sub06_05_10_02/write.do'],['복지로 상세','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001994&wlfareInfoReldBztpCd=02']]},
+      {area:'천안', category:'생활·지역', status:'기간 한정', title:'천안사랑카드 12월 캐시백', eligible:'2026년 12월 천안사랑카드 결제 · 대상 가맹점 및 결제 조건 확인', amount:'70만원까지 10%(최대 7만원) · 70만~100만원 구간 1%(최대 3천원) · 기본 최대 7만3천원', how:'천안사랑카드 가맹점 결제', deadline:'2026년 12월 한 달 · 월별·가맹점·예산 변동 주의', checked:'2026.12.06', note:'착한가격업소는 월 50만원 결제까지 5% 추가 캐시백이 별도 안내됐습니다. 가맹점·예산 조건을 확인하세요.', sources:[['천안시 12월 안내','https://www.facebook.com/cheonancity/posts/pfbid02CFsDEpaQnMxXd2xWBBdT2jfHJCzs37s1uiF6ut3hi674Mfd5DwbwCRzymTSUM857l']]},
+      {area:'아산', category:'출산·양육', status:'상태 미확인', title:'아산 출생축하금', eligible:'아산시에 출생신고된 12개월 미만 영아 · 출생일 6개월 전부터 신청일까지 부모 중 1명이 아산에 주민등록하고 함께 거주', amount:'첫째 50만원 · 둘째 100만원 · 셋째 이상 1,000만원(5회 분할, 아산 계속 거주 조건)', how:'주소지 읍·면·동 행정복지센터', deadline:'영아 12개월 미만일 때 신청', checked:'2026.12.06', note:'공식 페이지의 자격·금액을 정리했습니다. 기준일 현재 접수 운영상태를 별도 확인하지 않아 상태 미확인으로 표시합니다.', sources:[['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]},
+      {area:'아산', category:'출산·양육', status:'상태 미확인', title:'아산 산후관리비', eligible:'아산에 출생신고·주민등록한 출생 6개월 미만 영아 · 출산일 6개월 전부터 신청일까지 부모 중 1명이 아산 거주', amount:'일반 100만원 · 기초생활수급자 300만원 · 신청인 계좌 입금', how:'주소지 읍·면·동 행정복지센터', deadline:'출산 후 6개월 이내 신청', checked:'2026.12.06', note:'공식 페이지의 조건·금액을 정리했습니다. 개별 자격과 기준일 운영 여부를 담당기관에서 확인하세요.', sources:[['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]},
+      {area:'아산', category:'생활·지역', status:'상태 미확인', title:'모바일 아산페이 할인', eligible:'만 14세 이상 · 지역상품권 chak에서 아산페이 선택', amount:'시 안내 선할인 10% · 월 50만원 구매한도 · 보유한도 100만원', how:'지역상품권 chak 앱 · 가맹점 QR 결제', deadline:'공식 페이지상 2026년 1월~예산 소진 시', checked:'2026.12.06', note:'공식 페이지 마지막 업데이트는 2026.10.05입니다. 현재 판매 여부·예산은 별도로 확인해야 합니다.', sources:[['아산시 아산페이 안내','https://www.asan.go.kr/main/cms/?no=403']]},
+      {area:'정부', category:'청년·일자리', status:'상시', title:'육아휴직급여(고용보험)', eligible:'육아휴직 대상 자녀를 둔 고용보험 피보험 근로자 · 육아휴직 개시 전 피보험단위기간 180일 이상 등 요건', amount:'1~3개월 통상임금 100%(월 상한 250만원) · 4~6개월 100%(월 상한 200만원) · 7개월 이후 80%(월 상한 160만원)', how:'고용24 · 관할 고용센터', deadline:'휴직 시작 1개월 후부터 신청 · 종료 후 12개월 이내', checked:'2026.12.06', note:'자녀 요건·특례 및 실제 지급액은 고용보험 가입·휴직기간 심사에 따라 달라집니다. 천안·아산 시 장려금과 별도 제도입니다.', sources:[['고용24 제도 안내','https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&systClId=SC00000247&systId=SI00000402'],['2026 지급액 근거','https://1350.moel.go.kr/rtmview.do?id=1000323095']]},
+      {area:'정부', category:'청년·일자리', status:'상시', title:'배우자 출산휴가급여', eligible:'우선지원대상기업 근로자 · 휴가 종료 전 피보험단위기간 합산 180일 이상 등 요건', amount:'배우자 출산휴가 20일 통상임금 상당액 · 2026 상한 1,684,210원', how:'고용24 · 관할 고용센터', deadline:'출산 후 120일 내 휴가 사용 · 종료 후 12개월 이내 급여 신청', checked:'2026.12.06', note:'사업주 확인서가 필요하며, 기업 유형·임금에 따라 실제 지급액이 달라질 수 있습니다.', sources:[['고용24 제도 안내','https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&systClId=SC00000247&systId=SI00000395'],['고용노동부 상한액 고시','https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900589']]},
+      {area:'정부', category:'청년·일자리', status:'상시', title:'육아기 근로시간 단축급여', eligible:'만 12세 이하 또는 초등학교 6학년 이하 자녀 양육 근로자 · 단축 30일 이상 및 피보험단위기간 180일 이상 등', amount:'주당 최초 10시간 단축분 통상임금 100%(월 기준 상한 250만원) · 나머지 단축분 80%(기준 상한 160만원)', how:'고용24 · 관할 고용센터', deadline:'단축 시작 1개월 후부터 신청 · 종료 후 12개월 이내', checked:'2026.12.06', note:'단축 전후 근로시간·임금에 따라 실제액이 달라집니다.', sources:[['고용24 제도 안내','https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?currentPageNo=1&recordCountPerPage=10&systClId=SC00000252&systId=SI00000397'],['고용노동부 2026 안내','https://www.moel.go.kr/common/downloadFile.do?file_seq=20251203291&bbs_seq=18808&bbs_id=12&file_ext=pdf']]},
+      {area:'정부', category:'청년·일자리', status:'상시', title:'출산전후휴가급여', eligible:'출산전후휴가를 사용한 고용보험 피보험 근로자 · 휴가 종료 전 피보험단위기간 180일 이상 등 요건', amount:'2026 급여 상한 월 220만원 · 실제액은 통상임금·기업유형·휴가기간에 따라 변동', how:'고용24 · 관할 고용센터', deadline:'휴가 시작 1개월 후부터 신청 · 종료 후 12개월 이내', checked:'2026.12.06', note:'출산전후휴가는 단태아 90일, 다태아 120일이며 기업 유형에 따라 고용보험 지원기간이 다릅니다.', sources:[['정부24 신청 안내','https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14900000302'],['고용노동부 상한액 고시','https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20260900589']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'0~2세 보육료 지원', eligible:'어린이집을 이용하는 대한민국 국적 0~2세 아동', amount:'2026 연령별 월 42만6천~58만4천원 · 국민행복카드 전자바우처', how:'복지로 · 읍·면·동 행정복지센터', deadline:'상시 신청 · 신청일부터 지원되므로 어린이집 이용 전 신청', checked:'2026.12.06', note:'0~1세는 부모급여(보육료)와 연계됩니다. 가정양육수당·유아학비 등과 중복되지 않으며 서비스 변경 신청이 필요합니다.', sources:[['복지로 2026 상세','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003250'],['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'3~5세 누리과정 지원', eligible:'국·공·사립유치원 또는 어린이집 이용 3~5세 대한민국 국적 유아 · 소득 무관', amount:'2026 월 최대: 국공립 유치원 학비 10만원+방과후 5만원 · 사립 유치원 학비 28만원+방과후 7만원 · 어린이집 보육료 28만원+누리운영비 7만원', how:'복지로 · 읍·면·동 행정복지센터', deadline:'상시 신청 · 신청일부터 지원(소급지원 불가)', checked:'2026.12.06', note:'유아학비·보육료·가정양육수당·유치원 이용시간의 아이돌봄은 중복 지원되지 않습니다. 단가는 교육일수 등 요건 충족 시 최대액입니다.', sources:[['복지로 2026 상세','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000969'],['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'4~5세 유아 무상교육·보육 추가 지원', eligible:'2026년 어린이집·유치원을 이용하는 4~5세 유아', amount:'기관별 월 추가 지원: 공립유치원 방과후 2만원 · 사립유치원 유아교육비 11만원 · 어린이집 기타 필요경비 7만원', how:'어린이집·유치원에서 별도 신청 없이 지원', deadline:'2026.03부터 집행 중 · 기관 이용 시 적용', checked:'2026.12.06', note:'기본 누리과정과 별개의 부모 추가부담 경감분입니다. 가정에 현금을 따로 지급하는 방식이 아니라 기관 비용에서 차감됩니다.', sources:[['교육부 2026 지원 안내','https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105471&lev=0&m=020'],['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'시간제보육 지원', eligible:'어린이집·유치원 미이용 및 부모급여(현금) 또는 가정양육수당 수급 영아 · 독립반 6~36개월 미만, 통합반 6개월~2세반', amount:'시간당 보육료 5,000원 중 정부지원 3,000원 · 본인부담 2,000원 · 정부지원 월 60시간까지', how:'아이사랑포털 아동등록·예약 · 지정 보육기관', deadline:'상시 이용 · 기관별 예약 가능시간 확인', checked:'2026.12.06', note:'현금이 아닌 시간 단위 보육서비스입니다. 국민행복카드로 결제해야 정부지원이 적용됩니다.', sources:[['아이사랑 시간제보육','https://www.childcare.go.kr/'],['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'건강·돌봄', status:'상시', title:'건강보험 임신·출산 진료비 바우처', eligible:'임신·출산(유산·사산 포함)을 확인받은 건강보험 가입자 또는 피부양자', amount:'임신 1회당 100만원 · 다태아는 태아당 100만원 · 분만취약지 30일 이상 거주 시 20만원 추가', how:'국민건강보험공단 · 전담 카드사 · 정부24 등', deadline:'상시 신청 · 발급일부터 분만예정일 또는 출산일부터 2년까지 사용', checked:'2026.12.06', note:'국민행복카드로 임산부·2세 미만 영유아의 진료비와 약제비를 결제하는 바우처입니다.', sources:[['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'건강·돌봄', status:'상시', title:'고위험 임산부 의료비 지원', eligible:'19대 고위험 임신질환으로 진단받고 입원치료를 받은 임산부 · 소득기준 없음', amount:'입원치료 전액본인부담금·비급여 진료비의 90% · 1인 300만원 한도', how:'주소지 관할 보건소', deadline:'분만일부터 6개월 이내 신청', checked:'2026.12.06', note:'병실입원료와 환자특식은 지원 대상에서 제외됩니다.', sources:[['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'건강·돌봄', status:'상시', title:'난임부부 시술비 지원', eligible:'난임 진단을 받은 난임부부', amount:'건강보험 적용 본인부담금 90% 등 · 출산당 체외수정 최대 20회(신선배아 최대 110만원/회, 동결배아 50만원/회) · 인공수정 최대 5회(30만원/회)', how:'부부 중 여성 주소지 보건소 · 정부24 · e보건소', deadline:'시술별 자격 발생 후 신청 · 출산당 지원횟수 한도 내', checked:'2026.12.06', note:'비급여 일부도 지원하며 지자체가 전국 공통 최소기준보다 더 지원할 수 있습니다. 실제 대상·지원항목을 사전 확인하세요.', sources:[['e보건소','https://www.e-health.go.kr/'],['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'저소득층 기저귀·조제분유 지원', eligible:'만 2세 미만 영아의 기초생활·차상위·한부모 수급가구 및 기준중위소득 100% 이하 장애인·다자녀(2인 이상) 가구 등', amount:'기저귀 월 9만원 · 조제분유 월 11만원 국민행복카드 바우처', how:'주소지 보건소 · 읍·면·동 행정복지센터', deadline:'영아 만 2세가 되는 날 전날까지 신청 · 출생 60일 이내 신청 시 24개월분 지원', checked:'2026.12.06', note:'장애인·다자녀 가구 소득기준은 2026년 7월부터 기준중위소득 80%에서 100%로 완화됐습니다. 조제분유는 모유수유가 어려운 별도 사유가 필요합니다.', sources:[['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'정부', category:'출산·양육', status:'상시', title:'입양아동 양육수당', eligible:'국내 입양된 만 18세 미만 아동', amount:'아동 1명당 월 20만원', how:'시·군·구 입양담당부서 · 읍·면·동 행정복지센터', deadline:'상시 신청 · 입양아동 자격기간 중', checked:'2026.12.06', note:'국내 입양아동 양육수당입니다. 장애아동 양육보조금 등 별도 입양지원은 자격에 따라 다릅니다.', sources:[['2026 복지서비스 안내','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/common/download/2026%20%EB%82%98%EC%97%90%EA%B2%8C%20%ED%9E%98%EC%9D%B4%20%EB%90%98%EB%8A%94%20%EB%B3%B5%EC%A7%80%EC%84%9C%EB%B9%84%EC%8A%A4_%EB%B6%84%EA%B6%8C(%EC%9E%84%EC%8B%A0%EC%B6%9C%EC%82%B0%EC%98%81%EC%9C%A0%EC%95%84).pdf']]},
+      {area:'천안', category:'출산·양육', status:'상시', title:'천안시 출생축하금 지원', eligible:'출생월 기준 6개월 전부터 신청일까지 계속 천안시 거주·주민등록한 가정', amount:'첫째 100만원 · 둘째 100만원 · 셋째 이상 1,000만원(5년 분할)', how:'주소지 읍·면·동 행정복지센터 방문', deadline:'상시 신청 · 거주 6개월 요건 미충족 시 천안 출생등록 후 6개월 경과 뒤 신청 가능', checked:'2026.12.06', note:'셋째 이상은 5년간 천안 계속 거주 조건이 적용됩니다. 첫만남이용권과 별도의 천안시 지원입니다.', sources:[['정부24 혜택 상세','https://www.gov.kr/portal/rcvfvrSvc/dtlEx/449000000108'],['천안시 출산장려 조례','https://www.law.go.kr/자치법규/천안시%20출산장려%20및%20입양가정%20지원에%20관한%20조례']]},
+      {area:'아산', category:'출산·양육', status:'상시', title:'행복키움수당(충남 연계)', eligible:'24~36개월 영유아 · 아동과 보호자 중 1인 이상 충남 내 같은 주소지에 주민등록 및 실거주', amount:'아동 1인당 월 10만원 · 매월 20일 지급', how:'주소지 읍·면·동 행정복지센터 · 정부24', deadline:'상시 신청 · 대상 연령 기간 중', checked:'2026.12.06', note:'충남 연계 사업으로 아산시 거주 요건과 실거주 여부를 확인합니다.', sources:[['아산시 양육 지원 안내','https://www.asan.go.kr/main/cms/?no=433']]},
+      {area:'아산', category:'출산·양육', status:'상시', title:'2026 영유아 교통안전용품 지원', eligible:'아산시에 2026년 출생신고한 영유아 · 부모 중 1인이 출생등록일 기준 1년 전부터 충남 주소', amount:'영유아용·주니어·휴대용 카시트 중 1개 선택 지원', how:'출생신고 시 주소지 읍·면·동 · 온라인 신청', deadline:'2026년 사업 · 출생신고 때 신청', checked:'2026.12.06', note:'현금이 아닌 물품 지원입니다. 자녀를 아산시에 출생신고해야 합니다.', sources:[['아산시 2026 사업 공고','https://www.asan.go.kr/main/cms/?no=131&m_mode=view&pds_no=2025120917352403930&tb_nm=city_news_notice'],['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]},
+      {area:'아산', category:'출산·양육', status:'마감', title:'2026 임산부 친환경농산물 지원', eligible:'아산 거주 임산부 또는 2025.01.01 이후 출산 산모 · 일부 중복지원 대상 제외', amount:'1인 24만원 이내(자부담 4만8천원 포함 · 공공지원 최대 19만2천원)', how:'친환경농산물 쇼핑몰 · 읍·면·동 행정복지센터', deadline:'접수 마감 2026.07.06 18:00 · 추첨 선정', checked:'2026.12.06', note:'2026년 접수기간이 종료되어 현재 신청 가능 사업이 아닙니다. 영양플러스 또는 농식품바우처 중복 등 제외조건이 있습니다.', sources:[['아산시 2026 사업 공고','https://www.asan.go.kr/main/cms/?no=131&m_mode=view&pds_no=2026061214590724817&tb_nm=city_news_notice']]},
+      {area:'아산', category:'출산·양육', status:'상시', title:'아산시 아빠육아휴직 장려금', eligible:'2022.09.01 이후 육아휴직을 시작한 남성 근로자 · 신청일 기준 아산 6개월 이상 주민등록 · 아동과 같은 세대·아산시 주민등록 · 고용보험 육아휴직급여 대상', amount:'대상 아동당 월 30만원 · 최대 6개월', how:'주소지 행정복지센터 · 보조금24', deadline:'육아휴직 1개월 후부터 · 종료 후 6개월 이내 · 3개월 단위 신청', checked:'2026.12.06', note:'아산시 자체 지원으로 천안시 장려금 및 전국 고용보험 육아휴직급여와 별도입니다.', sources:[['아산시 양육 지원 안내','https://www.asan.go.kr/main/cms/?no=433']]},
+      {area:'아산', category:'출산·양육', status:'상시', title:'여성장애인 육아 보조수당', eligible:'기초생활수급 또는 차상위 재가 중증여성장애인 · 취학 전 0~5세 자녀와 주민등록상 같은 주소지에서 실제 양육', amount:'아동 1인당 월 10만원 · 1년 지원', how:'주소지 읍·면·동 행정복지센터', deadline:'상시 신청 · 자녀별 지원요건 확인', checked:'2026.12.06', note:'충남 연계 지원으로 수급·차상위 및 실제 양육 요건을 확인합니다.', sources:[['아산시 양육 지원 안내','https://www.asan.go.kr/main/cms/?no=433']]},
+      {area:'아산', category:'출산·양육', status:'상시', title:'산후조리도우미 본인부담금 지원(충남 연계)', eligible:'신생아 출생일 기준 6개월 전부터 충남 주소를 둔 출산부부 중 산모·신생아 건강관리 서비스 이용 가정 · 첫째는 기준중위소득 150% 이하, 둘째 이상은 소득 무관', amount:'서비스 본인부담금의 90% · 최대 40만원', how:'서비스 이용 후 주소지 보건소 방문', deadline:'서비스 이용 후 6개월 이내 신청', checked:'2026.12.06', note:'전국 산모·신생아 건강관리 바우처와 별개의 본인부담금 지원입니다.', sources:[['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]},
+      {area:'아산', category:'출산·양육', status:'상시', title:'다자녀 맘 산후 건강관리 지원(충남 연계)', eligible:'신청일 6개월 전부터 충남 거주하고 2자녀 이상을 출산한 산모 · 첫째 출산 후 유·사산 포함', amount:'산후치료 진료·약제 본인부담금 연 1회 최대 20만원', how:'주소지 보건소 방문', deadline:'출산 후 1년 이내 진료 및 신청 · 임신·출산 진료비 바우처 소진 이후 진료분', checked:'2026.12.06', note:'충남 연계 지원이며 산후치료 목적의 진료·약제비만 해당합니다.', sources:[['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]}
+    ];
+
+    const statusOrder = ['접수중','기간 한정','상시','마감','예정','상태 미확인'];
+    const areas = {
+      '정부': {caption:'천안·아산 주민이 공통으로 확인할 수 있는 전국 사업', title:'정부 혜택', subtitle:'접수중 혜택을 먼저 보여드려요.'},
+      '천안': {caption:'천안시 자체 지원 · 전국 공통 사업과 분리해 표시', title:'천안시 혜택', subtitle:'천안시 공식 안내를 기준으로 정리했어요.'},
+      '아산': {caption:'아산시 자체 지원 · 현재 판매·운영 여부는 별도 확인', title:'아산시 혜택', subtitle:'아산시 공식 안내를 기준으로 정리했어요.'}
+    };
+    let currentArea = '정부';
+    let selectedCategories = new Set();
+    let selectedStatuses = new Set();
+    let query = '';
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const slug = (value) => value.replaceAll(' ', '-');
+    const currentItems = () => programs.filter(item => item.area === currentArea);
+
+    function renderSpotlight() {
+      const items = currentItems().filter(item => item.status === '접수중' || item.status === '기간 한정');
+      let body = '';
+      if (items.length) {
+        body = `<div class="spotlight-list">${items.slice(0,3).map(item => {
+          const deadline = item.area === '정부' && item.title === '소상공인 경영안정 바우처' ? '12.18 마감' : item.area === '정부' && item.title === '에너지바우처' ? '12.31 마감' : item.deadline.includes('2026년 12월') ? '12월 한정' : item.deadline.split(' · ')[0];
+          return `<div class="spot-item"><div><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.amount.split(' · ')[0])}</small></div><span class="spot-date">${escapeHtml(deadline)}</span></div>`;
+        }).join('')}</div>`;
+      } else {
+        body = `<div class="spot-empty">현재 이 탭에서 ‘접수중’으로 확인된 사업은 없습니다.<br>상시·상태 미확인 항목은 아래에서 확인해 주세요.</div>`;
+      }
+      $('spotlight').innerHTML = `<div class="spotlight-head"><div><div class="spotlight-kicker">TODAY'S PICKS · ${escapeHtml(currentArea)}</div><h2>지금 챙길 혜택</h2></div><div class="spotlight-count">${items.length.toString().padStart(2,'0')}</div></div>${body}`;
+    }
+
+    function renderSummary() {
+      const items = currentItems();
+      $('summary-row').innerHTML = statusOrder.filter(status => items.some(item => item.status === status)).map(status => {
+        const count = items.filter(item => item.status === status).length;
+        return `<span class="summary-chip">${escapeHtml(status)}<b>${count}</b></span>`;
+      }).join('');
+    }
+
+    function renderFilters() {
+      const items = currentItems();
+      const categories = [...new Set(items.map(item => item.category))];
+      const statuses = statusOrder.filter(status => items.some(item => item.status === status));
+      $('category-filters').innerHTML = categories.map(category => `<button type="button" class="filter-chip" data-category="${escapeHtml(category)}" aria-pressed="${selectedCategories.has(category)}">${escapeHtml(category)}</button>`).join('');
+      $('status-filters').innerHTML = statuses.map(status => `<button type="button" class="filter-chip status-chip" data-status="${escapeHtml(status)}" aria-pressed="${selectedStatuses.has(status)}">${escapeHtml(status)}</button>`).join('');
+      document.querySelectorAll('[data-category]').forEach(button => button.addEventListener('click', () => {
+        const value = button.dataset.category;
+        selectedCategories.has(value) ? selectedCategories.delete(value) : selectedCategories.add(value);
+        renderFilters(); renderCards();
+      }));
+      document.querySelectorAll('[data-status]').forEach(button => button.addEventListener('click', () => {
+        const value = button.dataset.status;
+        selectedStatuses.has(value) ? selectedStatuses.delete(value) : selectedStatuses.add(value);
+        renderFilters(); renderCards();
+      }));
+    }
+
+    function cardMarkup(item) {
+      const statusClass = `status-${slug(item.status)}`;
+      const isOpen = item.status === '접수중' || item.status === '기간 한정';
+      const sources = item.sources && item.sources.length
+        ? item.sources.map(([label,url]) => `<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`).join('')
+        : `<span class="source-missing">이 검토 자료에 직접 확인된 공식 링크 없음</span>`;
+      return `<article class="benefit-card ${isOpen ? 'is-open' : ''}">
+        <div class="card-top"><span class="category-label">${escapeHtml(item.category)}</span><span class="status-badge ${statusClass}">${escapeHtml(item.status)}</span></div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <div class="amount">${escapeHtml(item.amount)}</div>
+        <dl class="facts">
+          <div class="fact"><dt>대상</dt><dd>${escapeHtml(item.eligible)}</dd></div>
+          <div class="fact"><dt>신청처</dt><dd>${escapeHtml(item.how)}</dd></div>
+          <div class="fact"><dt>기한</dt><dd>${escapeHtml(item.deadline)}</dd></div>
+        </dl>
+        ${item.note ? `<p class="card-note">${escapeHtml(item.note)}</p>` : ''}
+        <div class="card-bottom"><div class="source-links">${sources}</div><span class="checked">확인<br>${escapeHtml(item.checked)}</span></div>
+      </article>`;
+    }
+
+    function renderCards() {
+      const area = areas[currentArea];
+      $('region-caption').textContent = area.caption;
+      $('list-title').textContent = area.title;
+      $('list-subtitle').textContent = area.subtitle;
+      const statusRank = status => statusOrder.indexOf(status);
+      let items = currentItems().filter(item => {
+        if (selectedCategories.size && !selectedCategories.has(item.category)) return false;
+        if (selectedStatuses.size && !selectedStatuses.has(item.status)) return false;
+        if (query) {
+          const haystack = `${item.title} ${item.category} ${item.eligible} ${item.amount} ${item.how}`.toLowerCase();
+          if (!haystack.includes(query.toLowerCase())) return false;
+        }
+        return true;
+      }).sort((a,b) => statusRank(a.status)-statusRank(b.status) || a.title.localeCompare(b.title, 'ko'));
+      $('result-count').textContent = `${items.length}개 혜택`;
+      $('benefit-list').innerHTML = items.length ? items.map(cardMarkup).join('') : `<div class="empty-state"><strong>조건에 맞는 혜택이 없어요.</strong>필터를 바꾸거나 초기화해 다시 살펴보세요.</div>`;
+    }
+
+    function setArea(area) {
+      currentArea = area;
+      selectedCategories.clear(); selectedStatuses.clear();
+      document.querySelectorAll('.tab').forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.area === area)));
+      renderSpotlight(); renderSummary(); renderFilters(); renderCards();
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => setArea(tab.dataset.area)));
+    $('clear-filters').addEventListener('click', () => {
+      selectedCategories.clear(); selectedStatuses.clear(); query = ''; $('search-input').value = '';
+      renderFilters(); renderCards();
+    });
+    $('search-input').addEventListener('input', event => { query = event.target.value.trim(); renderCards(); });
+    const requestedArea = new URLSearchParams(location.search).get('area');
+    setArea(['정부','천안','아산'].includes(requestedArea) ? requestedArea : '정부');
+  </script>
+</body>
+</html>
