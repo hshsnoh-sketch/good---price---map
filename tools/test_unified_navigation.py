@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""5탭 통합 상단(제목·부제·탭·폰트) 회귀 점검 — good-price-map."""
+"""6탭 통합 상단(제목·부제·탭·폰트) 회귀 점검 — good-price-map."""
 import functools
 import http.server
 import os
@@ -13,20 +13,24 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8261
-PAGES = ['index.html', 'parking.html', 'benefits/index.html']
-LABELS = ['할인', '맛집', '학원', '주차', '혜택']
+PAGES = ['index.html', 'parking.html', 'medical.html', 'benefits/index.html']
+LABELS = ['할인', '맛집', '학원', '주차', '병원·약국', '혜택']
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 # 페이지별 기대 한 줄 제목 · 상단 히어로 · 본문 틀(좌측 목록 / 우측 지도)
 HERO_TEXT = {'index.html': None, 'parking.html': '천안·아산 편한 주차지도',
+             'medical.html': '천안·아산 병원·약국 지도',
              'benefits/index.html': '천안·아산 우리동네 혜택 안내'}
-HERO_BOX = {'index.html': '.banner-in', 'parking.html': '.park-hero', 'benefits/index.html': '.banner-in'}
-COLUMNS = {'index.html': ('.list-pane', '.map-pane'), 'parking.html': ('.side-panel', '.map-card')}
+HERO_BOX = {'index.html': '.banner-in', 'parking.html': '.park-hero', 'medical.html': '.med-hero',
+            'benefits/index.html': '.banner-in'}
+COLUMNS = {'index.html': ('.list-pane', '.map-pane'), 'parking.html': ('.side-panel', '.map-card'),
+           'medical.html': ('.side-panel', '.map-card')}
 
 # 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
-LINKED = {'index.html': [EDU, './parking.html', './benefits/'],
-          'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './benefits/'],
-          'benefits/index.html': ['../index.html', '../index.html?mode=tasty', EDU, '../parking.html', './index.html']}
+LINKED = {'index.html': [EDU, './parking.html', './medical.html', './benefits/'],
+          'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './medical.html', './benefits/'],
+          'medical.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './medical.html', './benefits/'],
+          'benefits/index.html': ['../index.html', '../index.html?mode=tasty', EDU, '../parking.html', '../medical.html', './index.html']}
 
 
 def serve():
@@ -71,7 +75,7 @@ def main():
                 check(font == '34px' and weight == '850', f'{rel}: PC 제목 글꼴 {font}/{weight}')
                 check(css == 200, f'{rel}: site.css 로드 (HTTP {css})')
                 check(hrefs == LINKED[rel], f'{rel}: 탭 링크 {hrefs}')
-                # 2026-12-07: PC 5탭 틀 통일 — 한 줄 제목 · 같은 히어로 폭 · 좌측 목록/우측 지도
+                # 2026-12-08: PC 6탭 틀 통일 — 한 줄 제목 · 같은 히어로 폭 · 좌측 목록/우측 지도
                 frame = page.evaluate("""(sel) => {
                   const box = document.querySelector(sel).getBoundingClientRect();
                   const h = document.querySelector('h1.unified-page-title');
@@ -94,7 +98,7 @@ def main():
                     cols = page.evaluate("() => getComputedStyle(document.querySelector('.cards-grid')).gridTemplateColumns.split(' ').length")
                     check(cols >= 3, f'{rel}: 넓은 폭 카드 그리드 {cols}열')
                 page.set_viewport_size({'width': 390, 'height': 844})
-                page.wait_for_timeout(120)
+                page.wait_for_timeout(140)
                 m = page.evaluate("""() => ({
                   sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
                   tops: [...document.querySelectorAll('.modes .mode')].map(x => Math.round(x.getBoundingClientRect().top)),
@@ -104,9 +108,9 @@ def main():
                 })""")
                 check(m['sw'] <= m['cw'] + 1, f'{rel}: 390px 가로 넘침 없음 ({m["sw"]}/{m["cw"]})')
                 check(m['brandTrunc'] <= 1 and m['h1'] == '24px', f'{rel}: 390px 제목 잘림 없음·글꼴 ({m["h1"]})')
-                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 다섯 탭 한 줄·잘림 없음')
+                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 여섯 탭 한 줄·잘림 없음')
                 page.set_viewport_size({'width': 320, 'height': 740})
-                page.wait_for_timeout(120)
+                page.wait_for_timeout(140)
                 n = page.evaluate("""() => ({
                   sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
                   tops: [...document.querySelectorAll('.modes .mode')].map(x => Math.round(x.getBoundingClientRect().top)),
@@ -114,7 +118,7 @@ def main():
                   brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth
                 })""")
                 check(n['sw'] <= n['cw'] + 1 and n['brandTrunc'] <= 1, f'{rel}: 320px 가로 넘침·제목 잘림 없음')
-                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 다섯 탭 한 줄')
+                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 여섯 탭 한 줄')
             browser.close()
     finally:
         httpd.shutdown()
