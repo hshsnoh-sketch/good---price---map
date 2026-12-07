@@ -1256,7 +1256,6 @@
       render(); refit();
     });
 
-    $('#near').addEventListener('click', locate);
     $('#mapLocate').addEventListener('click', () => S.mode === 'tasty' ? tLocate() : locate());
 
     $('#viewToggle').addEventListener('click', () => {
@@ -1292,28 +1291,29 @@
   }
 
   function locate() {
-    const btn = $('#near');
+    const btn = $('#mapLocate');
     if (S.near && S.pos) {
       S.near = false; btn.classList.remove('is-on');
-      $('#nearLabel').textContent = '내 주변 거리순';
+      btn.textContent = '현재 내 위치'; btn.title = '현재 위치로 이동하고 거리순 정렬'; btn.setAttribute('aria-pressed', 'false');
       userLayer.clearLayers();
       render(); return;
     }
     if (!navigator.geolocation) { alert('이 브라우저에서는 위치를 쓸 수 없습니다.'); return; }
-    btn.disabled = true; $('#nearLabel').textContent = '위치 확인 중…';
+    btn.disabled = true;
     navigator.geolocation.getCurrentPosition(
       (p) => {
         S.pos = [p.coords.latitude, p.coords.longitude];
         S.near = true; btn.disabled = false; btn.classList.add('is-on');
-        $('#nearLabel').textContent = '거리순 정렬됨';
+        btn.textContent = '거리순 해제'; btn.title = '현재 위치와 거리순 정렬 해제'; btn.setAttribute('aria-pressed', 'true');
         userLayer.clearLayers();
         L.circle(S.pos, { radius: Math.min(p.coords.accuracy || 50, 300), color: '#2563eb', weight: 1, fillColor: '#2563eb', fillOpacity: .1 }).addTo(userLayer);
         L.marker(S.pos, { icon: L.divIcon({ className: 'pin pin--user', html: '', iconSize: [16, 16], iconAnchor: [8, 8] }), title: '내 위치' })
           .bindPopup('내 위치').addTo(userLayer);
         render();
+        map.setView(S.pos, Math.max(map.getZoom(), 15));
       },
       () => {
-        btn.disabled = false; $('#nearLabel').textContent = '내 주변 거리순';
+        btn.disabled = false;
         alert('위치를 가져오지 못했습니다. 브라우저의 위치 권한을 허용해 주세요.');
       },
       { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
@@ -1786,6 +1786,7 @@
         TS.sort = 'near';
         const sortSelect = $('#tsort'); if (sortSelect) sortSelect.value = 'near';
         if (userLayer) {
+          if (map && !map.hasLayer(userLayer)) map.addLayer(userLayer);
           userLayer.clearLayers();
           L.circle(TS.pos, { radius: Math.min(p.coords.accuracy || 50, 300), color: '#2563eb', weight: 1, fillColor: '#2563eb', fillOpacity: .1 }).addTo(userLayer);
           L.marker(TS.pos, { icon: L.divIcon({ className: 'pin pin--user', html: '', iconSize: [16, 16], iconAnchor: [8, 8] }), title: '내 위치' }).addTo(userLayer);
@@ -1876,6 +1877,14 @@
     if (S.mode === mode) return;
     S.mode = mode;
     const tasty = mode === 'tasty';
+    const mapLocate = $('#mapLocate');
+    if (mapLocate) {
+      const active = !tasty && S.near && !!S.pos;
+      mapLocate.classList.toggle('is-on', active);
+      mapLocate.textContent = active ? '거리순 해제' : '현재 내 위치';
+      mapLocate.title = active ? '현재 위치와 거리순 정렬 해제' : '현재 내 위치';
+      mapLocate.setAttribute('aria-pressed', String(active));
+    }
     document.body.classList.toggle('mode-tasty', tasty);
     document.body.classList.toggle('mode-money', !tasty);
     $$('.mode').forEach(b => {

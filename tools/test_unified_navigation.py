@@ -25,6 +25,9 @@ HERO_BOX = {'index.html': '.banner-in', 'parking.html': '.park-hero', 'medical.h
             'benefits/index.html': '.banner-in'}
 COLUMNS = {'index.html': ('.list-pane', '.map-pane'), 'parking.html': ('.side-panel', '.map-card'),
            'medical.html': ('.side-panel', '.map-card')}
+# 2026-12-08 v3.15: 지도별 '현재 내 위치' 버튼을 지도 우측 상단 한 자리로 통일
+LOCATE = {'index.html': ('#mapLocate', '#map'), 'parking.html': ('#locate-me', '.map-card'),
+          'medical.html': ('#locate-me', '.map-card')}
 
 # 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
 LINKED = {'index.html': [EDU, './parking.html', './medical.html', './benefits/'],
@@ -97,6 +100,28 @@ def main():
                 if rel == 'benefits/index.html':
                     cols = page.evaluate("() => getComputedStyle(document.querySelector('.cards-grid')).gridTemplateColumns.split(' ').length")
                     check(cols >= 3, f'{rel}: 넓은 폭 카드 그리드 {cols}열')
+                if rel in LOCATE:
+                    lsel, msel = LOCATE[rel]
+                    loc = page.evaluate("""([l, m]) => {
+                      const el = document.querySelector(l), box = document.querySelector(m);
+                      if (!el || !box || !el.offsetParent) return null;
+                      const a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+                      const z = document.querySelector('.leaflet-control-zoom');
+                      const f = document.querySelector('#viewToggle');
+                      const inter = (x, y) => { if (!y) return 0;
+                        const p = y.getBoundingClientRect();
+                        return Math.max(0, Math.min(x.right, p.right) - Math.max(x.left, p.left)) *
+                               Math.max(0, Math.min(x.bottom, p.bottom) - Math.max(x.top, p.top)); };
+                      return {text: el.innerText.trim(), right: Math.round(b.right - a.right),
+                              top: Math.round(a.top - b.top), zoom: inter(a, z), fab: inter(a, f)};
+                    }""", [lsel, msel])
+                    check(loc is not None, f'{rel}: 현재 내 위치 버튼 표시')
+                    if loc:
+                        check(loc['text'] == '현재 내 위치', f'{rel}: 버튼 문구 {loc["text"]}')
+                        check(0 <= loc['right'] <= 40 and 0 <= loc['top'] <= 40,
+                              f'{rel}: 지도 우측 상단 배치 (우 {loc["right"]}px · 위 {loc["top"]}px)')
+                        check(loc['zoom'] == 0 and loc['fab'] == 0,
+                              f'{rel}: 줌·지도크게 버튼과 겹침 없음 (줌 {loc["zoom"]} · 지도크게 {loc["fab"]})')
                 page.set_viewport_size({'width': 390, 'height': 844})
                 page.wait_for_timeout(140)
                 m = page.evaluate("""() => ({
