@@ -17,6 +17,12 @@ PAGES = ['index.html', 'parking.html', 'benefits/index.html']
 LABELS = ['할인', '맛집', '학원', '주차', '혜택']
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
+# 페이지별 기대 한 줄 제목 · 상단 히어로 · 본문 틀(좌측 목록 / 우측 지도)
+HERO_TEXT = {'index.html': None, 'parking.html': '천안·아산 편한 주차지도',
+             'benefits/index.html': '천안·아산 우리동네 혜택 안내'}
+HERO_BOX = {'index.html': '.banner-in', 'parking.html': '.park-hero', 'benefits/index.html': '.banner-in'}
+COLUMNS = {'index.html': ('.list-pane', '.map-pane'), 'parking.html': ('.side-panel', '.map-card')}
+
 # 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
 LINKED = {'index.html': [EDU, './parking.html', './benefits/'],
           'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './benefits/'],
@@ -65,6 +71,28 @@ def main():
                 check(font == '34px' and weight == '850', f'{rel}: PC 제목 글꼴 {font}/{weight}')
                 check(css == 200, f'{rel}: site.css 로드 (HTTP {css})')
                 check(hrefs == LINKED[rel], f'{rel}: 탭 링크 {hrefs}')
+                # 2026-12-07: PC 5탭 틀 통일 — 한 줄 제목 · 같은 히어로 폭 · 좌측 목록/우측 지도
+                frame = page.evaluate("""(sel) => {
+                  const box = document.querySelector(sel).getBoundingClientRect();
+                  const h = document.querySelector('h1.unified-page-title');
+                  return {left: Math.round(box.left), right: Math.round(box.right),
+                          h1: h.innerText.replace(/\\s+/g, ' ').trim(),
+                          h1h: Math.round(h.getBoundingClientRect().height)};
+                }""", HERO_BOX[rel])
+                check(frame['left'] == 40 and frame['right'] == 1400,
+                      f'{rel}: 상단 히어로 전체 폭 1360 (좌우 {frame["left"]}~{frame["right"]})')
+                check(frame['h1h'] <= 46, f'{rel}: 제목 한 줄 ({frame["h1h"]}px)')
+                if HERO_TEXT[rel]:
+                    check(frame['h1'] == HERO_TEXT[rel], f'{rel}: 한 줄 제목 {frame["h1"]}')
+                if rel in COLUMNS:
+                    lsel, rsel = COLUMNS[rel]
+                    lx, rx = page.evaluate("""([l, r]) => [
+                      Math.round(document.querySelector(l).getBoundingClientRect().left),
+                      Math.round(document.querySelector(r).getBoundingClientRect().left)]""", [lsel, rsel])
+                    check(lx < rx, f'{rel}: 왼쪽 목록 / 오른쪽 지도 ({lx} < {rx})')
+                if rel == 'benefits/index.html':
+                    cols = page.evaluate("() => getComputedStyle(document.querySelector('.cards-grid')).gridTemplateColumns.split(' ').length")
+                    check(cols >= 3, f'{rel}: 넓은 폭 카드 그리드 {cols}열')
                 page.set_viewport_size({'width': 390, 'height': 844})
                 page.wait_for_timeout(120)
                 m = page.evaluate("""() => ({

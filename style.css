@@ -650,7 +650,10 @@ body.mode-money .legend--tasty{display:none}
   border-bottom-color:var(--line);
 }
 .chip,.tchip,.tel-b,.btn,select#cat,select#tcat,select#tsort,
-.search input,.seg,.map-legend,.leaflet-control-zoom a{
+.search input,.seg,.map-legend,
+/* 지도 저작권 표기가 스크롤 시 상단 고정 필터를 덮지 않도록 */
+.map-pane .leaflet-bottom{z-index:780}
+.leaflet-control-zoom a{
   border-color:var(--line);
 }
 .chip.is-on,.tchip.is-on{background:var(--chakhan);border-color:var(--chakhan);color:#fff}
