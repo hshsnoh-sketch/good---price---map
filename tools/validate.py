@@ -491,7 +491,7 @@ def main():
             errors.append('주차 요금 카드·목록 요약 CSS 누락')
     # ── v3.13: 병원·약국(응급·야간·휴일) 탭 ──
     medical_files = ('medical.html', 'medical.css', 'medical.js', 'data/medical_cheonansi.json',
-                     'tools/build_medical_data.py')
+                     'tools/build_medical_data.py', 'tools/collect_egen_hospitals.py')
     for required in medical_files:
         if not os.path.exists(os.path.join(ROOT, required)):
             errors.append(f'병원·약국 탭 필수 파일 없음: {required}')
@@ -500,9 +500,9 @@ def main():
         med_html = open(med_html_path, encoding='utf-8').read()
         med_js = open(os.path.join(ROOT, 'medical.js'), encoding='utf-8').read()
         med_css = open(os.path.join(ROOT, 'medical.css'), encoding='utf-8').read()
-        for need in ('천안·아산 병원·약국 지도', '휴일·야간 전용', '방문 전 꼭 전화하세요', '평일 낮 병·의원은 넣지 않고',
-                     'data-kind="er"', 'data-kind="moonlight"', 'data-kind="pharmacy"', 'data-city="천안시"',
-                     'data-city="아산시"', 'medical.css?v=', 'medical.js?v=', 'site.css?v='):
+        for need in ('천안·아산 병원·약국 지도', '휴일·야간 전용', '방문 전 꼭 전화하세요', '평일 낮에만 여는 병·의원은 넣지 않고',
+                     'data-kind="er"', 'data-kind="moonlight"', 'data-kind="night"', 'data-kind="pharmacy"', 'data-city="천안시"',
+                     'data-city="아산시"', 'id="medical-specialty"', 'medical.css?v=', 'medical.js?v=', 'site.css?v='):
             if need not in med_html:
                 errors.append(f'병원·약국 화면 필수 항목 없음: {need}')
         for need in ('data/medical_cheonansi.json?v=', 'L.popup(', 'openOn(', '< 700', 'medical.css?v=',
@@ -533,7 +533,7 @@ def main():
             if row['city'] not in ('천안시', '아산시'):
                 errors.append(f"병원·약국 지역 값 오류 {nm} {row['city']}")
             kinds = set(row.get('kinds') or [])
-            if not kinds <= {'er', 'moonlight', 'midnight', 'holiday'}:
+            if not kinds <= {'er', 'moonlight', 'night', 'midnight', 'holiday'}:
                 errors.append(f"병원·약국 구분 값 오류 {nm} {kinds}")
             if row.get('lat') is not None and not coord_ok(row):
                 errors.append(f"병원·약국 좌표 범위 밖 {nm} {row.get('lat')},{row.get('lng')}")
@@ -544,14 +544,41 @@ def main():
                 errors.append(f"병원·약국 출처 URL 오류 {nm}")
         if counts.get('er', 0) < 7 or counts.get('moonlight', 0) < 4:
             errors.append(f"병원·약국 응급실/달빛 수 부족: {counts}")
+        if counts.get('night', 0) != sum(1 for r in items if 'night' in r['kinds']):
+            errors.append('병원·약국 휴일·야간 병·의원 수 집계 불일치')
+        if counts.get('night', 0) < 300:
+            errors.append(f"병원·약국 휴일·야간 병·의원 수 부족: {counts.get('night')}")
         if counts.get('pharmacy', 0) != sum(1 for r in items if 'midnight' in r['kinds'] or 'holiday' in r['kinds']):
             errors.append('병원·약국 약국 수 집계 불일치')
         if counts.get('total') != len(items):
             errors.append('병원·약국 전체 수 집계 불일치')
-        # 평일 낮 병원이 섞이지 않았는지: 모든 병원 항목은 응급실이거나 달빛어린이병원이어야 한다
+        # 평일 낮만 보는 병원이 섞이지 않았는지: 병원 항목은 응급실·달빛어린이·휴일·야간 중 하나여야 한다
         for row in items:
-            if row['source'] != 'pharmacy' and not ({'er', 'moonlight'} & set(row['kinds'])):
+            if row['source'] != 'pharmacy' and not ({'er', 'moonlight', 'night'} & set(row['kinds'])):
                 errors.append(f"휴일·야간 대상이 아닌 기관이 섞임: {row['name']}")
+        # 휴일·야간 병·의원은 E-Gen 원자료의 일요일·공휴일 또는 평일 20시 이후 시간이 있어야 한다
+        names_seen = {}
+        for row in items:
+            if row.get('source') == 'egen':
+                if 'night' not in row['kinds']:
+                    errors.append(f"휴일·야간 병·의원 구분 누락: {row['name']}")
+                if not row.get('specialty') and not row.get('category'):
+                    errors.append(f"휴일·야간 병·의원 진료과목·종류 누락: {row['name']}")
+                hours = row.get('hours') or []
+                day_end = []
+                for line in hours:
+                    m = re.match(r'^(?:월|화|수|목|금)(?:[~·](?:월|화|수|목|금))*\s+(\d{2}):(\d{2})~(\d{2}):(\d{2})', line)
+                    if m:
+                        day_end.append(int(m.group(3)) * 60 + int(m.group(4)))
+                weekend = any(l.startswith('일요일') or l.startswith('공휴일') for l in hours)
+                if not weekend and not any(e >= 20 * 60 for e in day_end):
+                    errors.append(f"휴일·야간 근거 없는 기관: {row['name']} {hours}")
+        base_names = {re.sub(r'\s+', '', r['name']) for r in items if r.get('source') != 'egen'}
+        for row in items:
+            if row.get('source') == 'egen':
+                base = re.sub(r'\s+', '', re.sub(r'\s*\([^()]*\)$', '', row['name']))
+                if base in base_names:
+                    errors.append(f"응급실·달빛·약국과 중복된 휴일·야간 기관: {row['name']}")
         if not any('응급실 24시간' in ' '.join(r['hours']) for r in items):
             errors.append('병원·약국 응급실 24시간 표기 없음')
 
@@ -653,8 +680,8 @@ def main():
         _md = json.load(open(os.path.join(ROOT, 'data', 'medical_cheonansi.json'), encoding='utf-8'))
         _mc = _md.get('counts') or {}
         _coords = sum(1 for r in _md['items'] if r.get('lat') is not None)
-        print(f"병원·약국 지도  {_mc.get('total', 0)}곳  (응급실 {_mc.get('er', 0)} · 달빛어린이 {_mc.get('moonlight', 0)} · "
-              f"심야·휴일 약국 {_mc.get('pharmacy', 0)})  좌표 {_coords}/{_mc.get('total', 0)}")
+        print(f"병원·약국 지도  {_mc.get('total', 0)}곳  (응급실 {_mc.get('er', 0)} · 달빛어린이 {_mc.get('moonlight', 0)} · 휴일·야간 "
+              f"병·의원 {_mc.get('night', 0)} · 심야·휴일 약국 {_mc.get('pharmacy', 0)})  좌표 {_coords}/{_mc.get('total', 0)}")
     print('── 점검 결과 ──────────────────────────────')
     for w in warns:
         print('  주의:', w)

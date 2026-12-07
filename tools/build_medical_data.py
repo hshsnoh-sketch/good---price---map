@@ -3,8 +3,9 @@
 """천안·아산 '병원·약국' 지도 데이터 생성 — 공식 원자료만 사용.
 
 입력
-- hospital_seed.json     : 응급의료기관·달빛어린이병원 (공식 명단에서 옮겨 적은 값 + 카카오 좌표)
+- ER / MOON 상수          : 응급의료기관·달빛어린이병원 (공식 명단에서 옮겨 적은 값 + 카카오 좌표)
 - pharm114_raw.json      : 대한약사회 휴일지킴이약국 공개 API 원본
+- egen/egen_merged.json  : 응급의료포털 E-Gen 병원 찾기 원본(collect_egen_hospitals.py 수집)
 출력
 - data/medical_cheonansi.json
 """
@@ -15,6 +16,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "source", "pharm114_raw.json")
+EGEN = os.path.join(ROOT, "data", "source", "egen", "egen_merged.json")
 OUT = os.path.join(ROOT, "data", "medical_cheonansi.json")
 
 # ── 응급의료기관: 충청남도 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)
@@ -87,6 +89,27 @@ HOSPITAL_SOURCES = {
 PHARM_SOURCE = dict(label="대한약사회 휴일지킴이약국(팜114) 공개 데이터",
                     url="https://www.pharm114.or.kr/main/",
                     extra=[("천안시 보건소 공공심야약국 운영", "https://mng.cheonan.go.kr/dhealth/sub03_17.do")])
+EGEN_SOURCE = dict(label="응급의료포털 E-Gen 병원·약국 찾기(중앙응급의료센터, 2026.12 조회)",
+                   url="https://www.e-gen.or.kr/egen/search_hospital.do",
+                   extra=[("E-Gen 달빛어린이병원", "https://www.e-gen.or.kr/moonlight/main.do"),
+                          ("천안시 보건소 휴일·야간 진료 안내", "https://www.cheonan.go.kr/dhealth/sub02_06_01.do")])
+
+# ── 휴일·야간 진료 병·의원 (E-Gen 병원 찾기 원자료) ──
+# E-Gen 은 요일별(MONDAY~SUNDAY)·공휴일(HOLIDAY) 진료시간과 HOLIDAYYN 을 기관별로 등록해 둔다.
+# 아래 기준으로 '일요일·공휴일 진료' 또는 '평일 20시 이후까지 진료'가 원자료에 있는 기관만 담는다.
+NIGHT_CUTOFF = 20 * 60  # 평일 마감 20:00 이후 = 야간 진료
+SKIP_CATEGORIES = {"요양병원", "정신병원", "보건소", "보건지소", "보건진료소", "보건의료원"}
+# 기관 이름에 들어 있는 진료과목만 표시한다(원자료에 진료과 필드가 없어 이름에서 확인되는 값만 씀).
+SPECIALTY_TOKENS = [
+    ("소아청소년과", "소아청소년과"), ("소아과", "소아청소년과"), ("이비인후과", "이비인후과"),
+    ("정형외과", "정형외과"), ("신경외과", "신경외과"), ("흉부외과", "흉부외과"),
+    ("성형외과", "성형외과"), ("가정의학과", "가정의학과"), ("재활의학과", "재활의학과"),
+    ("마취통증의학과", "마취통증의학과"), ("정신건강의학과", "정신건강의학과"), ("신경과", "신경과"),
+    ("피부과", "피부과"), ("비뇨의학과", "비뇨의학과"), ("비뇨기과", "비뇨의학과"),
+    ("산부인과", "산부인과"), ("안과", "안과"), ("결핵과", "결핵과"),
+    ("한방내과", "한방내과"), ("내과", "내과"), ("외과", "외과"),
+]
+DAY_KEYS = (("월", "MONDAY"), ("화", "TUESDAY"), ("수", "WEDNESDAY"), ("목", "THURSDAY"), ("금", "FRIDAY"))
 
 
 def format_phone(raw):
@@ -195,6 +218,136 @@ def pharmacy_rows():
     return rows
 
 
+def _minutes(value):
+    """'09:00~18:00' → (540, 1080). 값이 없거나 형식이 다르면 None."""
+    if not value or "~" not in str(value):
+        return None
+    start, end = str(value).split("~")[:2]
+    try:
+        return int(start[:2]) * 60 + int(start[3:]), int(end[:2]) * 60 + int(end[3:])
+    except ValueError:
+        return None
+
+
+def _hours_text(value):
+    if value == "00:00~24:00":
+        return "24시간"
+    return str(value or "")
+
+
+def _weekday_hours(row):
+    """월~금 진료시간을 같은 시간끼리 묶어 '월~목 09:00~18:00' 형태로 만든다."""
+    names = [day for day, _ in DAY_KEYS]
+    groups = {}  # 시간문구 → [요일들]
+    for day, key in DAY_KEYS:
+        value = row.get(key)
+        text = _hours_text(value) if _minutes(value) else ""
+        groups.setdefault((text != "", text), []).append(day)
+    out = [(names.index(days[0]), text, days) for (_, text), days in groups.items() if text]
+    result = []
+    for _, text, days in sorted(out):
+        idx = [names.index(d) for d in days]
+        if len(days) == 1:
+            label = days[0]
+        elif len(days) == 2:
+            label = "·".join(days)
+        elif idx[-1] - idx[0] == len(days) - 1:
+            label = f"{days[0]}~{days[-1]}"
+        else:
+            label = "·".join(days)
+        result.append(f"{label} {text}")
+    return result
+
+
+def _sunday_weeks(row):
+    flags = [("1", "SUN_FRT_YON"), ("2", "SUN_SCD_YON"), ("3", "SUN_THI_YON"), ("4", "SUN_FUR_YON"), ("5", "SUN_FIF_YON")]
+    on = [w for w, key in flags if row.get(key) == "Y"]
+    if len(on) == 5:
+        return ""
+    return "·".join(on) + "주 일요일 진료" if on else ""
+
+
+def _dong(address, city, district):
+    """주소에서 읍·면·동 이름을 뽑아 같은 이름의 다른 지점을 구분한다."""
+    ahead = address.replace("충청남도", "").replace(city, " ")
+    matches = re.findall(r"([가-힣]+(?:읍|면|동))", ahead)
+    if not matches:
+        return city
+    return f"{city[:2]} {matches[-1]}"
+
+
+def egen_rows(existing_names):
+    """E-Gen 병원 찾기 원자료에서 휴일·야간 진료 병·의원을 만든다."""
+    if not os.path.exists(EGEN):
+        return []
+    raw = json.load(open(EGEN, encoding="utf-8"))
+    rows = []
+    for item in raw:
+        address = re.sub(r"\s+", " ", str(item.get("ADDRROAD") or "")).strip()
+        if "천안시" not in address and "아산시" not in address:
+            continue
+        if item.get("CATEGORY2") in SKIP_CATEGORIES:
+            continue
+        name = re.sub(r"\s+", "", str(item.get("TITLE") or ""))
+        if not name or name in existing_names:
+            continue
+        sunday = _minutes(item.get("SUNDAY"))
+        holiday = _minutes(item.get("HOLIDAY")) if item.get("HOLIDAYYN") == "Y" else None
+        weekday_ends = [_minutes(item.get(key)) for _, key in DAY_KEYS]
+        weekday_ends = [end for pair in weekday_ends if pair for end in [pair[1]]]
+        last = max(weekday_ends) if weekday_ends else None
+        night = last is not None and NIGHT_CUTOFF <= last < 24 * 60
+        if not (sunday or holiday or night):
+            continue
+        hours = []
+        if sunday:
+            hours.append(f"일요일 {_hours_text(item.get('SUNDAY'))}")
+        if holiday:
+            hours.append(f"공휴일 {_hours_text(item.get('HOLIDAY'))}")
+        hours.extend(_weekday_hours(item))
+        saturday = item.get("SATURDAY")
+        if _minutes(saturday):
+            hours.append(f"토 {_hours_text(saturday)}")
+        note = re.sub(r"\s+", " ", str(item.get("OPN_BIGO") or "").replace("\r", " ").replace("\n", " ")).strip(" ·")
+        weeks = _sunday_weeks(item) if sunday else ""
+        if weeks:
+            note = (note + " · " + weeks).strip(" ·")
+        city, district = split_region(address)
+        category = str(item.get("CATEGORY2") or "")
+        specialty = ""
+        for token, label in SPECIALTY_TOKENS:
+            if token in name:
+                specialty = label
+                break
+        if not specialty:
+            specialty = "치과" if "치과" in category else "한방" if "한" in category else ""
+        stamp = str(item.get("EMOGUPDT") or "")[:8]
+        updated = f"{stamp[:4]}.{stamp[4:6]}" if len(stamp) == 8 else ""
+        try:
+            lat, lng = float(item.get("LAT")), float(item.get("LON"))
+        except (TypeError, ValueError):
+            lat = lng = None
+        labels = [t for t, ok in (("일요일", sunday), ("공휴일", holiday), ("야간", night)) if ok]
+        rows.append(dict(
+            id=f"eg-{item.get('EMOGCODE')}", name=str(item.get("TITLE")).strip(), kinds=["night"],
+            city=city, district=district,
+            address=re.sub(r"^충청남도", "충남", address), phone=format_phone(item.get("TEL")),
+            hours=hours, note=note,
+            grade="휴일·야간 진료(" + "·".join(labels) + ")",
+            specialty=specialty, category=category, updated=updated,
+            lat=lat, lng=lng, source="egen", _dong=_dong(address, city, district),
+        ))
+    # 같은 이름의 다른 지점(천안·아산 각 1곳)은 동네를 붙여 구분하고, 목록에서 뺄 정보는 남기지 않는다.
+    counts = {}
+    for row in rows:
+        counts[re.sub(r"\s+", "", row["name"])] = counts.get(re.sub(r"\s+", "", row["name"]), 0) + 1
+    for row in rows:
+        if counts[re.sub(r"\s+", "", row["name"])] > 1:
+            row["name"] = f"{row['name']} ({row['_dong']})"
+        row.pop("_dong", None)
+    return rows
+
+
 def hospital_rows():
     rows = []
     for group in (ER, MOON):
@@ -219,18 +372,30 @@ def main():
         seen.add(key)
         items.append(row)
 
+    # 휴일·야간 병·의원: 응급실·달빛어린이병원·약국으로 이미 담은 기관은 기존 분류를 그대로 둔다.
+    existing = {re.sub(r"\s+", "", r["name"]) for r in items}
+    night_items = egen_rows(existing)
+    items.extend(night_items)
+
     grade_rank = {"권역응급의료센터": 0, "지역응급의료센터": 1, "지역응급의료기관": 2, "응급의료시설": 3, "달빛어린이병원": 0}
     for row in items:
         row["rank"] = grade_rank.get(row.get("grade"), 9) if row["source"] != "pharmacy" else 9
         if row.get("lat") is not None:
-            row["coordSource"] = "카카오맵 장소 좌표" if row["source"] != "pharmacy" else "대한약사회 등록 좌표"
+            row["coordSource"] = ("카카오맵 장소 좌표" if row["source"] not in ("pharmacy", "egen")
+                                  else "대한약사회 등록 좌표" if row["source"] == "pharmacy" else "E-Gen 등록 좌표")
         else:
             row["coordSource"] = "좌표 미확인(목록에만 표시)"
-        row["sourceInfo"] = HOSPITAL_SOURCES[row["source"]] if row["source"] in HOSPITAL_SOURCES else PHARM_SOURCE
+        if row["source"] == "egen":
+            row["sourceInfo"] = EGEN_SOURCE
+        elif row["source"] in HOSPITAL_SOURCES:
+            row["sourceInfo"] = HOSPITAL_SOURCES[row["source"]]
+        else:
+            row["sourceInfo"] = PHARM_SOURCE
 
     counts = {
         "er": sum(1 for r in items if "er" in r["kinds"]),
         "moonlight": sum(1 for r in items if "moonlight" in r["kinds"]),
+        "night": sum(1 for r in items if "night" in r["kinds"]),
         "midnight": sum(1 for r in items if "midnight" in r["kinds"]),
         "holiday": sum(1 for r in items if "holiday" in r["kinds"]),
         "pharmacy": sum(1 for r in items if "midnight" in r["kinds"] or "holiday" in r["kinds"]),
@@ -239,7 +404,7 @@ def main():
         "total": len(items),
     }
     data = {
-        "version": "v1.0",
+        "version": "v1.1",
         "asOf": "2026.12",
         "generatedAt": time.strftime("%Y-%m-%d"),
         "counts": counts,

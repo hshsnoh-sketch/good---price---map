@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# E-Gen 수집 캐시(중심점별 원본). tools/collect_egen_hospitals.py 로 다시 받는다.
+data/source/egen/egen_3*.json
