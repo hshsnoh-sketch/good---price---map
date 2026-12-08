@@ -35,6 +35,24 @@ def serve():
     return httpd
 
 
+ANALYTICS_HOSTS = ('www.googletagmanager.com', 'www.google-analytics.com',
+                   'region1.google-analytics.com', 'analytics.google.com')
+
+
+def route_request(route):
+    """로컬 파일만 실제로 받고, GA4 측정 요청은 빈 응답으로 대신한다.
+
+    외부 요청을 abort하면 브라우저가 net::ERR_FAILED를 콘솔 오류로 남겨서
+    '콘솔 오류 0' 점검이 GA4 태그 때문에 실패한다. 화면 동작 점검에는 영향이 없다.
+    """
+    host = urlparse(route.request.url).hostname or ''
+    if host in ('127.0.0.1', 'localhost'):
+        return route.continue_()
+    if host in ANALYTICS_HOSTS:
+        return route.fulfill(status=204, body='')
+    return route.abort()
+
+
 def open_page(browser, width, height=900, block_external=True):
     ctx = browser.new_context(viewport={'width': width, 'height': height}, locale='ko-KR')
     page = ctx.new_page()
@@ -42,8 +60,7 @@ def open_page(browser, width, height=900, block_external=True):
     page.on('pageerror', lambda e: errors.append('pageerror: ' + str(e)))
     page.on('console', lambda m: errors.append('console: ' + m.text) if m.type == 'error' else None)
     if block_external:
-        page.route('**/*', lambda route: route.continue_()
-                   if urlparse(route.request.url).hostname in ('127.0.0.1', 'localhost') else route.abort())
+        page.route('**/*', route_request)
     return ctx, page, errors
 
 
