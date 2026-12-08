@@ -29,6 +29,7 @@ html { scroll-behavior: smooth; }
   letter-spacing: -.015em;
   word-break: keep-all;
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 .entries-body a { color: inherit; }
 .entries-body button { font: inherit; color: inherit; cursor: pointer; }

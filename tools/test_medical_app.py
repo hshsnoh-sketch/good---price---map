@@ -45,7 +45,7 @@ def main():
             page.wait_for_timeout(400)
 
             title = page.locator('h1.unified-page-title').first.inner_text().strip()
-            check(title == '천안·아산 병원·약국 지도', f'제목 {title}')
+            check(title == '천안·아산 문 연 병원·약국 (휴일·야간)', f'제목 {title}')
             hero = page.locator('.med-hero .sub').first.inner_text()
             check('휴일·야간 전용' in hero and '평일 낮' in hero, f'히어로 설명(휴일·야간 전용): {hero[:40]}')
             notice = page.locator('.med-notice').first.inner_text()

@@ -82,7 +82,7 @@ def main():
             h1 = page.locator('h1.unified-page-title').inner_text().strip()
             h1css = page.evaluate("() => { const s = getComputedStyle(document.querySelector('h1.unified-page-title'));"
                                   " return [s.fontSize, s.fontWeight]; }")
-            check(h1 == '천안·아산 공공기관 응모' and h1css == ['34px', '850'], f'한 줄 제목·글꼴 {h1} / {h1css}')
+            check(h1 == '공공기관 응모' and h1css == ['34px', '850'], f'한 줄 제목·글꼴 {h1} / {h1css}')
             check(page.locator('.entry').count() == total, f'PC 목록 {total}건 렌더')
             check(page.locator('.ent-seg button[data-filter="quiz"] b').inner_text() == str(quizzes)
                   and page.locator('.ent-seg button[data-filter="survey"] b').inner_text() == str(surveys),

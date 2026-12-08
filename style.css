@@ -255,8 +255,13 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
   font-size:12px;font-weight:700;padding:7px 8px;border-radius:9px;border:1px solid var(--line);
   background:#fff;color:var(--ink-2);text-decoration:none;cursor:pointer;font-family:inherit
 }
-.act--nav{background:#03c75a;border-color:#03c75a;color:#fff}
-.act--kakao{background:#fee500;border-color:#fee500;color:#3c1e1e}
+/* 길찾기 버튼 — 세이지 화면에 맞춘 연한 파스텔 톤(2026-12-08) */
+.act--nav{background:#eaf7ef;border-color:#bfe3cb;color:#1b6e3b}
+.act--nav:hover{background:#ddf1e5;border-color:#a9d8b9;color:#155c31}
+.act--nav:active{background:#d2ebdc;border-color:#9ccfae}
+.act--kakao{background:#fdf7dc;border-color:#ede0a6;color:#5c4813}
+.act--kakao:hover{background:#fbf0c9;border-color:#e4d189;color:#4d3c0c}
+.act--kakao:active{background:#f7eab8;border-color:#dcc478}
 .act--tel{flex:0 0 auto;min-width:38px}
 .act svg{width:15px;height:15px;fill:currentColor;flex:0 0 auto}
 .act:active{transform:scale(.98)}
@@ -310,8 +315,10 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 .made{margin:10px 2px 0;text-align:center}
 
 /* popup */
-.leaflet-popup-content-wrapper{border-radius:13px;box-shadow:0 12px 32px -10px rgba(16,24,40,.35);padding:0}
-.leaflet-popup-content{margin:12px 14px !important;width:auto !important}
+/* 정보창 여백 — 내용 여백을 마진에서 래퍼 패딩으로 옮겨 위아래가 잘리지 않고
+   길찾기 버튼 아래(그리고 제목 위)에 10px 숨 쉴 틈을 준다(2026-12-08) */
+.leaflet-popup-content-wrapper{border-radius:13px;box-shadow:0 12px 32px -10px rgba(16,24,40,.35);padding:10px 14px}
+.leaflet-popup-content{margin:0 !important;width:auto !important}
 .leaflet-popup-close-button{top:5px !important;right:5px !important}
 .pop{width:234px;padding:0}
 .pop h3{margin:0 0 3px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;padding-right:14px}

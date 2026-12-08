@@ -505,7 +505,7 @@ def main():
         med_html = open(med_html_path, encoding='utf-8').read()
         med_js = open(os.path.join(ROOT, 'medical.js'), encoding='utf-8').read()
         med_css = open(os.path.join(ROOT, 'medical.css'), encoding='utf-8').read()
-        for need in ('천안·아산 병원·약국 지도', '휴일·야간 전용', '방문 전 꼭 전화하세요', '평일 낮에만 여는 병·의원은 넣지 않고',
+        for need in ('천안·아산 문 연 병원·약국 (휴일·야간)', '휴일·야간 전용', '방문 전 꼭 전화하세요', '평일 낮에만 여는 병·의원은 넣지 않고',
                      'data-kind="er"', 'data-kind="moonlight"', 'data-kind="night"', 'data-kind="pharmacy"', 'data-city="천안시"',
                      'data-city="아산시"', 'id="medical-specialty"', 'medical.css?v=', 'medical.js?v=', 'site.css?v='):
             if need not in med_html:
