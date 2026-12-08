@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2e9">
+<meta name="description" content="천안·아산 우리동네 응모 — 전국 누구나 참여하는 공공기관·지자체 퀴즈와 설문 이벤트를 마감 임박순으로 모았습니다. 공식 공고와 응모 링크로 바로 이동하며, 이 페이지에서는 개인정보를 받지 않습니다.">
+<title>응모 · 천안·아산 공공기관 퀴즈·설문 — 마감 임박순</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b53'/%3E%3Cpath d='M8 13h16v11a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V13Zm0-4h16v3H8v-3Zm5 7v6m6-6v6' fill='none' stroke='%23f3f0e2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../site.css?v=20261208-4">
+<link rel="stylesheet" href="entries.css?v=20261208-1">
+</head>
+<body class="entries-body">
+
+<header class="entries-banner">
+  <div class="banner-stamp unified-brand">
+    <span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>
+    <span class="unified-brand-meta">2026.12</span>
+  </div>
+  <nav class="modes" aria-label="지도 선택">
+    <div class="modes-in">
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/" title="할인 지도"><span class="mode-t">할인</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/?mode=tasty" title="맛집 지도"><span class="mode-t">맛집</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/edu-map/" title="학원 지도"><span class="mode-t">학원</span></a>
+      <a class="mode" href="../parking.html" title="주차 지도"><span class="mode-t">주차</span></a>
+      <a class="mode" href="../medical.html" title="병원·약국 지도"><span class="mode-t">병원·약국</span></a>
+      <a class="mode" href="../benefits/" title="지역 혜택 안내"><span class="mode-t">혜택</span></a>
+      <a class="mode is-on" href="./" title="공공기관 응모" aria-current="page"><span class="mode-t">응모</span></a>
+    </div>
+  </nav>
+  <div class="entries-hero">
+    <div class="entries-lead">
+      <h1 class="unified-page-title">천안·아산 공공기관 응모</h1>
+      <p class="entries-sub">전국 누구나 참여할 수 있는 공공기관·지자체 퀴즈와 설문을 마감 임박순으로 모았습니다. 이 페이지는 링크만 안내하고, 개인정보 입력과 응모 제출은 공식 페이지에서 합니다.</p>
+      <p class="entries-srcbar">
+        <span><b>갱신</b> <span id="updatedAt">목록 불러오는 중</span></span>
+        <span>공식 공고·응모 폼 확인</span>
+        <span>마감 지난 항목 자동 제외</span>
+      </p>
+    </div>
+    <div class="entries-stats" id="entriesStats" aria-live="polite">
+      <span class="ent-stat">전체 <b id="statAll">–</b></span>
+      <span class="ent-stat">퀴즈 <b id="statQuiz">–</b></span>
+      <span class="ent-stat">설문 <b id="statSurvey">–</b></span>
+      <span class="ent-stat ent-stat--hot">3일 내 마감 <b id="statHot">–</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="entries-main">
+  <div class="entries-toolbar">
+    <div class="ent-seg" role="tablist" aria-label="응모 종류 필터">
+      <button class="is-on" type="button" role="tab" aria-selected="true" data-filter="all">전체 <b id="nAll">0</b></button>
+      <button type="button" role="tab" aria-selected="false" data-filter="quiz">퀴즈 <b id="nQuiz">0</b></button>
+      <button type="button" role="tab" aria-selected="false" data-filter="survey">설문 <b id="nSurvey">0</b></button>
+    </div>
+    <p class="ent-sort-note"><b>마감 임박순</b> · 응모는 기관 공식 링크에서</p>
+  </div>
+
+  <ol class="entries-list" id="entriesList" aria-label="진행 중인 공공기관 퀴즈·설문 목록"><li class="entries-loading">응모 목록을 불러오는 중입니다…</li></ol>
+
+  <div class="entries-empty" id="entriesEmpty" hidden>
+    <b>지금은 표시할 응모가 없습니다</b>
+    <span id="entriesEmptyText">마감이 지난 항목은 목록에서 자동으로 빠집니다. 다음 갱신 뒤 다시 확인해 주세요.</span>
+    <button type="button" id="entriesRetry">다시 불러오기 ↺</button>
+  </div>
+
+  <p class="entries-caution"><b>안내</b> 마감 시각과 경품은 주최 기관 공고가 우선입니다. 목록은 매일 07:30에 갱신되며, 확인하지 못한 값은 비워 두거나 ‘미공지’로 표시합니다. 이 페이지는 개인정보를 수집하지 않습니다.</p>
+</main>
+
+<footer class="entries-foot">
+  자료 확인: 공공기관·지자체 공식 공고와 응모 폼 직접 확인 (2026.12.08) · 이벤트 목록 참고: ddalkak.work · 문의는 각 기관 공고를 확인해 주세요.
+</footer>
+
+<script src="entries.js?v=20261208-1" defer></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """배포 전 점검: 데이터 문법·좌표 범위·중복·필수 필드·정적 자산 참조. (v2.1 · 주차요금 v3.10)"""
 import json, os, re, sys
+from datetime import datetime, timedelta, timezone
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -356,8 +357,11 @@ def main():
         errors.append('블루리본 출처 목록에서 서부내륙권을 제외하는 표시 처리가 없음')
     if 'href="https://hshsnoh-sketch.github.io/edu-map/"' not in html:
         errors.append('index.html 상단 탭에 학원 지도 링크 없음')
-    if '<span class="mode-t">학원</span>' not in html or '<span class="mode-t">혜택</span>' not in html:
-        errors.append('index.html 상단 탭에 학원·혜택 라벨 없음')
+    if '<span class="mode-t">학원</span>' not in html or '<span class="mode-t">혜택</span>' not in html \
+            or '<span class="mode-t">응모</span>' not in html:
+        errors.append('index.html 상단 탭에 학원·혜택·응모 라벨 없음')
+    if 'href="https://hshsnoh-sketch.github.io/good---price---map/entries/"' not in html:
+        errors.append('index.html 상단 탭에 응모 지도 링크 없음')
     if '<span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>' not in html \
             or '<span class="unified-brand-meta">2026.12</span>' not in html:
         errors.append('index.html 공통 제목(천안ㆍ아산 우리동네 한곳에 · 2026.12) 없음')
@@ -369,9 +373,10 @@ def main():
     _i_parking = html.find('<span class="mode-t">주차</span>')
     _i_medical = html.find('<span class="mode-t">병원·약국</span>')
     _i_benefits = html.find('<span class="mode-t">혜택</span>')
-    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_medical, _i_benefits) < 0 or not (
-            _i_money < _i_tasty < _i_edu < _i_parking < _i_medical < _i_benefits):
-        errors.append('6개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 병원·약국 → 혜택이 아님')
+    _i_entries = html.find('<span class="mode-t">응모</span>')
+    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_medical, _i_benefits, _i_entries) < 0 or not (
+            _i_money < _i_tasty < _i_edu < _i_parking < _i_medical < _i_benefits < _i_entries):
+        errors.append('7개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 병원·약국 → 혜택 → 응모가 아님')
     if 'href="./parking.html"' not in html or 'href="./benefits/"' not in html or 'href="./medical.html"' not in html:
         errors.append('index.html 주차·병원·약국·혜택 상대경로 링크 없음')
     if 'modeFromUrl' not in js or "location.search" not in js:
@@ -682,6 +687,8 @@ def main():
         _coords = sum(1 for r in _md['items'] if r.get('lat') is not None)
         print(f"병원·약국 지도  {_mc.get('total', 0)}곳  (응급실 {_mc.get('er', 0)} · 달빛어린이 {_mc.get('moonlight', 0)} · 휴일·야간 "
               f"병·의원 {_mc.get('night', 0)} · 심야·휴일 약국 {_mc.get('pharmacy', 0)})  좌표 {_coords}/{_mc.get('total', 0)}")
+    check_entries()
+
     print('── 점검 결과 ──────────────────────────────')
     for w in warns:
         print('  주의:', w)
@@ -689,6 +696,104 @@ def main():
         print('  오류:', e)
     print(f"  오류 {len(errors)}건 · 주의 {len(warns)}건")
     return 1 if errors else 0
+
+
+
+ENTRY_FIELDS = ('id', 'title', 'event', 'org', 'type', 'eligibility', 'prize', 'deadline',
+                'deadlineNote', 'url', 'applyUrl', 'announceDate', 'announceNote',
+                'completed', 'verifiedAt', 'source')
+
+
+def check_entries():
+    """응모 7번째 탭 — 데이터·페이지 분리, 피드 계약, 개인정보 미포함 점검."""
+    for f in ('entries/index.html', 'entries/entries.css', 'entries/entries.js',
+              'entries/DAILY-ENTRIES-FEED.md', 'data/daily-entries.json'):
+        if not os.path.exists(os.path.join(ROOT, f)):
+            errors.append('응모 탭 필수 파일 없음: ' + f)
+            return
+    html = open(os.path.join(ROOT, 'entries', 'index.html'), encoding='utf-8').read()
+    js = open(os.path.join(ROOT, 'entries', 'entries.js'), encoding='utf-8').read()
+    doc = open(os.path.join(ROOT, 'entries', 'DAILY-ENTRIES-FEED.md'), encoding='utf-8').read()
+    feed = json.load(open(os.path.join(ROOT, 'data', 'daily-entries.json'), encoding='utf-8'))
+
+    if 'entries.css?v=' not in html or 'entries.js?v=' not in html:
+        errors.append('entries/index.html 로컬 자산(entries.css·entries.js) 링크 없음')
+    if 'daily-entries.json' not in js:
+        errors.append('entries.js가 data/daily-entries.json을 읽지 않음(페이지·데이터 분리 실패)')
+    for m in re.finditer(r'(?:href|src)="([^"]+)"', html):
+        u = m.group(1)
+        if u.startswith(('http', 'data:', '#', '../', './', 'entries.')):
+            continue
+        if not os.path.exists(os.path.join(ROOT, 'entries', u.split('?')[0])):
+            errors.append('entries/index.html 참조 파일 없음: ' + u)
+
+    for key in ('updatedAt', 'items') + ENTRY_FIELDS:
+        if key not in doc:
+            errors.append('피드 계약 문서에 필드 설명 없음: ' + key)
+
+    if not isinstance(feed, dict) or not isinstance(feed.get('items'), list):
+        errors.append('daily-entries.json 형식 오류(items 배열 없음)')
+        return
+    if not re.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}', str(feed.get('updatedAt', ''))):
+        errors.append('daily-entries.json updatedAt이 ISO 시각이 아님: %r' % feed.get('updatedAt'))
+    items = feed['items']
+    if not items:
+        errors.append('daily-entries.json 항목이 비어 있음')
+    if not (8 <= len(items) <= 15):
+        warns.append('응모 항목이 지침(8~15건) 밖: %d건' % len(items))
+
+    kst = timezone(timedelta(hours=9))
+    today = datetime.now(kst).date()
+    ids = set()
+    for it in items:
+        if not isinstance(it, dict):
+            errors.append('응모 항목이 객체가 아님: %r' % (it,))
+            continue
+        miss = [k for k in ENTRY_FIELDS if k not in it]
+        if miss:
+            errors.append('응모 항목 필드 누락 %s: %s' % (it.get('id'), ','.join(miss)))
+        iid = str(it.get('id', ''))
+        if not iid or iid in ids:
+            errors.append('응모 항목 id 없음·중복: %r' % iid)
+        ids.add(iid)
+        if it.get('type') not in ('quiz', 'survey'):
+            errors.append('응모 type 값 오류 %s: %r' % (iid, it.get('type')))
+        if it.get('org') and it.get('org') not in str(it.get('title', '')):
+            errors.append('응모 title에 기관명이 없음: %s' % iid)
+        for k in ('url', 'applyUrl'):
+            if not str(it.get(k, '')).startswith('https://'):
+                errors.append('응모 %s가 https가 아님 %s: %r' % (k, iid, it.get(k)))
+        if not isinstance(it.get('completed'), bool):
+            errors.append('응모 completed가 불리언이 아님: %s' % iid)
+        if not re.match(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}', str(it.get('verifiedAt', ''))):
+            errors.append('응모 verifiedAt이 ISO 시각이 아님: %s' % iid)
+        dl = it.get('deadline')
+        if dl is not None:
+            m = re.match(r'^(\d{4})-(\d{2})-(\d{2})', str(dl))
+            if not m:
+                errors.append('응모 deadline 형식 오류 %s: %r' % (iid, dl))
+                continue
+            try:
+                d = datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+            except ValueError:
+                errors.append('응모 deadline 날짜 오류 %s: %r' % (iid, dl))
+                continue
+            if d < today - timedelta(days=1):
+                errors.append('마감이 지난 응모 항목이 남음 %s (%s)' % (iid, dl))
+            elif d < today:
+                warns.append('마감이 하루 지난 응모 항목 %s (%s)' % (iid, dl))
+        elif not it.get('deadlineNote'):
+            warns.append('마감 미확인 항목에 deadlineNote도 없음: %s' % iid)
+
+        # 페이지가 항목을 하드코딩하지 않았는지(데이터만 바꿔도 화면이 따라오는지)
+        title = str(it.get('title', ''))
+        if title and (title in html or title in js):
+            errors.append('응모 항목이 페이지 코드에 하드코딩됨: ' + title)
+
+    blob = json.dumps(feed, ensure_ascii=False) + html + js
+    for secret in ('010-7457-5252', '01074575252', '노형석', 'hshsnoh@gmail.com'):
+        if secret in blob:
+            errors.append('응모 탭에 개인정보가 들어감: ' + secret)
 
 
 if __name__ == '__main__':
