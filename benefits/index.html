@@ -232,7 +232,8 @@
       .region-caption { order: 4; flex: 1 1 100%; font-size: 10px; }
       .filter-line { align-items: flex-start; gap: 7px; }
       .flabel { width: 30px; padding-top: 6px; font-size: 10px; }
-      /* 모바일: 가로 스크롤·오른쪽 페이드 없이 모든 칩이 줄바꿈되어 다 보이게 */
+      /* 모바일 칩 줄은 공용 filters.css가 한 줄 가로 스크롤(+넘칠 때만 › 손잡이)로 덮어쓴다.
+         이 값은 filters.css가 못 실린 경우의 대비책(줄바꿈으로 모두 보이기) */
       .chip-list {
         flex: 1 1 0; flex-wrap: wrap; overflow-x: visible; padding: 1px 0;
         -webkit-mask-image: none; mask-image: none;
@@ -256,6 +257,7 @@
   </style>
   <link rel="stylesheet" href="../site.css?v=20261208-4">
   <link rel="stylesheet" href="../footer.css?v=20261211-1">
+<link rel="stylesheet" href="../filters.css?v=20261211-2">
 </head>
 <body>
   <header class="benefit-banner">
@@ -302,8 +304,18 @@
         <div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="혜택 이름이나 대상 검색" aria-label="혜택 이름이나 대상 검색"></div>
         <button class="clear-btn" id="clear-filters" type="button">필터 초기화</button>
       </div>
-      <div class="filter-line"><span class="flabel">분야</span><div class="chip-list" id="category-filters"></div></div>
-      <div class="filter-line"><span class="flabel">상태</span><div class="chip-list" id="status-filters"></div></div>
+      <div class="filter-line"><span class="flabel">분야</span>
+        <div class="chips-wrap">
+          <div class="chip-list" id="category-filters"></div>
+          <button class="chips-more" type="button" aria-label="분야 더 보기" hidden>›</button>
+        </div>
+      </div>
+      <div class="filter-line"><span class="flabel">상태</span>
+        <div class="chips-wrap">
+          <div class="chip-list" id="status-filters"></div>
+          <button class="chips-more" type="button" aria-label="상태 더 보기" hidden>›</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -521,6 +533,7 @@ window.MAP_SITE = {
     const requestedArea = new URLSearchParams(location.search).get('area');
     setArea(['정부','천안','아산'].includes(requestedArea) ? requestedArea : '정부');
   </script>
+  <script src="../filters.js?v=20261211-1" defer></script>
   <script src="../footer.js?v=20261210-1" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
    [지역 세그먼트] → [검색창 (+ 업종·정렬·진료과목)] → [라벨 + 줄바꿈 칩]
    할인·맛집(index) · 주차(parking) · 병원·약국(medical)이 함께 쓴다.
    수치는 혜택 탭과 같게 맞추고, 모바일에서는 세그먼트가 가로 전체 3등분,
-   칩은 가로 스크롤·오른쪽 페이드 없이 줄바꿈되어 모두 보이게 한다.
+   칩은 학원 탭처럼 한 줄 가로 스크롤(넘칠 때만 › 손잡이), PC에서는 줄바꿈으로 모두 보이게 한다.
    ※ 칩의 색은 각 탭의 뜻(범례 색)을 지키고, 틀(순서·간격·모양·줄바꿈)만 통일한다. */
 
 .fbar { background: #f8f9f3; border-bottom: 1px solid var(--line, #e3e7dc); }
@@ -121,9 +121,43 @@
   .fbar .tasty-list-tools select#tsort { flex: 0 1 145px; max-width: 145px; }
   .fbar .flabel { width: 30px; padding-top: 6px; font-size: 10px; }
   .fbar .chip-list { gap: 5px; }
+  .filter-line .chips-wrap { gap: 5px; }
   .fbar .chip-list .chip,
   .fbar .chip-list .tchip,
   .fbar .chip-list .tel-b,
   .fbar .chip-list .filter-chip { padding: 5px 9px; font-size: 10.5px; }
   .fbar .data-availability { font-size: 10px; }
 }
+
+/* ── 세부항목 칩 줄 (2026-12-11, 기준: 학원 탭 edu-map) ─────────────────────
+   모바일(≤899px): 칩 줄은 한 줄 가로 스크롤. 오른쪽으로 더 넘칠 때만 동그란 › 손잡이를 띄우고,
+                   누르면 한 화면(칩 줄 폭의 70%)씩 옆으로 넘어간다(filters.js가 표시를 갱신).
+   PC(≥900px):     줄바꿈해 모든 칩을 한눈에 보여 주고 손잡이는 숨긴다.
+   칩 자체의 색·선택 상태는 각 탭 규칙을 그대로 둔다. */
+.filter-line .chips-wrap { position: relative; display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0; }
+.filter-line .chips-wrap > .chip-list { flex: 1 1 auto; }
+/* nowrap에서도 칩이 눌려 줄어들지 않고 제 크기를 지키게 */
+.chip-list > .chip,
+.chip-list > .tchip,
+.chip-list > .tel-b,
+.chip-list > .filter-chip { flex: 0 0 auto; }
+
+.chips-more {
+  flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; z-index: 2;
+  margin: 0; padding: 0; border: 1px solid #cfdccc; border-radius: 50%; background: #fffefa;
+  color: #3d5346; font-family: inherit; font-size: 14px; font-weight: 800; line-height: 1;
+  box-shadow: 0 1px 6px rgba(56, 79, 59, .16); cursor: pointer; transition: .16s ease;
+}
+.chips-more:hover { background: #fff; color: #2f6144; }
+.chips-more:focus-visible { outline: 2px solid #93ae97; outline-offset: 2px; }
+.chips-more[hidden] { display: none; }
+
+@media (max-width: 899px) {
+  .filter-line .chips-wrap > .chip-list {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .filter-line .chips-wrap > .chip-list::-webkit-scrollbar { display: none; }
+}
+
+@media (min-width: 900px) { .chips-more { display: none; } }
