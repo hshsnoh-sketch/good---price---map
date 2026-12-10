@@ -59,7 +59,7 @@ class El {
 const reg = {};
 function el(id){ return reg[id] || (reg[id]=Object.assign(new El(), {id})); }
 ['map','mapHint','stats','notesBody','resultLine','nChakhan','nOnnuri','nTelecom','nFamily','nMarket',
- 'list','q','qClear','cat','near','nearLabel','viewToggle','controls','notes','telSub','legend',
+ 'list','q','qClear','cat','near','nearLabel','controls','notes','telSub','legend',
  'statsTasty','tastyLegend','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort','tastyListTools',
  'tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNCentury','tNTv','tNDisc','mapLegend','mapLegendTasty']
   .forEach(id=>el(id));

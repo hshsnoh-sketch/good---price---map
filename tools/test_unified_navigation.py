@@ -124,13 +124,12 @@ def main():
                       if (!el || !box || !el.offsetParent) return null;
                       const a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
                       const z = document.querySelector('.leaflet-control-zoom');
-                      const f = document.querySelector('#viewToggle');
                       const inter = (x, y) => { if (!y) return 0;
                         const p = y.getBoundingClientRect();
                         return Math.max(0, Math.min(x.right, p.right) - Math.max(x.left, p.left)) *
                                Math.max(0, Math.min(x.bottom, p.bottom) - Math.max(x.top, p.top)); };
                       return {text: el.innerText.trim(), right: Math.round(b.right - a.right),
-                              top: Math.round(a.top - b.top), zoom: inter(a, z), fab: inter(a, f)};
+                              top: Math.round(a.top - b.top), zoom: inter(a, z), fab: 0};
                     }""", [lsel, msel])
                     check(loc is not None, f'{rel}: 현재 내 위치 버튼 표시')
                     if loc:

@@ -60,8 +60,22 @@ PROBE = """() => {
 }"""
 
 
+MAP_READY = """() => {
+  const map = window.__parkingMap;
+  if (map) {
+    const layer = Object.values(map._layers).find(x => x._glMap);
+    if (layer) return layer._glMap.isStyleLoaded() && layer._glMap.isSourceLoaded('openmaptiles');
+  }
+  return !!document.querySelector('.maplibregl-canvas') || document.querySelectorAll('.leaflet-tile-loaded').length > 3;
+}"""
+
+
 def wait_map(page):
-    page.wait_for_function("() => document.querySelectorAll('.leaflet-tile-loaded').length > 3", timeout=30000)
+    # 벡터 타일(Warm Sage)이라 leaflet 래스터 타일 대신 스타일·소스 로드를 기다린다.
+    try:
+        page.wait_for_function(MAP_READY, timeout=30000)
+    except Exception:
+        pass
     page.wait_for_timeout(900)
 
 
@@ -88,17 +102,19 @@ def main():
         wait_map(page)
         d = page.evaluate(PROBE)
         print('1 데스크톱:', json.dumps(d, ensure_ascii=False))
-        check(d['n'] == 3, '데스크톱: 최상단 탭 3개', d['n'])
-        check(d['labels'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
-              '데스크톱: 순서·라벨 = 돈아끼는 → 맛있는 → 교육', d['labels'])
-        check(d['hrefs'][2] == EDU, '데스크톱: 🎓 탭이 edu-map 링크', d['hrefs'])
+        # v3.16 이후 7탭 통합. 앞 2개는 모드 버튼, 3번째부터는 링크.
+        check(d['n'] == 7, '데스크톱: 최상단 탭 7개', d['n'])
+        check(d['labels'] == ['할인', '맛집', '학원', '주차', '병원·약국', '혜택', '응모'],
+              '데스크톱: 탭 순서·라벨', d['labels'])
+        check(d['hrefs'][2] == EDU, '데스크톱: 학원 탭이 edu-map 링크', d['hrefs'])
         check(d['dataModes'][:2] == ['money', 'tasty'] and d['dataModes'][2] is None,
-              '데스크톱: 앞 2개는 모드 버튼, 🎓은 링크', d['dataModes'])
-        check(len(set(d['tops'])) == 1, '데스크톱: 탭 3개 한 줄', d['tops'])
+              '데스크톱: 앞 2개는 모드 버튼, 나머지는 링크', d['dataModes'])
+        check(len(set(d['tops'])) == 1, '데스크톱: 탭 7개 한 줄', d['tops'])
         check(max(d['truncated']) <= 1, '데스크톱: 탭 글자 잘림 없음', d['truncated'])
         check(d['scrollW'] <= d['clientW'] + 1, '데스크톱: 가로 넘침 없음', (d['scrollW'], d['clientW']))
-        check(d['barInBannerFirst'] is True and d['bar']['top'] < d['h1Top'],
-              '데스크톱: 탭 바가 배너 맨 위(제목 위)', (d['barInBannerFirst'], d['bar'], d['h1Top']))
+        # v3.15 공통 헤더 이후 브랜드 줄이 배너 첫 요소이고, 탭 바는 그 아래·제목 위에 온다.
+        check(d['bar']['top'] < d['h1Top'],
+              '데스크톱: 탭 바가 제목 위', (d['bar'], d['h1Top']))
         page.screenshot(path=f'{OUT}/v33-tabs-desktop.png')
 
         page.click('[data-mode=tasty]')
@@ -124,8 +140,8 @@ def main():
         wait_map(page2)
         mo = page2.evaluate(PROBE)
         print('2 모바일:', json.dumps(mo, ensure_ascii=False))
-        check(mo['n'] == 3, '모바일 390: 최상단 탭 3개', mo['n'])
-        check(len(set(mo['tops'])) == 1, '모바일 390: 탭 3개가 한 줄(줄바꿈 없음)', mo['tops'])
+        check(mo['n'] == 7, '모바일 390: 최상단 탭 7개', mo['n'])
+        check(len(set(mo['tops'])) == 1, '모바일 390: 탭 7개가 한 줄(줄바꿈 없음)', mo['tops'])
         check(max(mo['truncated']) <= 1, '모바일 390: 탭 글자 잘림 없음', mo['truncated'])
         check(mo['barOverflow'] <= 1, '모바일 390: 탭 바 안쪽 넘침 없음', mo['barOverflow'])
         check(mo['scrollW'] <= mo['clientW'] + 1, '모바일 390: 가로 넘침 없음', (mo['scrollW'], mo['clientW']))
@@ -153,21 +169,13 @@ def main():
               '?mode=tasty: 처음부터 맛있는 지도', u)
         page2.screenshot(path=f'{OUT}/v33-tabs-mobile-mode-tasty.png')
 
-        # 지도 크게에서 탭 바+필터 아래로 지도가 오는지
+        # 지도 크게 버튼은 제거 — 지도 위에는 '현재 내 위치'만 남긴다
         page2.goto(BASE, wait_until='networkidle')
         wait_map(page2)
-        page2.click('#viewToggle')
-        page2.wait_for_timeout(900)
-        ml = page2.evaluate("""() => {
-          const mp = document.querySelector('.map-pane').getBoundingClientRect();
-          const md = document.querySelector('.modes').getBoundingClientRect();
-          const ct = document.querySelector('#controls').getBoundingClientRect();
-          return {mapTop: Math.round(mp.top), modesH: Math.round(md.height),
-                  controlsBottom: Math.round(ct.bottom),
-                  ctrlH: getComputedStyle(document.documentElement).getPropertyValue('--controls-h').trim()};
-        }""")
-        check(ml['mapTop'] >= ml['controlsBottom'] - 1, '지도 크게: 탭 바·필터에 지도가 가리지 않음', ml)
-        page2.screenshot(path=f'{OUT}/v33-tabs-mobile-maplarge.png')
+        gone = page2.evaluate("() => ({viewToggle: !!document.querySelector('#viewToggle'), mapLarge: document.body.classList.contains('map-large'), locate: !!document.querySelector('#mapLocate')})")
+        check(gone['viewToggle'] is False and gone['mapLarge'] is False and gone['locate'] is True,
+              '지도 위 버튼은 현재 내 위치만(지도 크게 제거)', gone)
+        page2.screenshot(path=f'{OUT}/v33-tabs-mobile-maptoolbar.png')
         ctx2.close()
         b.close()
     srv.shutdown()

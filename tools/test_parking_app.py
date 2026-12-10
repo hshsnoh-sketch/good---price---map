@@ -79,11 +79,13 @@ def main():
                   and page.locator('.unified-brand-meta').inner_text().strip() == '2026.12')
             check('전체 레코드 렌더링(천안 55 + 아산 26 + 운영자 확인 1)', TOTAL == 82 and page.locator('#result-list .result-item').count() == TOTAL)
             cluster_pins = page.evaluate("() => [...Object.values(window.__parkingMap._layers)].filter(x=>x._topClusterLevel)[0]?._topClusterLevel.getAllChildMarkers().length")
-            check('좌표 확인 시설만 지도 핀 표시', len(WITH_COORDS) == 56
+            check('좌표 확인 시설만 지도 핀 표시', len(WITH_COORDS) == TOTAL
                   and page.locator('.leaflet-container').count() == 1 and cluster_pins == len(WITH_COORDS),
                   f"기대 {len(WITH_COORDS)}, 클러스터 마커={cluster_pins}")
             check('아산 미확인 좌표는 목록에 표시', all(page.locator(f'#result-list .result-item[data-id="{r["id"]}"]').count() == 1 for r in ASAN))
-            check('아산 26곳 모두 좌표 없음(핀 날조 없음)', len(ASAN) == 26 and all(r.get('lat') is None and r.get('lng') is None for r in ASAN))
+            check('아산 26곳 모두 좌표 채움·아산 범위 안(추정 없음)',
+                  len(ASAN) == 26 and all(r.get('lat') is not None and r.get('lng') is not None for r in ASAN)
+                  and all(36.68 <= r['lat'] <= 36.93 and 126.85 <= r['lng'] <= 127.12 for r in ASAN))
             check('화면에 시설 수 배지·헤더 없음',
                   page.locator('#results-count, #list-count, .results-count').count() == 0
                   and '82곳 표시' not in page.locator('body').inner_text() and '82개 시설' not in page.locator('body').inner_text())
@@ -129,7 +131,7 @@ def main():
             ev_expected = sum(1 for row in ITEMS if row.get('evStationConfirmed'))
             page.click('[data-filter="ev"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {ev_expected}")
-            check('전기차충전소 필터(확인된 12곳)', page.locator('#result-list .result-item').count() == ev_expected, f'기대 {ev_expected}')
+            check(f'전기차충전소 필터(확인된 {ev_expected}곳)', page.locator('#result-list .result-item').count() == ev_expected, f'기대 {ev_expected}')
             check('전기차 필터 선택 시 충전기 종류 하위필터 노출', page.locator('#charger-subfilters').is_visible())
             rapid_expected = sum(1 for row in ITEMS if any(c.get('type') == '급속' for c in (row.get('evChargers') or [])))
             page.click('[data-filter="charger:급속"]')
@@ -188,8 +190,8 @@ def main():
             page.locator(f'#result-list .result-item[data-id="{asan_row["id"]}"]').evaluate('(el) => el.click()')
             page.wait_for_function("name => document.querySelector('#parking-detail h2')?.innerText === name", arg=asan_row['name'])
             asan_detail = page.locator('#parking-detail').inner_text()
-            check('아산(좌표 미확인) 상세 열기·안내', '지도 좌표 미확인' in asan_detail and page.locator('.leaflet-popup').count() == 0
-                  and '좌표 미확인' in page.locator('#map-status').inner_text(), asan_detail[:160])
+            check('아산 시설 상세: 좌표 확인·지도 핀 팝업', '확인됨 (지도 핀 표시)' in asan_detail
+                  and page.locator('.leaflet-popup').count() == 1 and '아산' in asan_detail, asan_detail[:160])
             page.locator('#result-list .result-item[data-id="asan-private-korail-plaza2"]').evaluate('(el) => el.click()')
             page.wait_for_function("() => document.querySelector('#parking-detail h2')?.innerText === '천안아산역 광장2 주차장'")
             korail_text = page.locator('#parking-detail .fee-panel').inner_text()

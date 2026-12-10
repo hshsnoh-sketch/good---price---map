@@ -417,7 +417,7 @@ def main():
         summary = parking_meta.get('datasetSummary') or {}
         mapped = sum(1 for x in parking_items if x.get('lat') is not None and x.get('lng') is not None)
         if summary.get('total') != len(parking_items) or summary.get('withCoordinates') != mapped \
-                or summary.get('asanPublic') != len(asan_rows) or summary.get('evStationConfirmed') != 12:
+                or summary.get('asanPublic') != len(asan_rows) or summary.get('evStationConfirmed') != 22:
             errors.append(f'주차 datasetSummary 불일치: {summary} · 좌표 {mapped}')
         for row in parking_items:
             if not row.get('name') or not row.get('address'):
@@ -429,8 +429,15 @@ def main():
                 errors.append(f"주차 좌표 범위 밖: {row.get('name')}")
                 break
         for row in asan_rows:
-            if row.get('lat') is not None or row.get('lng') is not None:
-                errors.append(f"아산 미확인 좌표를 지어냄: {row.get('name')}")
+            # 좌표는 카카오맵에서 확인한 26곳. 아산 범위를 벗어나면 추정·오타로 본다.
+            if row.get('lat') is None or row.get('lng') is None:
+                errors.append(f"아산 좌표 누락: {row.get('name')}")
+                break
+            if not (36.68 <= row['lat'] <= 36.93 and 126.85 <= row['lng'] <= 127.12):
+                errors.append(f"아산 좌표 범위 밖: {row.get('name')} {row['lat']},{row['lng']}")
+                break
+            if not str(row.get('coordinateSource') or '').strip():
+                errors.append(f"아산 좌표 출처 없음: {row.get('name')}")
                 break
             if row.get('region') != '아산':
                 errors.append(f"아산 시설 지역 표기 오류: {row.get('name')}")

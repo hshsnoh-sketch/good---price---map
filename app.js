@@ -199,7 +199,7 @@
   function hideHintSoon() { $('#mapHint')?.classList.add('is-hidden'); }
 
   function measureControls() {
-    // '지도 크게'(map-large)에서 지도 상단 고정 위치 = 시기 배지 + 모드 바 + 필터 영역
+    // 지도 상단 고정 위치 계산용 = 시기 배지 + 모드 바 + 필터 영역 높이
     const stampH = document.querySelector('.banner-stamp')?.offsetHeight || 0;
     const barH = document.querySelector('.modes')?.offsetHeight || 0;
     const h = ($('#controls')?.offsetHeight || 150) + barH + stampH;
@@ -1079,7 +1079,6 @@
     setTimeout(() => { if (!activePopup || activePopup.id !== id) open(); }, 1100);
 
     if (window.innerWidth <= 900) {
-      document.body.classList.remove('map-large');
       $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -1258,16 +1257,6 @@
     });
 
     $('#mapLocate').addEventListener('click', () => S.mode === 'tasty' ? tLocate() : locate());
-
-    $('#viewToggle').addEventListener('click', () => {
-      const large = document.body.classList.toggle('map-large');
-      $('#viewToggle').textContent = large ? '목록 보기' : '지도 크게';
-      setTimeout(() => {
-        measureControls();
-        map.invalidateSize();
-        if (large) refit();
-      }, 80);
-    });
 
     const modal = $('#srcModal');
     const openModal = () => { if (!modal) return; modal.hidden = false; $('#srcClose')?.focus(); };
@@ -1769,7 +1758,6 @@
     map.once('moveend', () => setTimeout(open, 120));
     setTimeout(() => { if (!activePopup || activePopup.id !== id) open(); }, 1100);
     if (window.innerWidth <= 900) {
-      document.body.classList.remove('map-large');
       $('#map').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -1904,8 +1892,7 @@
     $('#tastyLegend').hidden = !tasty;
     $('#mapLegend').hidden = tasty;
     $('#mapLegendTasty').hidden = !tasty;
-    document.body.classList.remove('is-list', 'map-large');
-    const vt = $('#viewToggle'); if (vt) vt.textContent = '지도 크게';
+    document.body.classList.remove('is-list');
     hideZoneCircle();
 
     const moneyLayers = [storeLayer, zoneLayer, onnuriLayer, familyLayer, marketLayer, userLayer];

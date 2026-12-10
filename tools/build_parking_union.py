@@ -44,6 +44,55 @@ EV = {
     'cheon-an-027': ['급속'], 'cheon-an-035': ['급속'],
     'cheon-an-042': ['급속'], 'cheon-an-055': ['급속'],
 }
+
+# 아산 공영주차장 좌표 — 카카오맵 장소 핀(시설명 일치) 우선, 없으면 주소 지오코딩.
+# 2026-12-11 확인. 값은 시설 위치이며 출입구와 수십 m 차이날 수 있다.
+KAKAO_PLACE = '카카오맵 장소 좌표'
+KAKAO_ADDR = '카카오맵 주소 지오코딩'
+KAKAO_HOME = 'https://map.kakao.com'
+ASAN_COORD = {
+    'asan-public-001': (36.783706, 127.0040241, KAKAO_PLACE),
+    'asan-public-002': (36.7837538, 127.0033933, KAKAO_PLACE),
+    'asan-public-003': (36.7799879, 127.0058812, KAKAO_PLACE),
+    'asan-public-004': (36.7799969, 127.0060156, KAKAO_PLACE),
+    'asan-public-005': (36.7801952, 127.0055115, KAKAO_PLACE),
+    'asan-public-006': (36.7810405, 127.001705, KAKAO_PLACE),
+    'asan-public-007': (36.7764543, 126.9817971, KAKAO_PLACE),
+    'asan-public-008': (36.7894767, 127.003025, KAKAO_PLACE),
+    'asan-public-009': (36.7737295, 127.0534138, KAKAO_PLACE),
+    'asan-public-010': (36.8384977, 126.9726366, KAKAO_PLACE),
+    'asan-public-011': (36.7719132, 127.0669603, KAKAO_PLACE),
+    'asan-public-012': (36.7781332, 127.0088227, KAKAO_PLACE),
+    'asan-public-013': (36.775737, 127.0107256, KAKAO_PLACE),
+    'asan-public-014': (36.7944853, 127.1054132, KAKAO_PLACE),
+    'asan-public-015': (36.7961456, 127.1029146, KAKAO_PLACE),
+    'asan-public-016': (36.7759155, 127.0535934, KAKAO_PLACE),
+    'asan-public-017': (36.7753773, 127.0561828, KAKAO_PLACE),
+    'asan-public-018': (36.7840739, 127.0130794, KAKAO_PLACE),
+    'asan-public-019': (36.9186165, 127.0609159, KAKAO_PLACE),
+    'asan-public-020': (36.922986, 127.0624794, KAKAO_PLACE),
+    'asan-public-021': (36.7967718, 127.0628597, KAKAO_PLACE),
+    'asan-public-022': (36.774569, 127.0632313, KAKAO_PLACE),
+    'asan-public-023': (36.7883032, 127.0858098, KAKAO_PLACE),
+    'asan-public-024': (36.7805075, 127.0920722, KAKAO_PLACE),
+    'asan-public-025': (36.792359, 127.0871577, KAKAO_PLACE),
+    'asan-public-026': (36.7840809, 127.001667, KAKAO_PLACE),
+}
+# 아산 전기차충전소 설치 확인 — 카카오맵에 같은 주소·시설명으로 등록된 충전소(60m 이내).
+# 충전 속도(급속/완속)·커넥터 규격·실시간 상태는 확인하지 않았다.
+ASAN_EV = {
+    'asan-public-001': 'https://place.map.kakao.com/295267805',
+    'asan-public-008': 'https://place.map.kakao.com/435926990',
+    'asan-public-011': 'https://place.map.kakao.com/1111639125',
+    'asan-public-012': 'https://place.map.kakao.com/579616868',
+    'asan-public-013': 'https://place.map.kakao.com/579706034',
+    'asan-public-016': 'https://place.map.kakao.com/818961925',
+    'asan-public-017': 'https://place.map.kakao.com/579797550',
+    'asan-public-018': 'https://place.map.kakao.com/579072877',
+    'asan-public-019': 'https://place.map.kakao.com/953888697',
+    'asan-public-020': 'https://place.map.kakao.com/1425430066',
+}
+
 # 아산 주차포털 '시설안내'에 개별 행으로 명시된 운영시간만 넣는다.
 ASAN_HOURS = {
     '온양온천시장 공영주차타워': '08:00~22:00',
@@ -120,8 +169,11 @@ def asan_rows():
         restrict = special if any(word in special for word in ('불가', '제한', '견인', '미출차', '예정')) else ''
         note = (f"2025-12-31 CSV는 {spaces}면, 주차포털 시설안내는 {CAPACITY_CONFLICTS[name]}면으로 차이가 있습니다."
                 if name in CAPACITY_CONFLICTS else special)
-        added.append({
-            'id': f'asan-public-{i:03d}',
+        row_id = f'asan-public-{i:03d}'
+        coord = ASAN_COORD.get(row_id)
+        ev_url = ASAN_EV.get(row_id)
+        row = {
+            'id': row_id,
             'name': name,
             'priceType': r['요금정보'].strip(),
             'region': '아산',
@@ -131,14 +183,23 @@ def asan_rows():
             'totalSpaces': spaces,
             'accessibleSpaces': None, 'pregnantSpaces': None, 'compactSpaces': None, 'evSpaces': None,
             'restrictions': restrict,
-            'lat': None, 'lng': None,
+            # 좌표는 카카오맵에서 확인한 값만 넣는다(추정치 없음).
+            'lat': coord[0] if coord else None,
+            'lng': coord[1] if coord else None,
+            'coordinateSource': f'{coord[2]} ({KAKAO_HOME})' if coord else None,
             'operatingHours': ASAN_HOURS.get(name),
             'operationSource': ASAN_INFO,
             'specialNotes': note,
             'dataDate': r['데이터기준일자'],
             'sourceUrl': ASAN_CSV,
             'feeInfo': fee,
-        })
+        }
+        if ev_url:
+            row['evStationConfirmed'] = True
+            row['evChargers'] = []
+            row['evSource'] = ev_url
+            row['evNote'] = '카카오맵에 같은 주소·시설명으로 등록된 전기차충전소로 설치 확인. 충전 속도·커넥터 규격·실시간 상태는 미확인.'
+        added.append(row)
     return added
 
 
@@ -203,16 +264,17 @@ def build():
         '공공데이터 설명문과 다운로드 CSV의 행 수·일부 합계가 달라 지도는 CSV 원본 값을 기준으로 함.',
         'CSV에는 운영시간과 세부 요금이 없어 해당 항목은 제공하지 않음.',
         'CSV의 전기차 값은 전기차 구획 수이며 충전기 타입·운영사·출력·실시간 상태가 아님.',
-        '아산 원본과 철도 운영자 정보는 좌표가 없는 경우 목록에서만 보여 주며 핀을 추정하지 않음.',
+        '아산 공영주차장 좌표는 카카오맵 장소·주소로 확인한 값이며 추정치를 넣지 않았고, 확인되지 않은 시설은 목록에서만 보여 줌.',
         '아산 원본은 2025-12-31 기준이며 현재 운영·요금과 다를 수 있음.',
     ]
     data['meta']['extraSources'] = [
         {'title': '아산시시설관리공단 공영주차장 운영현황', 'url': ASAN_CSV, 'date': '2025-12-31', 'count': 26},
         {'title': '코레일네트웍스 천안아산역 광장2', 'url': KORAIL, 'checkedOn': '2026-12-06', 'count': 1},
+        {'title': '카카오맵 아산 공영주차장 위치·전기차충전소', 'url': KAKAO_HOME, 'checkedOn': '2026-12-11', 'count': len(ASAN_COORD)},
         {'title': '천안도시공사 공영주차장 시설이용안내', 'url': CAUC_INFO, 'checkedOn': '2026-12-06'},
     ]
     data['meta']['datasetSummary'] = {
-        'updatedOn': '2026-12-07',
+        'updatedOn': '2026-12-11',
         'total': len(items),
         'cheonanPublic': sum(1 for r in items if r.get('region') == '천안'),
         'asanPublic': sum(1 for r in items if str(r.get('id', '')).startswith('asan-public')),

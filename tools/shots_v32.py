@@ -90,22 +90,11 @@ def main():
         wait_map(page2)
         info['mobileTasty'] = probe(page2)
         page2.screenshot(path=f'{OUT}/v32-top-tabs-mobile-tasty.png')
-        # 지도 크게(맵 상단이 모드 바+필터 아래로)
+        # 지도 위 툴바에는 '현재 내 위치'만 남긴다(지도 크게 버튼 제거)
         page2.click('[data-mode=money]')
-        page2.wait_for_timeout(1500)
-        page2.click('#viewToggle')
-        page2.wait_for_timeout(900)
-        info['mobileMapLarge'] = page2.evaluate("""() => {
-          const mp = document.querySelector('.map-pane').getBoundingClientRect();
-          const ct = document.querySelector('#controls').getBoundingClientRect();
-          const md = document.querySelector('.modes').getBoundingClientRect();
-          return {mapTop: Math.round(mp.top), controlsBottom: Math.round(ct.bottom),
-                  modesTop: Math.round(md.top), modesBottom: Math.round(md.bottom),
-                  ctrlH: getComputedStyle(document.documentElement).getPropertyValue('--controls-h').trim()};
-        }""")
-        page2.screenshot(path=f'{OUT}/v32-top-tabs-mobile-maplarge.png')
-        page2.click('#viewToggle')
-        page2.wait_for_timeout(700)
+        page2.wait_for_timeout(1200)
+        info['mobileMapToolbar'] = page2.evaluate("""() => ({viewToggle: !!document.querySelector('#viewToggle'), locate: !!document.querySelector('#mapLocate')})""")
+        page2.screenshot(path=f'{OUT}/v32-top-tabs-mobile-maptoolbar.png')
         ctx2.close()
         b.close()
     srv.shutdown()
