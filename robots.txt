@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 천안·아산 우리동네 생활지도 (할인·맛집·주차·병원·약국·응모·혜택)
+Sitemap: https://hshsnoh-sketch.github.io/good---price---map/sitemap.xml
