@@ -181,7 +181,8 @@ def main():
             check(ids == ['future', 'nodeadline'], f'합성 피드: 마감 지난 항목 제외·미확인 마지막 {ids}')
             check(page.locator('.entry .ent-dday.is-unknown').inner_text().strip() == '마감 미확인', '마감 미확인 배지')
             check(page.locator('.entry.is-completed').count() == 1, '응모 완료 표시')
-            check('갱신 12.08 07:30' in page.inner_text('.entries-srcbar'), 'updatedAt 표시')
+            check('갱신 2026.12.08' in page.inner_text('.entries-srcbar')
+                  and '07:30' not in page.inner_text('.entries-srcbar'), 'updatedAt 표시(날짜만)')
             check(not errors, f'합성 피드 콘솔 오류 없음 {errors[:2]}')
             ctx.close()
 

@@ -32,7 +32,7 @@ html { scroll-behavior: smooth; }
   -webkit-font-smoothing: antialiased;
 }
 .entries-body a { color: inherit; }
-.entries-body button { font: inherit; color: inherit; cursor: pointer; }
+.entries-body button:not(.site-footer-btn) { font: inherit; color: inherit; cursor: pointer; }
 
 /* ── 상단: 공통 제목 바 + 7개 탭 + 히어로 ── */
 .entries-banner {
@@ -253,10 +253,10 @@ html { scroll-behavior: smooth; }
   white-space: nowrap;
   transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
-.ent-btn--apply { border: 1px solid #2f6144; background: #2f6144; color: #f8fbf4; }
-.ent-btn--apply:hover { background: #27523a; border-color: #27523a; }
-.ent-btn--notice { border: 1px solid #d7ded3; background: #fbfcf7; color: #55675c; }
-.ent-btn--notice:hover { border-color: #c3d0bf; background: #f2f6ee; color: #33493c; }
+.entries-body .ent-btn--apply { border: 1px solid #467358; background: #467358; color: #f8fbf4; }
+.entries-body .ent-btn--apply:hover { background: #3a624a; border-color: #3a624a; color: #f8fbf4; }
+.entries-body .ent-btn--notice { border: 1px solid #d7ded3; background: #fbfcf7; color: #55675c; }
+.entries-body .ent-btn--notice:hover { border-color: #c3d0bf; background: #f2f6ee; color: #33493c; }
 .ent-btn:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
 
 /* 빈 상태·안내 */
