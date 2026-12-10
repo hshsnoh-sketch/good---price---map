@@ -87,7 +87,6 @@
     </div>
     <div class="park-stats">
       <span class="park-stat">천안·아산·철도 운영 확인분</span>
-      <span class="park-stat park-stat--note">실시간 잔여면 미제공</span>
     </div>
   </div>
 </header>
@@ -97,11 +96,11 @@
     <div class="filter-row">
       <label class="search-box" for="parking-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="parking-search" type="search" placeholder="주차장명 또는 주소 검색" autocomplete="off"></label>
       <div class="filter-grid">
-        <button class="chip" data-filter="free" type="button" aria-pressed="false"><span class="chip-mark">◉</span>무료</button>
-        <button class="chip" data-filter="paid" type="button" aria-pressed="false"><span class="chip-mark">₩</span>유료</button>
-        <button class="chip" data-filter="ev" type="button" aria-pressed="false"><span class="chip-mark">ϟ</span>전기차충전소</button>
+        <button class="chip" data-filter="all" type="button" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="free" type="button" aria-pressed="false"><span class="chip-dot" style="background:#2f6b53"></span>무료</button>
+        <button class="chip" data-filter="paid" type="button" aria-pressed="false"><span class="chip-dot" style="background:#a2762f"></span>유료</button>
+        <button class="chip" data-filter="ev" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>전기차충전소</button>
       </div>
-      <button class="filter-reset" id="clear-filters" type="button">초기화 ↺</button>
     </div>
     <div class="filter-subfilters" id="charger-subfilters" hidden aria-label="전기차충전소 안의 충전기 종류 하위 필터">
       <div class="filter-sub-label"><span>충전기 종류</span><small>전기차충전소 하위 조건</small></div>
@@ -130,7 +129,7 @@
       <div id="parking-map" role="application" aria-label="천안·아산 및 철도 운영 주차장 위치 지도"></div>
       <div class="map-toolbar"><span class="map-tag">공식 등록 시설</span><button class="locate-button" id="locate-me" type="button">현재 내 위치</button></div>
       <div class="map-legend" aria-label="지도 범례"><span class="legend-item"><i class="legend-dot free"></i>무료</span><span class="legend-item"><i class="legend-dot paid"></i>유료</span><span class="legend-item"><i class="legend-dot ev"></i>전기차충전소 확인</span></div>
-      <div class="map-status" id="map-status" aria-live="polite">실시간 잔여면·혼잡도는 제공하지 않습니다.</div>
+      <div class="map-status" id="map-status" aria-live="polite">실시간 주차공간·혼잡도는 제공하지 않습니다.</div>
     </section>
   </div>
 
@@ -153,7 +152,7 @@ window.MAP_SITE = {
     rows: [
       ['자료', '천안도시공사 공영주차장 현황 2025.07 · 아산시 공영주차장 2025.12 · 공식 요금 2026.12 확인'],
       ['요금', '운영자·공식 자료로 확인된 시설만 요금을 표시하고, 확인하지 못한 곳은 ‘요금 미확인’으로 둡니다.'],
-      ['실시간', '잔여면·혼잡도는 공식 자료에 없어 제공하지 않습니다.']
+      ['실시간', '주차공간·혼잡도는 공식 자료에 없어 제공하지 않습니다.']
     ],
     notes: [
       '자료 기준일이 서로 달라 같은 날에도 요금·운영시간이 다를 수 있습니다. 방문 전 최신 안내를 확인하세요.',

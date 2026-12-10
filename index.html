@@ -34,13 +34,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2e9">
 <title>천안·아산 우리동네 할인 지도 · 맛있는 지도 — 착한가격 · 온누리 · 맛집 · 위생등급</title>
-<meta name="description" content="천안·아산 지도 두 개를 한 화면에서. 💸 우리동네 할인 지도(착한가격 15%·온누리 7%·통신사·다자녀·임산부·전통시장)와 🍴 맛있는 지도(천안맛집·아산 모범음식점·TV·유튜브 맛집·식약처 위생등급·블루리본·백년가게)를 탭으로 전환하며 건물 단위 좌표로 확인합니다.">
+<meta name="description" content="천안·아산 지도 두 개를 한 화면에서. 💸 우리동네 할인 지도(착한가격 15%·온누리 디지털 10%·통신사·다자녀·임산부·전통시장)와 🍴 맛있는 지도(천안맛집·아산 모범음식점·TV·유튜브 맛집·식약처 위생등급·블루리본·백년가게)를 탭으로 전환하며 건물 단위 좌표로 확인합니다.">
 <link rel="canonical" href="https://hshsnoh-sketch.github.io/good---price---map/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="천안·아산 우리동네 한곳에">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="천안·아산 우리동네 할인 지도 · 맛있는 지도">
-<meta property="og:description" content="착한가격 15% · 온누리 7% · 천안맛집 · 위생등급까지. 할인·맛집·학원·주차·병원·약국·응모·혜택 7개 지도를 한 화면에서.">
+<meta property="og:description" content="착한가격 15% · 온누리 디지털 10%(12.31까지 특별) · 천안맛집 · 위생등급까지. 할인·맛집·학원·주차·병원·약국·응모·혜택 7개 지도를 한 화면에서.">
 <meta property="og:url" content="https://hshsnoh-sketch.github.io/good---price---map/">
 <meta property="og:image" content="https://hshsnoh-sketch.github.io/good---price---map/assets/og-map.png">
 <meta property="og:image:width" content="1200">
@@ -79,10 +79,10 @@
   <div class="banner-in">
     <div class="banner-lead" data-panel="money">
       <h1 class="unified-page-title">천안·아산 우리동네 할인 지도</h1>
-      <p class="sub">천안사랑카드 · 아산페이(최대 15%) · 온누리(<b id="onnuriRate">7</b>%) · 통신사(SKT·KT·LG) · 다자녀·임산부 한눈에</p>
+      <p class="sub">천안사랑카드 · 아산페이(최대 15%) · 온누리(<b id="onnuriRate">10</b>%, 12.31까지 특별) · 통신사(SKT·KT·LG) · 다자녀·임산부 한눈에</p>
       <p class="srcbar">
         <span class="srcbar-k">기준</span>
-        <span class="srcbar-i">행안부 2026.11</span><span class="srcbar-i">온누리 2026.07</span><span class="srcbar-i">통신사 · 다자녀 2026.12</span>
+        <span class="srcbar-i">행안부 2026.11</span><span class="srcbar-i">온누리 2026.07</span><span class="srcbar-i">온누리 디지털 12.10~31 특별 10%</span><span class="srcbar-i">통신사 · 다자녀 2026.12</span>
       </p>
     </div>
     <div class="banner-lead" data-panel="tasty" hidden>
@@ -107,7 +107,7 @@
         <i class="sw sw--chakhan"></i>착한가격 (최대 15%)<span class="chip-n" id="nChakhan"></span>
       </button>
       <button class="chip chip--onnuri" data-benefit="onnuri" role="tab" aria-selected="false">
-        <i class="sw sw--onnuri"></i>온누리 앱 (7%)<span class="chip-n" id="nOnnuri"></span>
+        <i class="sw sw--onnuri"></i>온누리 앱 (10%)<span class="chip-n" id="nOnnuri"></span>
       </button>
       <button class="chip chip--telecom" data-benefit="telecom" role="tab" aria-selected="false">
         <i class="sw sw--tel"></i>통신사 할인<span class="chip-n" id="nTelecom"></span>
@@ -116,7 +116,7 @@
         <i class="sw sw--family"></i>다자녀·임산부 (5~50%·무료)<span class="chip-n" id="nFamily"></span>
       </button>
       <button class="chip chip--market" data-benefit="market" role="tab" aria-selected="false">
-        <i class="sw sw--market"></i>전통시장 (온누리 7%)<span class="chip-n" id="nMarket"></span>
+        <i class="sw sw--market"></i>전통시장 (온누리 10%)<span class="chip-n" id="nMarket"></span>
       </button>
     </div>
 
@@ -287,7 +287,7 @@
       <tbody>
         <tr><th>천안 착한가격</th><td>행안부 공개 자료·천안시 발표·카드 가맹 기준은 서로 다를 수 있습니다.</td></tr>
         <tr><th>아산 착한가격</th><td>아산페이 업소별 가맹 여부는 공개자료에서 확인할 수 없습니다.</td></tr>
-        <tr><th>온누리상품권</th><td>주소와 건물 위치가 확인된 점포, 시장·상점가의 구역 위치를 구분해 안내합니다.</td></tr>
+        <tr><th>온누리상품권</th><td>주소와 건물 위치가 확인된 점포, 시장·상점가의 구역 위치를 구분해 안내합니다. 디지털(앱·카드) 충전 할인은 2026.12.10~12.31 연말 특별 10%, 예산 소진 시 조기 종료됩니다(상시 7% · 지류 5%).</td></tr>
         <tr><th>통신사 할인</th><td>전국 공통 혜택이며 브랜드·등급별 조건은 공식 멤버십 안내를 확인해 주세요.</td></tr>
         <tr><th>다자녀·임산부</th><td>공공시설 할인 및 제도 안내이며, 증빙 조건은 시설에 확인해 주세요.</td></tr>
         <tr><th>전통시장</th><td>온누리상품권 가맹 시장·상점가 자료를 바탕으로 안내합니다.</td></tr>
@@ -304,7 +304,7 @@
       <li>식약처 위생등급은 <b>2026.03부터 「식품안심업소 적합」으로 통합</b>되었습니다. 2026.02 기준 등급(매우우수·우수)이 확인되는 곳은 등급을, 그 뒤 신규 지정은 <b>식품안심업소</b>로 표기합니다.</li>
       <li>별점은 <b>구글 지도</b>, 리뷰수는 <b>카카오맵</b> 값입니다. 네이버 플레이스는 자동 접근이 차단되어 수집하지 못했고, 값이 없는 곳은 <b>‘리뷰 정보 없음’</b>으로 표시합니다.</li>
       <li>‘아산시장’은 아산시가 아니라 <b>천안시 서북구 쌍용동</b>(서부대로 405)에 있는 전통시장입니다.</li>
-      <li>온누리 디지털 할인은 <b>2026-12 현재 7%</b>(월 100만원 한도)입니다.</li>
+      <li>온누리 디지털 할인은 <b>2026.12.10~12.31 연말 특별 10%</b>(월 100만원 한도 · 예산 소진 시 조기 종료 · 상시 7% · 지류 5%)입니다.</li>
     </ul>
     <p class="src-diff">공공기관과 지역화폐 자료는 기준 시점과 집계 방법이 다를 수 있습니다. 각 출처의 원문에서 최신 조건을 확인해 주세요.</p>
   </div>
@@ -320,12 +320,13 @@ window.MAP_SITE = {
     title: '천안·아산 할인·맛집 지도 안내',
     subtitle: '자료 기준과 꼭 확인할 점을 모았습니다.',
     rows: [
-      ['할인 지도', '행안부 착한가격업소 2026.11 · 온누리상품권 2026.07 · 통신사·다자녀 2026.12 · 전통시장'],
+      ['할인 지도', '행안부 착한가격업소 2026.11 · 온누리상품권 2026.07 · 온누리 디지털 12.10~31 특별 10% · 통신사·다자녀 2026.12 · 전통시장'],
       ['맛집 지도', '천안시 「천안맛집」 · 행안부 모범음식점 2025.11 · 식약처 위생등급 2026.08 · 블루리본 2025 · 백년가게'],
       ['좌표', '건물 위치가 확인된 곳만 핀으로 표시하고, 확인하지 못한 곳은 목록에서만 안내합니다.']
     ],
     notes: [
       '15% 할인은 천안사랑카드·아산페이 가맹 등록 업소만 받습니다. 매장별 가맹 여부는 카드사나 시에 확인하세요.',
+      '온누리 디지털(앱·카드) 충전 할인은 2026.12.10~12.31 연말 특별 10%입니다. 예산 소진 시 조기 종료되고, 상시 7% · 지류 5%입니다.',
       '온누리 구역 핀은 시장·상점가 대표 위치입니다. 구역 안 모든 점포가 가맹점은 아닙니다.',
       '별점은 구글 지도, 리뷰 수는 카카오맵 값입니다. 값이 없는 곳은 ‘리뷰 정보 없음’으로 표시합니다.'
     ],

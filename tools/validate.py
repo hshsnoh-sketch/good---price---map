@@ -344,8 +344,8 @@ def main():
             errors.append(f'상세 음식 종류 옵션 없음: {category}')
 
     # 탭 라벨이 index.html에 모두 있는지(요약본이 빠지지 않게)
-    for label in ('착한가격 (최대 15%)', '온누리 앱 (7%)', '통신사 할인',
-                  '다자녀·임산부 (5~50%·무료)', '전통시장 (온누리 7%)'):
+    for label in ('착한가격 (최대 15%)', '온누리 앱 (10%)', '통신사 할인',
+                  '다자녀·임산부 (5~50%·무료)', '전통시장 (온누리 10%)'):
         if label not in html:
             errors.append(f"index.html 탭 라벨 없음: {label}")
 

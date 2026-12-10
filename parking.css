@@ -24,7 +24,6 @@ button{cursor:pointer}
 .park-stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .park-stat{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #d9e2d7;border-radius:999px;background:#fbfcf8;color:#4c6253;font-size:11.5px;font-weight:750;white-space:nowrap}
 .park-stat::before{content:"";width:6px;height:6px;border-radius:50%;background:#7d9a86}
-.park-stat--note::before{background:#c9a25a}
 .parking-main{max-width:1360px;margin:0 auto;padding:16px 18px 34px}
 /* 검색·필터 — 카드 박스 없이 할인·맛집과 같은 칩·검색바 톤 */
 .filters{background:#f8f9f3;border-bottom:1px solid var(--p-line)}
@@ -39,10 +38,10 @@ button{cursor:pointer}
 .chip:hover:not(:disabled){border-color:#8da997;background:#f2f7f1}
 .chip:active:not(:disabled){transform:scale(.98)}
 .chip[aria-pressed="true"]{border-color:var(--p-sage-dark);background:var(--p-sage-dark);color:#fff}
+.chip[aria-pressed="true"]:hover:not(:disabled){border-color:var(--p-sage-dark);background:var(--p-sage-dark);color:#fff}
 .chip:disabled{cursor:not-allowed;color:#9aa39a;border-style:dashed;background:#f6f7f3}
-.chip .chip-mark{font-size:12px;font-weight:900}
-.filter-reset{margin-left:auto;border:1px solid transparent;border-radius:9px;background:transparent;color:#5f7263;font-size:11.5px;font-weight:750;padding:6px 9px}
-.filter-reset:hover{background:#eef2e9}
+.chip .chip-dot{width:8px;height:8px;border-radius:50%;background:#8ca395;flex:0 0 auto}
+.chip[aria-pressed="true"] .chip-dot{background:#eaf2e8}
 .filter-subfilters{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;border:1px solid #dfe8db;border-radius:11px;background:#f1f5ec}
 .filter-subfilters[hidden]{display:none}
 .filter-sub-label{flex:0 0 100%;display:flex;justify-content:space-between;gap:10px;color:#4f6657;font-size:10px;font-weight:800}
@@ -142,7 +141,6 @@ button{cursor:pointer}
   .filter-grid{gap:6px}
   .chip{min-height:32px;padding:6px 10px;font-size:11.5px}
   .filter-subfilters .chip{min-height:27px;padding:4px 8px;font-size:10.5px}
-  .filter-reset{margin-left:0;padding:5px 2px}
   .data-availability{font-size:10px}
   .parking-main{padding:9px 10px 24px}
   .results-heading{margin:0 2px 8px}

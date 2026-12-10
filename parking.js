@@ -6,6 +6,7 @@ const LIST = 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const FILTER_LABELS = { free: '무료', paid: '유료', ev: '전기차충전소' };
+const MAIN_FILTERS = ['free', 'paid', 'ev'];   // 전체 + 단일 선택(병원·약국 탭과 같은 방식)
 const state = { rows: [], selected: new Set(), search: '', selectedId: null, markers: new Map(), cluster: null, userLayer: null, map: null, lastPinTapAt: 0 };
 const $ = (selector) => document.querySelector(selector);
 
@@ -122,7 +123,11 @@ function renderRows(rows) {
 function updateFilterUI() {
   const chargerTypes = allEvChargerTypes(), chargerOptions = $('#charger-filter-options');
   if (chargerOptions) chargerOptions.innerHTML = chargerTypes.length ? chargerTypes.map((type) => `<button class="chip" data-filter="charger:${escapeHtml(type)}" type="button" aria-pressed="${state.selected.has(`charger:${type}`)}">${escapeHtml(type)}</button>`).join('') : '<span class="charger-unknown">충전기 종류 미확인</span>';
-  document.querySelectorAll('.chip[data-filter]').forEach((button) => button.setAttribute('aria-pressed', String(state.selected.has(button.dataset.filter))));
+  document.querySelectorAll('.chip[data-filter]').forEach((button) => {
+    const key = button.dataset.filter;
+    const pressed = key === 'all' ? !MAIN_FILTERS.some((main) => state.selected.has(main)) : state.selected.has(key);
+    button.setAttribute('aria-pressed', String(pressed));
+  });
   $('#charger-subfilters').hidden = !state.selected.has('ev');
 }
 function currentFilterLabels() { const selected = [...state.selected].map((key) => key.startsWith('charger:') ? `충전기: ${key.slice(8)}` : FILTER_LABELS[key]).filter(Boolean); if (state.search.trim()) selected.push(`검색: ${state.search.trim()}`); return selected; }
@@ -152,8 +157,8 @@ function initMap(rows) {
 }
 function wireControls() {
   $('#charger-filter-options').addEventListener('click',(event) => { const button = event.target.closest('.chip[data-filter]'); if (!button) return; const key=button.dataset.filter; if(state.selected.has(key)) state.selected.delete(key); else state.selected.add(key); applyFilters(); });
-  document.querySelectorAll('.chip[data-filter]').forEach((button) => { if(button.closest('#charger-filter-options')) return; button.addEventListener('click',() => { const key=button.dataset.filter; if(key==='all') state.selected.clear(); else if(state.selected.has(key)) { state.selected.delete(key); if(key==='ev') [...state.selected].filter((x) => x.startsWith('charger:')).forEach((x) => state.selected.delete(x)); } else state.selected.add(key); applyFilters(); }); });
-  $('#clear-filters').addEventListener('click',() => { state.selected.clear(); state.search=''; $('#parking-search').value=''; applyFilters(); }); $('#parking-search').addEventListener('input',(event) => { state.search=event.target.value; applyFilters(); });
+  document.querySelectorAll('.chip[data-filter]').forEach((button) => { if(button.closest('#charger-filter-options')) return; button.addEventListener('click',() => { const key=button.dataset.filter; const activeMain=MAIN_FILTERS.find((main)=>state.selected.has(main)); if(key==='all') state.selected.clear(); else if(activeMain!==key) { state.selected.clear(); state.selected.add(key); } applyFilters(); }); });
+  $('#parking-search').addEventListener('input',(event) => { state.search=event.target.value; applyFilters(); });
   $('#locate-me').addEventListener('click',() => { if(!navigator.geolocation){$('#map-status').textContent='이 브라우저는 현재 위치를 지원하지 않습니다.';return;} $('#map-status').textContent='현재 위치를 확인하고 있어요…'; navigator.geolocation.getCurrentPosition((p)=>{const ll=[p.coords.latitude,p.coords.longitude]; state.userLayer.clearLayers(); if(Number.isFinite(p.coords.accuracy) && p.coords.accuracy>0) L.circle(ll,{radius:p.coords.accuracy,color:'#4d8177',weight:1,fillColor:'#4d8177',fillOpacity:.12}).addTo(state.userLayer); L.circleMarker(ll,{radius:7,color:'#fffefa',weight:2,fillColor:'#2f6b53',fillOpacity:1,title:'내 위치'}).addTo(state.userLayer); state.map.flyTo(ll,15,{duration:.65});$('#map-status').textContent='내 위치로 이동했어요. 위치는 이 기기에서만 사용합니다.';},()=>{$('#map-status').textContent='위치 권한을 허용하면 현재 위치로 이동할 수 있어요.'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000}); });
 }
 async function start() {

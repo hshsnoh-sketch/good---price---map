@@ -106,12 +106,25 @@ def main():
             page.click('[data-filter="free"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {free_expected}")
             check('무료 필터', page.locator('#result-list .result-item').count() == free_expected, f'기대 {free_expected}')
+            check('무료 선택: 무료 칩만 눌림(단일 선택)',
+                  page.get_attribute('[data-filter="free"]', 'aria-pressed') == 'true'
+                  and page.get_attribute('[data-filter="paid"]', 'aria-pressed') == 'false'
+                  and page.get_attribute('[data-filter="all"]', 'aria-pressed') == 'false')
+            paid_expected = sum(1 for row in ITEMS if row['priceType'] in ('유료', '혼합'))
             page.click('[data-filter="paid"]')
+            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {paid_expected}")
+            check('유료 선택: 무료 선택이 해지되는 단일 선택',
+                  page.locator('#result-list .result-item').count() == paid_expected
+                  and page.get_attribute('[data-filter="free"]', 'aria-pressed') == 'false'
+                  and page.get_attribute('[data-filter="paid"]', 'aria-pressed') == 'true',
+                  f'기대 {paid_expected}')
+            page.click('[data-filter="all"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL}")
-            check('무료·유료 동시 선택은 합집합', page.locator('#result-list .result-item').count() == TOTAL, f'기대 {TOTAL}')
-            page.click('[data-filter="free"]')
-            page.click('[data-filter="paid"]')
-            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL}")
+            check('전체 칩: 전체 목록 복귀·전체 칩 눌림',
+                  page.locator('#result-list .result-item').count() == TOTAL
+                  and page.get_attribute('[data-filter="all"]', 'aria-pressed') == 'true'
+                  and page.get_attribute('[data-filter="paid"]', 'aria-pressed') == 'false',
+                  f'기대 {TOTAL}')
 
             ev_expected = sum(1 for row in ITEMS if row.get('evStationConfirmed'))
             page.click('[data-filter="ev"]')
@@ -122,12 +135,16 @@ def main():
             page.click('[data-filter="charger:급속"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {rapid_expected}")
             check('급속 하위 필터', page.locator('#result-list .result-item').count() == rapid_expected, f'기대 {rapid_expected}')
-            page.click('[data-filter="charger:급속"]')
             page.click('[data-filter="ev"]')
+            page.wait_for_timeout(250)
+            check('선택된 칩을 다시 눌러도 단일 선택 유지(하위 필터 보존)',
+                  page.locator('#result-list .result-item').count() == rapid_expected
+                  and page.get_attribute('[data-filter="ev"]', 'aria-pressed') == 'true'
+                  and page.locator('#charger-subfilters').is_visible(), f'기대 {rapid_expected}')
+            page.click('[data-filter="all"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL}")
+            check('전체 칩: 하위 필터까지 해제', page.locator('#charger-subfilters').is_hidden())
 
-            page.click('#clear-filters')
-            page.wait_for_timeout(200)
             search_name = ITEMS[0]['name']
             page.fill('#parking-search', search_name)
             page.wait_for_timeout(250)

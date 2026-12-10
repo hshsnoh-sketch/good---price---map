@@ -246,7 +246,7 @@ function populateSpecialties(rows) {
   });
   select.innerHTML = '<option value="all">진료과목 전체</option>' + keys.map((key) => {
     const name = key || '진료과목 미표시';
-    return `<option value="${escapeHtml(key)}">${escapeHtml(name)} ${counts.get(key)}</option>`;
+    return `<option value="${escapeHtml(key)}">${escapeHtml(name)}</option>`;
   }).join('');
 }
 
