@@ -230,14 +230,13 @@
       .search-box { order: 2; flex: 1 1 160px; min-width: 0; }
       .clear-btn { order: 3; flex: 0 0 auto; padding: 6px 2px; }
       .region-caption { order: 4; flex: 1 1 100%; font-size: 10px; }
-      .filter-line { align-items: center; gap: 7px; }
-      .flabel { width: 30px; font-size: 10px; }
+      .filter-line { align-items: flex-start; gap: 7px; }
+      .flabel { width: 30px; padding-top: 6px; font-size: 10px; }
+      /* 모바일: 가로 스크롤·오른쪽 페이드 없이 모든 칩이 줄바꿈되어 다 보이게 */
       .chip-list {
-        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 1px 0;
-        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
-        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 14px), transparent 100%);
+        flex: 1 1 0; flex-wrap: wrap; overflow-x: visible; padding: 1px 0;
+        -webkit-mask-image: none; mask-image: none;
       }
-      .chip-list::-webkit-scrollbar { display: none; }
       .filter-chip { flex: 0 0 auto; padding: 5px 9px; font-size: 10.5px; }
       .content { padding: 0 12px 26px; }
       .list-heading { margin: 13px 0 10px; }
