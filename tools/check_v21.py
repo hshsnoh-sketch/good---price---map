@@ -29,7 +29,7 @@ def state(page):
       tel: document.querySelectorAll('[data-kind=tel]').length,
       market: document.querySelectorAll('[data-kind=market]').length,
       pins: document.querySelectorAll('.pin').length,
-      legend: document.querySelector('.legend').innerText.replace(/\\n/g,' '),
+      legend: document.querySelector('#mapLegend').innerText.replace(/\\n/g,' '),
       sw: document.documentElement.scrollWidth,
       cw: document.documentElement.clientWidth
     })""")

@@ -42,7 +42,7 @@ def main():
             chipTV: document.querySelector('#tNTv')?.innerText,
             chips: [...document.querySelectorAll('.tchip')].map(b=>b.innerText.replace(/\\n/g,' ')),
             pins: document.querySelectorAll('.t-pin--tv').length,
-            legend: document.querySelector('#tastyLegend')?.innerText.replace(/\\n/g,' '),
+            legend: document.querySelector('#mapLegendTasty')?.innerText.replace(/\\n/g,' '),
             scrollW: document.documentElement.scrollWidth,
             clientW: document.documentElement.clientWidth
         })""")

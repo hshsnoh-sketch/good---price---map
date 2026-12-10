@@ -1651,11 +1651,6 @@
     if (h) {
       if (!R.list.length) { h.textContent = '핀을 누르면 상세 정보가 열립니다'; h.classList.remove('is-hidden'); }
     }
-    $('#tastyLegend').innerHTML = '<span><i class="sw sw--blue"></i>블루리본</span>'
-      + '<span><i class="sw sw--blue"></i>백년가게</span>'
-      + '<span><i class="sw sw--tv"></i>TV·유튜브</span>'
-      + '<span><i class="sw sw--matjip"></i>천안맛집</span><span><i class="sw sw--best"></i>모범음식점</span>'
-      + '<span><i class="sw sw--hyg"></i>위생등급</span><span><i class="sw sw--disc"></i>할인 포함</span>';
   }
 
   function renderTastyCounts() {
@@ -1840,7 +1835,6 @@
     $('#controlsTasty').hidden = !tasty;
     $('#tastyListTools').hidden = !tasty;
     $('#resultLine').hidden = !tasty;   // 할인 탭 결과줄은 위 혜택 칩과 겹쳐 숨김(맛집 탭은 사용)
-    $('#tastyLegend').hidden = !tasty;
     $('#mapLegend').hidden = tasty;
     $('#mapLegendTasty').hidden = !tasty;
     document.body.classList.remove('is-list');

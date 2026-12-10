@@ -321,11 +321,13 @@ def main():
                  'id="controlsMoney"', 'id="controlsTasty"', 'id="tq"', 'id="tcat"', 'id="tsort"',
                  'id="tastyListTools"', 'id="tNCentury"',
                  'data-cert="matjip"', 'data-cert="best"', 'data-cert="hyg"', 'data-cert="blue"',
-                 'data-cert="century"', 'data-cert="tv"', 'id="tastyLegend"', 'id="mapLocate"'):
+                 'data-cert="century"', 'data-cert="tv"', 'id="mapLegendTasty"', 'id="mapLocate"'):
         if need not in html:
             errors.append(f"index.html 맛있는 지도 UI 없음: {need}")
     if '서부내륙권' in html:
         errors.append('맛있는 지도 상단 표기에 서부내륙권이 남아 있음')
+    if 'id="tastyLegend"' in html or '<div class="legend' in html:
+        errors.append('목록 상단 중복 맛집 범례(#tastyLegend)가 남아 있음 — 지도 범례(#mapLegendTasty)만 사용')
     cert_order = [html.find(f'data-cert="{key}"') for key in ('matjip', 'tv', 'blue', 'century', 'best', 'hyg')]
     if min(cert_order) < 0 or cert_order != sorted(cert_order):
         errors.append('맛집 인증 필터 순서가 천안·아산맛집 → TV·유튜브 → 블루리본 → 백년가게 → 모범음식점 → 위생우수와 다름')

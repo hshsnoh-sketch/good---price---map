@@ -60,7 +60,7 @@ const reg = {};
 function el(id){ return reg[id] || (reg[id]=Object.assign(new El(), {id})); }
 ['map','mapHint','stats','notesBody','resultLine','nChakhan','nOnnuri','nTelecom','nFamily','nMarket',
  'list','q','qClear','cat','near','nearLabel','controls','notes','telSub','legend',
- 'statsTasty','tastyLegend','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort','tastyListTools',
+ 'statsTasty','controlsMoney','controlsTasty','tq','tqClear','tcat','tsort','tastyListTools',
  'tNAll','tNMatjip','tNBest','tNHyg','tNBlue','tNCentury','tNTv','tNDisc','mapLegend','mapLegendTasty']
   .forEach(id=>el(id));
 el('qClear').hidden = true;
@@ -214,6 +214,7 @@ def main():
     check('할인 탭 목록 상단 결과줄 숨김', ctx.eval("document.querySelector('#resultLine').hidden") is True)
     check('할인 탭 목록 상단 바로가기 버튼 제거', 'jump--sections' not in html, html[:200])
     check('할인 탭 안내 박스 유지', '15%' in ctx.eval("document.querySelector('#notice').innerHTML"))
+    check('목록 상단 맛집 범례도 제거(지도 범례만)', 'id="tastyLegend"' not in index_html and 'id="mapLegendTasty"' in index_html)
     check('온화한 세이지 벡터 지도 스타일 선택', ctx.eval('__VECTOR_STYLE').split('?')[0] == 'map-style-warm-sage.json',
           ctx.eval('__VECTOR_STYLE'))
     check('초기 지도 핀 2,344개(225+44+2,068+7)', ctx.eval("__pinCount()") == 2344, ctx.eval("__pinCount()"))
