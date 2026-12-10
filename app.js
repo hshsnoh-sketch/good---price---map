@@ -460,9 +460,7 @@
     const R = compute();
     renderList(R);
     renderMarkers(R);
-    renderResultLine(R);
     renderChipCounts();
-    renderLegend();
     renderNotice();
   }
 
@@ -488,48 +486,10 @@
     }
   }
 
-  function renderLegend() {
-    const on = [];
-    if (S.benefit === 'all' || S.benefit === 'chakhan') {
-      on.push('<span><i class="sw sw--chakhan"></i>착한가격(조건부 15%)</span>');
-    }
-    if (S.benefit === 'all' || S.benefit === 'onnuri') {
-      on.push('<span><i class="sw sw--onnuri"></i>온누리 점포·구역</span>');
-    }
-    if (S.benefit === 'all' || S.benefit === 'family') {
-      on.push('<span><i class="sw sw--family"></i>다자녀·임산부</span>');
-    }
-    if (S.benefit === 'all' || S.benefit === 'market') {
-      on.push('<span><i class="sw sw--market"></i>전통시장</span>');
-    }
-    $('.legend').innerHTML = (S.benefit === 'telecom') ? '' : on.join('');
-  }
-
   function renderChipCounts() {
     ['nChakhan', 'nOnnuri', 'nTelecom', 'nFamily', 'nMarket']
       .forEach(id => { const node = $('#' + id); if (node) node.textContent = ''; });
   }
-
-  function renderResultLine(R) {
-    const bits = [];
-    const keep = (n) => n > 0 || !R.searching;   // 검색 중에는 0건 항목을 숨깁니다
-    if (showStores() && keep(R.stores.length)) bits.push('<b>착한가격</b>');
-    if (showZones() && keep(R.shopHits.length || R.pins.length || R.zones.length)) {
-      bits.push('<b>온누리</b>');
-    }
-    if (showFamily() && keep(R.family.length)) bits.push('<b>다자녀·임산부</b>');
-    if (showMarket() && keep(R.market.length)) bits.push('<b>전통시장</b>');
-    if (S.benefit === 'telecom') bits.push(`<b>${esc(carrierLabel(S.carrier))} 혜택</b>`);
-
-    let line = bits.join(' · ');
-    if (S.q && !bits.length) line = `‘${esc(S.q)}’ 검색 결과가 없습니다`;
-    else if (S.q) line += ` — ‘${esc(S.q)}’ 검색`;
-    else if (isTagCat(S.cat)) line += ` — ${esc(S.cat)}`;
-    if (S.near && S.pos) line += ' · 가까운 순';
-    $('#resultLine').innerHTML = line || '표시할 곳이 없습니다';
-  }
-
-  const carrierLabel = (id) => id === 'all' ? '통신사 전체' : (TEL.carriers.find(c => c.id === id)?.name || '');
 
   // ── 카드 ───────────────────────────────────────────────
   function storeCard(s) {
@@ -781,15 +741,6 @@
     const shopMode = R.searching || isTagCat(S.cat);
     const limited = shopMode;
     const listPins = shopMode || S.benefit === 'onnuri';
-
-    if (S.benefit === 'all' && !R.searching) {
-      html += `<div class="jump jump--sections">
-        <button type="button" data-jump="sec-stores">착한가격</button>
-        <button type="button" data-jump="sec-zones">온누리</button>
-        <button type="button" data-jump="sec-family">다자녀</button>
-        <button type="button" data-jump="sec-market">전통시장</button>
-      </div>`;
-    }
 
     if (R.searching || (S.benefit === 'onnuri' && !R.searching)) {
       const parts = [];
@@ -1888,7 +1839,7 @@
     $('#controlsMoney').hidden = tasty;
     $('#controlsTasty').hidden = !tasty;
     $('#tastyListTools').hidden = !tasty;
-    $('.legend').hidden = tasty;
+    $('#resultLine').hidden = !tasty;   // 할인 탭 결과줄은 위 혜택 칩과 겹쳐 숨김(맛집 탭은 사용)
     $('#tastyLegend').hidden = !tasty;
     $('#mapLegend').hidden = tasty;
     $('#mapLegendTasty').hidden = !tasty;
@@ -1944,6 +1895,7 @@
     bindTasty();
     const fromUrl = modeFromUrl();
     if (fromUrl) setMode(fromUrl);
+    else $('#resultLine').hidden = true;   // 할인 탭 첫 화면: 결과줄 숨김
   }
 
   document.addEventListener('DOMContentLoaded', init);

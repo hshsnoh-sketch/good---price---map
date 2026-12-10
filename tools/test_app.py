@@ -205,10 +205,15 @@ def main():
     check('할인 지도 목록: 업소 수량 표기 미노출', no_place_total(html), re.search(r'\d[\d,]*\s*(?:곳|점포)\b', html))
     check('통계 배너 렌더', ctx.eval("document.querySelector('#stats').innerHTML.length") > 50)
     check('출처/주의 렌더', ctx.eval("document.querySelector('#notesBody').innerHTML.length") > 500)
-    _lg = ctx.eval("document.querySelector('.legend').innerHTML")
-    check('범례 4색 표시', _lg.count('<span>') == 4, _lg.count('<span>'))
-    check('범례 4색: 착한가격·온누리·다자녀·전통시장', all(x in _lg for x in
+    _lg = index_html[index_html.find('id="mapLegend"'):index_html.find('id="mapLegendTasty"')]
+    check('지도 범례 4색 표시', _lg.count('<span>') == 4, _lg.count('<span>'))
+    check('지도 범례 4색: 착한가격·온누리·다자녀·전통시장', all(x in _lg for x in
           ('sw--chakhan', 'sw--onnuri', 'sw--family', 'sw--market')), _lg[:200])
+    # 2026-12-11: 목록 상단 중복 요소(결과줄·범례·바로가기 버튼) 정리
+    check('할인 탭 목록 상단 중복 범례 제거', '<div class="legend"></div>' not in index_html)
+    check('할인 탭 목록 상단 결과줄 숨김', ctx.eval("document.querySelector('#resultLine').hidden") is True)
+    check('할인 탭 목록 상단 바로가기 버튼 제거', 'jump--sections' not in html, html[:200])
+    check('할인 탭 안내 박스 유지', '15%' in ctx.eval("document.querySelector('#notice').innerHTML"))
     check('온화한 세이지 벡터 지도 스타일 선택', ctx.eval('__VECTOR_STYLE').split('?')[0] == 'map-style-warm-sage.json',
           ctx.eval('__VECTOR_STYLE'))
     check('초기 지도 핀 2,344개(225+44+2,068+7)', ctx.eval("__pinCount()") == 2344, ctx.eval("__pinCount()"))

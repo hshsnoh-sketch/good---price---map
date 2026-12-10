@@ -726,6 +726,8 @@ body.mode-money .legend--tasty{display:none}
 
 /* 맛있는 지도: 목록 헤더 오른쪽에 음식 종류와 정렬을 둔다 */
 .list-head-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+/* 할인 탭은 위 혜택 칩·지도 범례와 겹치는 결과줄·범례가 없으므로 헤더 줄 자체를 접는다 */
+body.mode-money .list-head-top{display:none}
 .list-head-top .result-line{flex:1 1 auto;min-width:0}
 .tasty-list-tools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:0 0 auto;margin-left:auto}
 .tasty-list-tools[hidden]{display:none!important}
