@@ -603,8 +603,12 @@ def main():
         errors.append('index.html 상단 2026.12 부제 없음')
     if '천안사랑카드 · 아산페이(최대 15%) · 온누리(' not in html:
         errors.append('index.html 부제(할인 항목) 없음')
-    if '통신사(SKT·KT·LG) · 다자녀·임산부 한눈에' not in html:
+    if '통신사(SKT·KT·LG) · 다자녀·임산부' not in html:
         errors.append('index.html 부제 뒷부분 없음')
+    if '다자녀·임산부 한눈에' in html:
+        errors.append('index.html 부제에 정리한 꼬리말(한눈에)이 남아 있음')
+    if '<b id="onnuriRate">' in html or '<span id="onnuriRate">10</span>%' not in html:
+        errors.append('index.html 부제 온누리 요율이 주변 글자와 같은 굵기로 표기되지 않음')
     head = html.split('<section class="controls"')[0]
     if '157·158·154' in head:
         errors.append('메인 상단에 157·158·154 버튼이 남아 있음')

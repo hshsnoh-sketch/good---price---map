@@ -53,7 +53,8 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="parking.css?v=20261208-3">
+<link rel="stylesheet" href="parking.css?v=20261211-1">
+<link rel="stylesheet" href="filters.css?v=20261211-1">
 <link rel="stylesheet" href="site.css?v=20261208-4">
 <link rel="stylesheet" href="footer.css?v=20261211-1">
 </head>
@@ -91,20 +92,25 @@
   </div>
 </header>
 
-<section class="filters" aria-label="주차장 검색과 조건 필터">
+<section class="filters fbar" aria-label="주차장 검색과 조건 필터">
   <div class="filters-in">
     <div class="filter-row">
-      <label class="search-box" for="parking-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="parking-search" type="search" placeholder="주차장명 또는 주소 검색" autocomplete="off"></label>
-      <div class="filter-grid">
-        <button class="chip" data-filter="all" type="button" aria-pressed="true">전체</button>
-        <button class="chip" data-filter="free" type="button" aria-pressed="false"><span class="chip-dot" style="background:#2f6b53"></span>무료</button>
-        <button class="chip" data-filter="paid" type="button" aria-pressed="false"><span class="chip-dot" style="background:#a2762f"></span>유료</button>
-        <button class="chip" data-filter="ev" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>전기차충전소</button>
+      <div class="seg" role="group" aria-label="지역">
+        <button class="seg-b is-on" data-city="all" type="button" aria-pressed="true">전체</button>
+        <button class="seg-b" data-city="천안" type="button" aria-pressed="false">천안</button>
+        <button class="seg-b" data-city="아산" type="button" aria-pressed="false">아산</button>
       </div>
+      <label class="search-box" for="parking-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="parking-search" type="search" placeholder="주차장명 또는 주소 검색" autocomplete="off"></label>
     </div>
-    <div class="filter-subfilters" id="charger-subfilters" hidden aria-label="전기차충전소 안의 충전기 종류 하위 필터">
-      <div class="filter-sub-label"><span>충전기 종류</span><small>전기차충전소 하위 조건</small></div>
-      <div id="charger-filter-options" class="charger-filter-options"><span class="charger-unknown">충전기 종류 미확인</span></div>
+    <div class="filter-line"><span class="flabel">구분</span><div class="chip-list" id="parking-filter-chips">
+      <button class="chip filter-chip" data-filter="all" type="button" aria-pressed="true">전체</button>
+      <button class="chip filter-chip" data-filter="free" type="button" aria-pressed="false"><span class="chip-dot" style="background:#668b67"></span>무료</button>
+      <button class="chip filter-chip" data-filter="paid" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>유료</button>
+      <button class="chip filter-chip" data-filter="ev" type="button" aria-pressed="false"><span class="chip-dot" style="background:#d0a454"></span>전기차충전소</button>
+    </div></div>
+    <div class="filter-line sub-filters" id="charger-subfilters" hidden aria-label="전기차충전소 안의 충전기 종류 하위 필터">
+      <span class="flabel">충전기</span>
+      <div id="charger-filter-options" class="chip-list"><span class="charger-unknown">충전기 종류 미확인</span></div>
     </div>
     <p class="data-availability">운영자가 확인된 전기차충전소만 표시하며, 충전기 종류와 현장 이용 가능 여부는 다를 수 있어요.</p>
   </div>
@@ -170,7 +176,7 @@ window.MAP_SITE = {
 </script>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="parking.js?v=20261208-3"></script>
+<script type="module" src="parking.js?v=20261211-1"></script>
 <script src="footer.js?v=20261210-1" defer></script>
 </body>
 </html>

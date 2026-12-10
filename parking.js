@@ -7,7 +7,7 @@ const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const FILTER_LABELS = { free: '무료', paid: '유료', ev: '전기차충전소' };
 const MAIN_FILTERS = ['free', 'paid', 'ev'];   // 전체 + 단일 선택(병원·약국 탭과 같은 방식)
-const state = { rows: [], selected: new Set(), search: '', selectedId: null, markers: new Map(), cluster: null, userLayer: null, map: null, lastPinTapAt: 0 };
+const state = { rows: [], selected: new Set(), search: '', city: 'all', selectedId: null, markers: new Map(), cluster: null, userLayer: null, map: null, lastPinTapAt: 0 };
 const $ = (selector) => document.querySelector(selector);
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]); }
@@ -45,7 +45,9 @@ function priceLabel(row) {
   if (kinds.has('paid')) return '유료';
   return row.priceType || '요금 구분 미확인';
 }
+const CITY_LABELS = { all: '전체', '천안': '천안', '아산': '아산' };
 function matches(row) {
+  if (state.city !== 'all' && row.region !== state.city) return false;
   const priceFilters = ['free','paid'].filter((key) => state.selected.has(key));
   if (priceFilters.length && !priceFilters.some((key) => priceKinds(row).has(key))) return false;
   if (state.selected.has('ev') && !hasEvStation(row)) return false;
@@ -130,7 +132,13 @@ function updateFilterUI() {
   });
   $('#charger-subfilters').hidden = !state.selected.has('ev');
 }
-function currentFilterLabels() { const selected = [...state.selected].map((key) => key.startsWith('charger:') ? `충전기: ${key.slice(8)}` : FILTER_LABELS[key]).filter(Boolean); if (state.search.trim()) selected.push(`검색: ${state.search.trim()}`); return selected; }
+function currentFilterLabels() {
+  const selected = [];
+  if (state.city !== 'all') selected.push(`지역: ${CITY_LABELS[state.city]}`);
+  selected.push(...[...state.selected].map((key) => key.startsWith('charger:') ? `충전기: ${key.slice(8)}` : FILTER_LABELS[key]).filter(Boolean));
+  if (state.search.trim()) selected.push(`검색: ${state.search.trim()}`);
+  return selected;
+}
 function applyFilters() {
   const rows = state.rows.filter(matches), visibleIds = new Set(rows.map((row) => row.id));
   if (state.cluster) { state.cluster.clearLayers(); state.cluster.addLayers(rows.map((row) => state.markers.get(row.id)).filter(Boolean)); }
@@ -156,6 +164,20 @@ function initMap(rows) {
   state.map.on('click', () => { if (Date.now() - state.lastPinTapAt < 700) return; state.map.closePopup(); }); window.setTimeout(() => state.map.invalidateSize(),280);
 }
 function wireControls() {
+  const cityButtons = [...document.querySelectorAll('.seg-b[data-city]')];
+  cityButtons.forEach((button) => button.addEventListener('click', () => {
+    state.city = button.dataset.city;
+    cityButtons.forEach((other) => {
+      const on = other === button;
+      other.classList.toggle('is-on', on);
+      other.setAttribute('aria-pressed', String(on));
+    });
+    applyFilters();
+    const visible = state.rows.filter(matches).filter(hasCoordinates);
+    if (state.map && visible.length) {
+      state.map.fitBounds(L.latLngBounds(visible.map((row) => [Number(row.lat), Number(row.lng)])), { padding: [26, 26], maxZoom: 13 });
+    }
+  }));
   $('#charger-filter-options').addEventListener('click',(event) => { const button = event.target.closest('.chip[data-filter]'); if (!button) return; const key=button.dataset.filter; if(state.selected.has(key)) state.selected.delete(key); else state.selected.add(key); applyFilters(); });
   document.querySelectorAll('.chip[data-filter]').forEach((button) => { if(button.closest('#charger-filter-options')) return; button.addEventListener('click',() => { const key=button.dataset.filter; const activeMain=MAIN_FILTERS.find((main)=>state.selected.has(main)); if(key==='all') state.selected.clear(); else if(activeMain!==key) { state.selected.clear(); state.selected.add(key); } applyFilters(); }); });
   $('#parking-search').addEventListener('input',(event) => { state.search=event.target.value; applyFilters(); });

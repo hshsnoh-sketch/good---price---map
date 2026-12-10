@@ -166,7 +166,7 @@ button{cursor:pointer}
   .map-card,.side-panel{height:auto;max-height:none;min-height:0}
 }
 @media(max-width:640px){
-  .med-hero{gap:9px;padding:9px 12px 11px}
+  .med-hero{gap:9px;padding:11px 14px 10px}
   .med-hero .sub{font-size:11.5px}
   .med-srcbar{font-size:10.5px;gap:5px}
   .med-stats{gap:5px}

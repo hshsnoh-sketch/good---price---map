@@ -1,0 +1,129 @@
+/* ── 통일 필터 틀 (기준: benefits/index.html) ────────────────────────────────
+   [지역 세그먼트] → [검색창 (+ 업종·정렬·진료과목)] → [라벨 + 줄바꿈 칩]
+   할인·맛집(index) · 주차(parking) · 병원·약국(medical)이 함께 쓴다.
+   수치는 혜택 탭과 같게 맞추고, 모바일에서는 세그먼트가 가로 전체 3등분,
+   칩은 가로 스크롤·오른쪽 페이드 없이 줄바꿈되어 모두 보이게 한다.
+   ※ 칩의 색은 각 탭의 뜻(범례 색)을 지키고, 틀(순서·간격·모양·줄바꿈)만 통일한다. */
+
+.fbar { background: #f8f9f3; border-bottom: 1px solid var(--line, #e3e7dc); }
+
+.fbar .filters-in {
+  max-width: 1360px; margin: 0 auto; padding: 9px 18px 8px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+
+/* 1행 — 지역 세그먼트 + 검색창 (+ 부가 도구) */
+.fbar .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+
+.fbar .seg { display: inline-flex; gap: 2px; padding: 3px; border: 0; border-radius: 11px; background: #e9ecdf; flex: 0 0 auto; }
+.fbar .seg .seg-b,
+.fbar .seg .tseg,
+.fbar .seg .tab {
+  border: 0; border-radius: 8px; padding: 6px 14px; background: transparent; color: #5a6b60;
+  font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.4; min-height: 0;
+  transition: .16s ease;
+}
+.fbar .seg .seg-b:hover,
+.fbar .seg .tseg:hover,
+.fbar .seg .tab:hover { color: #33483a; }
+.fbar .seg .seg-b.is-on,
+.fbar .seg .tseg.is-on,
+.fbar .seg .tab[aria-selected="true"] {
+  background: #fffefa; color: #2f6144; box-shadow: 0 1px 4px rgba(52, 78, 65, .12);
+}
+
+/* 검색창 — 혜택 탭과 같은 테두리·아이콘 위치 */
+.fbar .search-box,
+.fbar .search {
+  position: relative; display: block; flex: 1 1 240px; min-width: 190px; max-width: 430px;
+  height: auto; padding: 0; border: 0; background: none; color: inherit;
+}
+.fbar .search-box input,
+.fbar .search input {
+  width: 100%; height: auto; min-height: 0; border: 1px solid #dde4da; border-radius: 11px;
+  padding: 9px 13px 9px 34px; outline: none; color: var(--ink, #25352e); background: #fffefa; font-size: 12px;
+}
+.fbar .search input { padding-right: 34px; }
+.fbar .search-box input:focus,
+.fbar .search input:focus { border-color: #9eb5a2; box-shadow: 0 0 0 3px rgba(126, 157, 132, .13); }
+.fbar .search-box input::placeholder,
+.fbar .search input::placeholder { color: #99a399; font-size: 12px; }
+.fbar .search .q-clear { right: 8px; width: 20px; height: 20px; border: 0; background: #eef2e9; color: #5f7263; }
+.fbar .search-box .search-symbol,
+.fbar .search .search-icon,
+.fbar .search svg {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: #8b9990; fill: #8b9990; font-size: 15px; line-height: 1; pointer-events: none;
+}
+
+/* 업종·정렬·진료과목 등 가로 도구도 같은 높이·테두리로 */
+.fbar select,
+.fbar select#cat,
+.fbar select#tcat,
+.fbar select#tsort,
+.fbar #medical-specialty {
+  flex: 0 0 auto; height: auto; min-height: 38px; margin: 0;
+  border: 1px solid #dde4da; border-radius: 11px; background: #fffefa; color: #4c6253;
+  padding: 8px 28px 8px 11px; font-family: inherit; font-size: 12px; font-weight: 750;
+}
+.fbar .tasty-list-tools[hidden] { display: none !important; }
+
+/* 2행~ — 라벨 + 줄바꿈 칩 */
+.fbar .filter-line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.fbar .filter-line[hidden] { display: none !important; }
+.fbar .flabel {
+  flex: 0 0 auto; width: 34px; padding-top: 6px; color: #859087; font-size: 11px; font-weight: 850;
+  letter-spacing: .01em; white-space: nowrap;
+}
+.fbar .chip-list { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 0; min-width: 0; padding: 1px 0; overflow: visible; }
+
+/* 칩 틀 — 모양·크기만 혜택 탭 `.filter-chip`에 맞춘다(색은 탭별 규칙 유지) */
+.fbar .chip-list .chip,
+.fbar .chip-list .tchip,
+.fbar .chip-list .tel-b,
+.fbar .chip-list .filter-chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 0; padding: 5px 11px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; line-height: 1.45; white-space: nowrap; transition: .16s ease;
+}
+/* 주차·병원: 혜택 탭과 같은 옅은 세이지 선택 상태 */
+.fbar .chip-list .filter-chip { border: 1px solid #dbe3d8; background: #fffefa; color: #5c6d61; }
+.fbar .chip-list .filter-chip:hover { border-color: #b5c6b6; color: #344e41; }
+.fbar .chip-list .filter-chip[aria-pressed="true"] { border-color: #93ae97; color: #2f6144; background: #eaf1e6; }
+.fbar .chip-list .tel-b.is-on { border-color: #93ae97; color: #2f6144; background: #eaf1e6; }
+.fbar .chip-list .chip .chip-n,
+.fbar .chip-list .tchip .chip-n { font-size: 10px; font-weight: 800; opacity: 1; color: #6b7f70; }
+.fbar .chip-list .chip[aria-pressed="true"] .chip-n,
+.fbar .chip-list .chip[aria-pressed="true"] .chip-n { color: #2f6144; }
+
+/* 전기차 충전기 종류 하위 줄 — 라벨 규칙만 따르고 감싸는 배경 상자는 두지 않는다 */
+.fbar .filter-line.sub-filters { padding: 0; border: 0; background: none; border-radius: 0; }
+.fbar .filter-line .filter-sub-label { display: none; }
+.fbar .chip-list .charger-unknown { padding: 6px 2px; color: #7f8b81; font-size: 10.5px; font-weight: 700; }
+.fbar .data-availability { margin: 1px 0 0; color: #7c897f; font-size: 10.5px; line-height: 1.45; }
+
+@media (max-width: 640px) {
+  .fbar .filters-in { padding: 8px 12px 7px; gap: 6px; }
+  .fbar .filter-row { gap: 6px; }
+  /* 세그먼트는 가로 전체 3등분 */
+  .fbar .seg { flex: 1 1 100%; }
+  .fbar .seg .seg-b,
+  .fbar .seg .tseg,
+  .fbar .seg .tab { flex: 1; padding: 6px 8px; font-size: 12px; }
+  .fbar .search-box,
+  .fbar .search { flex: 1 1 160px; min-width: 0; max-width: none; }
+  .fbar .filter-row select,
+  .fbar .filter-row select#cat,
+  .fbar .filter-row select#tcat,
+  .fbar .filter-row select#tsort,
+  .fbar .filter-row #medical-specialty { order: 3; flex: 0 1 auto; min-width: 0; min-height: 38px; font-size: 11.5px; }
+  .fbar .tasty-list-tools select#tcat { flex: 1 1 auto; max-width: none; }
+  .fbar .tasty-list-tools select#tsort { flex: 0 1 145px; max-width: 145px; }
+  .fbar .flabel { width: 30px; padding-top: 6px; font-size: 10px; }
+  .fbar .chip-list { gap: 5px; }
+  .fbar .chip-list .chip,
+  .fbar .chip-list .tchip,
+  .fbar .chip-list .tel-b,
+  .fbar .chip-list .filter-chip { padding: 5px 9px; font-size: 10.5px; }
+  .fbar .data-availability { font-size: 10px; }
+}

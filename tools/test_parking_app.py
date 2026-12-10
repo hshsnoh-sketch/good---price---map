@@ -147,6 +147,26 @@ def main():
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL}")
             check('전체 칩: 하위 필터까지 해제', page.locator('#charger-subfilters').is_hidden())
 
+            # 2026-12-11: 상단 지역 세그먼트(전체|천안|아산) — row.region 기준 필터
+            asan_expected = sum(1 for row in ITEMS if row.get('region') == '아산')
+            page.click('.seg-b[data-city="아산"]')
+            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {asan_expected}")
+            check('지역 세그먼트 아산', page.locator('#result-list .result-item').count() == asan_expected
+                  and page.get_attribute('.seg-b[data-city="아산"]', 'aria-pressed') == 'true'
+                  and page.get_attribute('.seg-b[data-city="all"]', 'aria-pressed') == 'false',
+                  f'기대 {asan_expected}')
+            check('지역 선택 결과 요약', '지역: 아산' in page.locator('#results-summary').inner_text(),
+                  page.locator('#results-summary').inner_text()[:60])
+            cheonan_expected = sum(1 for row in ITEMS if row.get('region') == '천안')
+            page.click('.seg-b[data-city="천안"]')
+            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {cheonan_expected}")
+            check('지역 세그먼트 천안', page.locator('#result-list .result-item').count() == cheonan_expected
+                  and page.get_attribute('.seg-b[data-city="천안"]', 'aria-pressed') == 'true', f'기대 {cheonan_expected}')
+            page.click('.seg-b[data-city="all"]')
+            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL}")
+            check('지역 전체 복귀', page.locator('#result-list .result-item').count() == TOTAL
+                  and page.get_attribute('.seg-b[data-city="all"]', 'aria-pressed') == 'true', f'기대 {TOTAL}')
+
             search_name = ITEMS[0]['name']
             page.fill('#parking-search', search_name)
             page.wait_for_timeout(250)

@@ -53,7 +53,8 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=20261208-6">
+<link rel="stylesheet" href="style.css?v=20261211-1">
+<link rel="stylesheet" href="filters.css?v=20261211-1">
 <link rel="stylesheet" href="site.css?v=20261208-4">
 <link rel="stylesheet" href="footer.css?v=20261211-1">
 </head>
@@ -79,7 +80,7 @@
   <div class="banner-in">
     <div class="banner-lead" data-panel="money">
       <h1 class="unified-page-title">천안·아산 우리동네 할인 지도</h1>
-      <p class="sub">천안사랑카드 · 아산페이(최대 15%) · 온누리(<b id="onnuriRate">10</b>%, 12.31까지 특별) · 통신사(SKT·KT·LG) · 다자녀·임산부 한눈에</p>
+      <p class="sub">천안사랑카드 · 아산페이(최대 15%) · 온누리(<span id="onnuriRate">10</span>%, 12.31까지 특별) · 통신사(SKT·KT·LG) · 다자녀·임산부</p>
       <p class="srcbar">
         <span class="srcbar-k">기준</span>
         <span class="srcbar-i">행안부 2026.11</span><span class="srcbar-i">온누리 2026.07</span><span class="srcbar-i">온누리 디지털 12.10~31 특별 10%</span><span class="srcbar-i">통신사 · 다자녀 2026.12</span>
@@ -98,37 +99,10 @@
   </div>
 </header>
 
-<section class="controls" id="controls">
+<section class="controls fbar" id="controls">
   <!-- 💸 우리동네 할인 지도 -->
-  <div class="controls-in" id="controlsMoney">
-    <div class="chips" role="tablist" aria-label="혜택 필터">
-      <button class="chip is-on" data-benefit="all" role="tab" aria-selected="true">전체</button>
-      <button class="chip chip--chakhan" data-benefit="chakhan" role="tab" aria-selected="false">
-        <i class="sw sw--chakhan"></i>착한가격 (최대 15%)<span class="chip-n" id="nChakhan"></span>
-      </button>
-      <button class="chip chip--onnuri" data-benefit="onnuri" role="tab" aria-selected="false">
-        <i class="sw sw--onnuri"></i>온누리 앱 (10%)<span class="chip-n" id="nOnnuri"></span>
-      </button>
-      <button class="chip chip--telecom" data-benefit="telecom" role="tab" aria-selected="false">
-        <i class="sw sw--tel"></i>통신사 할인<span class="chip-n" id="nTelecom"></span>
-      </button>
-      <button class="chip chip--family" data-benefit="family" role="tab" aria-selected="false">
-        <i class="sw sw--family"></i>다자녀·임산부 (5~50%·무료)<span class="chip-n" id="nFamily"></span>
-      </button>
-      <button class="chip chip--market" data-benefit="market" role="tab" aria-selected="false">
-        <i class="sw sw--market"></i>전통시장 (온누리 10%)<span class="chip-n" id="nMarket"></span>
-      </button>
-    </div>
-
-    <div class="subchips" id="telSub" hidden>
-      <span class="subchips-k">통신사</span>
-      <button class="tel-b is-on" data-carrier="all">전체</button>
-      <button class="tel-b" data-carrier="skt">SKT</button>
-      <button class="tel-b" data-carrier="kt">KT</button>
-      <button class="tel-b" data-carrier="lgu">LG U+</button>
-    </div>
-
-    <div class="row2">
+  <div class="controls-in filters-in" id="controlsMoney">
+    <div class="filter-row">
       <div class="seg" role="tablist" aria-label="지역">
         <button class="seg-b is-on" data-city="all">전체</button>
         <button class="seg-b" data-city="천안시">천안</button>
@@ -157,11 +131,53 @@
         </optgroup>
       </select>
     </div>
+
+    <div class="filter-line"><span class="flabel">혜택</span><div class="chip-list" role="tablist" aria-label="혜택 필터">
+      <button class="chip is-on" data-benefit="all" role="tab" aria-selected="true">전체</button>
+      <button class="chip chip--chakhan" data-benefit="chakhan" role="tab" aria-selected="false">
+        <i class="sw sw--chakhan"></i>착한가격 (최대 15%)<span class="chip-n" id="nChakhan"></span>
+      </button>
+      <button class="chip chip--onnuri" data-benefit="onnuri" role="tab" aria-selected="false">
+        <i class="sw sw--onnuri"></i>온누리 앱 (10%)<span class="chip-n" id="nOnnuri"></span>
+      </button>
+      <button class="chip chip--telecom" data-benefit="telecom" role="tab" aria-selected="false">
+        <i class="sw sw--tel"></i>통신사 할인<span class="chip-n" id="nTelecom"></span>
+      </button>
+      <button class="chip chip--family" data-benefit="family" role="tab" aria-selected="false">
+        <i class="sw sw--family"></i>다자녀·임산부 (5~50%·무료)<span class="chip-n" id="nFamily"></span>
+      </button>
+      <button class="chip chip--market" data-benefit="market" role="tab" aria-selected="false">
+        <i class="sw sw--market"></i>전통시장 (온누리 10%)<span class="chip-n" id="nMarket"></span>
+      </button>
+    </div></div>
+
+    <div class="filter-line" id="telSub" hidden>
+      <span class="flabel">통신사</span>
+      <div class="chip-list">
+        <button class="tel-b is-on" data-carrier="all">전체</button>
+        <button class="tel-b" data-carrier="skt">SKT</button>
+        <button class="tel-b" data-carrier="kt">KT</button>
+        <button class="tel-b" data-carrier="lgu">LG U+</button>
+      </div>
+    </div>
   </div>
 
   <!-- 🍴 맛있는 지도 -->
-  <div class="controls-in" id="controlsTasty" hidden>
-    <div class="chips" role="tablist" aria-label="맛집 인증 필터">
+  <div class="controls-in filters-in" id="controlsTasty" hidden>
+    <div class="filter-row">
+      <div class="seg" role="tablist" aria-label="지역">
+        <button class="tseg is-on" data-city="all" role="tab" aria-selected="true">전체</button>
+        <button class="tseg" data-city="천안시" role="tab" aria-selected="false">천안</button>
+        <button class="tseg" data-city="아산시" role="tab" aria-selected="false">아산</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>
+        <input id="tq" type="search" placeholder="가게명 · 동네 · 대표메뉴 검색" autocomplete="off" aria-label="맛집 검색">
+        <button id="tqClear" class="q-clear" hidden aria-label="검색 지우기">✕</button>
+      </div>
+    </div>
+
+    <div class="filter-line"><span class="flabel">인증</span><div class="chip-list" role="tablist" aria-label="맛집 인증 필터">
       <button class="tchip is-on" data-cert="all" role="tab" aria-selected="true">전체</button>
       <span id="tNAll" hidden></span><span id="tNDisc" hidden></span>
       <button class="tchip tchip--matjip" data-cert="matjip" role="tab" aria-selected="false">
@@ -185,20 +201,7 @@
       <button class="tchip tchip--disc" data-cert="disc" role="tab" aria-selected="false">
         💸 할인 포함만
       </button>
-    </div>
-
-    <div class="row2">
-      <div class="seg" role="tablist" aria-label="지역">
-        <button class="tseg is-on" data-city="all" role="tab" aria-selected="true">전체</button>
-        <button class="tseg" data-city="천안시" role="tab" aria-selected="false">천안</button>
-        <button class="tseg" data-city="아산시" role="tab" aria-selected="false">아산</button>
-      </div>
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0-2a8 8 0 1 0 4.9 14.3l4.4 4.4 1.4-1.4-4.4-4.4A8 8 0 0 0 10 2Z"/></svg>
-        <input id="tq" type="search" placeholder="가게명 · 동네 · 대표메뉴 검색" autocomplete="off" aria-label="맛집 검색">
-        <button id="tqClear" class="q-clear" hidden aria-label="검색 지우기">✕</button>
-      </div>
-    </div>
+    </div></div>
   </div>
 </section>
 

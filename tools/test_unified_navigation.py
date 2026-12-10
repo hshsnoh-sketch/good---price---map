@@ -117,6 +117,27 @@ def main():
                 if rel == 'benefits/index.html':
                     cols = page.evaluate("() => getComputedStyle(document.querySelector('.cards-grid')).gridTemplateColumns.split(' ').length")
                     check(cols >= 3, f'{rel}: 넓은 폭 카드 그리드 {cols}열')
+                # 2026-12-11: 필터 틀 통일 — [지역 세그먼트] → [검색창] → [라벨 + 줄바꿈 칩]
+                if rel in ('index.html', 'parking.html', 'medical.html', 'benefits/index.html'):
+                    bar = page.evaluate("""() => {
+                      const seg = document.querySelector('.filters-in .seg, .controls-in .seg, .filters .seg');
+                      const input = document.querySelector('.filters-in input[type=search], .controls-in input[type=search]');
+                      const lines = [...document.querySelectorAll('.filter-line')].map((line) => {
+                        const list = line.querySelector('.chip-list');
+                        return { label: (line.querySelector('.flabel') || {}).textContent || null,
+                                 wrap: list ? getComputedStyle(list).flexWrap : null,
+                                 overflow: list ? getComputedStyle(list).overflowX : null };
+                      });
+                      const ordered = seg && input
+                        ? (seg.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING) > 0 : false;
+                      return { seg: !!seg, input: !!input, ordered, lines };
+                    }""")
+                    labels = [ln['label'].strip() if ln['label'] else None for ln in bar['lines']]
+                    check(bar['seg'] and bar['input'] and bar['ordered'],
+                          f'{rel}: 필터 1행 세그먼트 → 검색창 순서 {bar}')
+                    check(len(bar['lines']) >= 1 and all(ln['label'] and ln['wrap'] == 'wrap' and ln['overflow'] == 'visible'
+                                                        for ln in bar['lines']),
+                          f'{rel}: 라벨 + 줄바꿈 칩 {labels}')
                 if rel in LOCATE:
                     lsel, msel = LOCATE[rel]
                     loc = page.evaluate("""([l, m]) => {

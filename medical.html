@@ -53,7 +53,8 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="medical.css?v=20261208-3">
+<link rel="stylesheet" href="medical.css?v=20261211-1">
+<link rel="stylesheet" href="filters.css?v=20261211-1">
 <link rel="stylesheet" href="site.css?v=20261208-4">
 <link rel="stylesheet" href="footer.css?v=20261211-1">
 </head>
@@ -103,28 +104,26 @@
   </div>
 </header>
 
-<section class="filters" aria-label="기관 검색과 조건 필터">
+<section class="filters fbar" aria-label="기관 검색과 조건 필터">
   <div class="filters-in">
     <div class="filter-row">
-      <div class="filter-grid" role="group" aria-label="기관 종류">
-        <button class="chip" data-kind="all" type="button" aria-pressed="true">전체<span class="chip-n"></span></button>
-        <button class="chip" data-kind="er" type="button" aria-pressed="false"><span class="chip-dot" style="background:#2f6b53"></span>응급실<span class="chip-n"></span></button>
-        <button class="chip" data-kind="moonlight" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>달빛어린이<span class="chip-n"></span></button>
-        <button class="chip" data-kind="night" type="button" aria-pressed="false"><span class="chip-dot" style="background:#5f7fa3"></span>휴일·야간 병·의원<span class="chip-n"></span></button>
-        <button class="chip" data-kind="pharmacy" type="button" aria-pressed="false"><span class="chip-dot" style="background:#c9a25a"></span>심야·휴일 약국<span class="chip-n"></span></button>
-      </div>
       <div class="seg" role="group" aria-label="지역">
         <button class="seg-b is-on" data-city="all" type="button" aria-pressed="true">전체</button>
         <button class="seg-b" data-city="천안시" type="button" aria-pressed="false">천안</button>
         <button class="seg-b" data-city="아산시" type="button" aria-pressed="false">아산</button>
       </div>
-    </div>
-    <div class="filter-row">
       <label class="search-box" for="medical-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="medical-search" type="search" placeholder="기관명·주소·진료과목 검색 (예: 두정동, 소아과)" autocomplete="off"></label>
       <select class="specialty-select" id="medical-specialty" aria-label="진료과목">
         <option value="all">진료과목 전체</option>
       </select>
     </div>
+    <div class="filter-line"><span class="flabel">종류</span><div class="chip-list" id="medical-kind-chips">
+      <button class="chip filter-chip" data-kind="all" type="button" aria-pressed="true">전체<span class="chip-n"></span></button>
+      <button class="chip filter-chip" data-kind="er" type="button" aria-pressed="false"><span class="chip-dot" style="background:#2f6b53"></span>응급실<span class="chip-n"></span></button>
+      <button class="chip filter-chip" data-kind="moonlight" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>달빛어린이<span class="chip-n"></span></button>
+      <button class="chip filter-chip" data-kind="night" type="button" aria-pressed="false"><span class="chip-dot" style="background:#5f7fa3"></span>휴일·야간 병·의원<span class="chip-n"></span></button>
+      <button class="chip filter-chip" data-kind="pharmacy" type="button" aria-pressed="false"><span class="chip-dot" style="background:#c9a25a"></span>심야·휴일 약국<span class="chip-n"></span></button>
+    </div></div>
   </div>
 </section>
 
@@ -210,7 +209,7 @@ window.MAP_SITE = {
 </script>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="medical.js?v=20261208-3"></script>
+<script type="module" src="medical.js?v=20261211-1"></script>
 <script src="footer.js?v=20261210-1" defer></script>
 </body>
 </html>
