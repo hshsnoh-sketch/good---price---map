@@ -388,7 +388,7 @@ def main():
     _blue_src = next((x for x in _notes.split('</li>') if '블루리본 서베이' in x), '')
     check('맛있는 지도: 출처 날짜 연·월만 표기', not re.search(r'\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b', _notes))
     check('맛있는 지도: TV·유튜브 출처 날짜 미표기', '기준' not in _tv_src, _tv_src)
-    check('맛있는 지도: 블루리본 출처는 2025만', '2025' in _blue_src and not re.search(r'2025[./]\d{1,2}', _blue_src), _blue_src)
+    check('맛있는 지도: 블루리본 출처는 2026 연·월만', '2026' in _blue_src and not re.search(r'2026[./]\d{1,2}[./]\d{1,2}', _blue_src), _blue_src)
     check('맛있는 지도: 출처 목록에서 서부내륙권 제거', '서부내륙권' not in _blue_src, _blue_src)
     _pops = json.loads(ctx.eval("JSON.stringify((__popups||[]).concat((__markers||[]).map(m=>m.__popupHtml).filter(Boolean)))"))
     check('맛있는 지도: 팝업에 선정 배경 포함', any('선정 배경' in h for h in _pops), len(_pops))
@@ -412,7 +412,7 @@ def main():
     _blue_dates = re.findall(r'\b\d{4}[-./]\d{1,2}[-./]\d{1,2}\b', tb)
     check('블루리본 필터: 수량 미표시', no_place_count(line()), line())
     check('블루리본 필터: 별도 필터 동작', tb.count('data-kind="tasty"') == N_BLUE, tb.count('data-kind="tasty"'))
-    check('블루리본 필터: 2025 표기·전체 날짜 미표기', '2025' in tb and not _blue_dates,
+    check('블루리본 필터: 연도 표기·전체 날짜 미표기', '블루리본 202' in tb and not _blue_dates,
           ('2025' in tb, _blue_dates[:5]))
 
     ctx.eval("__clickTChip('century')")

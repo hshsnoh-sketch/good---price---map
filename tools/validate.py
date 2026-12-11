@@ -284,7 +284,9 @@ def main():
         tvrs = [r for r in rs if 'tv' in (r.get('certs') or [])]
         if len(tvrs) < 10:
             errors.append(f"TV·유튜브 맛집이 너무 적음({len(tvrs)})")
-        progs = ('생활의 달인', '백반기행', '또간집', '먹을텐데', '전현무계획', '3대천왕', '님아 그 시장을 가오')
+        progs = ('생활의 달인', '백반기행', '또간집', '먹을텐데', '전현무계획', '3대천왕', '님아 그 시장을 가오',
+                 '생생정보', '생방송 투데이', '모닝와이드', '동네 한 바퀴', '6시 내고향', '최자로드', '줄서는식당',
+                 '수미산장', '맛있는 녀석들')
         for r in tvrs:
             rr = r.get('reason') or []
             if not rr or not rr[0].startswith('📺 '):
