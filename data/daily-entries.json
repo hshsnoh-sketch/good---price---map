@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:16:00+09:00",
+  "updatedAt": "2026-12-13T08:09:00+09:00",
   "source": "공공기관·지자체 공식 공고와 응모 폼 직접 확인 (이벤트 목록 참고: ddalkak.work)",
   "note": "마감이 지난 항목은 넣지 않습니다. 확인하지 못한 값은 null 또는 '미공지'로 둡니다.",
   "items": [
@@ -18,7 +18,7 @@
       "announceDate": null,
       "announceNote": "공지에 없음",
       "completed": true,
-      "verifiedAt": "2026-12-11T08:11:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/goesan-best-content-vote-2612"
     },
     {
@@ -36,7 +36,7 @@
       "announceDate": null,
       "announceNote": "당첨자 개별 연락",
       "completed": true,
-      "verifiedAt": "2026-12-11T08:11:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/cwcf-webzine-quiz-2612"
     },
     {
@@ -54,7 +54,7 @@
       "announceDate": "2026-12-21",
       "announceNote": "개별 알림 · 구청 누리집 게시",
       "completed": false,
-      "verifiedAt": "2026-12-08T09:33:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/gyeyang-tour-survey-quiz-2612"
     },
     {
@@ -72,8 +72,26 @@
       "announceDate": null,
       "announceNote": "착한가격업소 누리집 공지사항 게시",
       "completed": true,
-      "verifiedAt": "2026-12-08T09:33:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/mois-goodprice-survey-2611"
+    },
+    {
+      "id": "shuc-esg-idea-vote-2612",
+      "title": "시흥도시공사 · 제7회 혁신·ESG경영 아이디어 공모전 시민 선호도 투표",
+      "event": "제7회 혁신·ESG경영 아이디어 공모전 시민 선호도 투표",
+      "org": "시흥도시공사",
+      "type": "survey",
+      "eligibility": "공사에 관심 있는 시민 누구나 · 로그인 불필요",
+      "prize": "시흥화폐 시루 5,000원권 (10명)",
+      "deadline": "2026-12-16T18:00+09:00",
+      "deadlineNote": "12.16(수) 18:00 마감",
+      "url": "https://www.shsi.or.kr/cop/bbs/selectBoardArticle.do?bbsId=Shfmc1st_main&menuNo=010000&nttId=34682&subMenuNo=011000&thirdMenuNo=&uuid=050868b6-13ae-4b12-8ec9-c1c52130edb9",
+      "applyUrl": "https://form.naver.com/response/5EPzKOKYNv9",
+      "announceDate": null,
+      "announceNote": "공지에 없음",
+      "completed": false,
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "source": "https://ddalkak.work/events/shuc-esg-idea-vote-2612"
     },
     {
       "id": "tt-best-tax-ruling-vote-2612",
@@ -90,7 +108,7 @@
       "announceDate": null,
       "announceNote": "투표 종료 후 1주일 이내 · 개별 안내",
       "completed": true,
-      "verifiedAt": "2026-12-11T08:11:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/tt-best-tax-ruling-vote-2612"
     },
     {
@@ -108,7 +126,7 @@
       "announceDate": null,
       "announceNote": "당첨자 개별 안내",
       "completed": false,
-      "verifiedAt": "2026-12-08T09:33:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/kofice-now-december-quiz-2612"
     },
     {
@@ -126,7 +144,7 @@
       "announceDate": "2026-12-21",
       "announceNote": "개별 문자",
       "completed": false,
-      "verifiedAt": "2026-12-08T09:33:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/seocho-stat-ox-quiz-2612"
     },
     {
@@ -144,8 +162,26 @@
       "announceDate": null,
       "announceNote": "공지에 없음",
       "completed": false,
-      "verifiedAt": "2026-12-11T08:11:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/kofice-homepage-satisfaction-survey-2612"
+    },
+    {
+      "id": "sfac-blog-content-vote-2612",
+      "title": "서울문화재단 · 2026 블로그 올해의 콘텐츠 투표",
+      "event": "2026 블로그 올해의 콘텐츠 투표",
+      "org": "서울문화재단",
+      "type": "survey",
+      "eligibility": "누구나 · 서울문화재단 블로그 이웃 추가 필요 · 로그인 불필요",
+      "prize": "배달의민족 상품권 1만원권 (30명) · 이디야커피 5,000원권 (20명)",
+      "deadline": "2026-12-18",
+      "deadlineNote": "12.18(금)까지 · 마감 시각 미공지",
+      "url": "https://blog.naver.com/i_sfac/224512619722",
+      "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdgnOHqcOT-veL-1B1tw6vb-XzkLnS4de4duoo5fQ_9BkwTuw/viewform",
+      "announceDate": null,
+      "announceNote": "당첨자 개별 안내",
+      "completed": false,
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "source": "https://ddalkak.work/events/sfac-blog-content-vote-2612"
     },
     {
       "id": "daedeok-life-crossword-2612",
@@ -162,8 +198,44 @@
       "announceDate": null,
       "announceNote": "개별 문자",
       "completed": false,
-      "verifiedAt": "2026-12-08T09:33:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/daedeok-life-crossword-2612"
+    },
+    {
+      "id": "junggu-gwangjang-survey-2612",
+      "title": "서울 중구청 · 중구 소식지 중구광장 구민 만족도 조사",
+      "event": "중구 소식지 중구광장 구민 만족도 조사",
+      "org": "서울 중구청",
+      "type": "survey",
+      "eligibility": "누구나 · 로그인 불필요 (휴대전화번호 입력)",
+      "prize": "이디야 커피 모바일 쿠폰 (100명)",
+      "deadline": "2026-12-20T23:30+09:00",
+      "deadlineNote": "12.20(일) 23:30 마감",
+      "url": "https://blog.naver.com/junggu4u/224500833118",
+      "applyUrl": "https://form.naver.com/response/LAkb7Ymy3v9",
+      "announceDate": null,
+      "announceNote": "2027년 1월호 모바일 중구광장 게시 · 개별 안내",
+      "completed": false,
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "source": "https://ddalkak.work/events/junggu-gwangjang-survey-2612"
+    },
+    {
+      "id": "gangwon-2027-citizen-voice-survey-2612",
+      "title": "강원특별자치도 · 2027 도민 목소리 청취 이벤트",
+      "event": "2027 도민 목소리 청취 이벤트",
+      "org": "강원특별자치도",
+      "type": "survey",
+      "eligibility": "강원특별자치도에 관심 있는 누구나 · 로그인 불필요",
+      "prize": "강원더몰 상품권 3만원권 (22명) · 1만원권 (15명) · 치킨 세트 (6명, 도지사 TMI 참여자 2명 포함)",
+      "deadline": "2026-12-20",
+      "deadlineNote": "12.20(일)까지 · 마감 시각 미공지",
+      "url": "https://blog.naver.com/gwdoraeyo/224504126819",
+      "applyUrl": "https://form.naver.com/response/16Lc6DKwgBD",
+      "announceDate": null,
+      "announceNote": "경품 개별 발송",
+      "completed": false,
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "source": "https://ddalkak.work/events/gangwon-2027-citizen-voice-survey-2612"
     },
     {
       "id": "gov-normalization-campaign-survey-2612",
@@ -180,7 +252,7 @@
       "announceDate": "2027-01-08",
       "announceNote": "당첨자 개별 안내",
       "completed": false,
-      "verifiedAt": "2026-12-11T08:11:00+09:00",
+      "verifiedAt": "2026-12-13T08:07:00+09:00",
       "source": "https://ddalkak.work/events/gov-normalization-campaign-survey-2612"
     },
     {
@@ -200,60 +272,6 @@
       "completed": false,
       "verifiedAt": "2026-12-08T09:33:00+09:00",
       "source": "https://ddalkak.work/events/visitbusan-warm-up-prescription-2612"
-    },
-    {
-      "id": "junggu-gwangjang-survey-2612",
-      "title": "서울 중구청 · 중구 소식지 중구광장 구민 만족도 조사",
-      "event": "중구 소식지 중구광장 구민 만족도 조사",
-      "org": "서울 중구청",
-      "type": "survey",
-      "eligibility": "누구나 · 로그인 불필요 (휴대전화번호 입력)",
-      "prize": "이디야 커피 모바일 쿠폰 (100명)",
-      "deadline": "2026-12-20T23:30+09:00",
-      "deadlineNote": "12.20(일) 23:30 마감",
-      "url": "https://blog.naver.com/junggu4u/224500833118",
-      "applyUrl": "https://form.naver.com/response/LAkb7Ymy3v9",
-      "announceDate": null,
-      "announceNote": "2027년 1월호 모바일 중구광장 게시 · 개별 안내",
-      "completed": false,
-      "verifiedAt": "2026-12-12T08:16:00+09:00",
-      "source": "https://ddalkak.work/events/junggu-gwangjang-survey-2612"
-    },
-    {
-      "id": "nmf-newsletter-survey-2612",
-      "title": "국립박물관문화재단 · 2026 뉴스레터 만족도 조사",
-      "event": "2026 뉴스레터 만족도 조사",
-      "org": "국립박물관문화재단",
-      "type": "survey",
-      "eligibility": "누구나 · 로그인 불필요",
-      "prize": null,
-      "deadline": "2026-12-20T23:30+09:00",
-      "deadlineNote": "12.20(일) 23:30 마감",
-      "url": "https://blog.naver.com/nmf_korea/224502703116",
-      "applyUrl": "https://form.naver.com/response/5HP56RXqhUO",
-      "announceDate": null,
-      "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2026-12-12T08:16:00+09:00",
-      "source": "https://ddalkak.work/events/nmf-newsletter-survey-2612"
-    },
-    {
-      "id": "gangwon-2027-citizen-voice-survey-2612",
-      "title": "강원특별자치도 · 2027 도민 목소리 청취 이벤트",
-      "event": "2027 도민 목소리 청취 이벤트",
-      "org": "강원특별자치도",
-      "type": "survey",
-      "eligibility": "강원특별자치도에 관심 있는 누구나 · 로그인 불필요",
-      "prize": "강원더몰 상품권 3만원권 (22명) · 1만원권 (15명) · 치킨 세트 (6명, 도지사 TMI 참여자 2명 포함)",
-      "deadline": "2026-12-20",
-      "deadlineNote": "12.20(일)까지 · 마감 시각 미공지",
-      "url": "https://blog.naver.com/gwdoraeyo/224504126819",
-      "applyUrl": "https://form.naver.com/response/16Lc6DKwgBD",
-      "announceDate": null,
-      "announceNote": "경품 개별 발송",
-      "completed": false,
-      "verifiedAt": "2026-12-12T08:16:00+09:00",
-      "source": "https://ddalkak.work/events/gangwon-2027-citizen-voice-survey-2612"
     }
   ]
 }
