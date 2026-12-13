@@ -210,7 +210,7 @@ def main():
         if len(rs) < 300:
             errors.append(f"맛있는 지도 수록이 너무 적음({len(rs)})")
         CERT_OK = {'tv', 'cheonan_matjip', 'cheonan_bbangso', 'asan_best', 'mfds_grade',
-                   'mfds_ansim', 'blue_ribbon', 'century', 'chakhan'}
+                   'mfds_ansim', 'blue_ribbon', 'century', 'chakhan', 'waiting'}
         DISC_OK = {'chakhan', 'onnuri', 'century'}
         seen = set()
         coord_n = menu_n = tel_n = star_n = kakao_n = 0

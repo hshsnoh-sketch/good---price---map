@@ -1338,8 +1338,28 @@
   // ════════════════════════════════════════════════════════
   const TS = {
     cert: 'all', city: 'all', cat: 'all', sort: 'cert', q: '',
-    near: false, pos: null, limit: 60, active: null, reason: null
+    near: false, pos: null, limit: 60, active: null, reason: null,
+    wband: 'all'   // 웨이팅맛집 선택 시 대기 팀 수 구간(all · 10 · 5-9 · 3-4)
   };
+  const WBAND_LABEL = { all: '전체', '10': '대기 10팀 이상', '5-9': '5~9팀', '3-4': '3~4팀' };
+  const PLATFORM_LABEL = { catchtable: '캐치테이블', tabling: '테이블링' };
+  const wIsWait = (c) => c === 'waitlunch' || c === 'waitdinner';
+  const wValue = (r, kind) => {
+    const w = r.waiting;
+    if (!w) return null;
+    const v = kind === 'dinner' ? w.dinner_max : w.lunch_max;
+    return (v === undefined) ? null : v;
+  };
+  const wKind = () => (TS.cert === 'waitdinner' ? 'dinner' : 'lunch');
+  function wBandOk(r) {
+    if (TS.wband === 'all') return true;
+    const v = wValue(r, wKind());
+    if (v == null) return false;
+    if (TS.wband === '10') return v >= 10;
+    if (TS.wband === '5-9') return v >= 5 && v <= 9;
+    if (TS.wband === '3-4') return v >= 3 && v <= 4;
+    return true;
+  }
   let TASTY = null, tastyMeta = null, tastyLayer = null, tastyReady = false;
   const TASTY_ID = new Map();
 
@@ -1375,6 +1395,8 @@
 
   function tCertOk(r, c) {
     if (c === 'all') return true;
+    if (c === 'waitlunch') return (wValue(r, 'lunch') ?? 0) >= 3;
+    if (c === 'waitdinner') return (wValue(r, 'dinner') ?? 0) >= 3;
     if (c === 'matjip') return r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso');
     if (c === 'best') return r.certs.includes('asan_best');
     if (c === 'hyg') return r.certs.includes('mfds_grade') || r.certs.includes('mfds_ansim');
@@ -1409,7 +1431,9 @@
 
   function computeTasty() {
     const T = tTokens();
+    const waitingMode = wIsWait(TS.cert);
     let list = TASTY.filter(r => tCertOk(r, TS.cert));
+    if (waitingMode) list = list.filter(wBandOk);
     if (TS.city !== 'all') list = list.filter(r => r.city === TS.city);
     if (TS.cat !== 'all') list = list.filter(r => foodCategory(r) === TS.cat);
     if (T.length) list = list.filter(r => tHits(r, T) > 0);
@@ -1418,7 +1442,10 @@
     const st = (r) => (r.stars == null ? -1 : r.stars);
     const rv = (r) => Math.max(r.kakaoReviews || 0, r.starsCount || 0);
     const sorted = list.slice();
-    if (T.length && TS.sort === 'cert') {
+    if (waitingMode && TS.sort === 'cert') {
+      const k = wKind();
+      sorted.sort((a, b) => ((wValue(b, k) ?? -1) - (wValue(a, k) ?? -1)) || byName(a, b));
+    } else if (T.length && TS.sort === 'cert') {
       sorted.sort((a, b) => tHits(b, T) - tHits(a, T) || b.certs.length - a.certs.length || byName(a, b));
     } else if (TS.sort === 'stars') {
       sorted.sort((a, b) => st(b) - st(a) || rv(b) - rv(a) || byName(a, b));
@@ -1501,6 +1528,25 @@
     return `<p class="t-rate">${bits.join('<span class="muted">·</span>')}</p>`;
   }
 
+  function wText(v) {
+    if (v == null) return '값 없음(영업 전·마감)';
+    return v === 0 ? '없음 (0팀)' : `최대 ${v}팀`;
+  }
+
+  function tWaiting(r) {
+    const w = r.waiting;
+    if (!w) return '';
+    const bits = [];
+    if ((w.lunch_max ?? 0) >= 3) bits.push(`<span class="badge badge--wait">점심 최대 ${w.lunch_max}팀</span>`);
+    if ((w.dinner_max ?? 0) >= 3) bits.push(`<span class="badge badge--wait badge--wait-d">저녁 최대 ${w.dinner_max}팀</span>`);
+    if (!bits.length) return '';
+    const pf = PLATFORM_LABEL[w.platform] || '웨이팅';
+    const link = w.url
+      ? `<a class="wait-go" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(pf)}</a>`
+      : `<span class="wait-go">${esc(pf)}</span>`;
+    return `<p class="t-wait">${bits.join('')}<span class="wait-meta">${link} · 토·일 실측</span></p>`;
+  }
+
   function tDisc(r) {
     const ds = r.discount || [];
     if (!ds.length) {
@@ -1526,6 +1572,7 @@
         </div>
         <p class="c-sub">${esc(r.cat)} · ${esc(area)}</p>
         <p class="c-meta"><span>${esc(r.addr)}</span>${d != null ? `<span class="c-dist">${fmtDist(d)}</span>` : ''}</p>
+        ${tWaiting(r)}
         ${tMenu(r)}
         ${tReason(r)}
         ${tRate(r)}
@@ -1550,6 +1597,9 @@
       <div class="p-row"><span>대표메뉴</span><b>${r.menu ? esc(r.menu) : '미제공'}</b></div>
       <div class="p-row"><span>주소</span><b>${esc(r.addr)}</b></div>
       ${tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(r.tel)}</a></b></div>` : ''}
+      ${r.waiting ? `<div class="p-row"><span>주말 점심 대기</span><b>${wText(r.waiting.lunch_max)}</b></div>` : ''}
+      ${r.waiting ? `<div class="p-row"><span>주말 저녁 대기</span><b>${wText(r.waiting.dinner_max)}</b></div>` : ''}
+      ${(r.waiting && r.waiting.url) ? `<div class="p-row"><span>웨이팅</span><b><a href="${esc(r.waiting.url)}" target="_blank" rel="noopener">${esc(PLATFORM_LABEL[r.waiting.platform] || '웨이팅')}에서 보기</a></b></div>` : ''}
       <div class="p-row"><span>평점</span><b>${r.stars != null ? '★ ' + r.stars.toFixed(1) + ' (구글 ' + nf.format(r.starsCount || 0) + ')' : '구글 정보 없음'}</b></div>
       <div class="p-row"><span>카카오 리뷰</span><b>${r.kakaoReviews != null ? nf.format(r.kakaoReviews) + '건' : '정보 없음'}</b></div>
       ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(displayReason).map(esc).join('<br>')}</p>` : ''}
@@ -1564,9 +1614,10 @@
     </div>`;
   }
 
-  function tastyPinIcon(r) {
+  function tastyPinIcon(r, waitMode) {
     let cls = 't-pin--hyg';
-    if (r.certs.includes('blue_ribbon') || r.certs.includes('century')) cls = 't-pin--blue';
+    if (waitMode && r.waiting) cls = 't-pin--wait';
+    else if (r.certs.includes('blue_ribbon') || r.certs.includes('century')) cls = 't-pin--blue';
     else if (r.certs.includes('tv')) cls = 't-pin--tv';
     else if (r.certs.includes('cheonan_matjip') || r.certs.includes('cheonan_bbangso')) cls = 't-pin--matjip';
     else if (r.certs.includes('asan_best')) cls = 't-pin--best';
@@ -1595,7 +1646,7 @@
       html = `<div class="empty"><b>조건에 맞는 맛집이 없습니다.</b><br>`
         + `검색어를 줄이거나 필터를 ‘전체’로 바꿔 보세요.</div>`;
     } else {
-      html += `<div class="tsec"><h2>${R.searching ? '검색 결과' : '검증 맛집'}</h2>`
+      html += `<div class="tsec"><h2>${R.searching ? '검색 결과' : (wIsWait(TS.cert) ? (TS.cert === 'waitlunch' ? '웨이팅맛집(점심)' : '웨이팅맛집(저녁)') : '검증 맛집')}</h2>`
         + `<span class="cnt" aria-hidden="true"></span></div>`;
       html += shown.map(tCard).join('');
       if (R.list.length > shown.length) {
@@ -1616,9 +1667,10 @@
     }
     tastyLayer.clearLayers();
     TASTY_ID.clear();
+    const waitMode = wIsWait(TS.cert);
     R.list.forEach(r => {
       if (!r.lat) return;
-      const m = L.marker([r.lat, r.lng], { icon: tastyPinIcon(r), title: r.name });
+      const m = L.marker([r.lat, r.lng], { icon: tastyPinIcon(r, waitMode), title: r.name });
       bindPinPopup(m, tPopup(r), { minWidth: 270 });
       m.__id = r.id;
       tastyLayer.addLayer(m);
@@ -1635,11 +1687,20 @@
   }
 
   function renderTastyLine(R) {
+    const waitingMode = wIsWait(TS.cert);
     let line = TS.q
       ? `🍴 ‘${esc(TS.q)}’ 검색`
       : '🍴 검증 맛집';
-    if (TS.near && TS.pos) line += ' · 가까운 순';
+    if (waitingMode) {
+      line = TS.cert === 'waitlunch' ? '🍴 웨이팅맛집(점심)' : '🍴 웨이팅맛집(저녁)';
+      if (TS.wband !== 'all') line += ` · ${WBAND_LABEL[TS.wband]}`;
+    } else if (TS.near && TS.pos) line += ' · 가까운 순';
+    if (waitingMode && TS.near && TS.pos && TS.sort === 'near') line += ' · 가까운 순';
     $('#resultLine').innerHTML = line;
+    const sub = $('#waitSub');
+    if (sub) sub.hidden = !waitingMode;
+    const srcNote = $('#tastySourceNote');
+    if (srcNote) srcNote.hidden = !waitingMode;
     const notice = {
       all: `공식·공공 자료로 확인된 곳만 실었습니다. <b>선정 배경</b>은 원자료에 적힌 지정 사실만 표시합니다.`,
       matjip: '천안시가 공식 지정한 <b>「천안맛집」</b>입니다.',
@@ -1647,7 +1708,9 @@
       hyg: '식약처 <b>위생등급(매우우수·우수)</b>과 2026년 통합된 <b>식품안심업소</b> 지정 업소입니다.',
       blue: '<b>블루리본서베이: 전국의 맛집 2026</b> 수록 천안·아산 맛집과 <b>중기부 백년가게</b> 음식점입니다. 2025년 서부내륙권 선정 업소는 그 연도를 함께 표시합니다.',
       tv: '<b>TV·유튜브</b> 방송에서 소개된 천안·아산 맛집입니다. 프로그램·회차·방영 정보는 <b>선정 배경</b>에, 현재 영업 여부·주소·좌표는 지도에서 확인했습니다.',
-      disc: '<b>우리동네 할인 지도</b>의 착한가격·온누리와 이름·좌표(120m 이내)로 맞은 곳, 백년가게 지정 음식점을 표시합니다.'
+      disc: '<b>우리동네 할인 지도</b>의 착한가격·온누리와 이름·좌표(120m 이내)로 맞은 곳, 백년가게 지정 음식점을 표시합니다.',
+      waitlunch: '토·일 점심 피크타임(12:30)에 실제 대기 <b>3팀 이상</b>이었던 매장입니다(토 12/12·일 12/13 중 최대). 팀 수는 실측 시점 값이라 방문 직전 플랫폼에서 다시 확인하세요. 매월 1일 업데이트됩니다.',
+      waitdinner: '토·일 저녁 피크타임(18:30)에 실제 대기 <b>3팀 이상</b>이었던 매장입니다(토 12/12·일 12/13 중 최대). 팀 수는 실측 시점 값이라 방문 직전 플랫폼에서 다시 확인하세요. 매월 1일 업데이트됩니다.'
     }[TS.cert] || '';
     $('#notice').innerHTML = notice;
     const h = $('#mapHint');
@@ -1691,6 +1754,15 @@
         <li><b>별점·리뷰</b> — 별점은 구글 지도, 리뷰 수는 카카오맵 자료이며, 값이 없는 곳은 별도로 안내합니다.</li>
       </ul>
       <p style="margin:10px 0 0"><b>출처</b></p><ul>${src}</ul>`;
+  }
+
+  function setWBand(band) {
+    TS.wband = band || 'all';
+    $$('.wchip').forEach(x => {
+      const on = x.dataset.wband === TS.wband;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
   }
 
   function tFocusOn(id) {
@@ -1769,6 +1841,14 @@
         x.classList.toggle('is-on', on);
         x.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+      // 웨이팅맛집을 벗어나면 대기 구간은 '전체'로 돌린다
+      if (!wIsWait(TS.cert)) setWBand('all');
+      TS.limit = 60; TS._fit = false;
+      renderTasty();
+      if (window.innerWidth <= 900) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }));
+    $$('.wchip').forEach(b => b.addEventListener('click', () => {
+      setWBand(b.dataset.wband);
       TS.limit = 60; TS._fit = false;
       renderTasty();
       if (window.innerWidth <= 900) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -1808,7 +1888,7 @@
     renderTastyNotes();
     renderTastyCounts();
     const row = $('#srcTastyRow');
-    if (row) row.textContent = '천안·아산맛집 · TV·유튜브 · 블루리본 2026 · 백년가게 · 모범음식점 · 위생우수';
+    if (row) row.textContent = '천안·아산맛집 · TV·유튜브 · 블루리본 2026 · 백년가게 · 모범음식점 · 위생우수 · 웨이팅 실측';
   }
 
   function setMode(mode) {

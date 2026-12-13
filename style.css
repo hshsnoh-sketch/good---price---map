@@ -440,6 +440,7 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
   --blue:#7c3aed;   --blue-soft:#f4eeff;
   --tv:#dc2626;     --tv-soft:#fee2e2;
   --disc:#1d4ed8;   --disc-soft:#e8efff;
+  --wait:#c2410c;   --wait-soft:#ffedd5;
   --tasty:#c2410c;
 }
 /* 모드 전환: 히어로 최상단 바 */
@@ -492,6 +493,35 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 .sw--matjip{background:var(--matjip)} .sw--best{background:var(--best)}
 .sw--hyg{background:var(--hyg)} .sw--blue{background:var(--blue)} .sw--disc{background:var(--disc)}
 .sw--tv{background:var(--tv)}
+/* 웨이팅맛집(점심·저녁) — 2026-12-12(토)·13(일) 피크타임 4회 실측 */
+.tchip.is-on.tchip--wait{background:var(--wait);border-color:var(--wait)}
+.tchip.is-on.tchip--wait-l{background:var(--wait-l);border-color:var(--wait-l);color:#fff}
+.tchip.is-on.tchip--wait-d{background:var(--wait-d);border-color:var(--wait-d);color:#fff}
+.sw--wait{background:var(--wait)}
+.sw--wait-l{background:var(--wait-l)}
+.sw--wait-d{background:var(--wait-d)}
+.badge--wait{background:var(--wait-soft);color:#9a3412;border:1px solid #fed7aa}
+.badge--wait-d{color:#7c2d12}
+.t-wait{margin:6px 0 0;padding:0 13px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.t-wait .badge{font-size:10.5px}
+.wait-meta{margin-left:2px;font-size:10.5px;color:var(--ink-3);font-weight:700}
+.wait-go{color:var(--wait);font-weight:800;text-decoration:none;border-bottom:1px solid #fdba74}
+.t-pin--wait{background:var(--wait)}
+/* 대기 팀 수 세부 분류 칩 */
+.wchip{display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;border-radius:999px;
+  border:1px solid #d9d1d6;background:#faf8f9;color:#5e4d58;font-family:inherit;font-size:11.5px;
+  font-weight:700;line-height:1.45;white-space:nowrap;flex:0 0 auto;cursor:pointer;transition:.16s ease}
+.wchip:hover{border-color:#bfb2ba;color:#463741}
+.wchip.is-on{background:var(--wait);border-color:var(--wait);color:#fff}
+.wchip:active{transform:scale(.97)}
+.fbar .chip-list > .wchip{flex:0 0 auto}
+/* 웨이팅맛집 설명 */
+.wait-note{margin:1px 0 0;padding:8px 11px;border:1px solid #dcd7d1;border-radius:10px;
+  background:#f7f6f1;color:#4f584d;font-size:11px;line-height:1.5}
+.wait-note p{margin:0}
+.wait-note p + p{margin-top:3px}
+.wait-note b{color:#3c4a3e;font-weight:800}
+.wait-note[hidden]{display:none!important}
 
 /* 맛집 카드 */
 .card--tasty .c-top{gap:5px}
@@ -588,6 +618,9 @@ body.mode-tasty .map-legend--tasty{display:flex}
   --blue:#5c718e; --blue-soft:#edf0f3;
   --tv:#ae5449; --tv-soft:#f8ece8;
   --disc:#527e8a; --disc-soft:#eaf1f2;
+  --wait:#846d7b; --wait-soft:#f3eff1;
+  --wait-l:#846d7b; --wait-l-soft:#f3eff1;
+  --wait-d:#846d7b; --wait-d-soft:#f3eff1;
   --tasty:#a85e49;
 }
 
@@ -656,7 +689,8 @@ body.mode-tasty .map-legend--tasty{display:flex}
 .chip.is-on.chip--chakhan,.chip.is-on.chip--onnuri,.chip.is-on.chip--telecom,
 .chip.is-on.chip--family,.chip.is-on.chip--market,
 .tchip.is-on.tchip--matjip,.tchip.is-on.tchip--best,.tchip.is-on.tchip--hyg,
-.tchip.is-on.tchip--blue,.tchip.is-on.tchip--tv,.tchip.is-on.tchip--disc{
+.tchip.is-on.tchip--blue,.tchip.is-on.tchip--tv,.tchip.is-on.tchip--disc,
+.tchip.is-on.tchip--wait-l,.tchip.is-on.tchip--wait-d{
   color:#fff;
 }
 .seg{background:#e8ede5}
