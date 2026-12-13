@@ -182,6 +182,14 @@ def main():
                     else:
                         check(f'{tag} 클러스터 확대 후 핀 탭 → 정보창 유지', False, 'no pin after cluster')
 
+                    # 범례 표시 여부 확인: 모바일은 숨김, 데스크톱은 유지
+                    legend_shown = page.evaluate(
+                        "() => [...document.querySelectorAll('.map-legend')].some(e => e.offsetParent !== null)")
+                    if mobile:
+                        check(f'{tag} 모바일: 지도 안 범례 숨김', legend_shown is False, legend_shown)
+                    else:
+                        check(f'{tag} 데스크톱: 지도 안 범례 유지', legend_shown is True, legend_shown)
+
                     check(f'{tag} 콘솔 오류 0', len(errors) == 0, errors[:2])
                     ctx.close()
             browser.close()

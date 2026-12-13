@@ -36,7 +36,7 @@
 
   // 핀 정보창(팝업) 설정 — 지도 클릭으로 닫히는 처리는 app 쪽에서 직접(핀 탭 직후 오는
   // 모바일 고스트 탭/중복 클릭에 닫히지 않도록) 한다.
-  const POPUP_OPTS = { maxWidth: 310, minWidth: 260, closeOnClick: false, autoPan: true, autoPanPadding: [18, 30] };
+  const POPUP_OPTS = { maxWidth: 310, minWidth: 250, closeOnClick: false, autoPan: true, autoPanPaddingTopLeft: [12, 52], autoPanPaddingBottomRight: [12, 16] };
   let lastPinTapAt = 0;   // 마지막으로 핀을 누른 시각 (ms)
   let activePopup = null; // { id, popup } — 지도에 직접 띄운 정보창
 
@@ -915,6 +915,8 @@
 
   function storePopup(s) {
     const tel = s.tel ? telHref(s.tel) : '';
+    const hasMenu = s.menu && s.menu !== '—' && s.menu !== '미제공';
+    const hasHours = s.hours && !s.hours.includes('미제공');
     return `
     <div class="pop">
       <h3>${esc(s.name)}</h3>
@@ -923,11 +925,11 @@
         ${s.onnuri ? '<span class="badge badge--onnuri">온누리 가맹</span>' : ''}
       </div>
       <p class="p-sub">${esc(s.induty.replace(/_/g, ' '))} · ${esc(sArea(s))}</p>
-      <div class="p-row"><span>대표메뉴</span><b>${esc(s.menu || '—')}${s.price != null ? ' ' + won(s.price) : ''}</b></div>
-      <div class="p-row"><span>결제</span><b>${esc(s.pay)}</b></div>
+      ${hasMenu ? `<div class="p-row"><span>대표메뉴</span><b>${esc(s.menu)}${s.price != null ? ' ' + won(s.price) : ''}</b></div>` : ''}
+      ${tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(s.tel)}</a></b></div>` : ''}
       <div class="p-row"><span>주소</span><b>${esc(s.addr)}</b></div>
-      ${s.tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(s.tel)}</a></b></div>` : ''}
-      <div class="p-row"><span>영업시간</span><b>${s.hours ? esc(s.hours) : '미제공 · 방문 전 확인'}</b></div>
+      ${hasHours ? `<div class="p-row"><span>영업시간</span><b>${esc(s.hours)}</b></div>` : ''}
+      <div class="p-row"><span>결제</span><b>${esc(s.pay)}</b></div>
       ${s.onnuri ? '<p class="p-warn">온누리 명단에 같은 이름이 있는 곳입니다(구역 단위 표시)</p>' : ''}
       <div class="p-acts">
         <a class="act act--nav" href="${naverUrl(s.name, s.addr)}" target="_blank" rel="noopener">네이버</a>
@@ -1529,8 +1531,8 @@
   }
 
   function wText(v) {
-    if (v == null) return '값 없음(영업 전·마감)';
-    return v === 0 ? '없음 (0팀)' : `최대 ${v}팀`;
+    if (v == null) return '대기 없음';
+    return v === 0 ? '대기 없음' : `최대 ${v}팀`;
   }
 
   function tWaiting(r) {
@@ -1589,23 +1591,49 @@
   function tPopup(r) {
     const tel = r.tel ? telHref(r.tel) : '';
     const area = [r.city === '아산시' ? '아산' : '천안', r.gu, r.dong].filter(Boolean).join(' ');
+    const hasDiscount = (r.discount || []).length > 0;
+    const hasStars = r.stars != null;
+    const hasKakao = r.kakaoReviews != null;
+    const hasReason = (r.reason || []).length > 0;
+    const hasMenu = r.menu && r.menu !== '미제공' && r.menu !== '—';
+
+    // 웨이팅 정보 (대기 있는 경우 최우선 배치)
+    let waitHtml = '';
+    if (r.waiting) {
+      const w = r.waiting;
+      const l = w.lunch_max;
+      const d = w.dinner_max;
+      const lStr = (l != null && l > 0) ? `최대 ${l}팀` : '대기 없음';
+      const dStr = (d != null && d > 0) ? `최대 ${d}팀` : '대기 없음';
+      const pf = PLATFORM_LABEL[w.platform] || '웨이팅';
+      waitHtml = `
+      <div class="p-row p-row--wait"><span>주말 저녁 대기</span><b>${dStr}</b></div>
+      <div class="p-row p-row--wait"><span>주말 점심 대기</span><b>${lStr}</b></div>
+      ${w.url ? `<div class="p-row"><span>웨이팅 링크</span><b><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(pf)}에서 보기 ↗</a></b></div>` : ''}`;
+    }
+
+    // 평점·리뷰 (데이터 있는 것만 간결하게)
+    let rateHtml = '';
+    if (hasStars && hasKakao) {
+      rateHtml = `<div class="p-row"><span>평점·리뷰</span><b>★ ${r.stars.toFixed(1)} · 카카오 ${nf.format(r.kakaoReviews)}건</b></div>`;
+    } else if (hasStars) {
+      rateHtml = `<div class="p-row"><span>구글 평점</span><b>★ ${r.stars.toFixed(1)} (${nf.format(r.starsCount || 0)})</b></div>`;
+    } else if (hasKakao) {
+      rateHtml = `<div class="p-row"><span>카카오 리뷰</span><b>${nf.format(r.kakaoReviews)}건</b></div>`;
+    }
+
     return `
     <div class="pop">
       <h3>${esc(r.name)}</h3>
       <div class="p-badges">${tBadges(r, 6)}</div>
       <p class="p-sub">${esc(r.cat)} · ${esc(area)}</p>
-      <div class="p-row"><span>대표메뉴</span><b>${r.menu ? esc(r.menu) : '미제공'}</b></div>
-      <div class="p-row"><span>주소</span><b>${esc(r.addr)}</b></div>
+      ${waitHtml}
       ${tel ? `<div class="p-row"><span>전화</span><b><a href="${tel}">${esc(r.tel)}</a></b></div>` : ''}
-      ${r.waiting ? `<div class="p-row"><span>주말 점심 대기</span><b>${wText(r.waiting.lunch_max)}</b></div>` : ''}
-      ${r.waiting ? `<div class="p-row"><span>주말 저녁 대기</span><b>${wText(r.waiting.dinner_max)}</b></div>` : ''}
-      ${(r.waiting && r.waiting.url) ? `<div class="p-row"><span>웨이팅</span><b><a href="${esc(r.waiting.url)}" target="_blank" rel="noopener">${esc(PLATFORM_LABEL[r.waiting.platform] || '웨이팅')}에서 보기</a></b></div>` : ''}
-      <div class="p-row"><span>평점</span><b>${r.stars != null ? '★ ' + r.stars.toFixed(1) + ' (구글 ' + nf.format(r.starsCount || 0) + ')' : '구글 정보 없음'}</b></div>
-      <div class="p-row"><span>카카오 리뷰</span><b>${r.kakaoReviews != null ? nf.format(r.kakaoReviews) + '건' : '정보 없음'}</b></div>
-      ${(r.reason || []).length ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(displayReason).map(esc).join('<br>')}</p>` : ''}
-      ${(r.discount || []).length
-        ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>`
-        : '<p class="p-warn">💸 할인 연동 없음 (일반 맛집) · 지역화폐 가맹 여부는 현장 확인</p>'}
+      <div class="p-row"><span>주소</span><b>${esc(r.addr)}</b></div>
+      ${hasMenu ? `<div class="p-row"><span>대표메뉴</span><b>${esc(r.menu)}</b></div>` : ''}
+      ${rateHtml}
+      ${hasReason ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(displayReason).map(esc).join('<br>')}</p>` : ''}
+      ${hasDiscount ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>` : ''}
       <div class="p-acts">
         <a class="act act--nav" href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버 지도</a>
         <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>

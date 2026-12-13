@@ -134,7 +134,7 @@ function openPopup(row, marker) {
   state.selectedId = row.id;
   renderDetail(row);
   highlightSelectedRow();
-  L.popup({ closeButton: true, closeOnClick: false, autoPan: true, maxWidth: 300, className: 'medical-popup' })
+  L.popup({ closeButton: true, closeOnClick: false, autoPan: true, autoPanPaddingTopLeft: [12, 52], autoPanPaddingBottomRight: [12, 16], maxWidth: 300, className: 'medical-popup' })
     .setLatLng(marker.getLatLng())
     .setContent(popupHtml(row))
     .openOn(state.map);

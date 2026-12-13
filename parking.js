@@ -88,7 +88,7 @@ function renderFeePanel(row) {
 function openParkingPopup(row, marker) {
   state.lastPinTapAt = Date.now(); state.selectedId = row.id; renderDetail(row); highlightSelectedRow();
   const popupHtml = `<div class="popup-title">${escapeHtml(row.name)}</div><div class="popup-sub">${escapeHtml(row.address)}</div><div class="popup-badges"><span class="popup-badge">${escapeHtml(priceLabel(row))}</span><span class="popup-badge">${formatSpaces(row.totalSpaces)}</span><span class="popup-badge popup-fee">${escapeHtml(feeShortLabel(row))}</span>${hasEvStation(row) ? '<span class="popup-badge">전기차충전소</span>' : ''}</div>`;
-  L.popup({ closeButton:true, closeOnClick:false, autoPan:true, maxWidth:310, className:'parking-popup' }).setLatLng(marker.getLatLng()).setContent(popupHtml).openOn(state.map);
+  L.popup({ closeButton:true, closeOnClick:false, autoPan:true, autoPanPaddingTopLeft:[12,52], autoPanPaddingBottomRight:[12,16], maxWidth:310, className:'parking-popup' }).setLatLng(marker.getLatLng()).setContent(popupHtml).openOn(state.map);
 }
 function makeMarker(row) {
   if (!hasCoordinates(row)) return null;

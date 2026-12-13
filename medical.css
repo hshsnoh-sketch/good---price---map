@@ -150,7 +150,7 @@ button{cursor:pointer}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(83,119,91,.22)!important}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#55795f!important;color:#fff!important;font-family:inherit!important;font-weight:800!important}
 .medical-popup .leaflet-popup-content-wrapper{border:1px solid #dce5da;border-radius:13px;background:#fffefa;color:#2d3c31;box-shadow:0 8px 22px rgba(45,63,47,.15)}
-.medical-popup .leaflet-popup-content{margin:11px 13px;min-width:190px}
+.medical-popup .leaflet-popup-content{margin:11px 13px;min-width:190px;max-height:min(320px,46vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
 .popup-title{margin:0 0 5px;font-size:12px;font-weight:850}
 .popup-sub{color:#748176;font-size:9px;line-height:1.4}
 .popup-hours{color:#4f6b57;font-size:9.5px;font-weight:750;line-height:1.4;margin-top:3px}
@@ -164,6 +164,8 @@ button{cursor:pointer}
   .med-layout{display:flex;flex-direction:column;align-items:stretch;gap:10px}
   .map-card{order:-1;width:100%}
   .map-card,.side-panel{height:auto;max-height:none;min-height:0}
+  /* 2026-12-13: 모바일에서는 지도 안 범례 박스가 지도를 가려 숨긴다(PC는 그대로 표시). */
+  .map-legend{display:none!important}
 }
 @media(max-width:640px){
   .med-hero{gap:9px;padding:11px 14px 10px}
@@ -184,7 +186,7 @@ button{cursor:pointer}
   .med-main{padding:9px 10px 24px}
   .results-heading{margin:0 2px 8px}
   .results-summary{font-size:10px}
-  .map-card{height:44vh;min-height:300px;max-height:440px;border-radius:15px}
+  .map-card{height:54vh;min-height:360px;max-height:520px;border-radius:15px}
   .detail-card{padding:12px}
   .detail-card h2{font-size:16px}
   .result-list{max-height:360px;min-height:140px}
@@ -193,7 +195,6 @@ button{cursor:pointer}
   .data-notes{grid-template-columns:1fr;gap:8px;margin-top:10px}
   .map-status{right:9px;bottom:62px;max-width:52%;font-size:8px}
   .map-toolbar{top:9px;left:50px;right:9px;flex-wrap:wrap}
-  .map-legend{left:9px;bottom:28px;top:auto;right:auto;gap:5px 7px;font-size:9.5px;padding:5px 8px}
   .med-footer{padding:0 12px 18px}
 }
 @media(max-width:360px){

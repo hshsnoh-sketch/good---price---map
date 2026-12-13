@@ -315,9 +315,11 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 /* 정보창 여백 — 내용 여백을 마진에서 래퍼 패딩으로 옮겨 위아래가 잘리지 않고
    길찾기 버튼 아래(그리고 제목 위)에 10px 숨 쉴 틈을 준다(2026-12-08) */
 .leaflet-popup-content-wrapper{border-radius:13px;box-shadow:0 12px 32px -10px rgba(16,24,40,.35);padding:10px 14px}
-.leaflet-popup-content{margin:0 !important;width:auto !important}
-.leaflet-popup-close-button{top:5px !important;right:5px !important}
-.pop{width:234px;padding:0}
+.leaflet-popup-content{margin:0 !important;width:auto !important;max-height:min(340px,48dvh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.leaflet-popup-content::-webkit-scrollbar{width:4px}
+.leaflet-popup-content::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+.leaflet-popup-close-button{top:5px !important;right:5px !important;z-index:10}
+.pop{width:244px;padding:0}
 .pop h3{margin:0 0 3px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;padding-right:14px}
 .pop .p-sub{font-size:11.5px;color:var(--ink-2);margin:0 0 7px}
 .pop .p-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);margin:3px 0}
@@ -383,10 +385,9 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
   .stats{justify-content:flex-start;margin-top:10px}
   .layout{display:flex;flex-direction:column}
   .list-pane{overflow:visible;border-right:0}
-  .map-pane{order:-1;height:44dvh;min-height:250px;border-bottom:1px solid var(--line)}
-  .map-legend{left:9px;bottom:28px;top:auto;right:auto;gap:5px 7px;font-size:9.5px;padding:5px 8px;background:rgba(255,254,250,.94)}
-  .map-legend span{gap:4px}
-  .map-legend .sw{width:9px;height:9px}
+  .map-pane{order:-1;height:56dvh;min-height:380px;border-bottom:1px solid var(--line)}
+  /* 2026-12-13: 모바일에서는 지도 안 범례 박스가 지도를 가려 숨긴다(PC는 그대로 표시). */
+  .map-legend{display:none!important}
   .map-hint{bottom:42px;font-size:11px;padding:6px 11px}
   .row2{flex-wrap:wrap}
   .seg{order:1}
