@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T08:09:00+09:00",
+  "updatedAt": "2026-12-14T08:08:59+09:00",
   "source": "공공기관·지자체 공식 공고와 응모 폼 직접 확인 (이벤트 목록 참고: ddalkak.work)",
   "note": "마감이 지난 항목은 넣지 않습니다. 확인하지 못한 값은 null 또는 '미공지'로 둡니다.",
   "items": [
@@ -18,7 +18,7 @@
       "announceDate": null,
       "announceNote": "공지에 없음",
       "completed": true,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/goesan-best-content-vote-2612"
     },
     {
@@ -36,26 +36,8 @@
       "announceDate": null,
       "announceNote": "당첨자 개별 연락",
       "completed": true,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/cwcf-webzine-quiz-2612"
-    },
-    {
-      "id": "gyeyang-tour-survey-quiz-2612",
-      "title": "인천광역시 계양구 · 함께 만드는 계양 관광 설문 이벤트",
-      "event": "함께 만드는 계양 관광 설문 이벤트",
-      "org": "인천광역시 계양구",
-      "type": "survey",
-      "eligibility": "누구나 · 로그인 불필요",
-      "prize": "네이버페이 1만원 상당 (100명) · 투썸 아메리카노 (200명)",
-      "deadline": "2026-12-16",
-      "deadlineNote": "12.16(수) 23:30 마감 · 관광 퀴즈 6문항 포함",
-      "url": "https://blog.naver.com/gyeyang_gu/224502601834",
-      "applyUrl": "https://form.naver.com/response/1zoq55zrvGV",
-      "announceDate": "2026-12-21",
-      "announceNote": "개별 알림 · 구청 누리집 게시",
-      "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
-      "source": "https://ddalkak.work/events/gyeyang-tour-survey-quiz-2612"
     },
     {
       "id": "mois-goodprice-survey-2611",
@@ -72,7 +54,7 @@
       "announceDate": null,
       "announceNote": "착한가격업소 누리집 공지사항 게시",
       "completed": true,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/mois-goodprice-survey-2611"
     },
     {
@@ -90,7 +72,7 @@
       "announceDate": null,
       "announceNote": "공지에 없음",
       "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/shuc-esg-idea-vote-2612"
     },
     {
@@ -108,7 +90,7 @@
       "announceDate": null,
       "announceNote": "투표 종료 후 1주일 이내 · 개별 안내",
       "completed": true,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/tt-best-tax-ruling-vote-2612"
     },
     {
@@ -125,8 +107,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc8wa9Zi0QuaiDMR8vRO9Y6zWN1d9SCJVpQKdSyxHlPpbUndg/viewform",
       "announceDate": null,
       "announceNote": "당첨자 개별 안내",
-      "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/kofice-now-december-quiz-2612"
     },
     {
@@ -143,8 +125,8 @@
       "applyUrl": "https://form.naver.com/response/85YnVNpouhk",
       "announceDate": "2026-12-21",
       "announceNote": "개별 문자",
-      "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/seocho-stat-ox-quiz-2612"
     },
     {
@@ -161,8 +143,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeHh5yNCw_xxuiw2MmbQ1ATjAsjLOcsoMd_7tWxmbJVgi9FXg/viewform",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/kofice-homepage-satisfaction-survey-2612"
     },
     {
@@ -180,7 +162,7 @@
       "announceDate": null,
       "announceNote": "당첨자 개별 안내",
       "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/sfac-blog-content-vote-2612"
     },
     {
@@ -198,7 +180,7 @@
       "announceDate": null,
       "announceNote": "개별 문자",
       "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/daedeok-life-crossword-2612"
     },
     {
@@ -216,8 +198,26 @@
       "announceDate": null,
       "announceNote": "2027년 1월호 모바일 중구광장 게시 · 개별 안내",
       "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/junggu-gwangjang-survey-2612"
+    },
+    {
+      "id": "nmf-newsletter-survey-2612",
+      "title": "국립박물관문화재단 · 2026년 뉴스레터 만족도 조사",
+      "event": "2026년 뉴스레터 만족도 조사",
+      "org": "국립박물관문화재단",
+      "type": "survey",
+      "eligibility": "누구나 · 로그인 불필요",
+      "prize": "기프티콘 (품목·당첨 인원 미공지)",
+      "deadline": "2026-12-20T23:30+09:00",
+      "deadlineNote": "12.20(일) 23:30 마감",
+      "url": "https://www.nmf.or.kr/agency/sub/20181024163236588100_contents.do?article_id=20261203114058769100&bbs=20190314151226297100&mode=view&page=1",
+      "applyUrl": "https://form.naver.com/response/5HP56RXqhUO",
+      "announceDate": null,
+      "announceNote": "공지에 없음",
+      "completed": false,
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
+      "source": "https://ddalkak.work/events/nmf-newsletter-survey-2612"
     },
     {
       "id": "gangwon-2027-citizen-voice-survey-2612",
@@ -234,7 +234,7 @@
       "announceDate": null,
       "announceNote": "경품 개별 발송",
       "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/gangwon-2027-citizen-voice-survey-2612"
     },
     {
@@ -251,8 +251,8 @@
       "applyUrl": "https://form.naver.com/response/ELzF1DEjgGU",
       "announceDate": "2027-01-08",
       "announceNote": "당첨자 개별 안내",
-      "completed": false,
-      "verifiedAt": "2026-12-13T08:07:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-14T08:08:59+09:00",
       "source": "https://ddalkak.work/events/gov-normalization-campaign-survey-2612"
     },
     {
