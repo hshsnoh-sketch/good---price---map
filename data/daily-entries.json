@@ -1,26 +1,8 @@
 {
-  "updatedAt": "2026-12-14T08:08:59+09:00",
+  "updatedAt": "2026-12-15T08:09:17+09:00",
   "source": "공공기관·지자체 공식 공고와 응모 폼 직접 확인 (이벤트 목록 참고: ddalkak.work)",
   "note": "마감이 지난 항목은 넣지 않습니다. 확인하지 못한 값은 null 또는 '미공지'로 둡니다.",
   "items": [
-    {
-      "id": "goesan-best-content-vote-2612",
-      "title": "괴산군 · SNS를 빛낸 최고의 콘텐츠를 뽑아라!",
-      "event": "SNS를 빛낸 최고의 콘텐츠를 뽑아라!",
-      "org": "괴산군",
-      "type": "survey",
-      "eligibility": "누구나 · 로그인 불필요",
-      "prize": "5,000원 상당 모바일 기프티콘 (100명)",
-      "deadline": "2026-12-14T23:30+09:00",
-      "deadlineNote": "12.14(월) 23:30 마감",
-      "url": "https://blog.naver.com/goesan-gun/224508253070",
-      "applyUrl": "https://form.naver.com/response/LHr6TKmacam",
-      "announceDate": null,
-      "announceNote": "공지에 없음",
-      "completed": true,
-      "verifiedAt": "2026-12-14T08:08:59+09:00",
-      "source": "https://ddalkak.work/events/goesan-best-content-vote-2612"
-    },
     {
       "id": "cwcf-webzine-quiz-2612",
       "title": "창원문화재단 · 웹진 문화누리 12월호 오픈북 퀴즈 이벤트",
@@ -71,8 +53,8 @@
       "applyUrl": "https://form.naver.com/response/5EPzKOKYNv9",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2026-12-14T08:08:59+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-15T08:09:17+09:00",
       "source": "https://ddalkak.work/events/shuc-esg-idea-vote-2612"
     },
     {
@@ -179,8 +161,8 @@
       "applyUrl": "https://form.naver.com/response/6bPFs7yGQOI",
       "announceDate": null,
       "announceNote": "개별 문자",
-      "completed": false,
-      "verifiedAt": "2026-12-14T08:08:59+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-15T08:09:17+09:00",
       "source": "https://ddalkak.work/events/daedeok-life-crossword-2612"
     },
     {
@@ -215,27 +197,9 @@
       "applyUrl": "https://form.naver.com/response/5HP56RXqhUO",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2026-12-14T08:08:59+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-15T08:09:17+09:00",
       "source": "https://ddalkak.work/events/nmf-newsletter-survey-2612"
-    },
-    {
-      "id": "gangwon-2027-citizen-voice-survey-2612",
-      "title": "강원특별자치도 · 2027 도민 목소리 청취 이벤트",
-      "event": "2027 도민 목소리 청취 이벤트",
-      "org": "강원특별자치도",
-      "type": "survey",
-      "eligibility": "강원특별자치도에 관심 있는 누구나 · 로그인 불필요",
-      "prize": "강원더몰 상품권 3만원권 (22명) · 1만원권 (15명) · 치킨 세트 (6명, 도지사 TMI 참여자 2명 포함)",
-      "deadline": "2026-12-20",
-      "deadlineNote": "12.20(일)까지 · 마감 시각 미공지",
-      "url": "https://blog.naver.com/gwdoraeyo/224504126819",
-      "applyUrl": "https://form.naver.com/response/16Lc6DKwgBD",
-      "announceDate": null,
-      "announceNote": "경품 개별 발송",
-      "completed": false,
-      "verifiedAt": "2026-12-14T08:08:59+09:00",
-      "source": "https://ddalkak.work/events/gangwon-2027-citizen-voice-survey-2612"
     },
     {
       "id": "gov-normalization-campaign-survey-2612",
@@ -272,6 +236,42 @@
       "completed": false,
       "verifiedAt": "2026-12-08T09:33:00+09:00",
       "source": "https://ddalkak.work/events/visitbusan-warm-up-prescription-2612"
+    },
+    {
+      "id": "kmrb-media-pledge-survey-2612",
+      "title": "영상물등급위원회 · 우리 가족 미디어 서약 캠페인 설문조사 이벤트",
+      "event": "우리 가족 미디어 서약 캠페인 설문조사 이벤트",
+      "org": "영상물등급위원회",
+      "type": "survey",
+      "eligibility": "만 14세 이상 누구나 · 로그인 불필요",
+      "prize": "네이버페이 포인트 1만원권 (206명)",
+      "deadline": "2026-12-18",
+      "deadlineNote": "12.18(금)까지 · 마감 시각 미공지",
+      "url": "https://blog.naver.com/daliboni/224515728184",
+      "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScEnR5A2K11BbPC6IqS9OUfgIMxGrkosXcUm49Gj2ADoSOdug/viewform",
+      "announceDate": "2026-12-21",
+      "announceNote": "영상물등급위원회 공식 인스타그램 게시",
+      "completed": false,
+      "verifiedAt": "2026-12-15T08:09:17+09:00",
+      "source": "https://ddalkak.work/events/kmrb-media-pledge-survey-2612"
+    },
+    {
+      "id": "gfac-pr-satisfaction-2612",
+      "title": "강남문화재단 · 홍보 이벤트 만족도 조사",
+      "event": "홍보 이벤트 만족도 조사",
+      "org": "강남문화재단",
+      "type": "survey",
+      "eligibility": "누구나 · 로그인 불필요",
+      "prize": "모바일 기프티콘 (당첨 인원 미공지)",
+      "deadline": "2026-12-27T23:30+09:00",
+      "deadlineNote": "12.27(일) 23:30 마감",
+      "url": "https://blog.naver.com/i_gfac/224515362572",
+      "applyUrl": "https://form.naver.com/response/JWE3vkc5d1B",
+      "announceDate": "2026-12-28",
+      "announceNote": "개별 연락 (DM 또는 문자)",
+      "completed": false,
+      "verifiedAt": "2026-12-15T08:09:17+09:00",
+      "source": "https://ddalkak.work/events/gfac-pr-satisfaction-2612"
     }
   ]
 }
