@@ -1,25 +1,36 @@
-/* 천안·아산 주유소 최저가 지도 (v1.0) — 한국석유공사 오피넷 지역별 조회 데이터 기반
-   · 지역 4칸 세그먼트(전체 · 천안 서북 · 천안 동남 · 아산) + 검색 + 유종(휘발유·경유) + 조건(셀프·24시간)
-   · 선택한 지역·유종 기준 최저가 TOP 5를 목록 배지와 지도 핀(딥그린 #467358)으로 강조 */
+/* 천안·아산 주유소 최저가 지도 (v1.1) — 오피넷 주유소 가격 + 한국환경공단(KECO) 전기차충전소
+   · 지역 4칸 세그먼트(전체 · 천안 서북 · 천안 동남 · 아산) + 검색 + 유종(휘발유·경유·전기차충전)
+   · 휘발유·경유: 선택한 지역·유종 기준 최저가 TOP 5를 목록 배지와 지도 핀(딥그린 #467358)으로 강조
+   · 전기차충전: 조건 칩이 급속·완속으로 바뀌고, 충전소별 이용가능 충전기 대수·급속 보유로 목록·핀을 표시
+     (data/ev_chargers.json 은 전기차충전을 처음 고를 때 한 번만 불러온다) */
 const DATA_URL = 'data/fuel.json?v=20261216-1';
+const EV_DATA_URL = 'data/ev_chargers.json?v=20261217-1';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const FUELS = { gasoline: { label: '휘발유' }, diesel: { label: '경유' } };
 const ALL_FUELS = [['gasoline', '휘발유'], ['diesel', '경유'], ['premium', '고급휘발유'], ['kerosene', '실내등유']];
 const REGION_LABEL = { all: '천안·아산 전체', '서북구': '천안 서북구', '동남구': '천안 동남구', '아산시': '아산' };
 const CONDITION_LABEL = { self: '셀프', open24: '24시간' };
+const EV_CONDITION_LABEL = { fast: '급속', slow: '완속' };
 const TOP_N = 5;
 const NUMBER = new Intl.NumberFormat('ko-KR');
+const EV_SOURCE_URL = 'https://www.ev.or.kr/';
+const EV_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>충전소 상세 정보</h2></div><span class="type-badge">충전소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 충전소를 선택해 보세요.</b><br>한국환경공단에 등록된 천안·아산 ‘이용가능’ 충전소만 표시합니다.</p>';
+const FUEL_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>주유소 상세 정보</h2></div><span class="type-badge">주유소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 주유소를 선택해 보세요.</b><br>오피넷에 신고된 가격과 주유소 정보만 표시합니다.</p>';
 const state = {
   rows: [], meta: null, region: 'all', fuel: 'gasoline', conditions: new Set(), search: '',
+  mode: 'fuel', fuelRows: [], fuelMeta: null, evRows: [], evMeta: null, evConditions: new Set(),
+  evPromise: null, evError: '',
   selectedId: null, markers: new Map(), topMarkers: new Map(), cluster: null, topLayer: null,
   map: null, userLayer: null, origin: null, lastPinTapAt: 0, ranks: new Map(), topIds: new Set(), fitOnFilter: false, popup: null,
 };
 const $ = (selector) => document.querySelector(selector);
+const isEv = () => state.mode === 'ev';
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 function hasCoordinates(row) { return Number.isFinite(row?.lat) && Number.isFinite(row?.lng) && row.lat >= 33 && row.lat <= 39 && row.lng >= 124 && row.lng <= 132; }
 function priceOf(row, fuel) { const v = row?.prices?.[fuel]; return Number.isFinite(v) && v > 0 ? v : null; }
-function regionLabel(row) { return row.district === '아산시' ? '아산시' : [row.city, row.district].filter(Boolean).join(' '); }
+function regionKey(row) { return row?.district || row?.region || ''; }
+function regionLabel(row) { const key = regionKey(row); return key === '아산시' ? '아산시' : [row.city, key].filter(Boolean).join(' '); }
 function telHref(phone) { return `tel:${String(phone || '').replace(/[^\d+]/g, '')}`; }
 function mapLinks(row) {
   const query = encodeURIComponent(`${row.name || ''} ${row.address || ''}`);
@@ -51,11 +62,35 @@ function distanceText(row) {
   return km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
 }
 
+/* ── 전기차충전소 표기 도우미 ───────────────────────────────────────────── */
+function evPowerText(row) {
+  if (!row?.hasFast) return '완속만';
+  return row.maxKw ? `급속 최대 ${NUMBER.format(row.maxKw)}kW` : '급속(충전량 미확인)';
+}
+function evTypeText(row) {
+  const types = Array.isArray(row?.chargerTypes) ? row.chargerTypes : [];
+  return types.length ? types.join(' · ') : '충전기 타입 미확인';
+}
+function evSpeedTags(row) {
+  const tags = [];
+  if (row.hasFast) tags.push(`<span class="mini-tag ev-fast">급속${row.fastCount > 1 ? ` ${row.fastCount}` : ''}</span>`);
+  if (row.hasSlow) tags.push(`<span class="mini-tag ev-slow">완속${row.slowCount > 1 ? ` ${row.slowCount}` : ''}</span>`);
+  return tags;
+}
+function evCountText(row) { return `충전기 ${NUMBER.format(row.chargerCount)}대`; }
+function evBreakdown(row) {
+  const parts = [];
+  if (row.fastCount) parts.push(`급속 ${NUMBER.format(row.fastCount)}대`);
+  if (row.slowCount) parts.push(`완속 ${NUMBER.format(row.slowCount)}대`);
+  return parts.join(' · ') || '충전기 대수 미확인';
+}
+
 /* ── 순위·필터 ─────────────────────────────────────────────────────────── */
 function computeRanks() {
   // 최저가 TOP 5는 '선택한 지역 + 유종'만 기준으로 계산한다(검색·조건 칩과 무관).
+  if (isEv()) { state.ranks = new Map(); state.topIds = new Set(); return; }
   const fuel = state.fuel;
-  const pool = state.rows.filter((row) => (state.region === 'all' || row.district === state.region) && priceOf(row, fuel) != null);
+  const pool = state.rows.filter((row) => (state.region === 'all' || regionKey(row) === state.region) && priceOf(row, fuel) != null);
   pool.sort((a, b) => priceOf(a, fuel) - priceOf(b, fuel) || String(a.name).localeCompare(String(b.name), 'ko'));
   const ranks = new Map();
   let rank = 0, prev = null;
@@ -70,14 +105,28 @@ function computeRanks() {
 }
 function topRank(row) { return state.topIds.has(row.id) ? state.ranks.get(row.id) : null; }
 function matches(row) {
-  if (state.region !== 'all' && row.district !== state.region) return false;
+  const query = state.search.trim().toLocaleLowerCase('ko-KR');
+  if (state.region !== 'all' && regionKey(row) !== state.region) return false;
+  if (isEv()) {
+    if (state.evConditions.has('fast') && !row.hasFast) return false;
+    if (state.evConditions.has('slow') && !row.hasSlow) return false;
+    if (!query) return true;
+    return `${row.name || ''} ${row.address || ''} ${row.facilityType || ''} ${row.facilitySub || ''} ${row.operator || ''} ${row.region || ''} ${row.city || ''}`
+      .toLocaleLowerCase('ko-KR').includes(query);
+  }
   if (state.conditions.has('self') && !row.self) return false;
   if (state.conditions.has('open24') && !row.open24) return false;
-  const query = state.search.trim().toLocaleLowerCase('ko-KR');
   if (!query) return true;
   return `${row.name || ''} ${row.address || ''} ${row.brand || ''} ${row.district || ''} ${row.city || ''}`.toLocaleLowerCase('ko-KR').includes(query);
 }
 function sortedRows(rows) {
+  if (isEv()) {
+    return [...rows].sort((a, b) => {
+      if (a.hasFast !== b.hasFast) return a.hasFast ? -1 : 1;
+      if (b.chargerCount !== a.chargerCount) return b.chargerCount - a.chargerCount;
+      return String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+    });
+  }
   return [...rows].sort((a, b) => {
     const pa = priceOf(a, state.fuel), pb = priceOf(b, state.fuel);
     if (pa != null && pb != null && pa !== pb) return pa - pb;
@@ -100,24 +149,59 @@ function topIcon(row, rank) {
   const html = `<span class="fuel-marker is-top"><span class="fuel-rank">${rank}</span>${NUMBER.format(price)}</span>`;
   return L.divIcon({ className: 'fuel-pin', html, iconSize: [68, 28], iconAnchor: [34, 30], popupAnchor: [0, -27] });
 }
+function evIcon(row) {
+  // 급속 보유 충전소는 ⚡ + 대수, 완속만 있는 곳은 대수만 적어 한눈에 구분한다.
+  const html = row.hasFast
+    ? `<span class="ev-marker is-fast"><span class="ev-bolt" aria-hidden="true">⚡</span>${NUMBER.format(row.chargerCount)}</span>`
+    : `<span class="ev-marker">${NUMBER.format(row.chargerCount)}</span>`;
+  return L.divIcon({ className: 'ev-pin', html, iconSize: [46, 26], iconAnchor: [23, 27], popupAnchor: [0, -24] });
+}
 function refreshIcons() {
+  if (isEv()) return;
   const byId = new Map(state.rows.map((row) => [row.id, row]));
   state.markers.forEach((marker, id) => {
     const row = byId.get(id);
     if (row) marker.setIcon(regularIcon(row));
   });
 }
-function makeMarker(row) {
+/* 같은 주소에 여러 충전소가 있으면 핀이 정확히 겹친다. 표시할 때만 작은 원형으로 흩어 놓는다. */
+function pinOffset(index) {
+  if (!index) return [0, 0];
+  const angle = (index * 137.508) * Math.PI / 180;
+  const radius = 0.00018 * (1 + Math.floor(index / 8));
+  return [Math.sin(angle) * radius, Math.cos(angle) * radius * 0.8];
+}
+function makeMarker(row, offsetIndex = 0) {
   if (!hasCoordinates(row)) return null;
-  const marker = L.marker([row.lat, row.lng], { icon: regularIcon(row), title: row.name, alt: row.name, riseOnHover: true });
+  const [dLat, dLng] = pinOffset(offsetIndex);
+  const lat = row.lat + dLat, lng = row.lng + dLng;
+  const marker = isEv()
+    ? L.marker([lat, lng], { icon: evIcon(row), title: row.name, alt: row.name, riseOnHover: true, pane: 'fuelPane' })
+    : L.marker([lat, lng], { icon: regularIcon(row), title: row.name, alt: row.name, riseOnHover: true });
   marker.on('click', () => openPopup(row, marker));
-  state.markers.set(row.id, marker);
   return marker;
 }
 function makeTopMarker(row, rank) {
   const marker = L.marker([row.lat, row.lng], { icon: topIcon(row, rank), title: row.name, alt: row.name, riseOnHover: true, pane: 'fuelTopPane', zIndexOffset: 400 + (TOP_N - rank) * 30 });
   marker.on('click', () => openPopup(row, marker));
   return marker;
+}
+function resetMarkers() {
+  // 모드(주유 ↔ 전기차충전)나 불러온 자료가 바뀔 때 기본 핀을 다시 만든다.
+  if (!state.cluster) return;
+  state.cluster.clearLayers();
+  state.topLayer.clearLayers();
+  state.topMarkers.clear();
+  state.markers.clear();
+  const seen = new Map();
+  state.rows.forEach((row) => {
+    if (!hasCoordinates(row)) return;
+    const key = `${row.lat.toFixed(6)},${row.lng.toFixed(6)}`;
+    const index = seen.get(key) || 0;
+    seen.set(key, index + 1);
+    const marker = makeMarker(row, index);
+    if (marker) state.markers.set(row.id, marker);
+  });
 }
 function rebuildLayers(rows) {
   state.cluster.clearLayers();
@@ -141,6 +225,25 @@ function rebuildLayers(rows) {
 
 /* ── 말풍선 ───────────────────────────────────────────────────────────── */
 function popupHtml(row) {
+  const links = mapLinks(row);
+  if (isEv()) {
+    const badges = [];
+    if (row.hasFast) badges.push(`<span class="popup-badge ev-fast">급속 ${NUMBER.format(row.fastCount)}</span>`);
+    if (row.hasSlow) badges.push(`<span class="popup-badge">완속 ${NUMBER.format(row.slowCount)}</span>`);
+    return `<div class="popup-head"><div class="popup-title">${escapeHtml(row.name)}</div></div>
+    <div class="popup-brand">${escapeHtml(row.facilityType || '시설구분 미확인')}${row.facilitySub ? ` · ${escapeHtml(row.facilitySub)}` : ''} · ${escapeHtml(regionLabel(row))}</div>
+    <div class="popup-prices">
+      <div class="popup-price-row is-on"><span>이용가능 충전기</span><b>${NUMBER.format(row.chargerCount)}대</b></div>
+      <div class="popup-price-row"><span>급속 · 완속</span><span>${NUMBER.format(row.fastCount)} · ${NUMBER.format(row.slowCount)}대</span></div>
+      <div class="popup-price-row"><span>최대 충전량</span><span>${row.hasFast && row.maxKw ? `${NUMBER.format(row.maxKw)}kW` : (row.hasFast ? '미확인' : '완속')}</span></div>
+    </div>
+    <div class="popup-updated">충전기 타입 ${escapeHtml(evTypeText(row))}</div>
+    ${badges.length ? `<div class="popup-badges">${badges.join('')}</div>` : ''}
+    <div class="popup-sub">${escapeHtml(row.address)}</div>
+    <div class="popup-sub">운영기관 ${escapeHtml(row.operator || '미확인')}</div>
+    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 길찾기</a></div>
+    <div class="popup-src">출처 한국환경공단 전기차충전소 정보 · 실시간 충전 여부 미제공</div>`;
+  }
   const rank = topRank(row);
   const isTop = rank != null && priceOf(row, state.fuel) != null;
   const priceRows = ALL_FUELS
@@ -153,7 +256,6 @@ function popupHtml(row) {
   if (row.self) badges.push('<span class="popup-badge">셀프</span>');
   if (row.open24) badges.push('<span class="popup-badge open24">24시간</span>');
   const updated = baseUpdated(row);
-  const links = mapLinks(row);
   return `<div class="popup-head">${isTop ? `<em class="top-badge">TOP ${rank}</em>` : ''}<div class="popup-title">${escapeHtml(row.name)}</div></div>
     <div class="popup-brand">${escapeHtml(row.brand || '주유소')} · ${escapeHtml(regionLabel(row))}</div>
     <div class="popup-prices">${priceRows}</div>
@@ -169,7 +271,7 @@ function openPopup(row, marker) {
   state.selectedId = row.id;
   renderDetail(row);
   highlightSelectedRow();
-  state.popup = L.popup({ closeButton: true, closeOnClick: false, autoPan: true, autoPanPaddingTopLeft: [12, 52], autoPanPaddingBottomRight: [12, 16], maxWidth: 310, className: 'fuel-popup' })
+  state.popup = L.popup({ closeButton: true, closeOnClick: false, autoPan: true, autoPanPaddingTopLeft: [12, 52], autoPanPaddingBottomRight: [12, 16], maxWidth: 310, className: isEv() ? 'fuel-popup ev-popup' : 'fuel-popup' })
     .setLatLng(marker.getLatLng())
     .setContent(popupHtml(row))
     .openOn(state.map);
@@ -179,10 +281,38 @@ function openPopup(row, marker) {
 function renderDetail(row) {
   const detail = $('#fuel-detail');
   if (!row) {
-    detail.innerHTML = '<div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>주유소 상세 정보</h2></div><span class="type-badge">주유소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 주유소를 선택해 보세요.</b><br>오피넷에 신고된 가격과 주유소 정보만 표시합니다.</p>';
+    detail.innerHTML = isEv() ? EV_EMPTY_HTML : FUEL_EMPTY_HTML;
     return;
   }
   const links = mapLinks(row);
+  if (isEv()) {
+    const tags = evSpeedTags(row);
+    const coordNote = hasCoordinates(row) ? '' : '<p class="detail-note">이 충전소는 지도 좌표가 확인되지 않아 목록에서만 안내합니다.</p>';
+    detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(row.facilityType || '시설구분 미확인')}</span></div>
+    ${tags.length ? `<div class="detail-tags">${tags.join('')}</div>` : ''}
+    <section class="price-panel ev-panel" aria-label="충전기 정보">
+      <div class="price-panel-head"><h3>충전기</h3><span class="price-panel-state">이용가능 ${NUMBER.format(row.chargerCount)}대</span></div>
+      <div class="price-grid">
+        <div class="price-cell is-on"><div class="price-cell-top"><span class="pl">급속</span><span class="pv">${NUMBER.format(row.fastCount)}<small>대</small></span></div><span class="pt">${row.hasFast ? (row.maxKw ? `최대 ${NUMBER.format(row.maxKw)}kW` : '충전량 미확인') : '없음'}</span></div>
+        <div class="price-cell"><div class="price-cell-top"><span class="pl">완속</span><span class="pv">${NUMBER.format(row.slowCount)}<small>대</small></span></div><span class="pt">${row.hasSlow ? 'AC 완속' : '없음'}</span></div>
+      </div>
+      <p class="price-note">충전기 타입 ${escapeHtml(evTypeText(row))} · 실시간 충전 중·고장 여부와 요금은 제공하지 않습니다.</p>
+    </section>
+    <div class="detail-grid">
+      <div class="detail-field"><span class="detail-label">지역</span><span class="detail-value">${escapeHtml(regionLabel(row))}</span></div>
+      <div class="detail-field"><span class="detail-label">시설 구분</span><span class="detail-value">${escapeHtml([row.facilityType, row.facilitySub].filter(Boolean).join(' · ') || '미확인')}</span></div>
+      <div class="detail-field"><span class="detail-label">운영기관</span><span class="detail-value">${escapeHtml(row.operator || '미확인')}</span></div>
+      <div class="detail-field"><span class="detail-label">충전기 대수</span><span class="detail-value">${escapeHtml(evBreakdown(row))}</span></div>
+      <div class="detail-field wide"><span class="detail-label">주소</span><span class="detail-value">${escapeHtml(row.address)}</span></div>
+      <div class="detail-field wide"><span class="detail-label">출처</span><span class="detail-value"><a href="${EV_SOURCE_URL}" target="_blank" rel="noopener noreferrer">한국환경공단 전기차충전소 정보 ↗</a></span></div>
+    </div>
+    ${coordNote}
+    <div class="detail-actions">
+      <a class="detail-action" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+      <a class="detail-action" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 길찾기</a>
+    </div>`;
+    return;
+  }
   const rank = topRank(row);
   const isTop = rank != null && priceOf(row, state.fuel) != null;
   const tags = [];
@@ -220,7 +350,24 @@ function highlightSelectedRow() {
 function renderRows(rows) {
   const list = $('#result-list');
   if (!rows.length) {
-    list.innerHTML = '<div class="empty-results">조건에 맞는 주유소가 없어요.<br>필터를 조금 풀거나 검색어를 바꿔 보세요.</div>';
+    list.innerHTML = isEv()
+      ? '<div class="empty-results">조건에 맞는 충전소가 없어요.<br>필터를 조금 풀거나 검색어를 바꿔 보세요.</div>'
+      : '<div class="empty-results">조건에 맞는 주유소가 없어요.<br>필터를 조금 풀거나 검색어를 바꿔 보세요.</div>';
+    return;
+  }
+  if (isEv()) {
+    list.innerHTML = rows.map((row) => {
+      const tags = evSpeedTags(row);
+      if (row.facilityType) tags.push(`<span class="mini-tag">${escapeHtml(row.facilityType)}</span>`);
+      const dist = distanceText(row);
+      const power = row.hasFast ? (row.maxKw ? `최대 ${NUMBER.format(row.maxKw)}kW` : '급속') : '완속';
+      const aria = `${row.name}, 이용가능 충전기 ${row.chargerCount}대, 급속 ${row.fastCount}대 완속 ${row.slowCount}대`;
+      return `<button class="result-item${row.id === state.selectedId ? ' is-selected' : ''}" type="button" data-id="${escapeHtml(row.id)}" aria-label="${escapeHtml(aria)}">
+        <span><span class="result-name"><span>${escapeHtml(row.name)}</span></span><span class="result-address">${escapeHtml(row.address)}</span>${tags.length ? `<span class="result-tags">${tags.join('')}</span>` : ''}</span>
+        <span class="result-meta"><span class="result-price ev">${NUMBER.format(row.chargerCount)}<small>대</small></span><span class="result-fuel">${escapeHtml(power)}</span>${dist ? `<span class="result-dist">${dist}</span>` : ''}</span>
+      </button>`;
+    }).join('');
+    list.querySelectorAll('.result-item').forEach((button) => button.addEventListener('click', () => selectRow(button.dataset.id)));
     return;
   }
   const fuelLabel = FUELS[state.fuel].label;
@@ -245,24 +392,81 @@ function renderRows(rows) {
 }
 function updateSummary(rows) {
   const region = REGION_LABEL[state.region] || REGION_LABEL.all;
-  const fuelLabel = FUELS[state.fuel].label;
-  const parts = [`${region} · ${fuelLabel} 최저가순 ${NUMBER.format(rows.length)}곳`];
-  const conds = [...state.conditions].map((key) => CONDITION_LABEL[key]).filter(Boolean);
-  if (conds.length) parts.push(conds.join(' · '));
+  const parts = [];
+  if (isEv()) {
+    parts.push(`${region} · 전기차충전 ${NUMBER.format(rows.length)}곳`);
+    const conds = [...state.evConditions].map((key) => EV_CONDITION_LABEL[key]).filter(Boolean);
+    if (conds.length) parts.push(conds.join(' · '));
+    const fast = rows.filter((row) => row.hasFast).length;
+    if (fast) parts.push(`급속 ${NUMBER.format(fast)}곳`);
+  } else {
+    const fuelLabel = FUELS[state.fuel].label;
+    parts.push(`${region} · ${fuelLabel} 최저가순 ${NUMBER.format(rows.length)}곳`);
+    const conds = [...state.conditions].map((key) => CONDITION_LABEL[key]).filter(Boolean);
+    if (conds.length) parts.push(conds.join(' · '));
+    const cheapest = rows.find((row) => priceOf(row, state.fuel) != null);
+    if (cheapest) parts.push(`최저 ${NUMBER.format(priceOf(cheapest, state.fuel))}원`);
+  }
   const query = state.search.trim();
   if (query) parts.push(`검색 “${query}”`);
-  const cheapest = rows.find((row) => priceOf(row, state.fuel) != null);
-  if (cheapest) parts.push(`최저 ${NUMBER.format(priceOf(cheapest, state.fuel))}원`);
   $('#results-summary').textContent = parts.join(' · ');
   const sortLabel = $('#fuel-sort-label');
-  if (sortLabel) sortLabel.textContent = `${fuelLabel} 최저가순 · TOP 5 강조`;
+  if (sortLabel) sortLabel.textContent = isEv() ? '급속 보유 · 충전기 많은 순' : `${FUELS[state.fuel].label} 최저가순 · TOP 5 강조`;
+  const searchInput = $('#fuel-search');
+  if (searchInput) searchInput.placeholder = isEv() ? '충전소명·주소·동·운영기관 검색 (예: 불당동, 아파트)' : '주유소명·주소·동 검색 (예: 불당동, 성환)';
 }
 function syncChips() {
-  document.querySelectorAll('.chip[data-fuel]').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.fuel === state.fuel)));
+  document.querySelectorAll('.chip[data-fuel]').forEach((chip) => {
+    const key = chip.dataset.fuel;
+    const on = key === 'ev' ? isEv() : (!isEv() && key === state.fuel);
+    chip.setAttribute('aria-pressed', String(on));
+    chip.classList.toggle('is-on', on);
+  });
   document.querySelectorAll('.chip[data-condition]').forEach((chip) => chip.setAttribute('aria-pressed', String(state.conditions.has(chip.dataset.condition))));
+  document.querySelectorAll('.chip[data-ev-condition]').forEach((chip) => chip.setAttribute('aria-pressed', String(state.evConditions.has(chip.dataset.evCondition))));
+}
+function syncModeChrome() {
+  const ev = isEv();
+  const fuelConds = $('#fuel-cond-chips');
+  const evConds = $('#ev-cond-chips');
+  if (fuelConds) fuelConds.hidden = ev;
+  if (evConds) evConds.hidden = !ev;
+  const typeLabel = $('#fuel-type-label');
+  if (typeLabel) typeLabel.textContent = ev ? '종류' : '유종';
+  const listTitle = $('#fuel-list-title');
+  if (listTitle) listTitle.textContent = ev ? '충전소 목록' : '주유소 목록';
+  const note = $('#fuel-data-note');
+  if (note) {
+    note.textContent = ev
+      ? '한국환경공단에 등록된 천안·아산 이용가능 충전소 기준 · 실시간 충전 중·고장 여부는 제공하지 않아요.'
+      : '가격은 오피넷 신고 시점 기준 · 매장마다 기준시각이 달라요. 방문 전에 확인하세요.';
+  }
+  const asOf = $('#fuelAsOf');
+  if (asOf) asOf.hidden = ev;
+  const evSrc = $('#fuelEvSrc');
+  if (evSrc) evSrc.hidden = !ev;
+  const legend = $('#fuel-legend');
+  if (legend) {
+    legend.innerHTML = ev
+      ? '<span class="legend-item"><i class="legend-pin ev-fast">⚡</i>급속 보유(대수)</span><span class="legend-item"><i class="legend-pin ev-slow"></i>완속만(대수)</span>'
+      : '<span class="legend-item"><i class="legend-pin"></i>일반 주유소</span><span class="legend-item"><i class="legend-pin is-top"><b>1</b></i>최저가 TOP 5</span>';
+  }
+  const mapEl = $('#fuel-map');
+  if (mapEl) mapEl.setAttribute('aria-label', ev ? '천안·아산 전기차충전소 위치 지도' : '천안·아산 주유소 위치와 가격 지도');
+  const mapCard = document.querySelector('.map-card');
+  if (mapCard) mapCard.setAttribute('aria-label', ev ? '천안·아산 전기차충전소 지도' : '천안·아산 주유소 가격 지도');
+  const status = $('#map-status');
+  if (status) {
+    status.textContent = ev
+      ? '핀을 누르면 충전기 대수·타입·길찾기가 열립니다. 실시간 충전 여부는 제공하지 않습니다.'
+      : '핀을 누르면 유가·전화·길찾기가 열립니다.';
+  }
+  renderStats();
+  document.documentElement.classList.toggle('fuel-mode-ev', ev);
 }
 function applyFilters() {
   computeRanks();
+  state.rows = isEv() ? state.evRows : state.fuelRows;
   const rows = sortedRows(state.rows.filter(matches));
   rebuildLayers(rows);
   if (state.selectedId && !rows.some((row) => row.id === state.selectedId)) {
@@ -295,7 +499,7 @@ function selectRow(id) {
   const topMarker = rank != null ? state.topMarkers.get(row.id) : null;
   const marker = topMarker || state.markers.get(id);
   if (!marker || !hasCoordinates(row)) {
-    $('#map-status').textContent = '지도 좌표가 확인되지 않은 주유소입니다.';
+    $('#map-status').textContent = isEv() ? '지도 좌표가 확인되지 않은 충전소입니다.' : '지도 좌표가 확인되지 않은 주유소입니다.';
     return;
   }
   if (topMarker) {
@@ -312,7 +516,7 @@ function selectRow(id) {
 }
 
 /* ── 지도 ─────────────────────────────────────────────────────────────── */
-function initMap(rows) {
+function initMap() {
   state.map = L.map('fuel-map', { center: [36.815, 127.13], zoom: 11, zoomControl: true, maxZoom: 20, preferCanvas: false });
   if (typeof window.maplibreGL === 'function') {
     window.maplibreGL({ style: STYLE_URL }).addTo(state.map);
@@ -327,7 +531,6 @@ function initMap(rows) {
   state.map.addLayer(state.cluster);
   state.topLayer = L.layerGroup().addTo(state.map);
   state.userLayer = L.layerGroup().addTo(state.map);
-  rows.forEach((row) => { makeMarker(row); });
   state.map.on('click', () => { if (Date.now() - state.lastPinTapAt < 700) return; state.map.closePopup(); });
   state.map.on('popupclose', () => { state.popup = null; });
   window.setTimeout(() => state.map.invalidateSize(), 280);
@@ -358,6 +561,47 @@ function locate() {
   }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
 }
 
+/* ── 전기차충전 자료 (처음 고를 때 한 번만) ─────────────────────────────── */
+function ensureEvData() {
+  if (state.evRows.length) return Promise.resolve(true);
+  if (state.evPromise) return state.evPromise;
+  state.evPromise = fetch(EV_DATA_URL, { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error(`전기차충전소 데이터 응답 ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      state.evRows = data.items || [];
+      state.evMeta = data.meta || {};
+      state.evError = '';
+      return true;
+    })
+    .catch((error) => {
+      console.error('전기차충전소 자료를 불러오지 못했습니다.', error);
+      state.evError = '전기차충전소 자료를 불러오지 못했어요. 페이지를 새로고침해 주세요.';
+      return false;
+    })
+    .finally(() => { state.evPromise = null; });
+  return state.evPromise;
+}
+
+function switchMode(mode) {
+  if (state.mode === mode) return;
+  state.mode = mode;
+  state.selectedId = null;
+  state.map?.closePopup();
+  state.fitOnFilter = true;
+  state.rows = isEv() ? state.evRows : state.fuelRows;
+  syncModeChrome();
+  resetMarkers();
+  renderDetail(null);
+  applyFilters();
+  if (isEv() && state.evError) {
+    $('#result-list').innerHTML = `<div class="empty-results">${escapeHtml(state.evError)}</div>`;
+    $('#results-summary').textContent = state.evError;
+  }
+}
+
 function wireControls() {
   document.querySelectorAll('.seg-b[data-region]').forEach((button) => button.addEventListener('click', () => {
     state.region = button.dataset.region;
@@ -373,14 +617,40 @@ function wireControls() {
     applyFilters();
   }));
   document.querySelectorAll('.chip[data-fuel]').forEach((chip) => chip.addEventListener('click', () => {
-    if (state.fuel === chip.dataset.fuel) return;
-    state.fuel = chip.dataset.fuel;
+    const key = chip.dataset.fuel;
+    if (key === 'ev') {
+      if (isEv()) return;
+      if (state.evRows.length) { switchMode('ev'); return; }
+      $('#results-summary').textContent = '전기차충전소 자료를 불러오는 중입니다';
+      ensureEvData().then((ok) => {
+        if (!ok) {
+          $('#result-list').innerHTML = `<div class="empty-results">${escapeHtml(state.evError)}</div>`;
+          $('#results-summary').textContent = state.evError;
+          return;
+        }
+        switchMode('ev');
+      });
+      return;
+    }
+    if (!isEv() && state.fuel === key) return;
+    if (isEv()) {
+      state.fuel = key;
+      switchMode('fuel');
+      return;
+    }
+    state.fuel = key;
     refreshIcons();
     applyFilters();
   }));
   document.querySelectorAll('.chip[data-condition]').forEach((chip) => chip.addEventListener('click', () => {
     const key = chip.dataset.condition;
     if (state.conditions.has(key)) state.conditions.delete(key); else state.conditions.add(key);
+    applyFilters();
+  }));
+  document.querySelectorAll('.chip[data-ev-condition]').forEach((chip) => chip.addEventListener('click', () => {
+    const key = chip.dataset.evCondition;
+    if (state.evConditions.has(key)) state.evConditions.delete(key); else state.evConditions.add(key);
+    state.fitOnFilter = true;
     applyFilters();
   }));
   $('#fuel-search').addEventListener('input', (event) => {
@@ -391,27 +661,42 @@ function wireControls() {
   $('#locate-me').addEventListener('click', locate);
 }
 
+function renderStats() {
+  const stats = $('#fuelStats');
+  if (!stats) return;
+  if (isEv()) {
+    const counts = state.evMeta?.counts || {};
+    const total = counts.total || state.evRows.length;
+    const fast = counts.fastStations || 0;
+    const slowOnly = counts.slowOnlyStations || 0;
+    stats.innerHTML = `<span class="fuel-stat">충전소 ${NUMBER.format(total)}곳</span><span class="fuel-stat">급속 ${NUMBER.format(fast)}곳</span><span class="fuel-stat">완속만 ${NUMBER.format(slowOnly)}곳</span>`;
+    return;
+  }
+  const counts = state.fuelMeta?.counts || {};
+  stats.innerHTML = `<span class="fuel-stat">주유소 ${NUMBER.format(counts.total || 0)}곳</span><span class="fuel-stat">셀프 ${NUMBER.format(counts.self || 0)}곳</span><span class="fuel-stat">24시간 ${NUMBER.format(counts.open24 || 0)}곳</span>`;
+}
+
 function renderMeta() {
   const meta = state.meta || {};
-  const counts = meta.counts || {};
-  const stats = $('#fuelStats');
-  if (stats) {
-    stats.innerHTML = `<span class="fuel-stat">주유소 ${NUMBER.format(counts.total || 0)}곳</span><span class="fuel-stat">셀프 ${NUMBER.format(counts.self || 0)}곳</span><span class="fuel-stat">24시간 ${NUMBER.format(counts.open24 || 0)}곳</span>`;
-  }
   const asOf = $('#fuelAsOf');
   if (asOf && meta.priceLatest) asOf.textContent = `가격 기준 ${fmtFull(meta.priceLatest)}`;
+  renderStats();
 }
 
 async function start() {
   wireControls();
+  syncModeChrome();
   try {
     const response = await fetch(DATA_URL, { cache: 'no-store' });
     if (!response.ok) throw new Error(`주유소 데이터 응답 ${response.status}`);
     const data = await response.json();
-    state.rows = data.items || [];
-    state.meta = data.meta || {};
+    state.fuelRows = data.items || [];
+    state.fuelMeta = data.meta || {};
+    state.meta = state.fuelMeta;
+    state.rows = state.fuelRows;
     renderMeta();
-    initMap(state.rows);
+    initMap();
+    resetMarkers();
     state.fitOnFilter = true;
     applyFilters();
     renderDetail(null);

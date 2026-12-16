@@ -1,12 +1,13 @@
-/* 편한 주차지도 (v3.11) — 천안 공영 55 · 아산 공영 26 · 운영자 확인 유료 1, 무료/유료/전기차충전소 필터 */
+/* 편한 주차지도 (v3.12) — 천안 공영 55 · 아산 공영 26 · 운영자 확인 유료 1, 무료/유료 필터
+   전기차충전소는 2026-12-17부터 주유 탭(전기차충전)으로 옮겼다. 이 화면은 공영주차장만 다룬다. */
 const DATA_URL = 'data/parking_cheonansi.json?v=20261207-6';
 const CSV = 'https://www.data.go.kr/data/15110970/fileData.do';
 const GUIDE = 'https://www.cauc.or.kr/_parking/main.asp?no=2';
 const LIST = 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const NUMBER = new Intl.NumberFormat('ko-KR');
-const FILTER_LABELS = { free: '무료', paid: '유료', ev: '전기차충전소' };
-const MAIN_FILTERS = ['free', 'paid', 'ev'];   // 전체 + 단일 선택(병원·약국 탭과 같은 방식)
+const FILTER_LABELS = { free: '무료', paid: '유료' };
+const MAIN_FILTERS = ['free', 'paid'];   // 전체 + 단일 선택(병원·약국 탭과 같은 방식)
 const state = { rows: [], selected: new Set(), search: '', city: 'all', selectedId: null, markers: new Map(), cluster: null, userLayer: null, map: null, lastPinTapAt: 0 };
 const $ = (selector) => document.querySelector(selector);
 
@@ -14,21 +15,6 @@ function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) 
 function formatSpaces(value) { return value == null || value === '' ? '면수 미확인' : `${NUMBER.format(Number(value) || 0)}면`; }
 function hasRestriction(value) { const text = String(value ?? '').trim(); return Boolean(text && !['0','없음','해당없음','-'].includes(text)); }
 function hasCoordinates(row) { return row?.lat != null && row?.lng != null && row.lat !== '' && row.lng !== '' && Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng)) && Number(row.lat) >= 33 && Number(row.lat) <= 39 && Number(row.lng) >= 124 && Number(row.lng) <= 132; }
-function hasEvStation(row) { return row?.evStationConfirmed === true; }
-function evChargerTypes(row) {
-  if (!hasEvStation(row)) return [];
-  const chargers = Array.isArray(row.evChargers) ? row.evChargers : [];
-  const sourced = chargers.filter((c) => c && String(c.type || '').trim() && String(c.source || '').trim()).map((c) => String(c.type).trim());
-  const hasSource = String(row.evSource || '').trim() || (Array.isArray(row.evSources) && row.evSources.length);
-  const fallback = Array.isArray(row.evChargerTypes) && hasSource ? row.evChargerTypes.filter((t) => String(t || '').trim()).map((t) => String(t).trim()) : [];
-  return [...new Set([...sourced, ...fallback])];
-}
-function allEvChargerTypes() { return [...new Set(state.rows.flatMap(evChargerTypes))].sort((a,b) => a.localeCompare(b,'ko')); }
-function evChargerSources(row) {
-  if (!hasEvStation(row)) return [];
-  const chargerSources = (Array.isArray(row.evChargers) ? row.evChargers : []).map((c) => c?.source).filter((s) => String(s || '').trim());
-  return [...new Set([...chargerSources, ...(Array.isArray(row.evSources) ? row.evSources : []), row.evSource].filter((s) => String(s || '').trim()).map((s) => String(s).trim()))];
-}
 function priceKinds(row) {
   const values = [row.priceType, ...(Array.isArray(row.priceTypes) ? row.priceTypes : []), ...(Array.isArray(row.feeTypes) ? row.feeTypes : [])].map((v) => String(v || '').trim());
   const text = values.join(' ');
@@ -50,9 +36,6 @@ function matches(row) {
   if (state.city !== 'all' && row.region !== state.city) return false;
   const priceFilters = ['free','paid'].filter((key) => state.selected.has(key));
   if (priceFilters.length && !priceFilters.some((key) => priceKinds(row).has(key))) return false;
-  if (state.selected.has('ev') && !hasEvStation(row)) return false;
-  const chargerFilters = [...state.selected].filter((key) => key.startsWith('charger:'));
-  if (chargerFilters.length && !chargerFilters.some((key) => evChargerTypes(row).includes(key.slice(8)))) return false;
   const query = state.search.trim().toLocaleLowerCase('ko-KR');
   return !query || `${row.name || ''} ${row.address || ''}`.toLocaleLowerCase('ko-KR').includes(query);
 }
@@ -87,12 +70,12 @@ function renderFeePanel(row) {
 }
 function openParkingPopup(row, marker) {
   state.lastPinTapAt = Date.now(); state.selectedId = row.id; renderDetail(row); highlightSelectedRow();
-  const popupHtml = `<div class="popup-title">${escapeHtml(row.name)}</div><div class="popup-sub">${escapeHtml(row.address)}</div><div class="popup-badges"><span class="popup-badge">${escapeHtml(priceLabel(row))}</span><span class="popup-badge">${formatSpaces(row.totalSpaces)}</span><span class="popup-badge popup-fee">${escapeHtml(feeShortLabel(row))}</span>${hasEvStation(row) ? '<span class="popup-badge">전기차충전소</span>' : ''}</div>`;
+  const popupHtml = `<div class="popup-title">${escapeHtml(row.name)}</div><div class="popup-sub">${escapeHtml(row.address)}</div><div class="popup-badges"><span class="popup-badge">${escapeHtml(priceLabel(row))}</span><span class="popup-badge">${formatSpaces(row.totalSpaces)}</span><span class="popup-badge popup-fee">${escapeHtml(feeShortLabel(row))}</span></div>`;
   L.popup({ closeButton:true, closeOnClick:false, autoPan:true, autoPanPaddingTopLeft:[12,52], autoPanPaddingBottomRight:[12,16], maxWidth:310, className:'parking-popup' }).setLatLng(marker.getLatLng()).setContent(popupHtml).openOn(state.map);
 }
 function makeMarker(row) {
   if (!hasCoordinates(row)) return null;
-  const icon = L.divIcon({ className:'', html:`<span class="park-marker ${priceKinds(row).has('paid') ? 'is-paid' : ''} ${hasEvStation(row) ? 'has-ev' : ''}" aria-hidden="true"><span>P</span></span>`, iconSize:[32,39], iconAnchor:[16,36], popupAnchor:[0,-32] });
+  const icon = L.divIcon({ className:'', html:`<span class="park-marker ${priceKinds(row).has('paid') ? 'is-paid' : ''}" aria-hidden="true"><span>P</span></span>`, iconSize:[32,39], iconAnchor:[16,36], popupAnchor:[0,-32] });
   const marker = L.marker([Number(row.lat), Number(row.lng)], { icon, title:row.name, alt:row.name, riseOnHover:true });
   marker.on('click', () => openParkingPopup(row, marker)); state.markers.set(row.id, marker); return marker;
 }
@@ -108,13 +91,11 @@ function renderDetail(row) {
   const coord = hasCoordinates(row) ? '확인됨 (지도 핀 표시)' : '지도 좌표 미확인';
   const sourceUrls = [...new Set([row.sourceUrl, ...(Array.isArray(fee.sources) ? fee.sources : [])].filter((u) => String(u || '').trim()))];
   const sourceHtml = sourceUrls.length ? sourceUrls.map((url) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel(url))} ↗</a>`).join(' · ') : '개별 원문 출처 미확인';
-  const evText = hasEvStation(row) ? '확인된 전기차 충전소' : (Number(row.evSpaces) > 0 ? `전기차 구획 ${formatSpaces(row.evSpaces)} · 충전소 미확인` : '전기차 충전소 정보 미확인');
-  const chargerTypes = evChargerTypes(row), chargerSources = evChargerSources(row);
-  const fields = [['지역',region],['공영/민영',category],['운영자',operator],['운영시간',hours],['주차 가능 면수',formatSpaces(row.totalSpaces)],['전기차 정보',evText],['주소',row.address,true],['이용 제한',restriction,true]];
+  const fields = [['지역',region],['공영/민영',category],['운영자',operator],['운영시간',hours],['주차 가능 면수',formatSpaces(row.totalSpaces)],['주소',row.address,true],['이용 제한',restriction,true]];
   if (special && special !== String(fee.notice || '').trim() && special !== rawRestriction) fields.push(['특이사항', special, true]);
   fields.push(['지도 좌표', coord, true], ['기준일', basis, true], ['시설별 출처', sourceHtml, true]);
   const mapsUrl = `https://map.naver.com/p/search/${encodeURIComponent(`${row.name || ''} ${row.address || ''}`)}`;
-  detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(priceLabel(row))}</span></div>${renderFeePanel(row)}<div class="detail-grid">${fields.map(([label,value,wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value${label === '시설별 출처' ? ' detail-source-value' : ''}">${label === '시설별 출처' ? value : escapeHtml(value)}</span></div>`).join('')}</div><p class="detail-note">${hasEvStation(row) ? `충전기 종류: ${escapeHtml(chargerTypes.length ? chargerTypes.join(' · ') : '충전기 종류 미확인')}. ${escapeHtml(row.evNote || '커넥터 규격과 실시간 상태는 별도 확인해 주세요.')}${chargerSources.length ? ` · 근거 ${chargerSources.map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>`).join(' · ')}` : ''}` : `원본의 전기차 구획 수만으로 충전소를 단정하지 않습니다. ${escapeHtml(row.evNote || '')}`}</p><div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a></div>`;
+  detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(priceLabel(row))}</span></div>${renderFeePanel(row)}<div class="detail-grid">${fields.map(([label,value,wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value${label === '시설별 출처' ? ' detail-source-value' : ''}">${label === '시설별 출처' ? value : escapeHtml(value)}</span></div>`).join('')}</div><p class="detail-note">요금·운영시간은 공식 자료와 운영자 안내로 확인한 값입니다. 전기차충전소는 주유 탭(전기차충전)에서 확인하세요.</p><div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a></div>`;
 }
 function highlightSelectedRow() { document.querySelectorAll('.result-item').forEach((item) => item.classList.toggle('is-selected', item.dataset.id === state.selectedId)); }
 function renderRows(rows) {
@@ -123,19 +104,16 @@ function renderRows(rows) {
   list.querySelectorAll('.result-item').forEach((button) => button.addEventListener('click', () => selectFacility(button.dataset.id)));
 }
 function updateFilterUI() {
-  const chargerTypes = allEvChargerTypes(), chargerOptions = $('#charger-filter-options');
-  if (chargerOptions) chargerOptions.innerHTML = chargerTypes.length ? chargerTypes.map((type) => `<button class="chip" data-filter="charger:${escapeHtml(type)}" type="button" aria-pressed="${state.selected.has(`charger:${type}`)}">${escapeHtml(type)}</button>`).join('') : '<span class="charger-unknown">충전기 종류 미확인</span>';
   document.querySelectorAll('.chip[data-filter]').forEach((button) => {
     const key = button.dataset.filter;
     const pressed = key === 'all' ? !MAIN_FILTERS.some((main) => state.selected.has(main)) : state.selected.has(key);
     button.setAttribute('aria-pressed', String(pressed));
   });
-  $('#charger-subfilters').hidden = !state.selected.has('ev');
 }
 function currentFilterLabels() {
   const selected = [];
   if (state.city !== 'all') selected.push(`지역: ${CITY_LABELS[state.city]}`);
-  selected.push(...[...state.selected].map((key) => key.startsWith('charger:') ? `충전기: ${key.slice(8)}` : FILTER_LABELS[key]).filter(Boolean));
+  selected.push(...[...state.selected].map((key) => FILTER_LABELS[key]).filter(Boolean));
   if (state.search.trim()) selected.push(`검색: ${state.search.trim()}`);
   return selected;
 }
@@ -178,8 +156,7 @@ function wireControls() {
       state.map.fitBounds(L.latLngBounds(visible.map((row) => [Number(row.lat), Number(row.lng)])), { padding: [26, 26], maxZoom: 13 });
     }
   }));
-  $('#charger-filter-options').addEventListener('click',(event) => { const button = event.target.closest('.chip[data-filter]'); if (!button) return; const key=button.dataset.filter; if(state.selected.has(key)) state.selected.delete(key); else state.selected.add(key); applyFilters(); });
-  document.querySelectorAll('.chip[data-filter]').forEach((button) => { if(button.closest('#charger-filter-options')) return; button.addEventListener('click',() => { const key=button.dataset.filter; const activeMain=MAIN_FILTERS.find((main)=>state.selected.has(main)); if(key==='all') state.selected.clear(); else if(activeMain!==key) { state.selected.clear(); state.selected.add(key); } applyFilters(); }); });
+  document.querySelectorAll('.chip[data-filter]').forEach((button) => { button.addEventListener('click',() => { const key=button.dataset.filter; const activeMain=MAIN_FILTERS.find((main)=>state.selected.has(main)); if(key==='all') state.selected.clear(); else if(activeMain!==key) { state.selected.clear(); state.selected.add(key); } applyFilters(); }); });
   $('#parking-search').addEventListener('input',(event) => { state.search=event.target.value; applyFilters(); });
   $('#locate-me').addEventListener('click',() => { if(!navigator.geolocation){$('#map-status').textContent='이 브라우저는 현재 위치를 지원하지 않습니다.';return;} $('#map-status').textContent='현재 위치를 확인하고 있어요…'; navigator.geolocation.getCurrentPosition((p)=>{const ll=[p.coords.latitude,p.coords.longitude]; state.userLayer.clearLayers(); if(Number.isFinite(p.coords.accuracy) && p.coords.accuracy>0) L.circle(ll,{radius:p.coords.accuracy,color:'#4d8177',weight:1,fillColor:'#4d8177',fillOpacity:.12}).addTo(state.userLayer); L.circleMarker(ll,{radius:7,color:'#fffefa',weight:2,fillColor:'#2f6b53',fillOpacity:1,title:'내 위치'}).addTo(state.userLayer); state.map.flyTo(ll,15,{duration:.65});$('#map-status').textContent='내 위치로 이동했어요. 위치는 이 기기에서만 사용합니다.';},()=>{$('#map-status').textContent='위치 권한을 허용하면 현재 위치로 이동할 수 있어요.'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000}); });
 }

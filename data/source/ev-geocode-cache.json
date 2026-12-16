@@ -1,0 +1,4083 @@
+{
+"place::단국대병원 주차장동 천안시": {
+"candidates": [
+{
+"address": "충남 천안시 동남구 망향로 201",
+"lat": 36.842575729425974,
+"lng": 127.17311083738046,
+"name": "단국대병원 주차장동 전기차충전소",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 천안시 동남구 신부동 224-27",
+"lat": 36.8330363,
+"lng": 127.1665237,
+"name": "단국대학교 무료주차장",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::모산중학교 아산시 배방읍": {
+"candidates": [
+{
+"address": "충남 아산시 배방읍 배방로 90",
+"lat": 36.76807827720821,
+"lng": 127.05607894003738,
+"name": "모산중학교",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 배방읍 배방로 90",
+"lat": 36.7686822590807,
+"lng": 127.05558207136,
+"name": "모산중학교 전기차충전소",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 아산시 배방읍 공수리 324-7 KR",
+"lat": 36.7680127,
+"lng": 127.0560849,
+"name": "모산중학교",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::배방중학교 아산시 배방읍": {
+"candidates": [
+{
+"address": "충남 아산시 배방읍 배방로 216",
+"lat": 36.76946413180901,
+"lng": 127.07134321857036,
+"name": "아산배방중학교",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 배방읍 배방로 216",
+"lat": 36.769434381521386,
+"lng": 127.07136559250873,
+"name": "아산배방중학교 행정실",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 배방읍 배방로 216",
+"lat": 36.76939926147709,
+"lng": 127.07132635735202,
+"name": "아산배방중학교 교무실",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 아산시 배방읍 배방로 216",
+"lat": 36.769619,
+"lng": 127.07092829999998,
+"name": "아산배방중학교",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::부성1동행정복지센터 천안시": {
+"candidates": [
+{
+"address": "충남 천안시 서북구 부대중앙길 51",
+"lat": 36.8427719304848,
+"lng": 127.152210937846,
+"name": "부성1동행정복지센터",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 서북구 부대동 939",
+"lat": 36.8425971609699,
+"lng": 127.152175836119,
+"name": "부성1동행정복지센터 주차장",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 서북구 부대중앙길 51",
+"lat": 36.8427466766296,
+"lng": 127.152228826074,
+"name": "무인민원발급창구 부성1동행정복지센터",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 천안시 서북구 부대중앙길 51",
+"lat": 36.8425918,
+"lng": 127.15219019999998,
+"name": "부성1동 행정복지센터",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::성거읍사무소 천안시 성거읍": {
+"candidates": [
+{
+"address": "충남 천안시 서북구 성거읍 봉주로 469",
+"lat": 36.8780437642569,
+"lng": 127.199166201756,
+"name": "성거읍행정복지센터",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 서북구 성거읍 봉주로 469",
+"lat": 36.8779571011541,
+"lng": 127.199260195837,
+"name": "성거읍사무소주차장",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 서북구 성거읍 성거길 152-6",
+"lat": 36.8780806796138,
+"lng": 127.204489685966,
+"name": "아모르공인중개사사무소",
+"source": "Kakao Map"
+},
+{
+"address": "대한민국 천안시",
+"lat": 36.8779282,
+"lng": 127.19913400000002,
+"name": "성거읍사무소",
+"source": "Google Maps"
+},
+{
+"address": "충청남도 천안시 서북구 성거읍 저리",
+"lat": 36.8749453,
+"lng": 127.2018069,
+"name": "성거행정사사무소",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::아산축산농협 본점 아산시": {
+"candidates": [
+{
+"address": "충남 아산시 온천대로 1721",
+"lat": 36.7764332870575,
+"lng": 127.02865525056531,
+"name": "아산축산농협",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 온천대로 1721",
+"lat": 36.7764332870575,
+"lng": 127.028655250565,
+"name": "아산 축산농협본점 전기차충전소",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 아산시 모종동 66-2",
+"lat": 36.7762389,
+"lng": 127.0280629,
+"name": "아산축협 본점",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::안서 제1공영주차장 천안시 안서동": {
+"candidates": [
+{
+"address": "충남 천안시 동남구 안서동 526-39",
+"lat": 36.8375778453276,
+"lng": 127.173352934402,
+"name": "안서 제1공영주차장",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 동남구 안서동 526-39",
+"lat": 36.83808035817167,
+"lng": 127.17356146717303,
+"name": "안서 제1공영주차장 전기차충전소",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 천안시 동남구 안서동 526-39",
+"lat": 36.837551399999995,
+"lng": 127.17331750000001,
+"name": "안서 제1주차장 (천호지 주차장)",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::외암마을 주차장 아산시": {
+"candidates": [
+{
+"address": "충남 아산시 송악면 역촌리 65-8",
+"lat": 36.73081327050478,
+"lng": 127.01263931392687,
+"name": "외암민속마을 제1주차장",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 송악면 역촌리 183-4",
+"lat": 36.728695657473274,
+"lng": 127.0123814856948,
+"name": "외암민속마을 제2주차장",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 송악면 외암로 1030-14",
+"lat": 36.7264786991694,
+"lng": 127.014121876325,
+"name": "외암민속마을 저잣거리 후문주차장",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 아산시 송악면 역촌리 65-6",
+"lat": 36.730782399999995,
+"lng": 127.01270059999999,
+"name": "외암민속마을 주차장",
+"source": "Google Maps"
+},
+{
+"address": "충청남도 아산시 송악면 외암로 1030-14",
+"lat": 36.7287757,
+"lng": 127.0121884,
+"name": "외암민속마을제2주차장",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::용화동제2공영주차장 아산시 용화동": {
+"candidates": [
+{
+"address": "충청남도 아산시 용화로76번길 25",
+"lat": 36.7780266,
+"lng": 127.00885040000001,
+"name": "용화동 제2공영주차장",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::천안시 백석대학교본부동 천안시": {
+"candidates": [
+{
+"address": "충남 천안시 동남구 백석대학로 1-11",
+"lat": 36.83994066318155,
+"lng": 127.18580248894139,
+"name": "천안시 백석대학교본부동 전기차충전소",
+"source": "Kakao Map"
+},
+{
+"address": "천안시 신안동 백석대학교 본부동",
+"lat": 36.8392382,
+"lng": 127.18599739999999,
+"name": "백석대학교 본부동",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::천안시 백석문화대학교 천안시": {
+"candidates": [
+{
+"address": "충남 천안시 동남구 백석대학로 1-2",
+"lat": 36.83828061236335,
+"lng": 127.1830361402116,
+"name": "백석문화대학교",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 동남구 안서동 393",
+"lat": 36.839964562585,
+"lng": 127.180228430808,
+"name": "백석문화대학교 정문",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 동남구 백석대학로 1-15",
+"lat": 36.8373984555149,
+"lng": 127.182433147906,
+"name": "백석문화대학교 창조관",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 천안시 동남구 백석대학로 1",
+"lat": 36.8378991,
+"lng": 127.1824688,
+"name": "백석문화대학",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::천안시 청룡동행정복지센터 천안시": {
+"candidates": [
+{
+"address": "충남 천안시 동남구 청수14로 99",
+"lat": 36.78606913007452,
+"lng": 127.15673794425753,
+"name": "청룡동행정복지센터",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 동남구 청수14로 99",
+"lat": 36.786082547821,
+"lng": 127.156813032781,
+"name": "청룡동행정복지센터 민원팀",
+"source": "Kakao Map"
+},
+{
+"address": "충남 천안시 동남구 청수14로 99",
+"lat": 36.7860718289806,
+"lng": 127.156741310703,
+"name": "무인민원발급창구 청룡동행정복지센터2",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 천안시 동남구 청수14로 99",
+"lat": 36.7859984,
+"lng": 127.1568472,
+"name": "청룡동 행정복지센터",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::탕정온샘도서관 아산시 탕정면": {
+"candidates": [
+{
+"address": "충남 아산시 탕정면 한내로 209",
+"lat": 36.794312254087146,
+"lng": 127.05457090030103,
+"name": "탕정온샘도서관",
+"source": "Kakao Map"
+},
+{
+"address": "충남 아산시 탕정면 한내로 209",
+"lat": 36.79325223736091,
+"lng": 127.05326037535795,
+"name": "탕정온샘도서관 전기차충전소",
+"source": "Kakao Map"
+},
+{
+"address": "충청남도 아산시 탕정면 한내로 209",
+"lat": 36.7936367,
+"lng": 127.0528065,
+"name": "아산시립 탕정온샘도서관",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"place::현보본사 천안시 수신면": {
+"candidates": [
+{
+"address": "충남 천안시 동남구 수신면 수신로 149",
+"lat": 36.706385949831,
+"lng": 127.27337907142403,
+"name": "현보 본사",
+"source": "Kakao Map"
+},
+{
+"address": "대한민국 천안시",
+"lat": 36.706498499999995,
+"lng": 127.27344860000001,
+"name": "(주)현보",
+"source": "Google Maps"
+}
+],
+"status": "ok"
+},
+"충남천안 불당한화꿈에그린아파트 천안시": {
+"lat": 36.8009916,
+"lng": 127.1135332,
+"matched": "260 Gwangjang-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충북천안 엘에이치천년나무7단지1 천안시": {
+"lat": 36.9074206,
+"lng": 127.5306199,
+"matched": "131 Yeonmi-ro, 덕산면 Jincheon, Chungcheongbuk-do, South Korea",
+"source": "Google Maps",
+"status": "out_of_bounds"
+},
+"충청남도 아산시 강당로 21": {
+"lat": 36.7138953,
+"lng": 127.0241382,
+"matched": "Gangdang-ro, Songak-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 고도면 신통리 247-1": {
+"lat": 36.7713064,
+"lng": 126.8960464,
+"matched": "247-1 Sintong-ri, Dogo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 고불로 671": {
+"lat": 36.7554443167288,
+"lng": 127.031998658706,
+"matched": "충남 아산시 고불로 671",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 곡교천로 171": {
+"lat": 36.7955291,
+"lng": 126.9977871,
+"matched": "171 Gokgyocheon-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 곡교천로 27번길 33": {
+"lat": 36.7888952595335,
+"lng": 126.980721991349,
+"matched": "충남 아산시 곡교천로27번길 33",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 권곡로 47": {
+"lat": 36.7946894,
+"lng": 127.0102052,
+"matched": "47 Gwongok-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 남부로 266": {
+"lat": 36.7700756,
+"lng": 127.0109443,
+"matched": "266 Nambu-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 남부로 321-8": {
+"lat": 36.7727716398106,
+"lng": 127.016599227226,
+"matched": "충남 아산시 남부로 321-8",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 남부로 353": {
+"lat": 36.7740799,
+"lng": 127.0215997,
+"matched": "353 Nambu-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 남부로 370-15": {
+"lat": 36.7716103908513,
+"lng": 127.023439021886,
+"matched": "충남 아산시 남부로 370-15",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 남산로 10": {
+"lat": 36.7820849227382,
+"lng": 126.99511510904,
+"matched": "충남 아산시 남산로 10",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 도고면 도고면로 91": {
+"lat": 36.7573219,
+"lng": 126.8775612,
+"matched": "91 Dogomyeon-ro, Dogo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 도고면 도고면로147번길 13-5": {
+"lat": 36.7613879,
+"lng": 126.8797498,
+"matched": "13-5 Dogomyeon-ro 147beon-gil, Dogo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 도고면 도고온천로 176": {
+"lat": 36.7655155584424,
+"lng": 126.88800009389,
+"matched": "충남 아산시 도고면 도고온천로 176",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 도고면 신언리 64-3": {
+"lat": 36.7573332735104,
+"lng": 126.877531082772,
+"matched": "충남 아산시 도고면 신언리 64-3",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 도고면 신통길 192-5": {
+"lat": 36.7713064,
+"lng": 126.8960464,
+"matched": "192-5 Sintong-gil, Dogo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 도고면 온천대로 605-15": {
+"lat": 36.7652016,
+"lng": 126.9171503,
+"matched": "605-15 Oncheon-daero, Dogo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 도고면로 48-23": {
+"lat": 36.7541016,
+"lng": 126.874867,
+"matched": "48-23 Dogomyeon-ro, Dogo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 둔포면로25번길 20-16": {
+"lat": 36.9301122398093,
+"lng": 127.037513578554,
+"matched": "충남 아산시 둔포면 둔포면로25번길 20-16",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 둔포중앙로133번길 42": {
+"lat": 36.9290758644475,
+"lng": 127.043661613334,
+"matched": "충남 아산시 둔포면 둔포중앙로133번길 42",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 석곡리 1949": {
+"lat": 36.9067898339103,
+"lng": 127.056243583848,
+"matched": "충남 아산시 둔포면 석곡리 1949",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리로 285": {
+"lat": 36.915210049322,
+"lng": 127.063708938171,
+"matched": "충남 아산시 둔포면 아산밸리로 285",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리북로 111-42": {
+"lat": 36.9312005,
+"lng": 127.061013,
+"matched": "111-42 Asanvalleybuk-ro, Dunpo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리북로 48": {
+"lat": 36.9262495,
+"lng": 127.0531769,
+"matched": "48 Asanvalleybuk-ro, Dunpo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리북로 68": {
+"lat": 36.9262399,
+"lng": 127.0553824,
+"matched": "68 Asanvalleybuk-ro, Dunpo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리중앙로 114": {
+"lat": 36.922998,
+"lng": 127.0606875,
+"matched": "114 Asanvalleyjungang-ro, Dunpo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리중앙로 47": {
+"lat": 36.9245302,
+"lng": 127.0531792,
+"matched": "47 Asanvalleyjungang-ro, Dunpo-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리중앙로 58-5": {
+"lat": 36.9232162847643,
+"lng": 127.055614352689,
+"matched": "충남 아산시 둔포면 아산밸리중앙로 58-5",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 둔포면 아산밸리중앙로 67": {
+"lat": 36.923866287301,
+"lng": 127.05609675329,
+"matched": "충남 아산시 둔포면 아산밸리중앙로 67",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 모종남로22번길 11": {
+"lat": 36.7795103933825,
+"lng": 127.022000709805,
+"matched": "충남 아산시 모종남로22번길 11",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 모종로 21": {
+"lat": 36.7861050243505,
+"lng": 127.019423511162,
+"matched": "충남 아산시 모종로 21",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 모종로22번길 33": {
+"lat": 36.7815958072853,
+"lng": 127.02121914576,
+"matched": "충남 아산시 모종로22번길 33",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 모종북로 76번길 62": {
+"lat": 36.7897356553051,
+"lng": 127.029339148164,
+"matched": "충남 아산시 모종북로76번길 62",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 무궁화로 111": {
+"lat": 36.7453630355137,
+"lng": 126.988925915983,
+"matched": "충남 아산시 무궁화로 111",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 무궁화로 112": {
+"lat": 36.742571379203,
+"lng": 126.983610725357,
+"matched": "충남 아산시 무궁화로 112",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 문화로 115": {
+"lat": 36.791352,
+"lng": 126.998826,
+"matched": "115 Munhwa-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 문화로 257-17": {
+"lat": 36.7914651,
+"lng": 127.0145562,
+"matched": "257-17 Munhwa-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 문화로 257-20": {
+"lat": 36.7894777,
+"lng": 127.0162601,
+"matched": "257-20 Munhwa-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 문화로 301-16": {
+"lat": 36.7853663,
+"lng": 127.0182985,
+"matched": "301-16 Munhwa-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 문화로 33-10": {
+"lat": 36.7886359,
+"lng": 126.9899473,
+"matched": "33-10 Munhwa-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 박물관로 13": {
+"lat": 36.7934613,
+"lng": 127.0098678,
+"matched": "13 Bangmulgwan-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 방축동 5": {
+"lat": 36.7725977763452,
+"lng": 126.98377851516,
+"matched": "충남 아산시 방축동 5",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 방축동 655-5": {
+"lat": 36.7657143,
+"lng": 126.9754595,
+"matched": "655-1 Bangchuk-dong, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배미동 3-6": {
+"lat": 36.7996482,
+"lng": 126.9758096,
+"matched": "3-23 Baemi-dong, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 고속철대로 71": {
+"lat": 36.7907078,
+"lng": 127.1075771,
+"matched": "71 Gosokcheol-daero, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 공원로 40": {
+"lat": 36.7873808,
+"lng": 127.100547,
+"matched": "40 Gongwon-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 광장로 177-10": {
+"lat": 36.7977719,
+"lng": 127.1050253,
+"matched": "177-10 Gwangjang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 광장로 210": {
+"lat": 36.7974341806554,
+"lng": 127.109240560226,
+"matched": "충남 아산시 배방읍 광장로 210",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 모산로 30": {
+"lat": 36.7721053,
+"lng": 127.0462148,
+"matched": "30 Mosan-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 모산로 38-11": {
+"lat": 36.7713659,
+"lng": 127.0465495,
+"matched": "38-11 Mosan-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 모산로126번길 17-26": {
+"lat": 36.7719733,
+"lng": 127.0600181,
+"matched": "17-26 Mosan-ro 126beon-gil, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 모산로126번길 17-7": {
+"lat": 36.7731327,
+"lng": 127.0594187,
+"matched": "17-7 Mosan-ro 126beon-gil, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 127": {
+"lat": 36.7701112894975,
+"lng": 127.059956586658,
+"matched": "충남 아산시 배방읍 배방로 127",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 216": {
+"lat": 36.7711814,
+"lng": 127.0617795,
+"matched": "Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 239-8": {
+"lat": 36.7714551,
+"lng": 127.0728496,
+"matched": "239-8 Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 58-11": {
+"lat": 36.7710883,
+"lng": 127.0541376,
+"matched": "58-11 Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 58-38": {
+"lat": 36.7717788,
+"lng": 127.0492559,
+"matched": "58-38 Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 58-52": {
+"lat": 36.7698165,
+"lng": 127.0516715,
+"matched": "58-52 Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 78": {
+"lat": 36.7692764,
+"lng": 127.0538624,
+"matched": "78 Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로 90": {
+"lat": 36.7711814,
+"lng": 127.0617795,
+"matched": "Baebang-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로13번길 18": {
+"lat": 36.7753797125198,
+"lng": 127.056174655009,
+"matched": "충남 아산시 배방읍 배방로13번길 18",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로201번길 10": {
+"lat": 36.7714541042365,
+"lng": 127.069455670142,
+"matched": "충남 아산시 배방읍 배방로201번길 10",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 배방로201번길 20": {
+"lat": 36.772197,
+"lng": 127.0688832,
+"matched": "20 Baebang-ro 201beon-gil, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 북수로 137": {
+"lat": 36.7747211795633,
+"lng": 127.075540370366,
+"matched": "충남 아산시 배방읍 북수로 137",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 북수로25번길 33": {
+"lat": 36.7736008,
+"lng": 127.0618941,
+"matched": "33 Buksu-ro 25beon-gil, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 북수리 1612": {
+"lat": 36.7719954730428,
+"lng": 127.079832094584,
+"matched": "충남 아산시 배방읍 북수리 1612",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 북수리 1783": {
+"lat": 36.7694942764313,
+"lng": 127.074644222218,
+"matched": "충남 아산시 배방읍 북수리 1783",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 연화로 16": {
+"lat": 36.7846139,
+"lng": 127.0921996,
+"matched": "16 Yeonhwa-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 연화로 29": {
+"lat": 36.7871445770817,
+"lng": 127.092868649257,
+"matched": "충남 아산시 배방읍 연화로 29",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 연화로 36": {
+"lat": 36.785396,
+"lng": 127.094373,
+"matched": "36 Yeonhwa-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 연화로 56": {
+"lat": 36.7857053,
+"lng": 127.0965254,
+"matched": "56 Yeonhwa-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 연화로51번길 23-40": {
+"lat": 36.7890865,
+"lng": 127.0965585,
+"matched": "23-40 Yeonhwa-ro 51beon-gil, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 온천대로 2230": {
+"lat": 36.7768369591025,
+"lng": 127.080946767807,
+"matched": "충남 아산시 배방읍 온천대로 2230",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 용연로 111": {
+"lat": 36.7878714,
+"lng": 127.092171,
+"matched": "111 Yongyeon-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 용연로 37": {
+"lat": 36.7935498,
+"lng": 127.091581,
+"matched": "37 Yongyeon-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 용연로 53": {
+"lat": 36.7921307,
+"lng": 127.0910544,
+"matched": "53 Yongyeon-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 월천8길 21-3": {
+"lat": 36.7700410042392,
+"lng": 127.073161313127,
+"matched": "충남 아산시 배방읍 월천8길 21-3",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 이순신대로 832": {
+"lat": 36.7981961224267,
+"lng": 127.093076059152,
+"matched": "충남 아산시 배방읍 이순신대로 832",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 이순신대로 841": {
+"lat": 36.7999831,
+"lng": 127.0935484,
+"matched": "841 Yisunsin-daero, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 호서로 460": {
+"lat": 36.7676178,
+"lng": 127.0835309,
+"matched": "460 Hoseo-ro, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 호서로79번길 20": {
+"lat": 36.7344630229927,
+"lng": 127.077106928498,
+"matched": "충남 아산시 배방읍 호서로79번길 20",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 휴대길 212": {
+"lat": 36.7664506,
+"lng": 127.1188139,
+"matched": "212 Hyudae-gil, Baebang-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 배방읍 희망로46번길 19-11": {
+"lat": 36.789358239308,
+"lng": 127.104302962728,
+"matched": "충남 아산시 배방읍 희망로46번길 19-11",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 번영로 195": {
+"lat": 36.7849818899252,
+"lng": 127.012619412517,
+"matched": "충남 아산시 번영로 195",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 번영로 225": {
+"lat": 36.7846406948284,
+"lng": 127.015900817212,
+"matched": "충남 아산시 번영로 225",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 번영로224번길 20": {
+"lat": 36.782564871491,
+"lng": 127.01460580858,
+"matched": "충남 아산시 번영로224번길 20",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 법곡길 20-12": {
+"lat": 36.7647787284259,
+"lng": 127.010184341005,
+"matched": "충남 아산시 법곡길 20-12",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 법곡길 8": {
+"lat": 36.7648369798442,
+"lng": 127.011716744244,
+"matched": "충남 아산시 법곡길 8",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 삼동로 34": {
+"lat": 36.7833106159018,
+"lng": 127.012387801249,
+"matched": "충남 아산시 삼동로 34",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 서부북로 973": {
+"lat": 36.7894699,
+"lng": 126.9670384,
+"matched": "973 Seobubuk-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 서부북로 988": {
+"lat": 36.7877314,
+"lng": 126.9688633,
+"matched": "988 Seobubuk-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 선장면 도고온천로 176-1": {
+"lat": 36.7662032975464,
+"lng": 126.886014068677,
+"matched": "충남 아산시 선장면 도고온천로 176-1",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 선장면 선장로 137": {
+"lat": 36.7909784,
+"lng": 126.8612899,
+"matched": "137 Seonjang-ro, Seonjang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 송악면 송악로 790": {
+"lat": 36.7316201921887,
+"lng": 127.009059874431,
+"matched": "충남 아산시 송악면 송악로 790",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 순천향로 624-30": {
+"lat": 36.7487650691517,
+"lng": 126.991509419475,
+"matched": "충남 아산시 순천향로 624-30",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 시민로 286": {
+"lat": 36.775237,
+"lng": 126.9960628,
+"matched": "286 Simin-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 시민로 40": {
+"lat": 36.7547536,
+"lng": 126.9886588,
+"matched": "40 Simin-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 시민로 456": {
+"lat": 36.7902550560626,
+"lng": 127.001910693155,
+"matched": "충남 아산시 시민로 456",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 시민로 485": {
+"lat": 36.7919137512769,
+"lng": 126.999522372434,
+"matched": "충남 아산시 시민로 485",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 시민로409번길 10-6": {
+"lat": 36.7857344,
+"lng": 127.0009785,
+"matched": "10-6 Simin-ro 409beon-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신정로 685": {
+"lat": 36.7791588628827,
+"lng": 126.984900822104,
+"matched": "충남 아산시 신정로 685",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 신정로 757": {
+"lat": 36.7842216,
+"lng": 126.9885868,
+"matched": "757 Sinjeong-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신정호길24번길 1": {
+"lat": 36.7766516493849,
+"lng": 126.980877290229,
+"matched": "충남 아산시 신정호길24번길 1",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 신창면 남성길 116-8": {
+"lat": 36.7890419,
+"lng": 126.9540756,
+"matched": "116-8 Namseong-gil, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 남성길 85": {
+"lat": 36.7902478,
+"lng": 126.9511169,
+"matched": "85 Namseong-gil, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 서부북로 844": {
+"lat": 36.7927602980704,
+"lng": 126.953569900902,
+"matched": "충남 아산시 신창면 서부북로 844",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 신창면 순천향로 22": {
+"lat": 36.7697,
+"lng": 126.931494,
+"matched": "22 Soonchunhyang-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 순천향로 22-11": {
+"lat": 36.7697,
+"lng": 126.931494,
+"matched": "22-11 Soonchunhyang-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 순천향로 22-19": {
+"lat": 36.7721467293283,
+"lng": 126.931679725235,
+"matched": "충남 아산시 신창면 순천향로 22-19",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 신창면 순천향로 22-6": {
+"lat": 36.7689722523194,
+"lng": 126.933228684083,
+"matched": "충남 아산시 신창면 순천향로 22-6",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 신창면 순천향로 49": {
+"lat": 36.7720045,
+"lng": 126.9367271,
+"matched": "49 Soonchunhyang-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 오목리 2-1": {
+"lat": 36.8035699198153,
+"lng": 126.935846122842,
+"matched": "충남 아산시 신창면 오목리 2-1",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 신창면 온천대로 984": {
+"lat": 36.7822534,
+"lng": 126.9485373,
+"matched": "984 Oncheon-daero, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 행목로 152": {
+"lat": 36.7777174,
+"lng": 126.9536527,
+"matched": "152 Haengmok-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 행목로 202": {
+"lat": 36.7822982,
+"lng": 126.9567823,
+"matched": "202 Haengmok-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 행목로 217": {
+"lat": 36.7829264,
+"lng": 126.9530469,
+"matched": "217 Haengmok-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 행목로 45": {
+"lat": 36.7717979,
+"lng": 126.9499041,
+"matched": "45 Haengmok-ro, Sinchang-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 신창면 행목리 346-2": {
+"lat": 36.770066176495,
+"lng": 126.951371197486,
+"matched": "충남 아산시 신창면 행목리 346-2",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 실옥로 220": {
+"lat": 36.798114,
+"lng": 126.9774441,
+"matched": "220 Sirok-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 실옥로 234": {
+"lat": 36.798114,
+"lng": 126.9774441,
+"matched": "234 Sirok-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 실옥로234": {
+"lat": 36.796467209155,
+"lng": 126.976591166723,
+"matched": "충남 아산시 실옥로 234",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 아산로 103-17": {
+"lat": 36.7899363548861,
+"lng": 126.993591798777,
+"matched": "충남 아산시 아산로 103-17",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 아산로 116-20": {
+"lat": 36.791365,
+"lng": 126.9957737,
+"matched": "116-20 Asan-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 아산로 116-21": {
+"lat": 36.7915333,
+"lng": 126.9970547,
+"matched": "116-21 Asan-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 아산로117번길 17": {
+"lat": 36.790808,
+"lng": 126.9927051,
+"matched": "17 Asan-ro 117beon-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 어의정로 184": {
+"lat": 36.775168,
+"lng": 127.0185004,
+"matched": "184 Eouijeong-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 어의정로 46": {
+"lat": 36.7745124,
+"lng": 127.0005474,
+"matched": "46 Eouijeong-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 어의정로 92-7": {
+"lat": 36.7734152,
+"lng": 127.0067816,
+"matched": "92-7 Eouijeong-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 어의정로183번길 14": {
+"lat": 36.776093844424,
+"lng": 127.016179878938,
+"matched": "충남 아산시 어의정로183번길 14",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 염치읍 송곡길 167": {
+"lat": 36.8061835,
+"lng": 127.0109759,
+"matched": "167 Songgok-gil, Yeomchi-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 염치읍 염성길142번길 16": {
+"lat": 36.8200551,
+"lng": 126.9717312,
+"matched": "16 Yeomseong-gil 142beon-gil, Yeomchi-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 염치읍 염성리 186-2": {
+"lat": 36.8155359401832,
+"lng": 126.977222169808,
+"matched": "충남 아산시 염치읍 염성리 186-2",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 염치읍 염치로 37": {
+"lat": 36.816769,
+"lng": 126.9764867,
+"matched": "37 Yeomchi-ro, Yeomchi-eup, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 염치읍 이순신대로 206": {
+"lat": 36.7988764244913,
+"lng": 127.027998925987,
+"matched": "충남 아산시 염치읍 이순신대로 206",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 영인면 아산온천로 16-24": {
+"lat": 36.8411239668852,
+"lng": 126.949389510268,
+"matched": "충남 아산시 영인면 아산온천로 16-24",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 영인면 영인로 78": {
+"lat": 36.8566153,
+"lng": 126.9548013,
+"matched": "78 Yeongin-ro, Yeongin-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 영인면 영인산로 440": {
+"lat": 36.8462680776647,
+"lng": 126.918644640822,
+"matched": "충남 아산시 영인면 영인산로 440",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온양천길 47-11": {
+"lat": 36.7635817,
+"lng": 127.0255233,
+"matched": "47-11 Onyangcheon-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온중로 22": {
+"lat": 36.7727978036167,
+"lng": 126.99671915614,
+"matched": "충남 아산시 온중로 22",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1105-7": {
+"lat": 36.7853091,
+"lng": 126.960783,
+"matched": "1105-7 Oncheon-daero, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1315": {
+"lat": 36.7866378,
+"lng": 126.985,
+"matched": "1315 Oncheon-daero, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1323-25": {
+"lat": 36.7873475185705,
+"lng": 126.985222544544,
+"matched": "충남 아산시 온천대로 1323-25",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1336": {
+"lat": 36.7844617182764,
+"lng": 126.986935916075,
+"matched": "충남 아산시 온천대로 1336",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1411": {
+"lat": 36.7843857,
+"lng": 126.9954502,
+"matched": "1411 Oncheon-daero, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1678": {
+"lat": 36.7764234820617,
+"lng": 127.021771311511,
+"matched": "충남 아산시 온천대로 1678",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1721": {
+"lat": 36.7808252,
+"lng": 126.9955095,
+"matched": "Oncheon-daero, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1790": {
+"lat": 36.7736103777727,
+"lng": 127.035292013826,
+"matched": "충남 아산시 온천대로 1790",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천대로 1790-9": {
+"lat": 36.7726483,
+"lng": 127.0353567,
+"matched": "1790-9 Oncheon-daero, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천대로1333번길 10": {
+"lat": 36.7860739,
+"lng": 126.987315,
+"matched": "10 Oncheon-daero 1333beon-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천대로1333번길 7": {
+"lat": 36.7862773,
+"lng": 126.9863952,
+"matched": "7 Oncheon-daero 1333beon-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 온천동 1880": {
+"lat": 36.7903438513196,
+"lng": 127.004079526177,
+"matched": "충남 아산시 온천동 1880",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천동 1906": {
+"lat": 36.788428038095,
+"lng": 127.002380747363,
+"matched": "충남 아산시 온천동 1906",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온천동 1926": {
+"lat": 36.7928758204901,
+"lng": 126.996512815802,
+"matched": "충남 아산시 온천동 1926",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 온화로11번길 5-3": {
+"lat": 36.7785608,
+"lng": 126.9986663,
+"matched": "5-3 Onhwa-ro 11beon-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 외암로 1030-14": {
+"lat": 36.7259194155657,
+"lng": 127.012941657077,
+"matched": "충남 아산시 송악면 외암로 1030-14",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 외암로 1247": {
+"lat": 36.7473276217763,
+"lng": 127.01399748391,
+"matched": "충남 아산시 외암로 1247",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 외암로 1330": {
+"lat": 36.7548646,
+"lng": 127.0193198,
+"matched": "1330 Oeam-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 외암로 1534-5": {
+"lat": 36.7708079708919,
+"lng": 127.015597662759,
+"matched": "충남 아산시 외암로 1534-5",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 용화고길 46": {
+"lat": 36.7716771,
+"lng": 127.0070756,
+"matched": "46 Yonghwago-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 용화고길 5-21": {
+"lat": 36.7741192,
+"lng": 127.005167,
+"matched": "5-21 Yonghwago-gil, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 용화고길 90": {
+"lat": 36.7728985720612,
+"lng": 127.011567313984,
+"matched": "충남 아산시 용화고길 90",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 용화동 1143": {
+"lat": 36.77014,
+"lng": 126.9987698,
+"matched": "Yonghwa-dong, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 은행나무길 223": {
+"lat": 36.7998299336134,
+"lng": 127.011444968254,
+"matched": "충남 아산시 염치읍 은행나무길 223",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 음봉로681번길 75": {
+"lat": 36.8382426404579,
+"lng": 127.080036318661,
+"matched": "충남 아산시 음봉면 음봉로681번길 75",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 산동로 433-31": {
+"lat": 36.8601704,
+"lng": 127.1013497,
+"matched": "433-31 Sandong-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산밸리로 461": {
+"lat": 36.8993340116522,
+"lng": 127.063506237785,
+"matched": "충남 아산시 음봉면 아산밸리로 461",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산밸리로388번길 161": {
+"lat": 36.90048609999999,
+"lng": 127.0589886,
+"matched": "161 Asanbaelli-ro 388beon-gil, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산밸리로388번길 186": {
+"lat": 36.8988679138066,
+"lng": 127.061372549577,
+"matched": "충남 아산시 음봉면 아산밸리로388번길 186",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산밸리로459번길 34": {
+"lat": 36.9004886,
+"lng": 127.0663316,
+"matched": "34 Asanbaelli-ro 459beon-gil, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산온천로 372": {
+"lat": 36.8531427,
+"lng": 126.9971847,
+"matched": "372 Asanoncheon-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산온천로157번길 15-8": {
+"lat": 36.85567229999999,
+"lng": 126.9756423,
+"matched": "15-8 Asanoncheon-ro 157beon-gil, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 아산온천로157번길 7-99": {
+"lat": 36.8560419,
+"lng": 126.9826716,
+"matched": "7-99 Asanoncheon-ro 157beon-gil, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 연암산로 52-70": {
+"lat": 36.8543536,
+"lng": 127.0621421,
+"matched": "52-70 Yeonamsan-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 음봉로 515-37": {
+"lat": 36.8433583,
+"lng": 127.065742,
+"matched": "515-37 Eumbong-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 음봉로 515-50": {
+"lat": 36.8456318,
+"lng": 127.0688972,
+"matched": "515-50 Eumbong-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 음봉로 567": {
+"lat": 36.8410887,
+"lng": 127.0727935,
+"matched": "567 Eumbong-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 음봉면 음봉면로 23-5": {
+"lat": 36.849736,
+"lng": 127.012447,
+"matched": "23-5 Eumbongmyeon-ro, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 응봉면 아산온천로 157번길 7-7": {
+"lat": 36.8558198,
+"lng": 126.9740779,
+"matched": "7-7 Asanoncheon-ro 157beon-gil, Eumbong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 인주면 걸매리 1004": {
+"lat": 36.8779181068343,
+"lng": 126.869631241038,
+"matched": "충남 아산시 인주면 걸매리 1004",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 인주면 걸매리 1049": {
+"lat": 36.8729084969209,
+"lng": 126.8793287779,
+"matched": "충남 아산시 인주면 걸매리 1049",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 인주면 공세길 6-7": {
+"lat": 36.8781767,
+"lng": 126.9082835,
+"matched": "6-7 Gongse-gil, Inju-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 인주면 인주산단로 75-60": {
+"lat": 36.8750468521153,
+"lng": 126.874326937958,
+"matched": "충남 아산시 인주면 인주산단로 75-60",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 인주면 현대로 1077": {
+"lat": 36.847196,
+"lng": 126.8741155,
+"matched": "1077 Hyundai-ro, Inju-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 인주면 현대로 1295": {
+"lat": 36.86897829999999,
+"lng": 126.8847272,
+"matched": "1295 Hyundai-ro, Inju-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 인주면 현대로 862": {
+"lat": 36.8320732,
+"lng": 126.8848671,
+"matched": "862 Hyundai-ro, Inju-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 인주면 현대로1029번길 200-17": {
+"lat": 36.8452247,
+"lng": 126.8579769,
+"matched": "200-17 Hyundai-ro 1029beon-gil, Inju-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 인주면 현대로1029번길 200-47": {
+"lat": 36.8470632,
+"lng": 126.8566678,
+"matched": "200-47 Hyundai-ro 1029beon-gil, Inju-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 장존동 29-16": {
+"lat": 36.7549279966875,
+"lng": 127.019376453258,
+"matched": "충남 아산시 장존동 29-16",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 중앙로 40": {
+"lat": 36.7784133,
+"lng": 127.0033787,
+"matched": "40 Jungang-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 청운로 90": {
+"lat": 36.7822731,
+"lng": 127.0087017,
+"matched": "90 Cheongun-ro, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 충무로 25": {
+"lat": 36.7836335946148,
+"lng": 127.004506333966,
+"matched": "충남 아산시 충무로 25",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 충무로 72번길 13": {
+"lat": 36.7875895026423,
+"lng": 127.007748155888,
+"matched": "충남 아산시 충무로72번길 13",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 삼성로 244-6": {
+"lat": 36.8143723,
+"lng": 127.0709704,
+"matched": "244-6 Samsung-ro, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 선문로 385": {
+"lat": 36.80754,
+"lng": 127.0781301,
+"matched": "385 Sunmoon-ro, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 선문로221번길 70": {
+"lat": 36.8010404471004,
+"lng": 127.075732161892,
+"matched": "충남 아산시 탕정면 선문로221번길 70",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 용머리길 71": {
+"lat": 36.7958923,
+"lng": 127.0537804,
+"matched": "71 Yongmeori-gil, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 이순신대로 442": {
+"lat": 36.7969901,
+"lng": 127.0527914,
+"matched": "442 Yisunsin-daero, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 탕정면로 36": {
+"lat": 36.7983273513864,
+"lng": 127.060869701788,
+"matched": "충남 아산시 탕정면 탕정면로 36",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 탕정면로 37": {
+"lat": 36.8011858,
+"lng": 127.0603709,
+"matched": "37 Tangjeongmyeon-ro, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 탕정면로 379-20": {
+"lat": 36.82185279999999,
+"lng": 127.0843579,
+"matched": "379-20 Tangjeongmyeon-ro, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 탕정면로 381": {
+"lat": 36.8205546,
+"lng": 127.0843133,
+"matched": "381 Tangjeongmyeon-ro, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 탕정면로 53-40": {
+"lat": 36.8022671,
+"lng": 127.0637569,
+"matched": "53-40 Tangjeongmyeon-ro, Tangjeong-myeon, Asan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 한내로": {
+"lat": 36.7866493746958,
+"lng": 127.052942562256,
+"matched": "충남 아산시 탕정면 한내로",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 한들물빛3로 35": {
+"lat": 36.7852758,
+"lng": 127.0889644,
+"matched": "South Korea, Chungcheongnam-do, Asan-si, Tangjeong-myeon, 한들물빛3로 35",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면 한들물빛도시로 49": {
+"lat": 36.7866435,
+"lng": 127.0879414,
+"matched": "South Korea, Chungcheongnam-do, Asan-si, Tangjeong-myeon, 한들물빛5로 36",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 아산시 탕정면로 201": {
+"lat": 36.8078111425682,
+"lng": 127.073269288794,
+"matched": "충남 아산시 탕정면 탕정면로 201",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 아산시 풍기동 366-1": {
+"lat": 36.7681756552426,
+"lng": 127.020723630367,
+"matched": "충남 아산시 풍기동 366-1",
+"source": "Kakao Map",
+"status": "ok"
+},
+"충청남도 천안시 동남구 각원사길 187-14": {
+"lat": 36.8341167,
+"lng": 127.1904336,
+"matched": "187-14 Gagwonsa-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 각원사길 59-5": {
+"lat": 36.8316088,
+"lng": 127.1785502,
+"matched": "59-5 Gagwonsa-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 고래울길 10-3": {
+"lat": 36.7979491,
+"lng": 127.1659733,
+"matched": "10-3 Goraeul-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 고래울길 43": {
+"lat": 36.7992289,
+"lng": 127.1683479,
+"matched": "43 Goraeul-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 고재15길 15": {
+"lat": 36.8014305,
+"lng": 127.1608286,
+"matched": "15 Gojae 15-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 공설시장1길 18-6": {
+"lat": 36.8102829,
+"lng": 127.1498207,
+"matched": "18-6 Gongseolsijang 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 광덕면 광풍로 264": {
+"lat": 36.6736632,
+"lng": 127.0532229,
+"matched": "264 Gwangpung-ro, Gwangdeok-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 광덕면 신흥리3길 33-1": {
+"lat": 36.6986182,
+"lng": 127.1111868,
+"matched": "33-1 Sinheungni 3-gil, Gwangdeok-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 광풍로 1765": {
+"lat": 36.7765212,
+"lng": 127.1426353,
+"matched": "1765 Gwangpung-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 광풍로 1800": {
+"lat": 36.7797668,
+"lng": 127.1468225,
+"matched": "1800 Gwangpung-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 구성동 153-77": {
+"lat": 36.7888639,
+"lng": 127.1722025,
+"matched": "153-77 Guseong-dong, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 남부대로 88": {
+"lat": 36.7857923,
+"lng": 127.1272174,
+"matched": "88 Nambu-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 다가말2길 54": {
+"lat": 36.7972677,
+"lng": 127.1377653,
+"matched": "54 Dagamal 2-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 단대로 119": {
+"lat": 36.8387855,
+"lng": 127.1697914,
+"matched": "119 Dandae-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 단대로 123-15": {
+"lat": 36.8317788,
+"lng": 127.1655602,
+"matched": "123-15 Dandae-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 단대로 69": {
+"lat": 36.8307729,
+"lng": 127.1581914,
+"matched": "69 Dandae-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 단대로 71": {
+"lat": 36.8307729,
+"lng": 127.1581914,
+"matched": "71 Dandae-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 대흥로 241-11": {
+"lat": 36.810525,
+"lng": 127.1479353,
+"matched": "241-11 Daeheung-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 만남로 138": {
+"lat": 36.8244026,
+"lng": 127.1643268,
+"matched": "138 Mannam-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 만남의길 19-10": {
+"lat": 36.824013,
+"lng": 127.1664244,
+"matched": "19-10 Mannamui-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 망향로 201": {
+"lat": 36.8742533,
+"lng": 127.1975436,
+"matched": "Manghyang-ro, Seonggeo-eup, Seobuk-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 먹거리11길 5": {
+"lat": 36.8181982,
+"lng": 127.1528557,
+"matched": "5 Meokgeori 11-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 남화리 230-1": {
+"lat": 36.782478,
+"lng": 127.2244077,
+"matched": "230-1 Namhwa-ri, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 독립기념관로 1": {
+"lat": 36.782478,
+"lng": 127.2244077,
+"matched": "1 Dongnipginyeomgwan-ro, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 목천안터2길 19": {
+"lat": 36.7767458,
+"lng": 127.2103311,
+"matched": "19 Mokcheonanteo 2-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 목천안터2길 9": {
+"lat": 36.775014,
+"lng": 127.2103481,
+"matched": "9 Mokcheonanteo 2-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 삼성5길 41": {
+"lat": 36.7612385,
+"lng": 127.1770635,
+"matched": "41 Samseong 5-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 삼성5길 42": {
+"lat": 36.7594071,
+"lng": 127.1777211,
+"matched": "42 Samseong 5-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 성남로 35": {
+"lat": 36.7697836,
+"lng": 127.2079503,
+"matched": "35 Seongnam-ro, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 신계2길 12-11": {
+"lat": 36.7701646,
+"lng": 127.2021651,
+"matched": "12-11 Singye 2-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 응원3길 27": {
+"lat": 36.769962,
+"lng": 127.187989,
+"matched": "27 Eungwon 3-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 응원3길 33": {
+"lat": 36.7686439,
+"lng": 127.1881947,
+"matched": "33 Eungwon 3-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 종합휴양지2길 12": {
+"lat": 36.7612704,
+"lng": 127.2266565,
+"matched": "12 Jonghaphyuyangji 2-gil, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 천안대로 85": {
+"lat": 36.7570492,
+"lng": 127.1706852,
+"matched": "85 Cheonan-daero, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 충절로 1048-68": {
+"lat": 36.7667414,
+"lng": 127.2246586,
+"matched": "1048-68 Chungjeol-ro, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 충절로 687": {
+"lat": 36.7702962,
+"lng": 127.1895599,
+"matched": "687 Chungjeol-ro, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 목천읍 충절로 892": {
+"lat": 36.772517,
+"lng": 127.2104627,
+"matched": "892 Chungjeol-ro, Mokcheon-eup, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 문암1길 68": {
+"lat": 36.839747,
+"lng": 127.1770706,
+"matched": "68 Munam 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 문암4길 14": {
+"lat": 36.8414837,
+"lng": 127.1792869,
+"matched": "14 Munam 4-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 문암로 58": {
+"lat": 36.8442902,
+"lng": 127.1929521,
+"matched": "Munam-ro, Dongnam-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 문암로 76": {
+"lat": 36.8442902,
+"lng": 127.1929521,
+"matched": "Munam-ro, Dongnam-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 문화로 15": {
+"lat": 36.8111708,
+"lng": 127.1504775,
+"matched": "15 Munhwa-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 미나릿길 18-5": {
+"lat": 36.8009076,
+"lng": 127.1523419,
+"matched": "18-5 Minarit-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천리 211-1": {
+"lat": 36.759509,
+"lng": 127.2984847,
+"matched": "211-1 Byeongcheon-ri, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 5산단로 419": {
+"lat": 36.76253579999999,
+"lng": 127.2648121,
+"matched": "419 5sandan-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 5산단로 420": {
+"lat": 36.7629316,
+"lng": 127.2664565,
+"matched": "420 5sandan-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 가전리 307": {
+"lat": 36.76327,
+"lng": 127.2814852,
+"matched": "307 Gajeon-ri, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 병천1로 87": {
+"lat": 36.7586938,
+"lng": 127.2961045,
+"matched": "87 Byeongcheon 1-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 병천2로 57": {
+"lat": 36.76663509999999,
+"lng": 127.3024944,
+"matched": "57 Byeongcheon 2-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 충절로 1600": {
+"lat": 36.76327,
+"lng": 127.2814852,
+"matched": "1600 Chungjeol-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 병천면 충절로 1872": {
+"lat": 36.763771,
+"lng": 127.3129795,
+"matched": "1872 Chungjeol-ro, Byeongcheon-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 봉명로 53": {
+"lat": 36.8083608,
+"lng": 127.1344732,
+"matched": "53 Bongmyeong-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 봉정로 39": {
+"lat": 36.8057679,
+"lng": 127.1394348,
+"matched": "39 Bongjeong-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 북면 위례성로 727": {
+"lat": 36.8271356,
+"lng": 127.2724498,
+"matched": "727 Wiryeseong-ro, Buk-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 북면 위례성로 824-36": {
+"lat": 36.8332663,
+"lng": 127.2719639,
+"matched": "824-36 Wiryeseong-ro, Buk-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 북일로 70": {
+"lat": 36.8281698,
+"lng": 127.1568305,
+"matched": "70 Bugil-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 삼룡동 401-17": {
+"lat": 36.7871954,
+"lng": 127.1639147,
+"matched": "401-17 Samnyong-dong, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 상명대길 31": {
+"lat": 36.8334997,
+"lng": 127.1793735,
+"matched": "31 Sangmyeongdae-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 새말1길 47": {
+"lat": 36.7893109,
+"lng": 127.1319842,
+"matched": "47 Saemal 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 새말4길 5": {
+"lat": 36.7939533,
+"lng": 127.1318358,
+"matched": "5 Saemal 4-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 서부대로 226-12": {
+"lat": 36.7871895,
+"lng": 127.1299348,
+"matched": "226-12 Seobu-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 서부대로 235": {
+"lat": 36.7894229,
+"lng": 127.1284818,
+"matched": "235 Seobu-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 서부대로 252": {
+"lat": 36.7909566,
+"lng": 127.1302754,
+"matched": "252 Seobu-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 성남면 대화리 산8-12": {
+"lat": 36.73063740000001,
+"lng": 127.2630075,
+"matched": "산8-12 Daehwa-ri, Seongnam-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 성남면 종합휴양지로 200": {
+"lat": 36.7570982,
+"lng": 127.2235362,
+"matched": "200 Jonghaphyuyangji-ro, Seongnam-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 성불사길 36": {
+"lat": 36.8285464,
+"lng": 127.1891927,
+"matched": "36 Seongbulsa-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 성황로 125": {
+"lat": 36.8118517,
+"lng": 127.1629549,
+"matched": "125 Seonghwang-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 수신면 성남로 793-40": {
+"lat": 36.7304219,
+"lng": 127.2634764,
+"matched": "793-40 Seongnam-ro, Susin-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 수신면 수신로 149 현보)": {
+"lat": 36.7064985,
+"lng": 127.2734486,
+"matched": "Cheonan-si, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 수신면 수신로 431": {
+"lat": 36.7310683,
+"lng": 127.280942,
+"matched": "431 Susin-ro, Susin-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 수신면 수신로 576": {
+"lat": 36.74078069999999,
+"lng": 127.2884719,
+"matched": "576 Susin-ro, Susin-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 순천향 6길 31": {
+"lat": 36.8025927,
+"lng": 127.1357093,
+"matched": "31 Suncheonhyang 6-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 쉼1길 42 173-1": {
+"lat": 36.7871788,
+"lng": 127.1736297,
+"matched": "42 Swim 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 신방통정로 36": {
+"lat": 36.7711717,
+"lng": 127.12755,
+"matched": "36 Sinbangtongjeong-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 신부15길 7": {
+"lat": 36.8202898,
+"lng": 127.1619172,
+"matched": "7 Sinbu 15-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 신부2길 36": {
+"lat": 36.8188093,
+"lng": 127.1601474,
+"matched": "36 Sinbu 2-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 신부동 132-8": {
+"lat": 36.8249161,
+"lng": 127.1593967,
+"matched": "132-8 Sinbu-dong, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 신원3길 65": {
+"lat": 36.8177677,
+"lng": 127.1640925,
+"matched": "65 Sinwon 3-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 신촌로 5": {
+"lat": 36.7896569,
+"lng": 127.1199451,
+"matched": "5 Sinchon-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 안서동 526-39": {
+"lat": 36.8380249,
+"lng": 127.1889343,
+"matched": "Anseo-dong, Dongnam-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 양지말1길 11-14": {
+"lat": 36.8143321,
+"lng": 127.188294,
+"matched": "11-14 Yangjimal 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 용곡2길 141": {
+"lat": 36.7933668,
+"lng": 127.1420918,
+"matched": "141 Yonggok 2-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 용곡2길 43-11": {
+"lat": 36.78765240000001,
+"lng": 127.1335849,
+"matched": "43-11 Yonggok 2-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 용곡5길 34": {
+"lat": 36.7901382,
+"lng": 127.1389659,
+"matched": "34 Yonggok 5-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 원성1길 19": {
+"lat": 36.8082747,
+"lng": 127.1589435,
+"matched": "19 Wonseong 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 위례성로 724": {
+"lat": 36.8273654,
+"lng": 127.2736874,
+"matched": "724 Wiryeseong-ro, Buk-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 유량로 30-2": {
+"lat": 36.8017688,
+"lng": 127.1676445,
+"matched": "30-2 Yuryang-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 일봉로 110": {
+"lat": 36.7885483,
+"lng": 127.1370103,
+"matched": "110 Ilbong-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 일봉로 17": {
+"lat": 36.7941107,
+"lng": 127.130065,
+"matched": "17 Ilbong-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 정골1길 7": {
+"lat": 36.7918215,
+"lng": 127.1664177,
+"matched": "7 Jeonggol 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 중앙로 169": {
+"lat": 36.8133615,
+"lng": 127.1517326,
+"matched": "169 Jungang-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 중앙로 265-31": {
+"lat": 36.8218879,
+"lng": 127.150292,
+"matched": "265-31 Jungang-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안대로 361": {
+"lat": 36.7809151,
+"lng": 127.1644161,
+"matched": "361 Cheonan-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안대로 400": {
+"lat": 36.7838316,
+"lng": 127.1658536,
+"matched": "400 Cheonan-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안대로 483-8": {
+"lat": 36.7928013,
+"lng": 127.163806,
+"matched": "483-8 Cheonan-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안대로 611": {
+"lat": 36.8027778,
+"lng": 127.163969,
+"matched": "611 Cheonan-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안대로 683": {
+"lat": 36.8092664,
+"lng": 127.1642335,
+"matched": "683 Cheonan-daero, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안여상로 44": {
+"lat": 36.8036317,
+"lng": 127.1344429,
+"matched": "44 Cheonanyeosang-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안천8길 45": {
+"lat": 36.82163930000001,
+"lng": 127.154947,
+"matched": "45 Cheonancheon 8-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안천공원2길 28": {
+"lat": 36.7946189,
+"lng": 127.1486394,
+"matched": "28 Cheonancheongongwon 2-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안천변길 129-41": {
+"lat": 36.7858288,
+"lng": 127.1226379,
+"matched": "129-41 Cheonancheonbyeon-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 천안천변길 45": {
+"lat": 36.781961,
+"lng": 127.1145417,
+"matched": "45 Cheonancheonbyeon-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청당2길 118": {
+"lat": 36.7782735,
+"lng": 127.1549459,
+"matched": "118 Cheongdang 2-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청당3길 147": {
+"lat": 36.7791372,
+"lng": 127.160972,
+"matched": "147 Cheongdang 3-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청당4로 60": {
+"lat": 36.7780815,
+"lng": 127.1508483,
+"matched": "60 Cheongdang 4-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수14로 117": {
+"lat": 36.7872283,
+"lng": 127.1584748,
+"matched": "117 Cheongsu 14-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수14로 13": {
+"lat": 36.7858873,
+"lng": 127.1475462,
+"matched": "13 Cheongsu 14-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수14로 16": {
+"lat": 36.78368,
+"lng": 127.1477715,
+"matched": "16 Cheongsu 14-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수14로 21": {
+"lat": 36.7852839,
+"lng": 127.1489093,
+"matched": "21 Cheongsu 14-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수14로 96": {
+"lat": 36.7853023,
+"lng": 127.1568071,
+"matched": "96 Cheongsu 14-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수4로 11": {
+"lat": 36.7831554,
+"lng": 127.1519482,
+"matched": "11 Cheongsu 4-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수6로 73": {
+"lat": 36.7866153,
+"lng": 127.1562585,
+"matched": "73 Cheongsu 6-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수8로 51": {
+"lat": 36.7867188,
+"lng": 127.1597295,
+"matched": "51 Cheongsu 8-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수8로 72": {
+"lat": 36.7888485,
+"lng": 127.1596641,
+"matched": "72 Cheongsu 8-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수동 270": {
+"lat": 36.7874192,
+"lng": 127.1487689,
+"matched": "270 Cheongsu-dong, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 126": {
+"lat": 36.793111,
+"lng": 127.1585085,
+"matched": "126 Cheongsu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 136-8": {
+"lat": 36.79321830000001,
+"lng": 127.159471,
+"matched": "136-8 Cheongsu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 14로 99": {
+"lat": 36.7909698,
+"lng": 127.1547254,
+"matched": "Cheongsu-ro, Dongnam-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 15": {
+"lat": 36.7891283,
+"lng": 127.1491975,
+"matched": "15 Cheongsu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 71-7": {
+"lat": 36.7904534,
+"lng": 127.1531155,
+"matched": "71-7 Cheongsu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 82-46": {
+"lat": 36.7911749,
+"lng": 127.159284,
+"matched": "82-46 Cheongsu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 청수로 99": {
+"lat": 36.7914517,
+"lng": 127.1552756,
+"matched": "99 Cheongsu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 충무로 504": {
+"lat": 36.7984837,
+"lng": 127.1613166,
+"matched": "504 Chungmu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 충절로 190": {
+"lat": 36.8025705,
+"lng": 127.1586534,
+"matched": "190 Chungjeol-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 충절로 303": {
+"lat": 36.7926917,
+"lng": 127.1620761,
+"matched": "303 Chungjeol-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 충절로 90": {
+"lat": 36.81083539999999,
+"lng": 127.1572162,
+"matched": "90 Chungjeol-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 큰재빼기길 29": {
+"lat": 36.8043196,
+"lng": 127.1493759,
+"matched": "29 Keunjaeppaegi-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 태조산길 133": {
+"lat": 36.8154303,
+"lng": 127.1772985,
+"matched": "133 Taejosan-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 태조산길 219": {
+"lat": 36.8185589,
+"lng": 127.1849408,
+"matched": "219 Taejosan-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 터미널6길 12": {
+"lat": 36.8215331,
+"lng": 127.1608499,
+"matched": "12 Terminal 6-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 터미널9길 31": {
+"lat": 36.8237587,
+"lng": 127.1565461,
+"matched": "31 Terminal 9-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 터미널9길 59": {
+"lat": 36.8237123,
+"lng": 127.1589557,
+"matched": "59 Terminal 9-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 통세골1길 8": {
+"lat": 36.7741103,
+"lng": 127.1247361,
+"matched": "8 Tongsegol 1-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 통정3로 77": {
+"lat": 36.7776485,
+"lng": 127.1313648,
+"matched": "77 Tongjeong 3-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 통정9로 75": {
+"lat": 36.7710432,
+"lng": 127.13369,
+"matched": "75 Tongjeong 9-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세로 1010-31": {
+"lat": 36.7973957,
+"lng": 127.1539054,
+"matched": "1010-31 Pungse-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세로 575": {
+"lat": 36.7649051,
+"lng": 127.1286313,
+"matched": "575 Pungse-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세로 740": {
+"lat": 36.7759121,
+"lng": 127.1403508,
+"matched": "740 Pungse-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세로 770": {
+"lat": 36.7786683,
+"lng": 127.1414384,
+"matched": "770 Pungse-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세면 풍세산단4로 62-7": {
+"lat": 36.7296532,
+"lng": 127.0995027,
+"matched": "62-7 Pungsesandan 4-ro, Pungse-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세면 휴양림길 105-2": {
+"lat": 36.7281378,
+"lng": 127.0921696,
+"matched": "105-2 Hyuyangnim-gil, Pungse-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 풍세산단4로81": {
+"lat": 36.7300337,
+"lng": 127.0979167,
+"matched": "81 Pungsesandan 4-ro, Pungse-myeon, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 동남구 호서대길 12": {
+"lat": 36.8269142,
+"lng": 127.1821613,
+"matched": "12 Hoseodae-gil, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 1공단1길 52": {
+"lat": 36.8324377,
+"lng": 127.1478944,
+"matched": "52 1gongdan 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 2공단3로 102-12": {
+"lat": 36.8598271,
+"lng": 127.1248546,
+"matched": "102-12 2gongdan 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 3공단1로 56": {
+"lat": 36.8351406,
+"lng": 127.1120282,
+"matched": "56 3gongdan 1-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 3공단6로 123": {
+"lat": 36.8427707,
+"lng": 127.1060491,
+"matched": "3gongdan 6-ro, Seobuk-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 3공단6로 130": {
+"lat": 36.8450944,
+"lng": 127.1106151,
+"matched": "130 3gongdan 6-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 3공단6로 77": {
+"lat": 36.8426108,
+"lng": 127.1052689,
+"matched": "77 3gongdan 6-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 공원로 140": {
+"lat": 36.7960088,
+"lng": 127.0982824,
+"matched": "140 Gongwon-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 공원로 195": {
+"lat": 36.7998309,
+"lng": 127.1010521,
+"matched": "195 Gongwon-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 공원로 227": {
+"lat": 36.8004583,
+"lng": 127.1046892,
+"matched": "227 Gongwon-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 과수원길 18": {
+"lat": 36.8419363,
+"lng": 127.1436953,
+"matched": "18 Gwasuwon-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 광장로 231": {
+"lat": 36.7992617,
+"lng": 127.1093585,
+"matched": "231 Gwangjang-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 노태산로 145": {
+"lat": 36.8378443,
+"lng": 127.1295847,
+"matched": "145 Notaesan-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 늘푸른1길 19": {
+"lat": 36.8270185,
+"lng": 127.1283334,
+"matched": "19 Neulpureun 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 늘푸른1길 29": {
+"lat": 36.828172,
+"lng": 127.1283674,
+"matched": "29 Neulpureun 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 늘푸른1길 32": {
+"lat": 36.8281326,
+"lng": 127.130137,
+"matched": "32 Neulpureun 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 늘푸른1길 50": {
+"lat": 36.8296413,
+"lng": 127.1302018,
+"matched": "50 Neulpureun 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 도원2길 39": {
+"lat": 36.822074,
+"lng": 127.1335971,
+"matched": "39 Dowon 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 동서대로 110-9": {
+"lat": 36.8254325,
+"lng": 127.1356452,
+"matched": "110-9 Dongseo-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 동서대로 129-12": {
+"lat": 36.8268901,
+"lng": 127.1378504,
+"matched": "129-12 Dongseo-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 동서대로 129-22": {
+"lat": 36.8278298,
+"lng": 127.1379527,
+"matched": "129-22 Dongseo-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 동서대로 165": {
+"lat": 36.8258838,
+"lng": 127.1417402,
+"matched": "165 Dongseo-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 동서대로 77": {
+"lat": 36.8264525,
+"lng": 127.1314313,
+"matched": "77 Dongseo-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정고1길 9": {
+"lat": 36.8346786,
+"lng": 127.1287327,
+"matched": "9 Dujeonggo 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정고2길 13": {
+"lat": 36.8352995,
+"lng": 127.1304977,
+"matched": "13 Dujeonggo 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정고2길 51": {
+"lat": 36.8386037,
+"lng": 127.1311982,
+"matched": "51 Dujeonggo 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정고7길 36": {
+"lat": 36.8364676,
+"lng": 127.1323882,
+"matched": "36 Dujeonggo 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정고7길 9": {
+"lat": 36.8365018,
+"lng": 127.1301279,
+"matched": "9 Dujeonggo 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정공단1길 143": {
+"lat": 36.838571,
+"lng": 127.1541442,
+"matched": "143 Dujeonggongdan 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정공단1길 51": {
+"lat": 36.834506,
+"lng": 127.1559587,
+"matched": "51 Dujeonggongdan 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정공원2길 26": {
+"lat": 36.8356091,
+"lng": 127.1555049,
+"matched": "26 Dujeonggongwon 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정공원2길 50": {
+"lat": 36.8371633,
+"lng": 127.1567481,
+"matched": "50 Dujeonggongwon 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정동 91-1": {
+"lat": 36.8320078,
+"lng": 127.1503895,
+"matched": "91-1 Dujeong-dong, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정역길 48": {
+"lat": 36.833834,
+"lng": 127.1504801,
+"matched": "48 Dujeongyeok-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정역서1길 22": {
+"lat": 36.8372553,
+"lng": 127.1469659,
+"matched": "22 Dujeongyeokseo 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정역서5길 11": {
+"lat": 36.8381918,
+"lng": 127.1468332,
+"matched": "11 Dujeongyeokseo 5-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정중11길 17": {
+"lat": 36.8383003,
+"lng": 127.1396077,
+"matched": "17 Dujeongjung 11-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정중5길 33": {
+"lat": 36.8362044,
+"lng": 127.1431109,
+"matched": "33 Dujeongjung 5-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 두정중7길 2-3": {
+"lat": 36.833973,
+"lng": 127.1384783,
+"matched": "2-3 Dujeongjung 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 미라10길 21": {
+"lat": 36.8040352,
+"lng": 127.1306293,
+"matched": "21 Mira 10-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 미라2길 19": {
+"lat": 36.8016081,
+"lng": 127.1281956,
+"matched": "19 Mira 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 미라3길 16": {
+"lat": 36.8009528,
+"lng": 127.1311016,
+"matched": "16 Mira 3-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 밤개울2길 51": {
+"lat": 36.8396782,
+"lng": 127.0993604,
+"matched": "51 Bamgaeul 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 백석3로 69": {
+"lat": 36.8220841,
+"lng": 127.1194789,
+"matched": "69 Baekseok 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 백석3로 98": {
+"lat": 36.8200586,
+"lng": 127.1220873,
+"matched": "98 Baekseok 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 백석공단1로 10": {
+"lat": 36.8238424,
+"lng": 127.1110534,
+"matched": "10 Baekseokgongdan 1-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 번영로 156": {
+"lat": 36.8148783,
+"lng": 127.1140541,
+"matched": "156 Beonyeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 번영로 208": {
+"lat": 36.8190769,
+"lng": 127.1148783,
+"matched": "208 Beonyeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 번영로 278-11": {
+"lat": 36.8260675,
+"lng": 127.1143727,
+"matched": "278-11 Beonyeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 번영로 278-12": {
+"lat": 36.8249293,
+"lng": 127.1140587,
+"matched": "278-12 Beonyeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 번영로 306-15": {
+"lat": 36.8290048,
+"lng": 127.115691,
+"matched": "306-15 Beonyeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 번영로 533": {
+"lat": 36.8479851,
+"lng": 127.1215015,
+"matched": "533 Beonyeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 봉서2길 7": {
+"lat": 36.808436,
+"lng": 127.1290732,
+"matched": "7 Bongseo 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 봉서7길 13": {
+"lat": 36.8089055,
+"lng": 127.1306121,
+"matched": "13 Bongseo 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 봉서산로 85": {
+"lat": 36.80602260000001,
+"lng": 127.1169086,
+"matched": "85 Bongseosan-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 봉서산샛길 65": {
+"lat": 36.8060078,
+"lng": 127.1216457,
+"matched": "65 Bongseosansaet-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 봉정로 366": {
+"lat": 36.8343075,
+"lng": 127.1471229,
+"matched": "366 Bongjeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 봉정로 381": {
+"lat": 36.8361923,
+"lng": 127.1445934,
+"matched": "381 Bongjeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 부대중앙길 51": {
+"lat": 36.841527,
+"lng": 127.1507667,
+"matched": "Budaejungang-gil, Seobuk-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 부성1길 83": {
+"lat": 36.8374199,
+"lng": 127.1351232,
+"matched": "83 Buseong 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 부성6길 11": {
+"lat": 36.8363766,
+"lng": 127.1348441,
+"matched": "11 Buseong 6-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당11로 68": {
+"lat": 36.8026632,
+"lng": 127.1135848,
+"matched": "68 Buldang 11-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당11로 82": {
+"lat": 36.8033291,
+"lng": 127.1160716,
+"matched": "82 Buldang 11-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당21로 40": {
+"lat": 36.8121513,
+"lng": 127.1040104,
+"matched": "40 Buldang 21-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당23로 13": {
+"lat": 36.8201516,
+"lng": 127.1029199,
+"matched": "13 Buldang 23-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당23로 29": {
+"lat": 36.8194976,
+"lng": 127.1048545,
+"matched": "29 Buldang 23-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당23로 73-30": {
+"lat": 36.8200504,
+"lng": 127.1103924,
+"matched": "73-30 Buldang 23-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당24로 10": {
+"lat": 36.8220021,
+"lng": 127.1034335,
+"matched": "10 Buldang 24-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당25로 23": {
+"lat": 36.8031714,
+"lng": 127.1029979,
+"matched": "23 Buldang 25-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당26로 77": {
+"lat": 36.8148856,
+"lng": 127.1048398,
+"matched": "77 Buldang 26-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당26로 80": {
+"lat": 36.814544,
+"lng": 127.1065482,
+"matched": "80 Buldang 26-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당26로 99": {
+"lat": 36.8180525,
+"lng": 127.1057096,
+"matched": "99 Buldang 26-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당27길 7": {
+"lat": 36.8130934,
+"lng": 127.1023034,
+"matched": "7 Buldang 27-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당4로 105": {
+"lat": 36.8111654,
+"lng": 127.1113233,
+"matched": "105 Buldang 4-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당4로 106": {
+"lat": 36.8114138,
+"lng": 127.1123163,
+"matched": "106 Buldang 4-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 불당동 910": {
+"lat": 36.8052138,
+"lng": 127.1080935,
+"matched": "910 Buldang-dong, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 삼성대로 20": {
+"lat": 36.8385391,
+"lng": 127.1221787,
+"matched": "20 Samsung-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 새말3길 29": {
+"lat": 36.7953266,
+"lng": 127.1318354,
+"matched": "29 Saemal 3-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 서부1길 57": {
+"lat": 36.8236605,
+"lng": 127.1375114,
+"matched": "57 Seobu 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 서부대로 596": {
+"lat": 36.8203309,
+"lng": 127.1319154,
+"matched": "596 Seobu-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 돌다리길 23-37": {
+"lat": 36.8553216,
+"lng": 127.1808206,
+"matched": "23-37 Doldari-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 망향로 310": {
+"lat": 36.8486002,
+"lng": 127.1825832,
+"matched": "310 Manghyang-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 망향로 761-3": {
+"lat": 36.8844942,
+"lng": 127.2037573,
+"matched": "761-3 Manghyang-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 망향로 785": {
+"lat": 36.8869188,
+"lng": 127.2046404,
+"matched": "785 Manghyang-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 봉주로 107-6": {
+"lat": 36.8787393,
+"lng": 127.1582851,
+"matched": "107-6 Bongju-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 봉주로 120": {
+"lat": 36.8771378,
+"lng": 127.1577366,
+"matched": "120 Bongju-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 봉주로 126": {
+"lat": 36.8776483,
+"lng": 127.1606058,
+"matched": "126 Bongju-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 봉주로 142": {
+"lat": 36.8777002,
+"lng": 127.1623099,
+"matched": "142 Bongju-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 봉주로 75": {
+"lat": 36.8782474,
+"lng": 127.1551983,
+"matched": "75 Bongju-ro, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 성거길 103": {
+"lat": 36.87473140000001,
+"lng": 127.2009064,
+"matched": "103 Seonggeo-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 성거길 112": {
+"lat": 36.8767474,
+"lng": 127.2049921,
+"matched": "112 Seonggeo-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 성거길 82": {
+"lat": 36.8724206,
+"lng": 127.2021131,
+"matched": "82 Seonggeo-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 소댕이2길 1-17": {
+"lat": 36.867186,
+"lng": 127.1920405,
+"matched": "1-17 Sodaengi 2-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 소댕이3길 606-21": {
+"lat": 36.8717311,
+"lng": 127.1997313,
+"matched": "606-21 Sodaengi 3-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 소우문덕길 5": {
+"lat": 36.8763031,
+"lng": 127.1822863,
+"matched": "5 Soumundeok-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 수청2길 8": {
+"lat": 36.8762283,
+"lng": 127.2002998,
+"matched": "8 Sucheong 2-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 저리 57-26": {
+"lat": 36.8817425,
+"lng": 127.2003663,
+"matched": "Jeo-ri, Seonggeo-eup, Seobuk-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 천흥2길 42": {
+"lat": 36.8687388,
+"lng": 127.204417,
+"matched": "42 Cheonheung 2-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성거읍 천흥4길 6": {
+"lat": 36.8734869,
+"lng": 127.2025397,
+"matched": "6 Cheonheung 4-gil, Seonggeo-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성성2길 95": {
+"lat": 36.8471364,
+"lng": 127.1295959,
+"matched": "Seongseong 2-gil, Seobuk-gu, Cheonan-si, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성성6로 111": {
+"lat": 36.8426693,
+"lng": 127.1327715,
+"matched": "111 Seongseong 6-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성성6로 21": {
+"lat": 36.8424375,
+"lng": 127.1222124,
+"matched": "21 Seongseong 6-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성성6로 68": {
+"lat": 36.8404782,
+"lng": 127.1271011,
+"matched": "68 Seongseong 6-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성성8로 2-30": {
+"lat": 36.8402924,
+"lng": 127.1302624,
+"matched": "2-30 Seongseong 8-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성성9로 14": {
+"lat": 36.8404497,
+"lng": 127.1335434,
+"matched": "14 Seongseong 9-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정8길 5": {
+"lat": 36.8179764,
+"lng": 127.1414449,
+"matched": "5 Seongjeong 8-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정공원3길 14": {
+"lat": 36.8259182,
+"lng": 127.1423942,
+"matched": "14 Seongjeonggongwon 3-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정공원7길 14": {
+"lat": 36.8289617,
+"lng": 127.1426685,
+"matched": "14 Seongjeonggongwon 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정공원7길 28": {
+"lat": 36.8288288,
+"lng": 127.1444364,
+"matched": "28 Seongjeonggongwon 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정공원7길 9": {
+"lat": 36.8294647,
+"lng": 127.1421712,
+"matched": "9 Seongjeonggongwon 7-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정두정로 1": {
+"lat": 36.8262467,
+"lng": 127.1400001,
+"matched": "1 Seongjeongdujeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정두정로 142": {
+"lat": 36.8382342,
+"lng": 127.1429032,
+"matched": "142 Seongjeongdujeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성정두정로 70": {
+"lat": 36.831698,
+"lng": 127.1421354,
+"matched": "70 Seongjeongdujeong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 대학로 91": {
+"lat": 36.9086326,
+"lng": 127.1431949,
+"matched": "91 Daehak-ro, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 성진로 15": {
+"lat": 36.9127009,
+"lng": 127.1368564,
+"matched": "15 Seongjin-ro, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 성환12길 37": {
+"lat": 36.9180391,
+"lng": 127.1326113,
+"matched": "37 Seonghwan 12-gil, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 성환1로 45": {
+"lat": 36.89979810000001,
+"lng": 127.1321405,
+"matched": "45 Seonghwan 1-ro, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 성환9길 3-6": {
+"lat": 36.9163988,
+"lng": 127.1286333,
+"matched": "3-6 Seonghwan 9-gil, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 율금1길 221-34": {
+"lat": 36.9056366,
+"lng": 127.0995012,
+"matched": "221-34 Yulgeum 1-gil, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 율금1길 276": {
+"lat": 36.9027723,
+"lng": 127.1089481,
+"matched": "276 Yulgeum 1-gil, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 성환읍 천안대로 1853 302동~304동": {
+"lat": 36.9052483,
+"lng": 127.1346636,
+"matched": "1853 Cheonan-daero, Seonghwan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 시청로 39": {
+"lat": 36.8057625,
+"lng": 127.1115307,
+"matched": "39 Sicheong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 시청로 73": {
+"lat": 36.8081692,
+"lng": 127.1131033,
+"matched": "73 Sicheong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 신당새터 2길 28": {
+"lat": 36.850917,
+"lng": 127.1580691,
+"matched": "28 Sindangsaeteo 2-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 신당새터1길 1": {
+"lat": 36.8572755,
+"lng": 127.1624436,
+"matched": "1 Sindangsaeteo 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 쌍용11길 58": {
+"lat": 36.8011127,
+"lng": 127.1249566,
+"matched": "58 Ssangyong 11-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 쌍용12길 13": {
+"lat": 36.803624,
+"lng": 127.1204899,
+"matched": "13 Ssangyong 12-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 쌍용14길 70": {
+"lat": 36.7962454,
+"lng": 127.1234227,
+"matched": "70 Ssangyong 14-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 쌍용17길 8": {
+"lat": 36.799705,
+"lng": 127.1222958,
+"matched": "8 Ssangyong 17-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 쌍용18길 36": {
+"lat": 36.7986524,
+"lng": 127.1220233,
+"matched": "36 Ssangyong 18-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 쌍용18길 69": {
+"lat": 36.7973389,
+"lng": 127.124907,
+"matched": "69 Ssangyong 18-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 양지10길 34": {
+"lat": 36.8103875,
+"lng": 127.1402869,
+"matched": "34 Yangji 10-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 양지10길 48": {
+"lat": 36.8116027,
+"lng": 127.140577,
+"matched": "48 Yangji 10-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 양지14길 8": {
+"lat": 36.8096205,
+"lng": 127.1401766,
+"matched": "8 Yangji 14-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 양지8길 10-3": {
+"lat": 36.8109596,
+"lng": 127.1398769,
+"matched": "10-3 Yangji 8-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 양지8길 10-4": {
+"lat": 36.8107025,
+"lng": 127.139756,
+"matched": "10-4 Yangji 8-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 업성3길 7": {
+"lat": 36.857131,
+"lng": 127.1360354,
+"matched": "7 Eopseong 3-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉1길 15": {
+"lat": 36.7872573,
+"lng": 127.1162074,
+"matched": "15 Wolbong 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉4로 120-16": {
+"lat": 36.7960307,
+"lng": 127.1168317,
+"matched": "120-16 Wolbong 4-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉4로 8": {
+"lat": 36.7900093,
+"lng": 127.1186071,
+"matched": "8 Wolbong 4-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉4로 88-11": {
+"lat": 36.7956064,
+"lng": 127.1154417,
+"matched": "88-11 Wolbong 4-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉4로 91": {
+"lat": 36.7958623,
+"lng": 127.1139612,
+"matched": "91 Wolbong 4-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉로 131": {
+"lat": 36.8024059,
+"lng": 127.1175238,
+"matched": "131 Wolbong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 월봉로 95-0": {
+"lat": 36.8001952,
+"lng": 127.1167726,
+"matched": "95 Wolbong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 음봉로 909-17": {
+"lat": 36.8254293,
+"lng": 127.1069854,
+"matched": "909-17 Eumbong-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 입장면 도림길 10": {
+"lat": 36.9152265,
+"lng": 127.2450779,
+"matched": "10 Dorim-gil, Ipjang-myeon, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 입장면 연곡길 407": {
+"lat": 36.9423149,
+"lng": 127.1940723,
+"matched": "407 Yeongok-gil, Ipjang-myeon, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 직산읍 삼은4길 2": {
+"lat": 36.8787342,
+"lng": 127.1505067,
+"matched": "2 Sameun 4-gil, Jiksan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 직산읍 양당율금길 4-30": {
+"lat": 36.8948721,
+"lng": 127.1243218,
+"matched": "4-30 Yangdangyulgeum-gil, Jiksan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 직산읍 직산로 252-10": {
+"lat": 36.8958254,
+"lng": 127.1668676,
+"matched": "252-10 Jiksan-ro, Jiksan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 직산읍 직산로 31": {
+"lat": 36.8801031,
+"lng": 127.1537074,
+"matched": "31 Jiksan-ro, Jiksan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 직산읍 천안대로 1718": {
+"lat": 36.8940082,
+"lng": 127.1391224,
+"matched": "1718 Cheonan-daero, Jiksan-eup, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 차돌들길 11-4": {
+"lat": 36.797726,
+"lng": 127.1285058,
+"matched": "11-4 Chadoldeul-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 차돌들길 11-5": {
+"lat": 36.7973242,
+"lng": 127.1286773,
+"matched": "11-5 Chadoldeul-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 차돌들길 11-6": {
+"lat": 36.7976139,
+"lng": 127.1283678,
+"matched": "11-6 Chadoldeul-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 차암동 430": {
+"lat": 36.8401295,
+"lng": 127.1047315,
+"matched": "430 Chaam-dong, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 천안대로 1098": {
+"lat": 36.8398775,
+"lng": 127.1534041,
+"matched": "1098 Cheonan-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 천안대로 1287-1": {
+"lat": 36.8549352,
+"lng": 127.1503299,
+"matched": "1287-1 Cheonan-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 천안대로 1347": {
+"lat": 36.8608702,
+"lng": 127.150102,
+"matched": "1347 Cheonan-daero, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 천안천4길 18-10": {
+"lat": 36.8074379,
+"lng": 127.1445037,
+"matched": "18-10 Cheonancheon 4-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 천안천6길 33": {
+"lat": 36.8177648,
+"lng": 127.1493821,
+"matched": "33 Cheonancheon 6-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 천일고1길 37": {
+"lat": 36.8578308,
+"lng": 127.1574913,
+"matched": "37 Cheonilgo 1-gil, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 충무로 124-24": {
+"lat": 36.7911755,
+"lng": 127.1218959,
+"matched": "124-24 Chungmu-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 충무로 143-8": {
+"lat": 36.7940142,
+"lng": 127.1236223,
+"matched": "143-8 Chungmu-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 충무로 165": {
+"lat": 36.7941661,
+"lng": 127.1253949,
+"matched": "165 Chungmu-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 충무로 187": {
+"lat": 36.796061,
+"lng": 127.1272458,
+"matched": "187 Chungmu-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 충무로 208": {
+"lat": 36.7960054,
+"lng": 127.1303889,
+"matched": "208 Chungmu-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 충무로 5-16": {
+"lat": 36.7985313,
+"lng": 127.1625013,
+"matched": "516 Chungmu-ro, Dongnam-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들1로 152-9": {
+"lat": 36.8363382,
+"lng": 127.1207834,
+"matched": "152-9 Handeul 1-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들2로 33": {
+"lat": 36.8257047,
+"lng": 127.1176504,
+"matched": "33 Handeul 2-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들2로 88": {
+"lat": 36.8298531,
+"lng": 127.1216885,
+"matched": "88 Handeul 2-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들3로 100": {
+"lat": 36.8326317,
+"lng": 127.124882,
+"matched": "100 Handeul 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들3로 107": {
+"lat": 36.8325624,
+"lng": 127.1223573,
+"matched": "107 Handeul 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들3로 35-23": {
+"lat": 36.8252549,
+"lng": 127.1213913,
+"matched": "35-23 Handeul 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들3로 36-17": {
+"lat": 36.8277191,
+"lng": 127.1258006,
+"matched": "36-17 Handeul 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 서북구 한들3로 70": {
+"lat": 36.8297709,
+"lng": 127.1249171,
+"matched": "70 Handeul 3-ro, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+},
+"충청남도 천안시 입장면 양대기로길 89": {
+"lat": 36.9034491,
+"lng": 127.2455284,
+"matched": "89 Yangdaegiro-gil, Ipjang-myeon, Seobuk-gu, Cheonan, Chungcheongnam-do, South Korea",
+"source": "Google Maps",
+"status": "ok"
+}
+}

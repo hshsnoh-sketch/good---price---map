@@ -35,14 +35,14 @@
 <meta name="theme-color" content="#f2f2e9">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<title>주유소 최저가 지도 · 천안·아산 휘발유·경유 가격 (오피넷)</title>
-<meta name="description" content="천안·아산 주유소의 보통휘발유·경유 가격을 한국석유공사 오피넷 기준으로 최저가순 비교합니다. 서북구·동남구·아산시별 최저가 TOP 5, 셀프·24시간 여부를 확인하세요.">
+<title>주유소 최저가·전기차충전소 지도 · 천안·아산 (오피넷·환경공단)</title>
+<meta name="description" content="천안·아산 주유소의 보통휘발유·경유 가격을 한국석유공사 오피넷 기준으로 최저가순 비교하고, 한국환경공단에 등록된 천안·아산 이용가능 전기차충전소 885곳을 급속·완속으로 함께 찾아보세요.">
 <link rel="canonical" href="https://hshsnoh-sketch.github.io/good---price---map/fuel.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="천안·아산 우리동네 한곳에">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="천안·아산 주유소 최저가 지도 · 오피넷 휘발유·경유 가격">
-<meta property="og:description" content="천안·아산 주유소 가격을 최저가순으로 비교하고 지역별 최저가 TOP 5를 확인하세요.">
+<meta property="og:title" content="천안·아산 주유소 최저가·전기차충전소 지도 · 오피넷·환경공단">
+<meta property="og:description" content="천안·아산 주유소 가격을 최저가순으로 비교하고, 전기차충전소는 급속·완속으로 찾아보세요.">
 <meta property="og:url" content="https://hshsnoh-sketch.github.io/good---price---map/fuel.html">
 <meta property="og:image" content="https://hshsnoh-sketch.github.io/good---price---map/assets/og-map.png">
 <meta property="og:image:width" content="1200">
@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="fuel.css?v=20261216-2">
+<link rel="stylesheet" href="fuel.css?v=20261217-1">
 <link rel="stylesheet" href="filters.css?v=20261211-2">
 <link rel="stylesheet" href="site.css?v=20261216-2">
 <link rel="stylesheet" href="footer.css?v=20261211-1">
@@ -78,12 +78,13 @@
   </nav>
   <div class="fuel-hero">
     <div class="fuel-lead">
-      <h1 class="unified-page-title">천안·아산 주유소 최저가 지도</h1>
-      <p class="sub">한국석유공사 오피넷에 신고된 휘발유·경유 가격을 최저가순으로 비교합니다. 서북구·동남구·아산시별 최저가 TOP 5를 표시합니다.</p>
+      <h1 class="unified-page-title">천안·아산 주유소·전기차충전 지도</h1>
+      <p class="sub">한국석유공사 오피넷에 신고된 휘발유·경유 가격을 최저가순으로 비교합니다. 유종에서 <b>전기차충전</b>을 고르면 한국환경공단에 등록된 천안·아산 이용가능 충전소를 급속·완속으로 찾을 수 있습니다.</p>
       <p class="fuel-srcbar">
         <span class="fuel-srcbar-k">자료</span>
         <span class="fuel-srcbar-i">한국석유공사 오피넷</span>
         <span class="fuel-srcbar-i" id="fuelAsOf">가격 기준 확인 중</span>
+        <span class="fuel-srcbar-i" id="fuelEvSrc" hidden>한국환경공단 전기차충전소</span>
       </p>
     </div>
     <div class="fuel-stats" id="fuelStats">
@@ -94,7 +95,7 @@
   </div>
 </header>
 
-<section class="filters fbar" aria-label="주유소 검색과 조건 필터">
+<section class="filters fbar" aria-label="주유소·전기차충전소 검색과 조건 필터">
   <div class="filters-in">
     <div class="filter-row">
       <div class="seg" role="group" aria-label="지역">
@@ -105,11 +106,12 @@
       </div>
       <label class="search-box" for="fuel-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="fuel-search" type="search" placeholder="주유소명·주소·동 검색 (예: 불당동, 성환)" autocomplete="off"></label>
     </div>
-    <div class="filter-line"><span class="flabel">유종</span>
+    <div class="filter-line"><span class="flabel" id="fuel-type-label">유종</span>
       <div class="chips-wrap">
         <div class="chip-list" id="fuel-type-chips" role="group" aria-label="유종 선택">
           <button class="chip filter-chip" data-fuel="gasoline" type="button" aria-pressed="true"><span class="chip-dot" style="background:#2f6b53"></span>휘발유</button>
           <button class="chip filter-chip" data-fuel="diesel" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>경유</button>
+          <button class="chip filter-chip" data-fuel="ev" type="button" aria-pressed="false"><span class="chip-dot" style="background:#b8904a"></span>전기차충전</button>
         </div>
         <button class="chips-more" type="button" aria-label="유종 더 보기" hidden>›</button>
       </div>
@@ -120,10 +122,14 @@
           <button class="chip filter-chip" data-condition="self" type="button" aria-pressed="false">셀프</button>
           <button class="chip filter-chip" data-condition="open24" type="button" aria-pressed="false">24시간</button>
         </div>
+        <div class="chip-list" id="ev-cond-chips" role="group" aria-label="충전기 종류 선택" hidden>
+          <button class="chip filter-chip" data-ev-condition="fast" type="button" aria-pressed="false"><span class="chip-dot" style="background:#b8904a"></span>급속</button>
+          <button class="chip filter-chip" data-ev-condition="slow" type="button" aria-pressed="false"><span class="chip-dot" style="background:#7d9a86"></span>완속</button>
+        </div>
         <button class="chips-more" type="button" aria-label="조건 더 보기" hidden>›</button>
       </div>
     </div>
-    <p class="data-availability">가격은 오피넷 신고 시점 기준 · 매장마다 기준시각이 달라요. 방문 전에 확인하세요.</p>
+    <p class="data-availability" id="fuel-data-note">가격은 오피넷 신고 시점 기준 · 매장마다 기준시각이 달라요. 방문 전에 확인하세요.</p>
   </div>
 </section>
 
@@ -131,13 +137,13 @@
   <div class="results-heading"><div class="results-summary" id="results-summary" aria-live="polite">주유소 정보를 불러오는 중입니다</div></div>
 
   <div class="fuel-layout">
-    <aside class="side-panel" aria-label="선택한 주유소 정보와 목록">
+    <aside class="side-panel" aria-label="선택한 주유소·충전소 정보와 목록">
       <section class="detail-card" id="fuel-detail" aria-live="polite">
         <div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>주유소 상세 정보</h2></div><span class="type-badge">주유소 선택 전</span></div>
         <p class="detail-empty"><b>지도 핀이나 목록에서 주유소를 선택해 보세요.</b><br>오피넷에 신고된 가격과 주유소 정보만 표시합니다.</p>
       </section>
       <section class="list-card" aria-label="검색 결과 목록">
-        <div class="list-head"><strong>주유소 목록</strong><span id="fuel-sort-label">휘발유 최저가순 · TOP 5 강조</span></div>
+        <div class="list-head"><strong id="fuel-list-title">주유소 목록</strong><span id="fuel-sort-label">휘발유 최저가순 · TOP 5 강조</span></div>
         <div class="result-list" id="result-list"><div class="empty-results">오피넷 주유소 자료를 불러오는 중입니다.</div></div>
       </section>
     </aside>
@@ -145,7 +151,7 @@
     <section class="map-card" aria-label="천안·아산 주유소 가격 지도">
       <div id="fuel-map" role="application" aria-label="천안·아산 주유소 위치와 가격 지도"></div>
       <div class="map-toolbar"><button class="locate-button" id="locate-me" type="button">현재 내 위치</button></div>
-      <div class="map-legend" aria-label="지도 범례">
+      <div class="map-legend" id="fuel-legend" aria-label="지도 범례">
         <span class="legend-item"><i class="legend-pin"></i>일반 주유소</span>
         <span class="legend-item"><i class="legend-pin is-top"><b>1</b></i>최저가 TOP 5</span>
       </div>
@@ -166,29 +172,32 @@
 window.MAP_SITE = {
   page: '주유',
   guide: {
-    title: '주유소 최저가 지도 안내',
-    subtitle: '가격은 한국석유공사 오피넷에 신고된 값입니다.',
+    title: '주유소·전기차충전 지도 안내',
+    subtitle: '가격은 한국석유공사 오피넷, 전기차충전소는 한국환경공단에 등록된 값입니다.',
     rows: [
-      ['자료', '한국석유공사 오피넷 싼 주유소 찾기(지역별 조회) — 충남 천안시·아산시 주유소'],
+      ['자료', '한국석유공사 오피넷 싼 주유소 찾기(지역별 조회) — 충남 천안시·아산시 주유소 · 한국환경공단 전기차충전소 정보 — 천안시·아산시 이용가능 충전소'],
       ['유가', '보통휘발유·경유·고급휘발유·실내등유 가격을 표시하며, 판매하지 않는 유종은 표시하지 않습니다.'],
       ['최저가 TOP 5', '선택한 지역(전체·천안 서북·천안 동남·아산)과 유종(휘발유·경유) 기준 최저가 순위 1~5위입니다. 가격이 같으면 공동 순위입니다.'],
-      ['위치', '오피넷 좌표(KATEC)를 WGS84 위경도로 변환해 지도에 표시합니다.']
+      ['전기차충전', '유종에서 전기차충전을 고르면 한국환경공단에 등록된 천안·아산 이용가능 충전소를 보여 줍니다. 충전기 1기당 1행인 원자료를 충전소 단위로 묶어 이용가능 충전기 대수와 급속·완속 보유를 표시합니다.'],
+      ['위치', '오피넷 좌표(KATEC)와 충전소 도로명·지번 주소를 지오코딩해 지도에 표시합니다. 좌표가 확인되지 않은 충전소는 목록에만 표시합니다.']
     ],
     notes: [
       '가격은 주유소가 오피넷에 신고한 시점 기준이라 매장마다 기준시각이 다를 수 있습니다. 방문 전에 확인하세요.',
       '셀프·24시간 여부는 오피넷에 등록된 주유소 정보입니다.',
+      '전기차충전소는 실시간 충전 중·고장 여부와 충전 요금을 제공하지 않습니다. 방문 전 운영기관 앱에서 확인하세요.',
       '실제 주유 가격은 카드 할인·행사 등에 따라 달라질 수 있습니다.'
     ],
     links: [
       ['오피넷 싼 주유소 찾기', 'https://www.opinet.co.kr/searRgSelect.do'],
-      ['한국석유공사 오피넷', 'https://www.opinet.co.kr/']
+      ['한국석유공사 오피넷', 'https://www.opinet.co.kr/'],
+      ['한국환경공단 전기차충전소 정보', 'https://www.ev.or.kr/']
     ]
   }
 };
 </script>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="fuel.js?v=20261216-2"></script>
+<script type="module" src="fuel.js?v=20261217-1"></script>
 <script src="filters.js?v=20261211-1" defer></script>
 <script src="footer.js?v=20261210-1" defer></script>
 </body>

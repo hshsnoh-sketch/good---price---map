@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""편한 주차지도 브라우저 회귀 테스트 (v3.11: 천안 55 · 아산 26 · 운영자 확인 1)."""
+"""편한 주차지도 브라우저 회귀 테스트 (v3.12: 천안 55 · 아산 26 · 운영자 확인 1, 전기차충전은 주유 탭으로 이동)."""
 import json
 import os
 import threading
@@ -128,24 +128,17 @@ def main():
                   and page.get_attribute('[data-filter="paid"]', 'aria-pressed') == 'false',
                   f'기대 {TOTAL}')
 
-            ev_expected = sum(1 for row in ITEMS if row.get('evStationConfirmed'))
-            page.click('[data-filter="ev"]')
-            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {ev_expected}")
-            check(f'전기차충전소 필터(확인된 {ev_expected}곳)', page.locator('#result-list .result-item').count() == ev_expected, f'기대 {ev_expected}')
-            check('전기차 필터 선택 시 충전기 종류 하위필터 노출', page.locator('#charger-subfilters').is_visible())
-            rapid_expected = sum(1 for row in ITEMS if any(c.get('type') == '급속' for c in (row.get('evChargers') or [])))
-            page.click('[data-filter="charger:급속"]')
-            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {rapid_expected}")
-            check('급속 하위 필터', page.locator('#result-list .result-item').count() == rapid_expected, f'기대 {rapid_expected}')
-            page.click('[data-filter="ev"]')
-            page.wait_for_timeout(250)
-            check('선택된 칩을 다시 눌러도 단일 선택 유지(하위 필터 보존)',
-                  page.locator('#result-list .result-item').count() == rapid_expected
-                  and page.get_attribute('[data-filter="ev"]', 'aria-pressed') == 'true'
-                  and page.locator('#charger-subfilters').is_visible(), f'기대 {rapid_expected}')
+            # 2026-12-17: 전기차충전소는 주유 탭으로 옮겼다. 주차 탭에는 EV 필터·하위 필터가 없어야 한다.
+            check('전기차충전소 필터·하위 필터가 주차 탭에서 사라짐',
+                  page.locator('[data-filter="ev"]').count() == 0
+                  and page.locator('#charger-subfilters').count() == 0
+                  and page.locator('#charger-filter-options').count() == 0)
+            check('전기차충전은 주유 탭에서 확인하라는 안내 표시',
+                  '주유 탭' in page.locator('header .sub').inner_text())
+            check('지도 범례에 전기차충전 항목 없음', '전기차' not in page.locator('.map-legend').inner_text())
             page.click('[data-filter="all"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL}")
-            check('전체 칩: 하위 필터까지 해제', page.locator('#charger-subfilters').is_hidden())
+            check('전체 칩: 무료·유료 필터 해제', page.locator('#result-list .result-item').count() == TOTAL)
 
             # 2026-12-11: 상단 지역 세그먼트(전체|천안|아산) — row.region 기준 필터
             asan_expected = sum(1 for row in ITEMS if row.get('region') == '아산')

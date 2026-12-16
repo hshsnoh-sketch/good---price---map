@@ -20,7 +20,7 @@ EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 ENTRIES = GPM + 'entries/'
 # 페이지별 기대 한 줄 제목 · 상단 히어로 · 본문 틀(좌측 목록 / 우측 지도)
 HERO_TEXT = {'index.html': None, 'parking.html': '천안·아산 편한 주차지도',
-             'fuel.html': '천안·아산 주유소 최저가 지도',
+             'fuel.html': '천안·아산 주유소·전기차충전 지도',
              'medical.html': '천안·아산 문 연 병원·약국 (휴일·야간)',
              'benefits/index.html': '천안·아산 우리동네 혜택 안내',
              'entries/index.html': '공공기관 응모'}

@@ -413,6 +413,68 @@ def main():
         if os.path.exists(fp):
             if '세차' in open(fp, encoding='utf-8').read():
                 errors.append(f'주유 화면에 세차장 표기가 남아 있음: {rel}')
+    # ── 2026-12-17: 전기차충전소를 주유 탭으로 이동·확장 (KECO 천안·아산 이용가능) ──
+    for required in ('data/ev_chargers.json', 'tools/build_ev_data.py', 'data/source/keco-ev-cheonan-asan-undated.csv'):
+        if not os.path.exists(os.path.join(ROOT, required)):
+            errors.append(f'전기차충전 자료 필수 파일 없음: {required}')
+    ev_path = os.path.join(ROOT, 'data', 'ev_chargers.json')
+    if os.path.exists(ev_path):
+        try:
+            ev_data = json.load(open(ev_path, encoding='utf-8'))
+            ev_items = ev_data.get('items') or []
+            ev_meta = ev_data.get('meta') or {}
+            if len(ev_items) < 880:
+                errors.append(f'전기차충전소 건수가 너무 적음: {len(ev_items)}')
+            if len({x.get('id') for x in ev_items}) != len(ev_items):
+                errors.append('전기차충전소 id 중복')
+            cheonan_ev = [x for x in ev_items if x.get('city') == '천안']
+            asan_ev = [x for x in ev_items if x.get('city') == '아산']
+            if len(cheonan_ev) != 547 or len(asan_ev) != 338:
+                errors.append(f'전기차충전소 천안 547·아산 338과 다름: {len(cheonan_ev)}/{len(asan_ev)}')
+            bad_region = [x for x in ev_items if x.get('region') not in ('서북구', '동남구', '아산시')]
+            if bad_region:
+                errors.append(f'전기차충전소 지역 구분 오류: {bad_region[0].get("name")} {bad_region[0].get("region")}')
+            fields_needed = ('id', 'name', 'city', 'region', 'address', 'facilityType', 'operator',
+                             'chargerCount', 'hasFast', 'hasSlow', 'chargerTypes')
+            for row in ev_items:
+                if any(k not in row for k in fields_needed):
+                    errors.append(f'전기차충전소 필수 필드 누락: {row.get("name")}')
+                    break
+                if (row['city'] == '천안' and row['region'] == '아산시') or (row['city'] == '아산' and row['region'] != '아산시'):
+                    errors.append(f'전기차충전소 시·구 불일치: {row.get("name")}')
+                    break
+                if row.get('lat') is None or row.get('lng') is None:
+                    continue
+                if not (36.6 <= row['lat'] <= 37.0 and 126.8 <= row['lng'] <= 127.4):
+                    errors.append(f'전기차충전소 좌표 범위 밖: {row.get("name")} {row["lat"]},{row["lng"]}')
+                    break
+                if not row.get('coordSource'):
+                    errors.append(f'전기차충전소 좌표 출처 없음: {row.get("name")}')
+                    break
+            counts = ev_meta.get('counts') or {}
+            mapped = sum(1 for x in ev_items if x.get('lat') is not None and x.get('lng') is not None)
+            if counts.get('total') != len(ev_items) or counts.get('withCoordinates') != mapped:
+                errors.append(f'전기차충전 meta 집계 불일치: {counts.get("total")}/{counts.get("withCoordinates")} · 실제 {len(ev_items)}/{mapped}')
+            if counts.get('chargers') != sum(x.get('chargerCount', 0) for x in ev_items):
+                errors.append('전기차충전 meta 충전기 대수 불일치')
+            if not (counts.get('coordinateRate') or 0) >= 0.9:
+                errors.append(f'전기차충전 좌표 확보율 90% 미만: {counts.get("coordinateRate")}')
+            if '한국환경공단' not in str(ev_meta.get('source')):
+                errors.append('전기차충전 데이터 출처(한국환경공단) 없음')
+        except Exception as exc:
+            errors.append(f'전기차충전 데이터 확인 실패: {exc}')
+    fuel_html_path = os.path.join(ROOT, 'fuel.html')
+    fuel_js_path = os.path.join(ROOT, 'fuel.js')
+    if os.path.exists(fuel_html_path) and os.path.exists(fuel_js_path):
+        fuel_html = open(fuel_html_path, encoding='utf-8').read()
+        fuel_js = open(fuel_js_path, encoding='utf-8').read()
+        for need in ('data-fuel="ev"', '전기차충전', 'ev-cond-chips', 'ev-condition="fast"', 'ev-condition="slow"',
+                     'fuelEvSrc', 'id="fuel-legend"'):
+            if need not in fuel_html:
+                errors.append(f'주유 탭 전기차충전 UI 누락: {need}')
+        for need in ('data/ev_chargers.json', 'EV_DATA_URL', 'hasFast', 'chargerCount', '한국환경공단'):
+            if need not in fuel_js:
+                errors.append(f'주유 탭 전기차충전 코드 누락: {need}')
     if 'modeFromUrl' not in js or "location.search" not in js:
         errors.append('app.js에 ?mode=tasty URL 지원 없음')
     if js.count('if (!b.dataset.mode) return;') < 2:
@@ -512,11 +574,17 @@ def main():
         parking_html = open(parking_html_path, encoding='utf-8').read()
         parking_js = open(parking_js_path, encoding='utf-8').read()
         parking_css = open(parking_css_path, encoding='utf-8').read()
-        for need in ('편한 주차지도', 'data-filter="ev"', 'data-filter="free"', 'data-filter="paid"',
-                     'charger-subfilters', 'charger-filter-options', 'href="parking.css?v=', 'src="parking.js?v=',
+        for need in ('편한 주차지도', 'data-filter="free"', 'data-filter="paid"',
+                     'href="parking.css?v=', 'src="parking.js?v=',
                      'href="site.css?v='):
             if need not in parking_html:
                 errors.append(f'주차지도 화면 필수 UI·캐시 항목 없음: {need}')
+        # 2026-12-17: 전기차충전소는 주유 탭으로 옮겼다. 주차 탭에는 EV 필터·하위 필터가 남으면 안 된다.
+        for gone in ('data-filter="ev"', 'charger-subfilters', 'charger-filter-options', '전기차충전소 확인'):
+            if gone in parking_html:
+                errors.append(f'주차지도에 옮긴 전기차충전 UI가 남아 있음: {gone}')
+        if '주유 탭' not in parking_html:
+            errors.append('주차지도에서 전기차충전소가 주유 탭으로 갔다는 안내 없음')
         if 'data/parking_cheonansi.json?v=' not in parking_js or 'L.popup(' not in parking_js:
             errors.append('주차지도 JSON 캐시 경로 또는 L.popup 누락')
         if 'Date.now() - state.lastPinTapAt < 700' not in parking_js or 'state.selected.add(key)' not in parking_js:
@@ -524,7 +592,7 @@ def main():
         if '.park-marker{position:relative' not in parking_css:
             errors.append('주차 핀 위치 기준 CSS 누락')
         for marker in ('renderFeePanel(row)', 'feeShortLabel(row)', "const CSV =", "const GUIDE =", "const LIST =",
-                       'hasCoordinates(row)', 'evChargerTypes(row)'):
+                       'hasCoordinates(row)'):
             if marker not in parking_js:
                 errors.append(f'주차 요금 표시 코드 누락: {marker}')
         if '있음 (원자료 값' not in parking_js:
