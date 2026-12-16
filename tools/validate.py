@@ -375,14 +375,44 @@ def main():
     _i_tasty = html.find('data-mode="tasty"')
     _i_edu = html.find('https://hshsnoh-sketch.github.io/edu-map/')
     _i_parking = html.find('<span class="mode-t">주차</span>')
+    _i_fuel = html.find('<span class="mode-t">주유</span>')
     _i_medical = html.find('<span class="mode-t">병원·약국</span>')
     _i_benefits = html.find('<span class="mode-t">혜택</span>')
     _i_entries = html.find('<span class="mode-t">응모</span>')
-    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_medical, _i_benefits, _i_entries) < 0 or not (
-            _i_money < _i_tasty < _i_edu < _i_parking < _i_medical < _i_benefits < _i_entries):
-        errors.append('7개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 병원·약국 → 혜택 → 응모가 아님')
-    if 'href="./parking.html"' not in html or 'href="./benefits/"' not in html or 'href="./medical.html"' not in html:
-        errors.append('index.html 주차·병원·약국·혜택 상대경로 링크 없음')
+    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_fuel, _i_medical, _i_benefits, _i_entries) < 0 or not (
+            _i_money < _i_tasty < _i_edu < _i_parking < _i_fuel < _i_medical < _i_benefits < _i_entries):
+        errors.append('8개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 주유 → 병원·약국 → 혜택 → 응모가 아님')
+    if 'href="./parking.html"' not in html or 'href="./fuel.html"' not in html or 'href="./benefits/"' not in html or 'href="./medical.html"' not in html:
+        errors.append('index.html 주차·주유·병원·약국·혜택 상대경로 링크 없음')
+    # 주유 탭 (로컬 시안) — 파일·데이터 존재와 좌표 범위
+    for required in ('fuel.html', 'fuel.css', 'fuel.js', 'data/fuel.json', 'tools/collect_opinet_fuel.py'):
+        if not os.path.exists(os.path.join(ROOT, required)):
+            errors.append(f'주유지도 필수 파일 없음: {required}')
+    try:
+        fuel_data = json.load(open(os.path.join(ROOT, 'data', 'fuel.json'), encoding='utf-8'))
+        fuel_items = fuel_data.get('items', [])
+        if len(fuel_items) < 200:
+            errors.append(f'주유 데이터 건수가 너무 적음: {len(fuel_items)}')
+        seen_fuel = set()
+        for row in fuel_items:
+            fid = row.get('id')
+            if not fid or fid in seen_fuel:
+                errors.append(f'주유 데이터 id 누락·중복: {fid}')
+            seen_fuel.add(fid)
+            if row.get('district') not in ('서북구', '동남구', '아산시'):
+                errors.append(f'주유 데이터 district 오류: {row.get("name")} {row.get("district")}')
+            if not (36.5 <= float(row.get('lat', 0)) <= 37.1 and 126.7 <= float(row.get('lng', 0)) <= 127.5):
+                errors.append(f'주유 좌표 범위 밖: {row.get("name")} {row.get("lat")},{row.get("lng")}')
+            if not row.get('prices', {}).get('gasoline') and not row.get('prices', {}).get('diesel'):
+                errors.append(f'주유 가격 모두 없음: {row.get("name")}')
+    except Exception as exc:
+        errors.append(f'주유 데이터 확인 실패: {exc}')
+    # 2026-12-16: 세차장 정보는 화면에서 빼기로 했다. 원자료(data/fuel.json)에는 남겨도 사용자 화면 표기는 없어야 한다.
+    for rel in ('fuel.html', 'fuel.js', 'fuel.css'):
+        fp = os.path.join(ROOT, rel)
+        if os.path.exists(fp):
+            if '세차' in open(fp, encoding='utf-8').read():
+                errors.append(f'주유 화면에 세차장 표기가 남아 있음: {rel}')
     if 'modeFromUrl' not in js or "location.search" not in js:
         errors.append('app.js에 ?mode=tasty URL 지원 없음')
     if js.count('if (!b.dataset.mode) return;') < 2:

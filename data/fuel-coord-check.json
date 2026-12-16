@@ -1,0 +1,103 @@
+{
+ "checkedOn": "2026-12-16",
+ "method": "오피넷 KATEC 좌표를 WGS84로 변환한 값과 OpenStreetMap Nominatim 도로명주소 좌표(60m 이내 매칭)를 대조. 주소 좌표가 도로 중심선뿐이면 반경 400m 내 OSM amenity=fuel 최근접 주유소 거리로 보조 확인.",
+ "summary": {
+  "checked": 6,
+  "passed": 6
+ },
+ "checks": [
+  {
+   "name": "진우11주유소",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 쌍용대로 175",
+   "fuelLat": 36.813102,
+   "fuelLng": 127.133841,
+   "nominatimDistanceM": 10.8,
+   "nominatimLat": 36.8130377,
+   "nominatimLng": 127.1339313,
+   "nominatimType": "fuel",
+   "nominatimName": "봉명주유소",
+   "bestDistanceM": 10.8,
+   "pass": true
+  },
+  {
+   "name": "(주)대운주유소",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 천안대로 1307",
+   "fuelLat": 36.857434,
+   "fuelLng": 127.152585,
+   "nominatimDistanceM": 23.9,
+   "nominatimLat": 36.857618,
+   "nominatimLng": 127.152447,
+   "nominatimType": "fuel",
+   "nominatimName": "GS칼텍스",
+   "bestDistanceM": 23.9,
+   "pass": true
+  },
+  {
+   "name": "세일주유소",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 천안대로 1201",
+   "fuelLat": 36.848399,
+   "fuelLng": 127.155021,
+   "nominatimDistanceM": 10.3,
+   "nominatimLat": 36.8484788,
+   "nominatimLng": 127.1549621,
+   "nominatimType": "fuel",
+   "nominatimName": "현대오일뱅크",
+   "overpassNearestM": 10.3,
+   "overpassNearestName": "현대오일뱅크",
+   "overpassLat": 36.848479,
+   "overpassLng": 127.154962,
+   "bestDistanceM": 10.3,
+   "pass": true
+  },
+  {
+   "name": "봉명셀프주유소",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 차돌로 97",
+   "fuelLat": 36.802727,
+   "fuelLng": 127.14088,
+   "nominatimDistanceM": 27.3,
+   "nominatimLat": 36.8025544,
+   "nominatimLng": 127.1410979,
+   "nominatimType": "tertiary",
+   "nominatimName": "차돌로",
+   "bestDistanceM": 27.3,
+   "pass": true
+  },
+  {
+   "name": "남산주유소",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 천안천공원3길 27-10",
+   "fuelLat": 36.797831,
+   "fuelLng": 127.148923,
+   "nominatimDistanceM": 50.4,
+   "nominatimLat": 36.7976805,
+   "nominatimLng": 127.1494564,
+   "nominatimType": "living_street",
+   "nominatimName": "천안천공원3길",
+   "overpassNearestM": 23.7,
+   "overpassNearestName": "남산주유소",
+   "overpassLat": 36.79801,
+   "overpassLng": 127.148778,
+   "bestDistanceM": 50.4,
+   "pass": true
+  },
+  {
+   "name": "㈜삼화에너지 아산",
+   "district": "아산시",
+   "address": "충남 아산시 온천대로 1169",
+   "fuelLat": 36.787176,
+   "fuelLng": 126.968082,
+   "nominatimDistanceM": 3111.9,
+   "nominatimNote": "도로 중심선 좌표만 확인됨(primary) — 판정에서 제외",
+   "overpassNearestM": 15.5,
+   "overpassNearestName": "온천주유소",
+   "overpassLat": 36.787063,
+   "overpassLng": 126.967981,
+   "bestDistanceM": 15.5,
+   "pass": true
+  }
+ ]
+}

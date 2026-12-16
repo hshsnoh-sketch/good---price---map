@@ -13,22 +13,25 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8261
-PAGES = ['index.html', 'parking.html', 'medical.html', 'benefits/index.html', 'entries/index.html']
-LABELS = ['할인', '맛집', '학원', '주차', '병원·약국', '혜택', '응모']
+PAGES = ['index.html', 'parking.html', 'fuel.html', 'medical.html', 'benefits/index.html', 'entries/index.html']
+LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모']
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 ENTRIES = GPM + 'entries/'
 # 페이지별 기대 한 줄 제목 · 상단 히어로 · 본문 틀(좌측 목록 / 우측 지도)
 HERO_TEXT = {'index.html': None, 'parking.html': '천안·아산 편한 주차지도',
+             'fuel.html': '천안·아산 주유소 최저가 지도',
              'medical.html': '천안·아산 문 연 병원·약국 (휴일·야간)',
              'benefits/index.html': '천안·아산 우리동네 혜택 안내',
              'entries/index.html': '공공기관 응모'}
-HERO_BOX = {'index.html': '.banner-in', 'parking.html': '.park-hero', 'medical.html': '.med-hero',
+HERO_BOX = {'index.html': '.banner-in', 'parking.html': '.park-hero', 'fuel.html': '.fuel-hero', 'medical.html': '.med-hero',
             'benefits/index.html': '.banner-in', 'entries/index.html': '.entries-hero'}
 COLUMNS = {'index.html': ('.list-pane', '.map-pane'), 'parking.html': ('.side-panel', '.map-card'),
+           'fuel.html': ('.side-panel', '.map-card'),
            'medical.html': ('.side-panel', '.map-card')}
 # 2026-12-08 v3.15: 지도별 '현재 내 위치' 버튼을 지도 우측 상단 한 자리로 통일
 LOCATE = {'index.html': ('#mapLocate', '#map'), 'parking.html': ('#locate-me', '.map-card'),
+          'fuel.html': ('#locate-me', '.map-card'),
           'medical.html': ('#locate-me', '.map-card')}
 
 # 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
@@ -47,11 +50,12 @@ def route_request(route):
     if host in ANALYTICS_HOSTS:
         return route.fulfill(status=204, body='')
     return route.abort()
-LINKED = {'index.html': [EDU, './parking.html', './medical.html', './benefits/', ENTRIES],
-          'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './medical.html', './benefits/', ENTRIES],
-          'medical.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './medical.html', './benefits/', ENTRIES],
-          'benefits/index.html': ['../index.html', '../index.html?mode=tasty', EDU, '../parking.html', '../medical.html', './index.html', ENTRIES],
-          'entries/index.html': [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../medical.html', '../benefits/', './']}
+LINKED = {'index.html': [EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
+          'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
+          'fuel.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
+          'medical.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
+          'benefits/index.html': ['../index.html', '../index.html?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', './index.html', ENTRIES],
+          'entries/index.html': [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', '../benefits/', './']}
 
 
 def serve():
@@ -118,7 +122,7 @@ def main():
                     cols = page.evaluate("() => getComputedStyle(document.querySelector('.cards-grid')).gridTemplateColumns.split(' ').length")
                     check(cols >= 3, f'{rel}: 넓은 폭 카드 그리드 {cols}열')
                 # 2026-12-11: 필터 틀 통일 — [지역 세그먼트] → [검색창] → [라벨 + 줄바꿈 칩]
-                if rel in ('index.html', 'parking.html', 'medical.html', 'benefits/index.html'):
+                if rel in ('index.html', 'parking.html', 'fuel.html', 'medical.html', 'benefits/index.html'):
                     bar = page.evaluate("""() => {
                       const seg = document.querySelector('.filters-in .seg, .controls-in .seg, .filters .seg');
                       const input = document.querySelector('.filters-in input[type=search], .controls-in input[type=search]');
@@ -170,7 +174,7 @@ def main():
                 })""")
                 check(m['sw'] <= m['cw'] + 1, f'{rel}: 390px 가로 넘침 없음 ({m["sw"]}/{m["cw"]})')
                 check(m['brandTrunc'] <= 1 and m['h1'] == '24px', f'{rel}: 390px 제목 잘림 없음·글꼴 ({m["h1"]})')
-                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 일곱 탭 한 줄·잘림 없음')
+                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 여덟 탭 한 줄·잘림 없음')
                 page.set_viewport_size({'width': 320, 'height': 740})
                 page.wait_for_timeout(140)
                 n = page.evaluate("""() => ({
@@ -180,7 +184,7 @@ def main():
                   brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth
                 })""")
                 check(n['sw'] <= n['cw'] + 1 and n['brandTrunc'] <= 1, f'{rel}: 320px 가로 넘침·제목 잘림 없음')
-                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 일곱 탭 한 줄')
+                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 여덟 탭 한 줄')
             browser.close()
     finally:
         httpd.shutdown()

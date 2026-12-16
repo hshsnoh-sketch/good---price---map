@@ -1,0 +1,207 @@
+/* 천안·아산 주유소 최저가 지도 — 편한 주차지도·병원약국 지도와 같은 세이지·크림 팔레트 */
+:root{
+  --f-bg:#f2f2e9;--f-panel:#fffefa;--f-ink:#2d3c31;--f-ink-2:#596a5e;--f-ink-3:#87968a;
+  --f-line:#d9e2d7;--f-sage:#2f6b53;--f-sage-dark:#234f3d;--f-deep:#467358;--f-sage-soft:#e3efe4;
+  --f-teal:#4d8177;--f-teal-soft:#e1efeb;--f-warm:#f7f4e9;--f-ochre:#b8904a;
+  --f-shadow:0 8px 24px rgba(48,71,53,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--f-bg);color:var(--f-ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+body{overflow-x:hidden}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.fuel-banner{background:linear-gradient(120deg,#f1f2e9 0%,#f5f4ec 58%,#e9eee4 100%);border-bottom:1px solid var(--f-line)}
+
+/* 상단 히어로 — 할인·맛집·주차와 같은 한 줄 제목 + 설명 + 기준 + 우측 요약 칩 */
+.fuel-hero{max-width:1360px;margin:0 auto;padding:11px 18px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.fuel-lead{min-width:0}
+.fuel-hero h1{margin:0}
+.fuel-hero .sub{margin:6px 0 0;color:var(--f-ink-2);font-size:12px;line-height:1.5}
+.fuel-srcbar{margin:8px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#748579}
+.fuel-srcbar-k{font-weight:800;color:#49604f;letter-spacing:.02em}
+.fuel-srcbar-i{white-space:nowrap}
+.fuel-srcbar-i:has(+ .fuel-srcbar-i)::after{content:"·";color:#a6b1a2;margin-left:6px}
+.fuel-stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fuel-stat{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #d9e2d7;border-radius:999px;background:#fbfcf8;color:#4c6253;font-size:11.5px;font-weight:750;white-space:nowrap}
+.fuel-stat::before{content:"";width:6px;height:6px;border-radius:50%;background:#7d9a86}
+.fuel-main{max-width:1360px;margin:0 auto;padding:16px 18px 34px}
+
+/* 검색·필터 — 카드 박스 없이 할인·맛집과 같은 칩·검색바 톤 (틀은 filters.css) */
+.filters{background:#f8f9f3;border-bottom:1px solid var(--f-line)}
+.filters-in{max-width:1360px;margin:0 auto;padding:9px 18px 7px;display:flex;flex-direction:column;gap:7px}
+.filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-box{flex:1 1 260px;min-width:0;max-width:430px;display:flex;align-items:center;gap:8px;height:38px;padding:0 11px;border:1px solid #dde4da;border-radius:11px;background:#fffefa;color:var(--f-ink-3)}
+.search-box .search-symbol{font-size:16px;color:var(--f-sage)}
+.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--f-ink);font-size:12.5px}
+.search-box input::placeholder{color:#99a399}
+.chip{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border:1px solid #dbe3d8;border-radius:999px;background:#fffefa;color:#526559;font-size:12.5px;font-weight:750;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.chip:hover:not(:disabled){border-color:#8da997;background:#f2f7f1}
+.chip:active:not(:disabled){transform:scale(.98)}
+.chip .chip-dot{width:8px;height:8px;border-radius:50%;background:#8ca395;flex:0 0 auto}
+.data-availability{margin:1px 0 0;color:#7c897f;font-size:10.5px;line-height:1.45}
+.results-heading{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 2px 9px}
+.results-summary{color:#7b887f;font-size:11px;text-align:left}
+.fuel-layout{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);gap:14px;align-items:start}
+.map-card{position:relative;min-width:0;height:min(72vh,780px);min-height:470px;overflow:hidden;border:1px solid #d9e4da;border-radius:18px;background:#e7efe7;box-shadow:var(--f-shadow)}
+#fuel-map{position:absolute;inset:0;width:100%;height:100%;background:#edf1e8}
+#fuel-map .maplibregl-canvas{outline:none}
+#fuel-map .maplibregl-ctrl-attrib{font-size:9px;color:#40594b;background:rgba(255,254,250,.85)}
+#fuel-map .maplibregl-ctrl-attrib a{color:#2f6b53!important}
+.map-card .leaflet-top,.map-card .leaflet-bottom{z-index:700}
+.map-toolbar{position:absolute;top:12px;left:54px;right:12px;z-index:800;display:flex;justify-content:flex-end;align-items:flex-start;gap:8px;pointer-events:none}
+.locate-button{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border:1px solid #ffffffc9;border-radius:10px;background:#fffefaed;color:var(--f-ink);box-shadow:0 2px 8px #425a4b10;font-size:12.5px;font-weight:800;cursor:pointer}
+.locate-button:hover{background:#fff}
+.locate-button:disabled{cursor:wait;opacity:.65;background:#f1f4ed}
+.map-legend{position:absolute;left:12px;bottom:28px;top:auto;right:auto;z-index:800;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:calc(100% - 24px);padding:6px 9px;border:1px solid rgba(255,254,250,.9);border-radius:11px;background:rgba(255,254,250,.94);box-shadow:0 2px 8px rgba(66,90,75,.10);color:#53685a;font-size:10px;font-weight:750;line-height:1.3}
+.legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend-pin{display:inline-grid;place-items:center;width:22px;height:12px;border:1.5px solid #b9cdb9;border-radius:999px;background:#fffefa;color:#2f6144;font-size:6px;font-weight:900;line-height:1}
+.legend-pin.is-top{width:24px;background:#467358;border-color:#467358}
+.legend-pin.is-top b{display:inline-grid;place-items:center;width:9px;height:9px;border-radius:50%;background:#fffefa;color:#2f6144;font-size:6.5px;font-weight:900;line-height:1}
+.map-status{position:absolute;right:12px;bottom:28px;z-index:800;max-width:45%;padding:7px 9px;border-radius:9px;background:#fffefaed;color:#6a7a6d;font-size:9px;text-align:right;line-height:1.35}
+
+/* 목록·상세 패널 */
+.side-panel{min-width:0;display:flex;flex-direction:column;gap:12px;max-height:min(72vh,780px);overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+.detail-card,.list-card{border:1px solid #e0e6dc;border-radius:16px;background:var(--f-panel);box-shadow:var(--f-shadow)}
+.detail-card{padding:14px 15px}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.detail-kicker{color:var(--f-teal);font-size:9px;font-weight:850;letter-spacing:.1em}
+.detail-card h2{margin:4px 0 0;font-size:17px;line-height:1.25;letter-spacing:-.04em}
+.type-badge{flex:0 0 auto;padding:5px 8px;border-radius:999px;background:#edf3ef;color:#5d7967;font-size:9px;font-weight:800}
+.detail-empty{margin:11px 0 0;padding:10px 11px;border-radius:11px;background:#f3f6f0;color:#647368;font-size:10px;line-height:1.55}
+.detail-empty b{color:#49604f}
+.detail-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.detail-field{min-width:0;padding:8px 9px;border:1px solid #edf0e9;border-radius:10px;background:#fffefa}
+.detail-field.wide{grid-column:1/-1}
+.detail-label{display:block;margin-bottom:4px;color:#87948a;font-size:9px;font-weight:750}
+.detail-value{display:block;color:#526459;font-size:11px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+.detail-value a{color:#416b5c;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
+.detail-note{margin:10px 1px 0;color:#859087;font-size:9px;line-height:1.45}
+.detail-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.detail-action{display:inline-flex;align-items:center;justify-content:center;min-height:31px;padding:6px 9px;border:1px solid #dce5da;border-radius:9px;background:#f8faf6;color:#45604d;font-size:10px;font-weight:800;text-decoration:none}
+.detail-action:hover{background:#edf4ec}
+.detail-action--tel{background:#eaf1e6;border-color:#cfdfcf}
+.list-card{display:flex;flex:1;min-height:0;flex-direction:column;overflow:hidden}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 9px;border-bottom:1px solid #edf0e9}
+.list-head strong{font-size:12px;font-weight:850}
+.list-head span{color:#829087;font-size:9px}
+.result-list{min-height:150px;overflow-y:auto;padding:4px 8px 8px;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+.result-item{box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 9px;border:0;border-bottom:1px solid #eef1eb;background:transparent;text-align:left;color:var(--f-ink);cursor:pointer}
+.result-item:last-child{border-bottom:0}
+.result-item:hover,.result-item.is-selected{border-radius:9px;background:#f1f6ef}
+.result-name{display:flex;align-items:center;gap:5px;min-width:0;font-size:12.5px;font-weight:800}
+.result-name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.result-address{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7d8a81;font-size:10.5px}
+.result-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.mini-tag{display:inline-flex;align-items:center;padding:1px 5px;border-radius:999px;background:#edf4ec;color:#55715d;font-size:8.5px;font-weight:800;line-height:1.5}
+.mini-tag.open24{background:#e6f0ec;color:#3c6b60}
+.top-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:17px;padding:0 6px;border-radius:999px;background:var(--f-deep);color:#fff;font-size:8.5px;font-weight:850;font-style:normal;letter-spacing:.01em;line-height:1}
+.result-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+.result-price{display:inline-flex;align-items:baseline;gap:1px;font-size:13.5px;font-weight:900;color:var(--f-sage);letter-spacing:-.03em}
+.result-price small{font-size:8.5px;font-weight:700;color:#7d8a81;margin-left:1px}
+.result-price.is-none{font-size:10px;font-weight:750;color:#9aa69c}
+.result-fuel{font-size:8.5px;color:#87948a;font-weight:750}
+.result-dist{font-size:9.5px;color:var(--f-teal);font-weight:800}
+.empty-results{padding:20px 12px;text-align:center;color:#829087;font-size:11px;line-height:1.5}
+
+/* 주유소 상세 — 유가 패널 */
+.price-panel{margin-top:11px;padding:11px;border:1px solid #d9e5d9;border-radius:12px;background:#f3f7f1}
+.price-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.price-panel h3{margin:0;color:#3f5948;font-size:12px;font-weight:850}
+.price-panel-state{padding:4px 7px;border-radius:999px;background:#e4eee2;color:#45694f;font-size:9px;line-height:1.35;font-weight:800}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.price-cell{padding:7px 8px;border:1px solid #e7ede5;border-radius:9px;background:#fffefa}
+.price-cell.is-on{border-color:#93ae97;background:#eaf3e7}
+.price-cell-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.price-cell .pl{color:#7f8e83;font-size:9px;font-weight:800}
+.price-cell .pv{color:var(--f-sage);font-size:13px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.price-cell .pv small{font-size:8px;font-weight:700;color:#7d8a81;margin-left:1px}
+.price-cell .pv.is-none{color:#a3ada4;font-size:9.5px;font-weight:700}
+.price-cell .pt{display:block;margin-top:3px;color:#98a39a;font-size:8px;font-weight:650;line-height:1.3}
+.price-note{margin:8px 1px 0;color:#68766b;font-size:9px;line-height:1.5}
+
+/* 지도 핀 — 가격 알약(pill)과 최저가 TOP 5 강조 핀 */
+.fuel-pin{display:flex!important;align-items:flex-start;justify-content:center;background:transparent;border:0}
+.fuel-marker{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;padding:0 7px;border:1.5px solid #c6d6c4;border-radius:999px;background:#fffefa;color:#3d5a47;font-size:10px;font-weight:850;line-height:1;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 2px 6px rgba(45,63,47,.2)}
+.fuel-marker::before{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-2px;border:5px solid transparent;border-top:6px solid #c6d6c4;border-bottom:0}
+.fuel-marker::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:-3px;border:4px solid transparent;border-top:5px solid #fffefa;border-bottom:0}
+.fuel-marker.is-top{height:22px;padding:0 7px 0 3px;border-color:var(--f-deep);background:var(--f-deep);color:#fff;box-shadow:0 3px 10px rgba(47,97,68,.4)}
+.fuel-marker.is-top::before{border-top-color:var(--f-deep)}
+.fuel-marker.is-top::after{border-top-color:var(--f-deep)}
+.fuel-marker.is-top .fuel-rank{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#fffefa;color:#2f6144;font-size:9px;font-weight:900;line-height:1}
+.fuel-marker.is-none{border-color:#d5ddd3;background:#f8f9f5;color:#98a39a;font-size:9px}
+.fuel-marker.is-none::before{border-top-color:#d5ddd3}
+.fuel-marker.is-none::after{border-top-color:#f8f9f5}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(83,119,91,.22)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#55795f!important;color:#fff!important;font-family:inherit!important;font-weight:800!important}
+
+/* 말풍선(팝업) — 중요도 순: 유가 → 특징 → 전화 → 주소 → 길찾기 */
+.fuel-popup .leaflet-popup-content-wrapper{border:1px solid #dce5da;border-radius:13px;background:#fffefa;color:#2d3c31;box-shadow:0 8px 22px rgba(45,63,47,.15)}
+.fuel-popup .leaflet-popup-content{margin:11px 13px;min-width:205px;max-width:292px;max-height:min(320px,46vh);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
+.popup-head{display:flex;align-items:flex-start;gap:5px;flex-wrap:wrap}
+.popup-title{margin:0;font-size:12px;font-weight:850;line-height:1.3}
+.popup-brand{margin-top:2px;color:#748176;font-size:9px;line-height:1.4}
+.popup-prices{display:grid;gap:0;margin-top:7px;padding:2px 0;border-top:1px solid #eef2ea;border-bottom:1px solid #eef2ea}
+.popup-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:3px 0;color:#5c6d61;font-size:10px}
+.popup-price-row b{color:var(--f-sage);font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.popup-price-row.is-on{color:#2f6144;font-weight:800}
+.popup-price-row.is-on b{font-size:13.5px;color:var(--f-sage-dark)}
+.popup-price-row .is-none{color:#a3ada4;font-size:9.5px;font-weight:700}
+.popup-updated{margin-top:4px;color:#8f9c93;font-size:8.5px;line-height:1.35}
+.popup-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.popup-badge{padding:3px 6px;border-radius:999px;background:#edf4ec;color:#506951;font-size:8.5px;font-weight:750;line-height:1.35}
+.popup-badge.open24{background:#e6f0ec;color:#3c6b60}
+.popup-tel{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 8px;border:1px solid #cfe0cf;border-radius:9px;background:#eaf3e7;color:#2f6144;font-size:10.5px;font-weight:850;text-decoration:none;letter-spacing:0}
+.popup-tel:hover{background:#e1efe4}
+.popup-sub{margin-top:7px;color:#748176;font-size:9.5px;line-height:1.4;overflow-wrap:anywhere}
+.popup-links{display:flex;gap:5px;margin-top:7px}
+.popup-link{display:inline-flex;align-items:center;justify-content:center;flex:1;min-height:26px;padding:4px 7px;border:1px solid #dce5da;border-radius:8px;background:#f8faf6;color:#45604d;font-size:9px;font-weight:800;text-decoration:none;white-space:nowrap}
+.popup-link:hover{background:#edf4ec}
+.popup-link.naver{border-color:#cfe0cf;background:#eef5ea}
+.popup-src{margin-top:6px;color:#a0aaa1;font-size:8px;line-height:1.3}
+.leaflet-control-zoom a{color:#405b49!important}
+
+@media(max-width:900px){
+  .fuel-hero{padding-top:10px}
+  .fuel-stats{justify-content:flex-start}
+  .fuel-layout{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .map-card{order:-1;width:100%}
+  .map-card,.side-panel{height:auto;max-height:none;min-height:0}
+  /* 2026-12-13 기준: 모바일에서는 지도 안 범례 박스가 지도를 가려 숨긴다(PC는 그대로 표시). */
+  .map-legend{display:none!important}
+}
+
+@media(max-width:640px){
+  .fuel-hero{gap:9px;padding:11px 14px 10px}
+  .fuel-hero .sub{font-size:11.5px}
+  .fuel-srcbar{font-size:10.5px;gap:5px}
+  .fuel-stats{gap:5px}
+  .fuel-stat{padding:4px 9px;font-size:10.5px}
+  .filters-in{padding:8px 12px 6px}
+  .filter-row{gap:6px}
+  .search-box{flex:1 1 100%;max-width:none;height:36px}
+  .chip{min-height:32px;padding:6px 10px;font-size:11.5px}
+  .data-availability{font-size:10px}
+  .fuel-main{padding:9px 10px 24px}
+  .results-heading{margin:0 2px 8px}
+  .results-summary{font-size:10px}
+  .map-card{height:54vh;min-height:360px;max-height:520px;border-radius:15px}
+  .detail-card{padding:12px}
+  .detail-card h2{font-size:16px}
+  .result-list{max-height:360px;min-height:140px}
+  .map-status{right:9px;bottom:62px;max-width:52%;font-size:8px}
+  .map-toolbar{top:9px;left:50px;right:9px}
+  .price-cell .pv{font-size:12px}
+  .result-price{font-size:13px}
+}
+@media(max-width:360px){
+  .chip{padding:6px 9px;font-size:11px}
+  .map-status{display:none}
+}
+@media(min-width:641px){
+  .side-panel{display:grid;grid-template-rows:minmax(0,auto) minmax(190px,1fr);height:min(72vh,780px);max-height:min(72vh,780px);overflow:hidden}
+  .detail-card{min-height:0;overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+  .list-card{min-height:0}
+}

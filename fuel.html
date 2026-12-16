@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ8F4ZRRYD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WZ8F4ZRRYD');
+</script>
+<!-- GA4 이벤트: 전화(tel:)·길찾기(네이버·카카오 지도) 클릭. 실패해도 화면 동작에는 영향 없음 -->
+<script>
+  (function () {
+    try {
+      document.addEventListener('click', function (e) {
+        var el = e.target;
+        if (!el || !el.closest || typeof gtag !== 'function') return;
+        var a = el.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) {
+          gtag('event', 'tel_click');
+        } else if (href.indexOf('map.naver.com') > -1 || href.indexOf('map.kakao.com') > -1) {
+          gtag('event', 'directions_click', {
+            target: href.indexOf('map.naver.com') > -1 ? 'naver' : 'kakao'
+          });
+        }
+      }, true);
+    } catch (err) {}
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2e9">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>주유소 최저가 지도 · 천안·아산 휘발유·경유 가격 (오피넷)</title>
+<meta name="description" content="천안·아산 주유소의 보통휘발유·경유 가격을 한국석유공사 오피넷 기준으로 최저가순 비교합니다. 서북구·동남구·아산시별 최저가 TOP 5, 셀프·24시간 여부를 확인하세요.">
+<link rel="canonical" href="https://hshsnoh-sketch.github.io/good---price---map/fuel.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="천안·아산 우리동네 한곳에">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="천안·아산 주유소 최저가 지도 · 오피넷 휘발유·경유 가격">
+<meta property="og:description" content="천안·아산 주유소 가격을 최저가순으로 비교하고 지역별 최저가 TOP 5를 확인하세요.">
+<meta property="og:url" content="https://hshsnoh-sketch.github.io/good---price---map/fuel.html">
+<meta property="og:image" content="https://hshsnoh-sketch.github.io/good---price---map/assets/og-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="천안·아산 우리동네 한곳에 — 주유소 최저가 지도">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
+<link rel="stylesheet" href="fuel.css?v=20261216-2">
+<link rel="stylesheet" href="filters.css?v=20261211-2">
+<link rel="stylesheet" href="site.css?v=20261216-2">
+<link rel="stylesheet" href="footer.css?v=20261211-1">
+</head>
+<body>
+<header class="fuel-banner">
+  <div class="fuel-stamp unified-brand">
+  <span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>
+  <span class="unified-brand-meta">2026.12</span>
+</div>
+  <nav class="modes" aria-label="지도 선택">
+    <div class="modes-in">
+      <a class="mode" href="./index.html" title="할인 지도"><span class="mode-t">할인</span></a>
+      <a class="mode" href="./index.html?mode=tasty" title="맛집 지도"><span class="mode-t">맛집</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/edu-map/" title="학원 지도"><span class="mode-t">학원</span></a>
+      <a class="mode" href="./parking.html" title="주차 지도"><span class="mode-t">주차</span></a>
+      <a class="mode is-on" href="./fuel.html" title="주유소 최저가 지도" aria-current="page"><span class="mode-t">주유</span></a>
+      <a class="mode" href="./medical.html" title="병원·약국 지도"><span class="mode-t">병원·약국</span></a>
+      <a class="mode" href="./benefits/" title="지역 혜택 안내"><span class="mode-t">혜택</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/entries/" title="공공기관 응모"><span class="mode-t">응모</span></a>
+    </div>
+  </nav>
+  <div class="fuel-hero">
+    <div class="fuel-lead">
+      <h1 class="unified-page-title">천안·아산 주유소 최저가 지도</h1>
+      <p class="sub">한국석유공사 오피넷에 신고된 휘발유·경유 가격을 최저가순으로 비교합니다. 서북구·동남구·아산시별 최저가 TOP 5를 표시합니다.</p>
+      <p class="fuel-srcbar">
+        <span class="fuel-srcbar-k">자료</span>
+        <span class="fuel-srcbar-i">한국석유공사 오피넷</span>
+        <span class="fuel-srcbar-i" id="fuelAsOf">가격 기준 확인 중</span>
+      </p>
+    </div>
+    <div class="fuel-stats" id="fuelStats">
+      <span class="fuel-stat">주유소 267곳</span>
+      <span class="fuel-stat">셀프 186곳</span>
+      <span class="fuel-stat">24시간 65곳</span>
+    </div>
+  </div>
+</header>
+
+<section class="filters fbar" aria-label="주유소 검색과 조건 필터">
+  <div class="filters-in">
+    <div class="filter-row">
+      <div class="seg" role="group" aria-label="지역">
+        <button class="seg-b is-on" data-region="all" type="button" aria-pressed="true">전체</button>
+        <button class="seg-b" data-region="서북구" type="button" aria-pressed="false">천안 서북</button>
+        <button class="seg-b" data-region="동남구" type="button" aria-pressed="false">천안 동남</button>
+        <button class="seg-b" data-region="아산시" type="button" aria-pressed="false">아산</button>
+      </div>
+      <label class="search-box" for="fuel-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="fuel-search" type="search" placeholder="주유소명·주소·동 검색 (예: 불당동, 성환)" autocomplete="off"></label>
+    </div>
+    <div class="filter-line"><span class="flabel">유종</span>
+      <div class="chips-wrap">
+        <div class="chip-list" id="fuel-type-chips" role="group" aria-label="유종 선택">
+          <button class="chip filter-chip" data-fuel="gasoline" type="button" aria-pressed="true"><span class="chip-dot" style="background:#2f6b53"></span>휘발유</button>
+          <button class="chip filter-chip" data-fuel="diesel" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>경유</button>
+        </div>
+        <button class="chips-more" type="button" aria-label="유종 더 보기" hidden>›</button>
+      </div>
+    </div>
+    <div class="filter-line"><span class="flabel">조건</span>
+      <div class="chips-wrap">
+        <div class="chip-list" id="fuel-cond-chips" role="group" aria-label="조건 선택">
+          <button class="chip filter-chip" data-condition="self" type="button" aria-pressed="false">셀프</button>
+          <button class="chip filter-chip" data-condition="open24" type="button" aria-pressed="false">24시간</button>
+        </div>
+        <button class="chips-more" type="button" aria-label="조건 더 보기" hidden>›</button>
+      </div>
+    </div>
+    <p class="data-availability">가격은 오피넷 신고 시점 기준 · 매장마다 기준시각이 달라요. 방문 전에 확인하세요.</p>
+  </div>
+</section>
+
+<main class="fuel-main">
+  <div class="results-heading"><div class="results-summary" id="results-summary" aria-live="polite">주유소 정보를 불러오는 중입니다</div></div>
+
+  <div class="fuel-layout">
+    <aside class="side-panel" aria-label="선택한 주유소 정보와 목록">
+      <section class="detail-card" id="fuel-detail" aria-live="polite">
+        <div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>주유소 상세 정보</h2></div><span class="type-badge">주유소 선택 전</span></div>
+        <p class="detail-empty"><b>지도 핀이나 목록에서 주유소를 선택해 보세요.</b><br>오피넷에 신고된 가격과 주유소 정보만 표시합니다.</p>
+      </section>
+      <section class="list-card" aria-label="검색 결과 목록">
+        <div class="list-head"><strong>주유소 목록</strong><span id="fuel-sort-label">휘발유 최저가순 · TOP 5 강조</span></div>
+        <div class="result-list" id="result-list"><div class="empty-results">오피넷 주유소 자료를 불러오는 중입니다.</div></div>
+      </section>
+    </aside>
+
+    <section class="map-card" aria-label="천안·아산 주유소 가격 지도">
+      <div id="fuel-map" role="application" aria-label="천안·아산 주유소 위치와 가격 지도"></div>
+      <div class="map-toolbar"><button class="locate-button" id="locate-me" type="button">현재 내 위치</button></div>
+      <div class="map-legend" aria-label="지도 범례">
+        <span class="legend-item"><i class="legend-pin"></i>일반 주유소</span>
+        <span class="legend-item"><i class="legend-pin is-top"><b>1</b></i>최저가 TOP 5</span>
+      </div>
+      <div class="map-status" id="map-status" aria-live="polite">핀을 누르면 유가·전화·길찾기가 열립니다.</div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer-in">
+    <span class="site-footer-copy">© 2026 천안·아산 생활지도</span>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="guide" aria-haspopup="dialog">안내</button>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="feedback" aria-haspopup="dialog">수정·제보</button>
+  </div>
+</footer>
+<script>
+window.MAP_SITE = {
+  page: '주유',
+  guide: {
+    title: '주유소 최저가 지도 안내',
+    subtitle: '가격은 한국석유공사 오피넷에 신고된 값입니다.',
+    rows: [
+      ['자료', '한국석유공사 오피넷 싼 주유소 찾기(지역별 조회) — 충남 천안시·아산시 주유소'],
+      ['유가', '보통휘발유·경유·고급휘발유·실내등유 가격을 표시하며, 판매하지 않는 유종은 표시하지 않습니다.'],
+      ['최저가 TOP 5', '선택한 지역(전체·천안 서북·천안 동남·아산)과 유종(휘발유·경유) 기준 최저가 순위 1~5위입니다. 가격이 같으면 공동 순위입니다.'],
+      ['위치', '오피넷 좌표(KATEC)를 WGS84 위경도로 변환해 지도에 표시합니다.']
+    ],
+    notes: [
+      '가격은 주유소가 오피넷에 신고한 시점 기준이라 매장마다 기준시각이 다를 수 있습니다. 방문 전에 확인하세요.',
+      '셀프·24시간 여부는 오피넷에 등록된 주유소 정보입니다.',
+      '실제 주유 가격은 카드 할인·행사 등에 따라 달라질 수 있습니다.'
+    ],
+    links: [
+      ['오피넷 싼 주유소 찾기', 'https://www.opinet.co.kr/searRgSelect.do'],
+      ['한국석유공사 오피넷', 'https://www.opinet.co.kr/']
+    ]
+  }
+};
+</script>
+<script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
+<script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script type="module" src="fuel.js?v=20261216-2"></script>
+<script src="filters.js?v=20261211-1" defer></script>
+<script src="footer.js?v=20261210-1" defer></script>
+</body>
+</html>
