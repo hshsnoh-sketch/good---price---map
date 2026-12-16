@@ -4,7 +4,7 @@
    · 전기차충전: 조건 칩이 급속·완속으로 바뀌고, 충전소별 이용가능 충전기 대수·급속 보유로 목록·핀을 표시
      (data/ev_chargers.json 은 전기차충전을 처음 고를 때 한 번만 불러온다) */
 const DATA_URL = 'data/fuel.json?v=20261216-1';
-const EV_DATA_URL = 'data/ev_chargers.json?v=20261217-1';
+const EV_DATA_URL = 'data/ev_chargers.json?v=20261217-3';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const FUELS = { gasoline: { label: '휘발유' }, diesel: { label: '경유' } };
 const ALL_FUELS = [['gasoline', '휘발유'], ['diesel', '경유'], ['premium', '고급휘발유'], ['kerosene', '실내등유']];
@@ -14,7 +14,7 @@ const EV_CONDITION_LABEL = { fast: '급속', slow: '완속' };
 const TOP_N = 5;
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const EV_SOURCE_URL = 'https://www.ev.or.kr/';
-const EV_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>충전소 상세 정보</h2></div><span class="type-badge">충전소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 충전소를 선택해 보세요.</b><br>한국환경공단에 등록된 천안·아산 ‘이용가능’ 충전소 중 아파트·사옥 등 외부인 출입이 어려운 곳은 뺐습니다.</p>';
+const EV_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>충전소 상세 정보</h2></div><span class="type-badge">충전소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 충전소를 선택해 보세요.</b><br>한국환경공단에 등록된 천안·아산 ‘이용가능’ 충전소 중 아파트·사옥·학교·오피스텔처럼 외부인이 상시 쓰기 어려운 곳은 뺐습니다.</p>';
 const FUEL_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>주유소 상세 정보</h2></div><span class="type-badge">주유소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 주유소를 선택해 보세요.</b><br>오피넷에 신고된 가격과 주유소 정보만 표시합니다.</p>';
 const state = {
   rows: [], meta: null, region: 'all', fuel: 'gasoline', conditions: new Set(), search: '',
@@ -438,7 +438,7 @@ function syncModeChrome() {
   const note = $('#fuel-data-note');
   if (note) {
     note.textContent = ev
-      ? '한국환경공단에 등록된 천안·아산 이용가능 충전소 중 아파트·사옥 등 공동주택시설을 제외한 기준 · 실시간 충전 중·고장 여부는 제공하지 않아요.'
+      ? '한국환경공단에 등록된 천안·아산 이용가능 충전소 중 아파트·사옥·학교·오피스텔을 제외한 기준 · 실시간 충전 중·고장 여부는 제공하지 않아요.'
       : '가격은 오피넷 신고 시점 기준 · 매장마다 기준시각이 달라요. 방문 전에 확인하세요.';
   }
   const asOf = $('#fuelAsOf');

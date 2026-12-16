@@ -4,7 +4,7 @@
 
 확인 항목
   · 휘발유/경유 모드: 목록 267곳, 최저가 TOP 5 배지, 셀프·24시간 조건 칩, 지역 세그먼트
-  · 전기차충전 모드: 310곳 로드(공동주택시설 제외), 조건 칩이 급속·완속으로 교체, 충전소 대수·급속 보유 표기,
+  · 전기차충전 모드: 272곳 로드(공동주택시설·초·중·고등학교·오피스텔·아파트 제외), 조건 칩이 급속·완속으로 교체, 충전소 대수·급속 보유 표기,
     지역·검색·급속 필터, 상세 카드·팝업, 헤더 통계, 안내 문구
   · 모드 왕복(전기차충전 → 휘발유) 뒤에도 TOP 5·기존 기능 유지, 콘솔 오류 없음
 사용:
@@ -28,6 +28,9 @@ TOTAL_EV = len(EV_ITEMS)
 EV_FAST = sum(1 for row in EV_ITEMS if row.get('hasFast'))
 EV_ASAN = sum(1 for row in EV_ITEMS if row.get('region') == '아산시')
 EV_SEOBUK = sum(1 for row in EV_ITEMS if row.get('region') == '서북구')
+EV_NAMES = {row.get('name') for row in EV_ITEMS}
+EXCLUDED_SAMPLE = ('두정역푸르지오아파트', '천안초등학교', '천안중학교', '설화고등학교', '남경오피스텔')
+LEFTOVER_KEYWORDS = ('아파트', '초등학교', '중학교', '고등학교', '오피스텔')
 ERRORS = []
 FAILS = []
 MAP_INSTRUMENT = """document.addEventListener('DOMContentLoaded',()=>{
@@ -75,14 +78,25 @@ def main():
             FAILS.append(label)
 
     try:
-        # ── 자료 기준 (2026-12-17: 외부인 출입이 어려운 공동주택시설 제외) ──
-        check(f'충전소 {TOTAL_EV}곳(공동주택시설 제외)', TOTAL_EV == 310, f'{TOTAL_EV}곳')
+        # ── 자료 기준 (2026-12-17: 공동주택시설 + 초·중·고등학교·오피스텔·아파트 제외) ──
+        check(f'충전소 {TOTAL_EV}곳(공동주택시설·학교·오피스텔 제외)', TOTAL_EV == 272, f'{TOTAL_EV}곳')
         check('목록에 공동주택시설(아파트·사옥) 없음',
               not any(row.get('facilityType') == '공동주택시설' for row in EV_ITEMS),
               f"{sum(1 for row in EV_ITEMS if row.get('facilityType') == '공동주택시설')}곳")
-        check('제외 575곳 기록(아파트 549·사업장 25·빌라 1)', EV_EXCLUDED.get('stations') == 575,
-              json.dumps(EV_EXCLUDED.get('byFacilitySub') or {}, ensure_ascii=False))
-        check('급속 보유 138곳', EV_FAST == 138, f'{EV_FAST}곳')
+        leftovers = [row['name'] for row in EV_ITEMS
+                     if any(k in str(row.get('name') or '') or k in str(row.get('facilitySub') or '')
+                            for k in LEFTOVER_KEYWORDS)]
+        check('목록에 아파트·초·중·고등학교·오피스텔 없음', not leftovers, ', '.join(leftovers[:5]))
+        check('제외 대상 충전소가 실제로 빠짐(두정역푸르지오·천안초·천안중·설화고·남경오피스텔)',
+              not (set(EXCLUDED_SAMPLE) & EV_NAMES), ', '.join(sorted(set(EXCLUDED_SAMPLE) & EV_NAMES)))
+        check('제외 613곳 기록(공동주택 575·초 16·중 9·고 8·오피스텔 4·아파트 1)',
+              EV_EXCLUDED.get('stations') == 613
+              and (EV_EXCLUDED.get('byReason') or {}).get('공동주택시설') == 575
+              and (EV_EXCLUDED.get('byReason') or {}).get('고등학교') == 8,
+              json.dumps(EV_EXCLUDED.get('byReason') or {}, ensure_ascii=False))
+        check('급속 보유 137곳', EV_FAST == 137, f'{EV_FAST}곳')
+        check('천안 157·아산 115', TOTAL_EV - EV_ASAN == 157 and EV_ASAN == 115,
+              f'{TOTAL_EV - EV_ASAN}/{EV_ASAN}')
 
         with sync_playwright() as p:
             browser = p.chromium.launch()
@@ -147,8 +161,10 @@ def main():
             check('자료 출처에 한국환경공단 표시', '한국환경공단' in page.locator('.fuel-srcbar').inner_text())
             check('실시간 충전 여부 미제공 안내', '실시간' in page.locator('#fuel-data-note').inner_text(),
                   page.locator('#fuel-data-note').inner_text())
-            check('공동주택시설 제외 기준 안내', '공동주택시설' in page.locator('#fuel-data-note').inner_text(),
-                  page.locator('#fuel-data-note').inner_text()[:90])
+            check('공동주택·학교·오피스텔 제외 기준 안내',
+                  '제외한 기준' in page.locator('#fuel-data-note').inner_text()
+                  and '학교' in page.locator('#fuel-data-note').inner_text(),
+                  page.locator('#fuel-data-note').inner_text()[:110])
             check('검색 힌트가 실제 포함 시설로 교체',
                   '공영주차장' in page.get_attribute('#fuel-search', 'placeholder'),
                   page.get_attribute('#fuel-search', 'placeholder'))

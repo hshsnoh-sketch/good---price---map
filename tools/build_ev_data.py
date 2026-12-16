@@ -3,12 +3,14 @@
 """전기차충전소 데이터 생성 — 한국환경공단(KECO) 천안·아산 '이용가능' 충전기 → 충전소 단위 집계.
 
 원자료: data/source/keco-ev-cheonan-asan-undated.csv (4,263행 = 충전기 1기당 1행)
-출력  : data/ev_chargers.json (충전소 약 310곳, 주유 탭 '전기차충전' 모드가 읽는다)
+출력  : data/ev_chargers.json (충전소 약 272곳, 주유 탭 '전기차충전' 모드가 읽는다)
 
 집계 기준
   · 군구가 천안시/아산시 (고창·진주·공주·남동구 등 타지역 제외)
   · 이용자제한 == '이용가능' 충전기만
   · 시설구분(대) != '공동주택시설' — 외부인 출입이 어려운 아파트·사업장(사옥)·빌라 제외
+  · 충전소명 또는 시설구분(소)에 아파트·초등학교·중학교·오피스텔·고등학교가 들어간 곳 제외
+    (학교·오피스텔·아파트는 일반 이용객이 상시 쓸 수 있는 곳이 아니라는 판단, 2026-12-17 지정)
   · (군구, 충전소명, 주소) 로 묶어 충전소 1곳으로 집계
 
 좌표
@@ -44,12 +46,24 @@ CACHE_JSON = os.path.join(ROOT, 'data', 'source', 'ev-geocode-cache.json')
 TARGET_GUGU = ('천안시', '아산시')
 # 외부인 출입이 어려운 공동주택시설(아파트·사업장(사옥)·빌라)은 일반 이용 가능 충전소가 아니므로 뺀다.
 EXCLUDED_FACILITY = '공동주택시설'
+# 시설구분(대)만으로는 남는 아파트·학교·오피스텔 충전소를 충전소명·시설구분(소)로 한 번 더 거른다.
+EXCLUDED_KEYWORDS = ('아파트', '초등학교', '중학교', '고등학교', '오피스텔')
 BOUNDS = {'lat': (36.6, 37.0), 'lng': (126.8, 127.4)}
 CACHE_LOCK = threading.Lock()
 
 
 def norm_text(value):
     return re.sub(r'\s+', ' ', str(value or '')).strip()
+
+
+def match_excluded_keyword(name, sub):
+    """충전소명·시설구분(소)에 걸린 제외 키워드(없으면 빈 문자열)."""
+    text = norm_text(name)
+    sub = norm_text(sub)
+    for keyword in EXCLUDED_KEYWORDS:
+        if keyword in text or keyword in sub:
+            return keyword
+    return ''
 
 
 def strip_paren(address):
@@ -101,6 +115,7 @@ def load_stations():
         rows = list(csv.DictReader(fh))
     groups = {}
     excluded = {}
+    keyword_excluded = {}
     charger_total = 0
     for row in rows:
         gugu = norm_text(row.get('군구'))
@@ -113,6 +128,11 @@ def load_stations():
         key = (gugu, name, address)
         if norm_text(row.get('시설구분(대)')) == EXCLUDED_FACILITY:
             excluded.setdefault(key, []).append(row)
+            continue
+        sub = norm_text(row.get('시설구분(소)'))
+        keyword = match_excluded_keyword(name, sub)
+        if keyword:
+            keyword_excluded[key] = keyword
             continue
         charger_total += 1
         groups.setdefault(key, []).append(row)
@@ -161,7 +181,7 @@ def load_stations():
             'lng': None,
         })
     stations.sort(key=lambda s: (s['city'], s['region'], not s['hasFast'], -s['chargerCount'], s['name']))
-    return stations, charger_total, len(rows), excluded
+    return stations, charger_total, len(rows), excluded, keyword_excluded
 
 
 def duplicate_names(stations):
@@ -434,10 +454,9 @@ def summarize(stations):
     }
 
 
-def excluded_summary(excluded):
-    """제외한 공동주택시설 충전소 수와 시설구분(소)별 내역."""
-    if not excluded:
-        return {'category': EXCLUDED_FACILITY, 'stations': 0, 'byFacilitySub': {}}
+def excluded_summary(excluded, keyword_excluded=None):
+    """제외한 충전소 수와 사유별 내역(공동주택시설 시설구분(소) · 이름/시설 키워드)."""
+    keyword_excluded = keyword_excluded or {}
     by_sub = {}
     for chargers in excluded.values():
         sub = ''
@@ -447,14 +466,27 @@ def excluded_summary(excluded):
                 break
         sub = sub or '시설구분 미확인'
         by_sub[sub] = by_sub.get(sub, 0) + 1
+    by_reason = {EXCLUDED_FACILITY: len(excluded)}
+    for keyword in EXCLUDED_KEYWORDS:
+        hits = [k for k, v in keyword_excluded.items() if v == keyword]
+        if hits:
+            by_reason[keyword] = len(hits)
+    by_keyword = {}
+    for (gugu, name, _address), keyword in sorted(keyword_excluded.items(), key=lambda kv: kv[1]):
+        by_keyword.setdefault(keyword, []).append(
+            {'name': name, 'city': '천안' if gugu == '천안시' else '아산'})
+    total = len(excluded) + len(keyword_excluded)
     return {
-        'category': EXCLUDED_FACILITY,
-        'stations': len(excluded),
+        'category': f'{EXCLUDED_FACILITY}·초·중·고등학교·오피스텔·아파트',
+        'stations': total,
+        'byReason': by_reason,
         'byFacilitySub': dict(sorted(by_sub.items(), key=lambda kv: -kv[1])),
+        'byKeyword': by_keyword,
+        'keywords': list(EXCLUDED_KEYWORDS),
     }
 
 
-def write_json(stations, excluded=None):
+def write_json(stations, excluded=None, keyword_excluded=None):
     summary = summarize(stations)
     for s in stations:
         summary['byFacility'][s['facilityType']] = summary['byFacility'].get(s['facilityType'], 0) + 1
@@ -467,13 +499,14 @@ def write_json(stations, excluded=None):
             'sourceName': '한국환경공단 전기자동차 충전소 정보 — 천안시·아산시',
             'sourceFile': 'data/source/keco-ev-cheonan-asan-undated.csv',
             'sourceNote': '원자료에 기준일(스냅샷 날짜)이 표기되어 있지 않은 파일입니다.',
-            'criteria': '군구가 천안시·아산시이고 이용자제한이 "이용가능"인 충전기를 충전소 단위로 집계하되, 외부인 출입이 어려운 공동주택시설(아파트·사업장(사옥)·빌라)은 제외',
-            'excludedFacility': excluded_summary(excluded),  # write_json에서 실제 값으로 채운다
+            'criteria': '군구가 천안시·아산시이고 이용자제한이 "이용가능"인 충전기를 충전소 단위로 집계하되, 외부인 출입이 어려운 공동주택시설(아파트·사업장(사옥)·빌라)과 충전소명·시설구분(소)에 아파트·초·중·고등학교·오피스텔이 들어간 곳은 제외',
+            'excludedFacility': excluded_summary(excluded, keyword_excluded),
             'chargerTotal': summary['chargers'],
             'counts': summary,
             'notes': [
                 '충전기 1기당 1행인 원자료를 (군구·충전소명·주소)로 묶어 충전소 단위로 표시합니다.',
                 '외부인 출입이 어려운 공동주택시설(아파트·사업장(사옥)·빌라) 충전소는 목록에서 제외했습니다.',
+                '충전소명·시설구분에 아파트·초등학교·중학교·고등학교·오피스텔이 들어간 충전소도 함께 제외했습니다.',
                 '실시간 충전 중·고장 여부와 충전 요금은 제공하지 않습니다. 방문 전 운영기관 앱에서 확인하세요.',
                 '좌표는 도로명·지번 주소를 지오코딩해 확인한 값이며, 확인되지 않은 충전소는 지도 핀 없이 목록에만 표시합니다.',
             ],
@@ -500,9 +533,9 @@ def main():
     ap.add_argument('--no-refine', action='store_true', help='도로명 단위 지오코딩 보정(장소 검색)을 건너뜀')
     args = ap.parse_args()
 
-    stations, charger_total, row_total, excluded = load_stations()
+    stations, charger_total, row_total, excluded, keyword_excluded = load_stations()
     print(f'원자료 {row_total}행 · 대상 충전기 {charger_total}기 · 충전소 {len(stations)}곳'
-          f' · 공동주택시설 제외 {len(excluded)}곳')
+          f' · 공동주택시설 제외 {len(excluded)}곳 · 학교·오피스텔·아파트 제외 {len(keyword_excluded)}곳')
     dupes = duplicate_names(stations)
     if dupes:
         print(f'같은 이름·다른 주소 충전소 {len(dupes)}쌍 (별도 항목으로 유지):', list(dupes)[:5])
@@ -526,7 +559,7 @@ def main():
         summary = summarize(stations)
         print(json.dumps(summary, ensure_ascii=False))
         return 0
-    write_json(stations, excluded)
+    write_json(stations, excluded, keyword_excluded)
     return 0
 
 
