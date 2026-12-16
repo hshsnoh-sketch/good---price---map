@@ -4,7 +4,7 @@
 
 확인 항목
   · 휘발유/경유 모드: 목록 267곳, 최저가 TOP 5 배지, 셀프·24시간 조건 칩, 지역 세그먼트
-  · 전기차충전 모드: 885곳 로드, 조건 칩이 급속·완속으로 교체, 충전소 대수·급속 보유 표기,
+  · 전기차충전 모드: 310곳 로드(공동주택시설 제외), 조건 칩이 급속·완속으로 교체, 충전소 대수·급속 보유 표기,
     지역·검색·급속 필터, 상세 카드·팝업, 헤더 통계, 안내 문구
   · 모드 왕복(전기차충전 → 휘발유) 뒤에도 TOP 5·기존 기능 유지, 콘솔 오류 없음
 사용:
@@ -22,6 +22,7 @@ EV = json.load(open(os.path.join(ROOT, 'data', 'ev_chargers.json'), encoding='ut
 FUEL_ITEMS = FUEL['items']
 EV_ITEMS = EV['items']
 EV_COUNTS = (EV.get('meta') or {}).get('counts') or {}
+EV_EXCLUDED = (EV.get('meta') or {}).get('excludedFacility') or {}
 TOTAL_FUEL = len(FUEL_ITEMS)
 TOTAL_EV = len(EV_ITEMS)
 EV_FAST = sum(1 for row in EV_ITEMS if row.get('hasFast'))
@@ -74,6 +75,15 @@ def main():
             FAILS.append(label)
 
     try:
+        # ── 자료 기준 (2026-12-17: 외부인 출입이 어려운 공동주택시설 제외) ──
+        check(f'충전소 {TOTAL_EV}곳(공동주택시설 제외)', TOTAL_EV == 310, f'{TOTAL_EV}곳')
+        check('목록에 공동주택시설(아파트·사옥) 없음',
+              not any(row.get('facilityType') == '공동주택시설' for row in EV_ITEMS),
+              f"{sum(1 for row in EV_ITEMS if row.get('facilityType') == '공동주택시설')}곳")
+        check('제외 575곳 기록(아파트 549·사업장 25·빌라 1)', EV_EXCLUDED.get('stations') == 575,
+              json.dumps(EV_EXCLUDED.get('byFacilitySub') or {}, ensure_ascii=False))
+        check('급속 보유 138곳', EV_FAST == 138, f'{EV_FAST}곳')
+
         with sync_playwright() as p:
             browser = p.chromium.launch()
             context = browser.new_context(viewport={'width': 1440, 'height': 1000}, locale='ko-KR')
@@ -137,6 +147,11 @@ def main():
             check('자료 출처에 한국환경공단 표시', '한국환경공단' in page.locator('.fuel-srcbar').inner_text())
             check('실시간 충전 여부 미제공 안내', '실시간' in page.locator('#fuel-data-note').inner_text(),
                   page.locator('#fuel-data-note').inner_text())
+            check('공동주택시설 제외 기준 안내', '공동주택시설' in page.locator('#fuel-data-note').inner_text(),
+                  page.locator('#fuel-data-note').inner_text()[:90])
+            check('검색 힌트가 실제 포함 시설로 교체',
+                  '공영주차장' in page.get_attribute('#fuel-search', 'placeholder'),
+                  page.get_attribute('#fuel-search', 'placeholder'))
             check('지도 범례·목록 제목이 전기차 기준으로 교체',
                   '급속' in page.locator('.map-legend').inner_text()
                   and page.locator('#fuel-list-title').inner_text().strip() == '충전소 목록')
@@ -161,10 +176,10 @@ def main():
             page.click('.seg-b[data-region="all"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL_EV}")
 
-            page.fill('#fuel-search', '아파트')
+            page.fill('#fuel-search', '공영주차장')
             page.wait_for_timeout(400)
             apt = page.locator('#result-list .result-item').count()
-            check('충전소 검색(아파트)', 0 < apt < TOTAL_EV, f'{apt}곳')
+            check('충전소 검색(공영주차장)', 0 < apt < TOTAL_EV, f'{apt}곳')
             page.fill('#fuel-search', '')
             page.wait_for_timeout(300)
 

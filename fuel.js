@@ -14,7 +14,7 @@ const EV_CONDITION_LABEL = { fast: '급속', slow: '완속' };
 const TOP_N = 5;
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const EV_SOURCE_URL = 'https://www.ev.or.kr/';
-const EV_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>충전소 상세 정보</h2></div><span class="type-badge">충전소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 충전소를 선택해 보세요.</b><br>한국환경공단에 등록된 천안·아산 ‘이용가능’ 충전소만 표시합니다.</p>';
+const EV_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>충전소 상세 정보</h2></div><span class="type-badge">충전소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 충전소를 선택해 보세요.</b><br>한국환경공단에 등록된 천안·아산 ‘이용가능’ 충전소 중 아파트·사옥 등 외부인 출입이 어려운 곳은 뺐습니다.</p>';
 const FUEL_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>주유소 상세 정보</h2></div><span class="type-badge">주유소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 주유소를 선택해 보세요.</b><br>오피넷에 신고된 가격과 주유소 정보만 표시합니다.</p>';
 const state = {
   rows: [], meta: null, region: 'all', fuel: 'gasoline', conditions: new Set(), search: '',
@@ -413,7 +413,7 @@ function updateSummary(rows) {
   const sortLabel = $('#fuel-sort-label');
   if (sortLabel) sortLabel.textContent = isEv() ? '급속 보유 · 충전기 많은 순' : `${FUELS[state.fuel].label} 최저가순 · TOP 5 강조`;
   const searchInput = $('#fuel-search');
-  if (searchInput) searchInput.placeholder = isEv() ? '충전소명·주소·동·운영기관 검색 (예: 불당동, 아파트)' : '주유소명·주소·동 검색 (예: 불당동, 성환)';
+  if (searchInput) searchInput.placeholder = isEv() ? '충전소명·주소·동·운영기관 검색 (예: 불당동, 공영주차장)' : '주유소명·주소·동 검색 (예: 불당동, 성환)';
 }
 function syncChips() {
   document.querySelectorAll('.chip[data-fuel]').forEach((chip) => {
@@ -438,7 +438,7 @@ function syncModeChrome() {
   const note = $('#fuel-data-note');
   if (note) {
     note.textContent = ev
-      ? '한국환경공단에 등록된 천안·아산 이용가능 충전소 기준 · 실시간 충전 중·고장 여부는 제공하지 않아요.'
+      ? '한국환경공단에 등록된 천안·아산 이용가능 충전소 중 아파트·사옥 등 공동주택시설을 제외한 기준 · 실시간 충전 중·고장 여부는 제공하지 않아요.'
       : '가격은 오피넷 신고 시점 기준 · 매장마다 기준시각이 달라요. 방문 전에 확인하세요.';
   }
   const asOf = $('#fuelAsOf');

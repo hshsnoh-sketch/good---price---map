@@ -423,14 +423,21 @@ def main():
             ev_data = json.load(open(ev_path, encoding='utf-8'))
             ev_items = ev_data.get('items') or []
             ev_meta = ev_data.get('meta') or {}
-            if len(ev_items) < 880:
+            if len(ev_items) < 305:
                 errors.append(f'전기차충전소 건수가 너무 적음: {len(ev_items)}')
+            if len(ev_items) != 310:
+                errors.append(f'전기차충전소 310곳(공동주택시설 제외)과 다름: {len(ev_items)}')
+            if any(x.get('facilityType') == '공동주택시설' for x in ev_items):
+                errors.append('전기차충전소에 제외 대상인 공동주택시설(아파트·사옥)이 남아 있음')
+            ev_excluded = ev_meta.get('excludedFacility') or {}
+            if ev_excluded.get('stations') != 575:
+                errors.append(f'전기차충전소 제외 건수(575)와 다름: {ev_excluded.get("stations")}')
             if len({x.get('id') for x in ev_items}) != len(ev_items):
                 errors.append('전기차충전소 id 중복')
             cheonan_ev = [x for x in ev_items if x.get('city') == '천안']
             asan_ev = [x for x in ev_items if x.get('city') == '아산']
-            if len(cheonan_ev) != 547 or len(asan_ev) != 338:
-                errors.append(f'전기차충전소 천안 547·아산 338과 다름: {len(cheonan_ev)}/{len(asan_ev)}')
+            if len(cheonan_ev) != 180 or len(asan_ev) != 130:
+                errors.append(f'전기차충전소 천안 180·아산 130과 다름: {len(cheonan_ev)}/{len(asan_ev)}')
             bad_region = [x for x in ev_items if x.get('region') not in ('서북구', '동남구', '아산시')]
             if bad_region:
                 errors.append(f'전기차충전소 지역 구분 오류: {bad_region[0].get("name")} {bad_region[0].get("region")}')
