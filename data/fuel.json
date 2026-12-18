@@ -5,8 +5,8 @@
   "source": "한국석유공사 오피넷",
   "sourceName": "오피넷 싼 주유소 찾기 (지역별 조회)",
   "sourceUrl": "https://www.opinet.co.kr/searRgSelect.do",
-  "collectedAt": "2026-12-18T08:35:19+09:00",
-  "priceLatest": "2026-12-18 08:26:00",
+  "collectedAt": "2026-12-19T08:34:46+09:00",
+  "priceLatest": "2026-12-19 07:35:01",
   "counts": {
    "total": 267,
    "서북구": 75,
@@ -15,7 +15,7 @@
    "gasoline": 266,
    "diesel": 267,
    "premium": 46,
-   "kerosene": 143,
+   "kerosene": 142,
    "self": 186,
    "carWash": 163,
    "open24": 65
@@ -23,26 +23,26 @@
   "stats": {
    "gasoline": {
     "count": 266,
-    "min": 1763,
-    "avg": 1821.0,
+    "min": 1759,
+    "avg": 1819.6,
     "max": 2098
    },
    "diesel": {
     "count": 267,
     "min": 1752,
-    "avg": 1815.1,
+    "avg": 1813.2,
     "max": 2095
    },
    "premium": {
     "count": 46,
     "min": 2125,
-    "avg": 2238.5,
+    "avg": 2234.5,
     "max": 2437
    },
    "kerosene": {
-    "count": 143,
+    "count": 142,
     "min": 1420,
-    "avg": 1564.0,
+    "avg": 1560.3,
     "max": 1750
    }
   },
@@ -51,14 +51,14 @@
     "count": 75,
     "gasoline": {
      "count": 75,
-     "min": 1763,
-     "avg": 1806.3,
+     "min": 1759,
+     "avg": 1805.3,
      "max": 2098
     },
     "diesel": {
      "count": 75,
      "min": 1752,
-     "avg": 1800.5,
+     "avg": 1800.3,
      "max": 2095
     },
     "self": 57,
@@ -70,13 +70,13 @@
     "gasoline": {
      "count": 84,
      "min": 1769,
-     "avg": 1817.5,
+     "avg": 1818.1,
      "max": 1944
     },
     "diesel": {
      "count": 84,
-     "min": 1764,
-     "avg": 1812.2,
+     "min": 1759,
+     "avg": 1811.7,
      "max": 1933
     },
     "self": 58,
@@ -88,13 +88,13 @@
     "gasoline": {
      "count": 107,
      "min": 1764,
-     "avg": 1834.2,
+     "avg": 1830.9,
      "max": 1979
     },
     "diesel": {
      "count": 108,
      "min": 1758,
-     "avg": 1827.6,
+     "avg": 1823.3,
      "max": 1969
     },
     "self": 71,
@@ -110,6 +110,36 @@
  },
  "items": [
   {
+   "id": "A0016242",
+   "name": "(주)대성주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성거읍 망향로 697",
+   "phone": "041-523-2244",
+   "prices": {
+    "gasoline": 1759,
+    "diesel": 1754,
+    "premium": null,
+    "kerosene": 1500
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:59:07",
+    "diesel": "2026-12-19 00:29:41",
+    "premium": null,
+    "kerosene": "2026-12-18 17:33:33"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.879263,
+   "lng": 127.201044
+  },
+  {
    "id": "A0004009",
    "name": "㈜나이스디앤에스 입장거봉포도(서울방향)주유소/충전",
    "brand": "알뜰(ex)",
@@ -119,14 +149,14 @@
    "address": "충남 천안시 서북구 입장면 연곡길 407",
    "phone": "041-588-2184",
    "prices": {
-    "gasoline": 1763,
-    "diesel": 1774,
+    "gasoline": 1759,
+    "diesel": 1769,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:50:13",
-    "diesel": "2026-12-18 00:25:10",
+    "gasoline": "2026-12-19 00:59:37",
+    "diesel": "2026-12-19 00:57:26",
     "premium": null,
     "kerosene": null
    },
@@ -155,7 +185,7 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 06:10:28",
+    "gasoline": "2026-12-19 00:50:29",
     "diesel": "2026-12-18 06:10:28",
     "premium": null,
     "kerosene": null
@@ -168,36 +198,6 @@
    "kpetro": false,
    "lat": 36.862156,
    "lng": 127.191218
-  },
-  {
-   "id": "A0016242",
-   "name": "(주)대성주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 성거읍 망향로 697",
-   "phone": "041-523-2244",
-   "prices": {
-    "gasoline": 1769,
-    "diesel": 1764,
-    "premium": null,
-    "kerosene": 1500
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:25:09",
-    "diesel": "2026-12-17 10:16:10",
-    "premium": null,
-    "kerosene": "2026-12-17 18:15:42"
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.879263,
-   "lng": 127.201044
   },
   {
    "id": "A0015730",
@@ -245,10 +245,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:14:07",
-    "diesel": "2026-12-17 21:14:07",
+    "gasoline": "2026-12-18 22:35:26",
+    "diesel": "2026-12-18 18:20:23",
     "premium": null,
-    "kerosene": "2026-12-17 21:14:08"
+    "kerosene": "2026-12-18 16:24:38"
    },
    "self": true,
    "carWash": true,
@@ -275,7 +275,7 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:01:08",
+    "gasoline": "2026-12-19 00:02:33",
     "diesel": "2026-12-18 08:23:31",
     "premium": null,
     "kerosene": null
@@ -335,9 +335,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:50:43",
-    "diesel": "2026-12-17 22:23:55",
-    "premium": "2026-12-17 23:16:43",
+    "gasoline": "2026-12-18 23:48:55",
+    "diesel": "2026-12-18 22:08:12",
+    "premium": "2026-12-18 23:51:10",
     "kerosene": null
    },
    "self": true,
@@ -365,9 +365,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:42:24",
-    "diesel": "2026-12-17 22:42:05",
-    "premium": "2026-12-17 22:34:29",
+    "gasoline": "2026-12-18 23:37:44",
+    "diesel": "2026-12-18 23:03:00",
+    "premium": "2026-12-18 21:15:58",
     "kerosene": null
    },
    "self": true,
@@ -395,9 +395,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:55:47",
-    "diesel": "2026-12-18 00:32:26",
-    "premium": "2026-12-18 00:28:34",
+    "gasoline": "2026-12-19 00:53:41",
+    "diesel": "2026-12-19 00:06:36",
+    "premium": "2026-12-19 00:49:49",
     "kerosene": null
    },
    "self": true,
@@ -425,8 +425,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:58:42",
-    "diesel": "2026-12-18 00:18:17",
+    "gasoline": "2026-12-19 00:48:04",
+    "diesel": "2026-12-19 00:23:14",
     "premium": null,
     "kerosene": null
    },
@@ -485,8 +485,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:04:57",
-    "diesel": "2026-12-17 10:45:09",
+    "gasoline": "2026-12-18 23:50:49",
+    "diesel": "2026-12-18 21:51:29",
     "premium": null,
     "kerosene": null
    },
@@ -515,9 +515,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:59:26",
-    "diesel": "2026-12-18 00:12:01",
-    "premium": "2026-12-18 00:49:14",
+    "gasoline": "2026-12-19 00:53:32",
+    "diesel": "2026-12-19 00:41:05",
+    "premium": "2026-12-18 22:02:37",
     "kerosene": null
    },
    "self": true,
@@ -545,8 +545,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:29:09",
-    "diesel": "2026-12-18 00:55:39",
+    "gasoline": "2026-12-19 00:13:59",
+    "diesel": "2026-12-18 23:40:42",
     "premium": null,
     "kerosene": null
    },
@@ -575,10 +575,10 @@
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:56:35",
-    "diesel": "2026-12-17 21:15:22",
-    "premium": "2026-12-17 21:41:34",
-    "kerosene": "2026-12-17 14:27:48"
+    "gasoline": "2026-12-19 00:58:58",
+    "diesel": "2026-12-18 19:44:42",
+    "premium": "2026-12-18 23:56:43",
+    "kerosene": "2026-12-18 20:49:54"
    },
    "self": true,
    "carWash": true,
@@ -605,8 +605,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:47:40",
-    "diesel": "2026-12-18 00:51:51",
+    "gasoline": "2026-12-19 00:47:12",
+    "diesel": "2026-12-19 00:57:05",
     "premium": null,
     "kerosene": null
    },
@@ -635,8 +635,8 @@
     "kerosene": 1480
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:29:01",
-    "diesel": "2026-12-17 19:13:47",
+    "gasoline": "2026-12-18 17:58:16",
+    "diesel": "2026-12-18 18:44:36",
     "premium": null,
     "kerosene": "2026-12-16 08:30:10"
    },
@@ -660,13 +660,13 @@
    "phone": "041-588-7996",
    "prices": {
     "gasoline": 1779,
-    "diesel": 1789,
+    "diesel": 1779,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 09:52:47",
-    "diesel": "2026-12-17 09:52:47",
+    "gasoline": "2026-12-18 08:59:53",
+    "diesel": "2026-12-18 08:59:53",
     "premium": null,
     "kerosene": null
    },
@@ -695,10 +695,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:31:33",
-    "diesel": "2026-12-18 00:18:36",
+    "gasoline": "2026-12-19 00:53:39",
+    "diesel": "2026-12-18 23:22:38",
     "premium": null,
-    "kerosene": "2026-12-17 15:52:14"
+    "kerosene": "2026-12-18 20:30:19"
    },
    "self": true,
    "carWash": true,
@@ -725,9 +725,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:56:50",
-    "diesel": "2026-12-18 00:58:41",
-    "premium": "2026-12-17 23:07:44",
+    "gasoline": "2026-12-19 00:44:12",
+    "diesel": "2026-12-19 00:52:32",
+    "premium": "2026-12-19 00:59:15",
     "kerosene": null
    },
    "self": true,
@@ -757,7 +757,7 @@
    "priceUpdated": {
     "gasoline": "2026-12-18 06:32:28",
     "diesel": "2026-12-18 06:32:28",
-    "premium": "2026-12-18 06:32:28",
+    "premium": null,
     "kerosene": "2026-12-18 06:32:29"
    },
    "self": false,
@@ -768,6 +768,36 @@
    "kpetro": false,
    "lat": 36.929649,
    "lng": 127.083848
+  },
+  {
+   "id": "A0015812",
+   "name": "현대오일뱅크 정원주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성환읍 신방로 376",
+   "phone": "041-581-0707",
+   "prices": {
+    "gasoline": 1783,
+    "diesel": 1797,
+    "premium": null,
+    "kerosene": 1490
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 20:59:56",
+    "diesel": "2026-12-18 20:02:42",
+    "premium": null,
+    "kerosene": "2026-12-18 16:25:17"
+   },
+   "self": false,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": true,
+   "kpetro": false,
+   "lat": 36.923286,
+   "lng": 127.119303
   },
   {
    "id": "A0015643",
@@ -815,10 +845,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:21:03",
-    "diesel": "2026-12-17 20:27:10",
+    "gasoline": "2026-12-18 20:53:58",
+    "diesel": "2026-12-18 20:35:01",
     "premium": null,
-    "kerosene": "2026-12-17 15:55:34"
+    "kerosene": "2026-12-18 20:10:01"
    },
    "self": true,
    "carWash": true,
@@ -840,14 +870,14 @@
    "phone": "041-522-1886",
    "prices": {
     "gasoline": 1784,
-    "diesel": 1769,
+    "diesel": 1784,
     "premium": 2198,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:53:20",
-    "diesel": "2026-12-18 00:21:53",
-    "premium": "2026-12-17 22:05:18",
+    "gasoline": "2026-12-18 23:15:32",
+    "diesel": "2026-12-19 00:09:41",
+    "premium": "2026-12-19 00:39:37",
     "kerosene": "2026-12-16 11:41:35"
    },
    "self": true,
@@ -875,8 +905,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:35:44",
-    "diesel": "2026-12-18 00:14:00",
+    "gasoline": "2026-12-18 23:33:35",
+    "diesel": "2026-12-19 00:19:11",
     "premium": null,
     "kerosene": null
    },
@@ -935,9 +965,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:25:31",
-    "diesel": "2026-12-17 22:43:52",
-    "premium": "2026-12-17 22:50:44",
+    "gasoline": "2026-12-18 22:51:45",
+    "diesel": "2026-12-18 22:20:04",
+    "premium": "2026-12-18 22:09:51",
     "kerosene": null
    },
    "self": true,
@@ -965,10 +995,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:59:34",
-    "diesel": "2026-12-17 21:13:52",
+    "gasoline": "2026-12-18 21:58:06",
+    "diesel": "2026-12-18 21:57:22",
     "premium": null,
-    "kerosene": "2026-12-17 13:05:31"
+    "kerosene": "2026-12-18 17:28:10"
    },
    "self": true,
    "carWash": true,
@@ -995,8 +1025,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:38:38",
-    "diesel": "2026-12-18 00:35:26",
+    "gasoline": "2026-12-19 00:31:43",
+    "diesel": "2026-12-18 21:36:01",
     "premium": null,
     "kerosene": null
    },
@@ -1025,8 +1055,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:46:36",
-    "diesel": "2026-12-17 22:35:40",
+    "gasoline": "2026-12-19 00:35:27",
+    "diesel": "2026-12-18 22:38:30",
     "premium": null,
     "kerosene": null
    },
@@ -1055,10 +1085,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:36:24",
-    "diesel": "2026-12-18 00:09:47",
-    "premium": "2026-12-17 12:50:01",
-    "kerosene": "2026-12-17 12:50:02"
+    "gasoline": "2026-12-19 00:56:12",
+    "diesel": "2026-12-19 00:27:20",
+    "premium": "2026-12-19 00:15:29",
+    "kerosene": "2026-12-18 16:32:55"
    },
    "self": true,
    "carWash": true,
@@ -1085,8 +1115,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:57:24",
-    "diesel": "2026-12-17 23:00:37",
+    "gasoline": "2026-12-19 00:49:28",
+    "diesel": "2026-12-18 23:33:19",
     "premium": null,
     "kerosene": null
    },
@@ -1145,8 +1175,8 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:32:31",
-    "diesel": "2026-12-17 19:00:00",
+    "gasoline": "2026-12-18 19:56:52",
+    "diesel": "2026-12-18 20:12:47",
     "premium": null,
     "kerosene": "2026-12-17 09:00:43"
    },
@@ -1220,36 +1250,6 @@
    "lng": 127.157939
   },
   {
-   "id": "A0015812",
-   "name": "현대오일뱅크 정원주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 성환읍 신방로 376",
-   "phone": "041-581-0707",
-   "prices": {
-    "gasoline": 1793,
-    "diesel": 1797,
-    "premium": null,
-    "kerosene": 1490
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 21:05:26",
-    "diesel": "2026-12-17 20:16:44",
-    "premium": null,
-    "kerosene": "2026-12-17 16:32:07"
-   },
-   "self": false,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": true,
-   "kpetro": false,
-   "lat": 36.923286,
-   "lng": 127.119303
-  },
-  {
    "id": "A0016036",
    "name": "(주)이아이디 천안대로주유소 지점",
    "brand": "HD현대오일뱅크",
@@ -1265,8 +1265,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:55:09",
-    "diesel": "2026-12-17 20:36:48",
+    "gasoline": "2026-12-18 20:35:45",
+    "diesel": "2026-12-18 20:46:37",
     "premium": null,
     "kerosene": null
    },
@@ -1295,8 +1295,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:36:21",
-    "diesel": "2026-12-17 21:01:29",
+    "gasoline": "2026-12-18 21:48:27",
+    "diesel": "2026-12-18 21:27:15",
     "premium": null,
     "kerosene": null
    },
@@ -1325,8 +1325,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 04:44:21",
-    "diesel": "2026-12-17 04:44:21",
+    "gasoline": "2026-12-18 19:28:42",
+    "diesel": "2026-12-18 20:50:12",
     "premium": null,
     "kerosene": null
    },
@@ -1355,10 +1355,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:59:40",
-    "diesel": "2026-12-17 23:09:25",
-    "premium": "2026-12-18 00:12:08",
-    "kerosene": "2026-12-17 16:53:48"
+    "gasoline": "2026-12-19 00:52:46",
+    "diesel": "2026-12-19 00:12:09",
+    "premium": "2026-12-19 00:35:29",
+    "kerosene": "2026-12-18 16:27:42"
    },
    "self": true,
    "carWash": true,
@@ -1400,6 +1400,36 @@
    "lng": 127.177514
   },
   {
+   "id": "A0009405",
+   "name": "GS4공단주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 직산읍 4산단3로 69",
+   "phone": "041-587-5189",
+   "prices": {
+    "gasoline": 1796,
+    "diesel": 1795,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 22:35:14",
+    "diesel": "2026-12-18 22:16:50",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.861323,
+   "lng": 127.115885
+  },
+  {
    "id": "A0015524",
    "name": "북천안IC주유소",
    "brand": "SK에너지",
@@ -1415,10 +1445,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:43:28",
-    "diesel": "2026-12-17 23:19:54",
+    "gasoline": "2026-12-18 23:11:42",
+    "diesel": "2026-12-18 21:59:18",
     "premium": null,
-    "kerosene": "2026-12-17 17:21:40"
+    "kerosene": "2026-12-18 17:23:05"
    },
    "self": true,
    "carWash": true,
@@ -1445,9 +1475,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:53:44",
-    "diesel": "2026-12-17 16:03:20",
-    "premium": "2026-12-17 22:53:28",
+    "gasoline": "2026-12-18 23:50:18",
+    "diesel": "2026-12-18 23:14:58",
+    "premium": "2026-12-18 23:46:25",
     "kerosene": null
    },
    "self": true,
@@ -1475,10 +1505,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:52:04",
-    "diesel": "2026-12-17 20:46:27",
+    "gasoline": "2026-12-18 20:57:38",
+    "diesel": "2026-12-18 20:20:02",
     "premium": null,
-    "kerosene": "2026-12-17 16:23:54"
+    "kerosene": "2026-12-18 17:40:47"
    },
    "self": true,
    "carWash": true,
@@ -1505,8 +1535,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:27:10",
-    "diesel": "2026-12-17 23:38:37",
+    "gasoline": "2026-12-19 00:33:22",
+    "diesel": "2026-12-18 22:29:31",
     "premium": null,
     "kerosene": null
    },
@@ -1535,9 +1565,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:49:16",
-    "diesel": "2026-12-17 16:09:57",
-    "premium": "2026-12-17 21:55:45",
+    "gasoline": "2026-12-18 23:52:19",
+    "diesel": "2026-12-18 23:17:41",
+    "premium": "2026-12-18 23:24:30",
     "kerosene": null
    },
    "self": true,
@@ -1565,8 +1595,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 06:08:49",
-    "diesel": "2026-12-17 06:08:49",
+    "gasoline": "2026-12-18 17:28:32",
+    "diesel": "2026-12-18 18:40:47",
     "premium": null,
     "kerosene": null
    },
@@ -1590,13 +1620,13 @@
    "phone": "041-553-7701",
    "prices": {
     "gasoline": 1799,
-    "diesel": 1759,
+    "diesel": 1754,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:32:16",
-    "diesel": "2026-12-17 17:32:16",
+    "gasoline": "2026-12-18 13:11:09",
+    "diesel": "2026-12-18 13:11:10",
     "premium": null,
     "kerosene": null
    },
@@ -1655,10 +1685,10 @@
     "kerosene": 1520
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:48:03",
-    "diesel": "2026-12-17 18:38:30",
+    "gasoline": "2026-12-18 18:51:49",
+    "diesel": "2026-12-18 18:59:35",
     "premium": null,
-    "kerosene": "2026-12-17 18:58:04"
+    "kerosene": "2026-12-18 18:21:21"
    },
    "self": true,
    "carWash": true,
@@ -1685,10 +1715,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:42:53",
-    "diesel": "2026-12-17 22:19:37",
+    "gasoline": "2026-12-19 00:08:15",
+    "diesel": "2026-12-19 00:59:11",
     "premium": null,
-    "kerosene": "2026-12-17 16:20:22"
+    "kerosene": "2026-12-18 12:00:51"
    },
    "self": true,
    "carWash": true,
@@ -1715,8 +1745,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:06:54",
-    "diesel": "2026-12-17 18:28:13",
+    "gasoline": "2026-12-18 18:00:28",
+    "diesel": "2026-12-18 15:03:31",
     "premium": null,
     "kerosene": null
    },
@@ -1728,36 +1758,6 @@
    "kpetro": false,
    "lat": 36.855727,
    "lng": 127.135596
-  },
-  {
-   "id": "A0016025",
-   "name": "성환셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 성환읍 천안대로 1781 (성환읍)",
-   "phone": "041-581-9639",
-   "prices": {
-    "gasoline": 1812,
-    "diesel": 1757,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 07:02:58",
-    "diesel": "2026-12-18 00:25:11",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.897633,
-   "lng": 127.134665
   },
   {
    "id": "A0014260",
@@ -1775,9 +1775,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:56:28",
-    "diesel": "2026-12-18 00:28:44",
-    "premium": "2026-12-18 00:24:00",
+    "gasoline": "2026-12-19 00:54:14",
+    "diesel": "2026-12-19 00:55:59",
+    "premium": "2026-12-19 00:39:58",
     "kerosene": null
    },
    "self": true,
@@ -1805,8 +1805,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:23:18",
-    "diesel": "2026-12-17 22:38:31",
+    "gasoline": "2026-12-18 22:25:15",
+    "diesel": "2026-12-18 21:02:33",
     "premium": null,
     "kerosene": null
    },
@@ -1925,10 +1925,10 @@
     "kerosene": 1520
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:24:21",
-    "diesel": "2026-12-17 19:09:58",
+    "gasoline": "2026-12-18 20:41:07",
+    "diesel": "2026-12-18 21:22:13",
     "premium": null,
-    "kerosene": "2026-12-17 20:13:37"
+    "kerosene": "2026-12-18 12:55:34"
    },
    "self": false,
    "carWash": true,
@@ -1955,10 +1955,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:09:33",
-    "diesel": "2026-12-17 18:11:45",
+    "gasoline": "2026-12-18 18:05:41",
+    "diesel": "2026-12-18 18:11:15",
     "premium": null,
-    "kerosene": "2026-12-17 16:10:54"
+    "kerosene": "2026-12-18 18:49:38"
    },
    "self": false,
    "carWash": false,
@@ -1985,8 +1985,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:58:56",
-    "diesel": "2026-12-17 19:21:57",
+    "gasoline": "2026-12-18 20:14:15",
+    "diesel": "2026-12-18 19:59:13",
     "premium": null,
     "kerosene": null
    },
@@ -2015,8 +2015,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:00:51",
-    "diesel": "2026-12-17 16:35:02",
+    "gasoline": "2026-12-18 18:15:05",
+    "diesel": "2026-12-18 17:22:10",
     "premium": null,
     "kerosene": null
    },
@@ -2045,10 +2045,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:13:08",
-    "diesel": "2026-12-17 18:08:28",
+    "gasoline": "2026-12-18 18:00:47",
+    "diesel": "2026-12-18 19:33:15",
     "premium": null,
-    "kerosene": "2026-12-17 10:32:34"
+    "kerosene": "2026-12-18 15:10:56"
    },
    "self": false,
    "carWash": false,
@@ -2058,6 +2058,36 @@
    "kpetro": false,
    "lat": 36.911651,
    "lng": 127.196303
+  },
+  {
+   "id": "A0016025",
+   "name": "성환셀프주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성환읍 천안대로 1781 (성환읍)",
+   "phone": "041-581-9639",
+   "prices": {
+    "gasoline": 1854,
+    "diesel": 1834,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 08:53:05",
+    "diesel": "2026-12-19 00:22:11",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.897633,
+   "lng": 127.134665
   },
   {
    "id": "A0016263",
@@ -2075,8 +2105,8 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:37:23",
-    "diesel": "2026-12-17 13:08:44",
+    "gasoline": "2026-12-18 17:29:47",
+    "diesel": "2026-12-18 16:54:41",
     "premium": null,
     "kerosene": "2026-12-17 17:44:57"
    },
@@ -2090,34 +2120,34 @@
    "lng": 127.149724
   },
   {
-   "id": "A0009405",
-   "name": "GS4공단주유소",
+   "id": "A0015528",
+   "name": "대성주유소",
    "brand": "GS칼텍스",
    "brandCode": "GSC",
    "city": "천안",
    "district": "서북구",
-   "address": "충남 천안시 서북구 직산읍 4산단3로 69",
-   "phone": "041-587-5189",
+   "address": "충남 천안시 서북구 성환읍 천안대로 2021",
+   "phone": "041-581-2418",
    "prices": {
-    "gasoline": 1866,
-    "diesel": 1795,
+    "gasoline": 1865,
+    "diesel": 1837,
     "premium": null,
-    "kerosene": null
+    "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:23:11",
-    "diesel": "2026-12-18 00:20:34",
+    "gasoline": "2026-12-18 18:50:07",
+    "diesel": "2026-12-18 20:29:04",
     "premium": null,
-    "kerosene": null
+    "kerosene": "2026-12-18 11:22:23"
    },
-   "self": true,
-   "carWash": true,
-   "open24": true,
+   "self": false,
+   "carWash": false,
+   "open24": false,
    "maintenance": false,
    "convenience": false,
    "kpetro": false,
-   "lat": 36.861323,
-   "lng": 127.115885
+   "lat": 36.919177,
+   "lng": 127.134586
   },
   {
    "id": "A0016258",
@@ -2135,8 +2165,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:01:34",
-    "diesel": "2026-12-17 18:05:35",
+    "gasoline": "2026-12-18 22:34:25",
+    "diesel": "2026-12-18 20:41:11",
     "premium": null,
     "kerosene": null
    },
@@ -2162,13 +2192,13 @@
     "gasoline": 1869,
     "diesel": 1859,
     "premium": null,
-    "kerosene": 1600
+    "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:14:18",
-    "diesel": "2026-12-17 19:29:51",
+    "gasoline": "2026-12-18 19:17:25",
+    "diesel": "2026-12-18 19:10:57",
     "premium": null,
-    "kerosene": "2026-12-17 16:48:58"
+    "kerosene": "2026-12-18 15:31:02"
    },
    "self": true,
    "carWash": true,
@@ -2195,8 +2225,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:29:07",
-    "diesel": "2026-12-17 21:24:06",
+    "gasoline": "2026-12-18 21:07:47",
+    "diesel": "2026-12-18 21:42:53",
     "premium": null,
     "kerosene": "2026-12-15 13:03:41"
    },
@@ -2220,15 +2250,15 @@
    "phone": "041-583-7078",
    "prices": {
     "gasoline": 1878,
-    "diesel": 1928,
+    "diesel": 1878,
     "premium": null,
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:17:24",
-    "diesel": "2026-12-17 18:11:27",
+    "gasoline": "2026-12-18 20:25:11",
+    "diesel": "2026-12-18 15:58:21",
     "premium": null,
-    "kerosene": "2026-12-17 14:52:18"
+    "kerosene": "2026-12-18 10:07:40"
    },
    "self": false,
    "carWash": true,
@@ -2238,36 +2268,6 @@
    "kpetro": false,
    "lat": 36.881793,
    "lng": 127.123282
-  },
-  {
-   "id": "A0015528",
-   "name": "대성주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 성환읍 천안대로 2021",
-   "phone": "041-581-2418",
-   "prices": {
-    "gasoline": 1885,
-    "diesel": 1867,
-    "premium": null,
-    "kerosene": 1600
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 20:22:34",
-    "diesel": "2026-12-17 18:14:30",
-    "premium": null,
-    "kerosene": "2026-12-17 18:14:30"
-   },
-   "self": false,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.919177,
-   "lng": 127.134586
   },
   {
    "id": "A0015546",
@@ -2285,10 +2285,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:23:47",
-    "diesel": "2026-12-17 18:15:11",
+    "gasoline": "2026-12-18 21:02:12",
+    "diesel": "2026-12-18 21:20:27",
     "premium": null,
-    "kerosene": "2026-12-15 19:26:20"
+    "kerosene": "2026-12-18 18:43:03"
    },
    "self": false,
    "carWash": true,
@@ -2315,10 +2315,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:47:11",
-    "diesel": "2026-12-17 18:35:00",
+    "gasoline": "2026-12-18 21:45:49",
+    "diesel": "2026-12-18 19:29:05",
     "premium": null,
-    "kerosene": "2026-12-14 15:40:25"
+    "kerosene": "2026-12-18 15:14:14"
    },
    "self": true,
    "carWash": true,
@@ -2345,8 +2345,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:14:14",
-    "diesel": "2026-12-17 19:53:29",
+    "gasoline": "2026-12-18 21:35:54",
+    "diesel": "2026-12-18 17:43:55",
     "premium": null,
     "kerosene": null
    },
@@ -2370,13 +2370,13 @@
    "phone": "041-553-5189",
    "prices": {
     "gasoline": 1769,
-    "diesel": 1775,
+    "diesel": 1759,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:07:36",
-    "diesel": "2026-12-17 20:56:29",
+    "gasoline": "2026-12-18 22:09:19",
+    "diesel": "2026-12-18 22:01:09",
     "premium": null,
     "kerosene": null
    },
@@ -2405,9 +2405,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:39:48",
-    "diesel": "2026-12-17 14:07:39",
-    "premium": "2026-12-17 14:07:40",
+    "gasoline": "2026-12-19 00:52:36",
+    "diesel": "2026-12-18 23:18:22",
+    "premium": "2026-12-18 23:06:50",
     "kerosene": null
    },
    "self": true,
@@ -2418,66 +2418,6 @@
    "kpetro": false,
    "lat": 36.772401,
    "lng": 127.137004
-  },
-  {
-   "id": "A0014941",
-   "name": "태평양셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구  서부대로 520 (봉명동)",
-   "phone": "041-575-6677",
-   "prices": {
-    "gasoline": 1772,
-    "diesel": 1768,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:29:08",
-    "diesel": "2026-12-18 00:58:40",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.813474,
-   "lng": 127.13014
-  },
-  {
-   "id": "A0015784",
-   "name": "햇님주유소",
-   "brand": "SK에너지",
-   "brandCode": "SKE",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 충절로 461",
-   "phone": "041-551-0051",
-   "prices": {
-    "gasoline": 1773,
-    "diesel": 1767,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 21:57:38",
-    "diesel": "2026-12-17 21:42:57",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.781415,
-   "lng": 127.173036
   },
   {
    "id": "A0016224",
@@ -2495,8 +2435,8 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:55:10",
-    "diesel": "2026-12-18 00:24:27",
+    "gasoline": "2026-12-19 00:51:00",
+    "diesel": "2026-12-19 00:25:31",
     "premium": null,
     "kerosene": "2026-12-17 19:46:47"
    },
@@ -2508,6 +2448,36 @@
    "kpetro": false,
    "lat": 36.820978,
    "lng": 127.163394
+  },
+  {
+   "id": "A0016250",
+   "name": "아평주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 천안대로 784",
+   "phone": "041-000-0000",
+   "prices": {
+    "gasoline": 1774,
+    "diesel": 1764,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:17:02",
+    "diesel": "2026-12-19 00:40:32",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.81854,
+   "lng": 127.165109
   },
   {
    "id": "A0016073",
@@ -2540,6 +2510,36 @@
    "lng": 127.126801
   },
   {
+   "id": "A0006842",
+   "name": "대성제5주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 청수로 135",
+   "phone": "041-555-5660",
+   "prices": {
+    "gasoline": 1775,
+    "diesel": 1769,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:00:12",
+    "diesel": "2026-12-19 00:07:09",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": true,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.794358,
+   "lng": 127.158641
+  },
+  {
    "id": "A0015525",
    "name": "대양석유㈜현진주유소",
    "brand": "SK에너지",
@@ -2555,9 +2555,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 10:50:21",
-    "diesel": "2026-12-17 10:50:21",
-    "premium": "2026-12-17 10:50:20",
+    "gasoline": "2026-12-18 23:01:52",
+    "diesel": "2026-12-18 22:49:52",
+    "premium": "2026-12-18 22:21:16",
     "kerosene": null
    },
    "self": true,
@@ -2580,15 +2580,15 @@
    "phone": "041-552-5166",
    "prices": {
     "gasoline": 1775,
-    "diesel": 1765,
+    "diesel": 1764,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 06:01:43",
-    "diesel": "2026-12-18 06:01:43",
-    "premium": "2026-12-18 06:01:42",
-    "kerosene": "2026-12-18 06:01:43"
+    "gasoline": "2026-12-19 04:20:32",
+    "diesel": "2026-12-19 04:20:32",
+    "premium": "2026-12-19 04:20:32",
+    "kerosene": "2026-12-19 04:20:32"
    },
    "self": true,
    "carWash": true,
@@ -2598,36 +2598,6 @@
    "kpetro": false,
    "lat": 36.795902,
    "lng": 127.165021
-  },
-  {
-   "id": "A0016250",
-   "name": "아평주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 천안대로 784",
-   "phone": "041-000-0000",
-   "prices": {
-    "gasoline": 1775,
-    "diesel": 1769,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:21:42",
-    "diesel": "2026-12-17 23:30:12",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.81854,
-   "lng": 127.165109
   },
   {
    "id": "A0016058",
@@ -2640,13 +2610,13 @@
    "phone": "041-569-1191",
    "prices": {
     "gasoline": 1775,
-    "diesel": 1775,
+    "diesel": 1769,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:56:01",
-    "diesel": "2026-12-18 00:07:02",
+    "gasoline": "2026-12-19 00:52:04",
+    "diesel": "2026-12-19 00:53:10",
     "premium": null,
     "kerosene": null
    },
@@ -2675,8 +2645,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:43:15",
-    "diesel": "2026-12-18 00:16:22",
+    "gasoline": "2026-12-19 00:31:14",
+    "diesel": "2026-12-18 23:54:36",
     "premium": null,
     "kerosene": null
    },
@@ -2705,8 +2675,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:49:47",
-    "diesel": "2026-12-17 23:50:52",
+    "gasoline": "2026-12-18 23:45:25",
+    "diesel": "2026-12-18 23:11:17",
     "premium": null,
     "kerosene": null
    },
@@ -2735,9 +2705,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:56:33",
-    "diesel": "2026-12-18 00:16:38",
-    "premium": "2026-12-17 21:35:10",
+    "gasoline": "2026-12-19 00:56:41",
+    "diesel": "2026-12-19 00:30:47",
+    "premium": "2026-12-18 23:17:13",
     "kerosene": null
    },
    "self": true,
@@ -2760,13 +2730,13 @@
    "phone": "041-522-5156",
    "prices": {
     "gasoline": 1779,
-    "diesel": 1765,
+    "diesel": 1764,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 10:17:19",
-    "diesel": "2026-12-18 00:59:45",
+    "gasoline": "2026-12-18 23:38:08",
+    "diesel": "2026-12-19 00:14:58",
     "premium": null,
     "kerosene": null
    },
@@ -2795,8 +2765,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:58:22",
-    "diesel": "2026-12-18 00:35:39",
+    "gasoline": "2026-12-19 00:55:52",
+    "diesel": "2026-12-19 00:46:25",
     "premium": null,
     "kerosene": null
    },
@@ -2808,36 +2778,6 @@
    "kpetro": true,
    "lat": 36.730649,
    "lng": 127.265877
-  },
-  {
-   "id": "A0006842",
-   "name": "대성제5주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 청수로 135",
-   "phone": "041-555-5660",
-   "prices": {
-    "gasoline": 1779,
-    "diesel": 1775,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:09:49",
-    "diesel": "2026-12-18 00:27:12",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": true,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.794358,
-   "lng": 127.158641
   },
   {
    "id": "A0015648",
@@ -2855,8 +2795,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:00:31",
-    "diesel": "2026-12-18 00:20:12",
+    "gasoline": "2026-12-19 00:09:43",
+    "diesel": "2026-12-18 18:19:59",
     "premium": null,
     "kerosene": null
    },
@@ -2868,6 +2808,66 @@
    "kpetro": false,
    "lat": 36.828694,
    "lng": 127.169945
+  },
+  {
+   "id": "A0003092",
+   "name": "신광주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 망향로 42",
+   "phone": "041-553-0407",
+   "prices": {
+    "gasoline": 1779,
+    "diesel": 1769,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:02:51",
+    "diesel": "2026-12-18 10:42:09",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.828105,
+   "lng": 127.168667
+  },
+  {
+   "id": "A0015784",
+   "name": "햇님주유소",
+   "brand": "SK에너지",
+   "brandCode": "SKE",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 충절로 461",
+   "phone": "041-551-0051",
+   "prices": {
+    "gasoline": 1780,
+    "diesel": 1770,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 21:46:18",
+    "diesel": "2026-12-18 21:34:54",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.781415,
+   "lng": 127.173036
   },
   {
    "id": "A0016264",
@@ -2885,10 +2885,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:33:20",
-    "diesel": "2026-12-17 21:43:47",
+    "gasoline": "2026-12-19 00:14:24",
+    "diesel": "2026-12-18 21:32:46",
     "premium": null,
-    "kerosene": "2026-12-17 13:47:48"
+    "kerosene": "2026-12-18 18:15:28"
    },
    "self": true,
    "carWash": true,
@@ -2915,7 +2915,7 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 05:22:48",
+    "gasoline": "2026-12-19 00:22:09",
     "diesel": "2026-12-18 05:22:47",
     "premium": "2026-12-18 05:22:48",
     "kerosene": null
@@ -2945,8 +2945,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:49:33",
-    "diesel": "2026-12-17 21:06:58",
+    "gasoline": "2026-12-18 22:49:32",
+    "diesel": "2026-12-18 22:54:02",
     "premium": null,
     "kerosene": null
    },
@@ -2975,10 +2975,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:20:40",
-    "diesel": "2026-12-18 00:26:49",
-    "premium": "2026-12-17 22:43:37",
-    "kerosene": "2026-12-17 13:18:47"
+    "gasoline": "2026-12-18 22:27:57",
+    "diesel": "2026-12-19 00:51:00",
+    "premium": "2026-12-18 23:13:51",
+    "kerosene": "2026-12-18 18:47:25"
    },
    "self": true,
    "carWash": true,
@@ -2988,36 +2988,6 @@
    "kpetro": false,
    "lat": 36.768749,
    "lng": 127.166245
-  },
-  {
-   "id": "A0003092",
-   "name": "신광주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 망향로 42",
-   "phone": "041-553-0407",
-   "prices": {
-    "gasoline": 1785,
-    "diesel": 1785,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:20:34",
-    "diesel": "2026-12-17 23:46:13",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.828105,
-   "lng": 127.168667
   },
   {
    "id": "A0009711",
@@ -3035,8 +3005,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:18:29",
-    "diesel": "2026-12-18 00:34:22",
+    "gasoline": "2026-12-19 00:52:17",
+    "diesel": "2026-12-19 00:55:27",
     "premium": null,
     "kerosene": null
    },
@@ -3065,9 +3035,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:06:41",
-    "diesel": "2026-12-17 23:12:48",
-    "premium": "2026-12-17 21:02:03",
+    "gasoline": "2026-12-18 23:09:42",
+    "diesel": "2026-12-18 21:23:44",
+    "premium": "2026-12-18 23:09:20",
     "kerosene": null
    },
    "self": true,
@@ -3095,10 +3065,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:00:21",
-    "diesel": "2026-12-17 18:02:56",
+    "gasoline": "2026-12-18 18:01:14",
+    "diesel": "2026-12-18 18:22:30",
     "premium": null,
-    "kerosene": "2026-12-17 17:17:52"
+    "kerosene": "2026-12-18 18:43:20"
    },
    "self": true,
    "carWash": false,
@@ -3125,10 +3095,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:45:58",
-    "diesel": "2026-12-17 21:43:55",
+    "gasoline": "2026-12-18 21:44:24",
+    "diesel": "2026-12-18 21:59:15",
     "premium": null,
-    "kerosene": "2026-12-17 18:44:58"
+    "kerosene": "2026-12-18 20:32:36"
    },
    "self": true,
    "carWash": true,
@@ -3155,10 +3125,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:54:36",
-    "diesel": "2026-12-17 21:04:08",
+    "gasoline": "2026-12-18 20:43:57",
+    "diesel": "2026-12-18 20:33:15",
     "premium": null,
-    "kerosene": "2026-12-17 19:27:52"
+    "kerosene": "2026-12-18 18:50:34"
    },
    "self": true,
    "carWash": true,
@@ -3185,10 +3155,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:47:12",
-    "diesel": "2026-12-17 23:00:10",
+    "gasoline": "2026-12-18 22:22:11",
+    "diesel": "2026-12-18 23:47:54",
     "premium": null,
-    "kerosene": "2026-12-17 18:25:17"
+    "kerosene": "2026-12-18 17:11:06"
    },
    "self": true,
    "carWash": false,
@@ -3215,10 +3185,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:36:23",
-    "diesel": "2026-12-18 00:14:24",
-    "premium": "2026-12-17 20:47:58",
-    "kerosene": "2026-12-17 16:57:26"
+    "gasoline": "2026-12-18 23:50:36",
+    "diesel": "2026-12-19 00:15:39",
+    "premium": "2026-12-18 21:47:59",
+    "kerosene": "2026-12-18 18:33:09"
    },
    "self": true,
    "carWash": true,
@@ -3245,10 +3215,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:04:42",
-    "diesel": "2026-12-17 15:30:17",
+    "gasoline": "2026-12-18 18:05:27",
+    "diesel": "2026-12-18 19:04:36",
     "premium": null,
-    "kerosene": "2026-12-17 10:09:51"
+    "kerosene": "2026-12-18 14:05:31"
    },
    "self": true,
    "carWash": true,
@@ -3275,8 +3245,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:29:18",
-    "diesel": "2026-12-17 22:53:21",
+    "gasoline": "2026-12-19 00:59:23",
+    "diesel": "2026-12-18 22:14:15",
     "premium": null,
     "kerosene": null
    },
@@ -3290,23 +3260,23 @@
    "lng": 127.220029
   },
   {
-   "id": "A0016154",
-   "name": "(주)스마트셀프주유소",
+   "id": "A0014941",
+   "name": "태평양셀프주유소",
    "brand": "HD현대오일뱅크",
    "brandCode": "HDO",
    "city": "천안",
    "district": "동남구",
-   "address": "충남 천안시 동남구 쌍용대로 142 (봉명동)",
-   "phone": "041-577-5179",
+   "address": "충남 천안시 동남구  서부대로 520 (봉명동)",
+   "phone": "041-575-6677",
    "prices": {
     "gasoline": 1792,
-    "diesel": 1792,
+    "diesel": 1768,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:36:42",
-    "diesel": "2026-12-17 21:54:40",
+    "gasoline": "2026-12-19 00:42:24",
+    "diesel": "2026-12-19 00:47:29",
     "premium": null,
     "kerosene": null
    },
@@ -3316,8 +3286,8 @@
    "maintenance": false,
    "convenience": false,
    "kpetro": false,
-   "lat": 36.810162,
-   "lng": 127.133699
+   "lat": 36.813474,
+   "lng": 127.13014
   },
   {
    "id": "A0015894",
@@ -3330,15 +3300,15 @@
    "phone": "041-569-8058",
    "prices": {
     "gasoline": 1794,
-    "diesel": 1768,
+    "diesel": 1782,
     "premium": null,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:01:33",
-    "diesel": "2026-12-17 09:06:55",
+    "gasoline": "2026-12-19 00:59:02",
+    "diesel": "2026-12-18 17:07:41",
     "premium": null,
-    "kerosene": "2026-12-17 09:06:55"
+    "kerosene": "2026-12-18 17:07:41"
    },
    "self": true,
    "carWash": false,
@@ -3365,10 +3335,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:37:08",
-    "diesel": "2026-12-17 23:16:03",
+    "gasoline": "2026-12-19 00:59:45",
+    "diesel": "2026-12-19 00:58:03",
     "premium": null,
-    "kerosene": "2026-12-17 10:49:57"
+    "kerosene": "2026-12-18 18:10:10"
    },
    "self": true,
    "carWash": false,
@@ -3378,6 +3348,36 @@
    "kpetro": false,
    "lat": 36.787353,
    "lng": 127.118553
+  },
+  {
+   "id": "A0016210",
+   "name": "씨앤에스유통(주)목천주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 목천읍 학수소사길 213",
+   "phone": "041-566-6463",
+   "prices": {
+    "gasoline": 1795,
+    "diesel": 1775,
+    "premium": null,
+    "kerosene": 1530
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 15:56:12",
+    "diesel": "2026-12-18 15:56:13",
+    "premium": null,
+    "kerosene": "2026-12-18 15:56:13"
+   },
+   "self": false,
+   "carWash": true,
+   "open24": false,
+   "maintenance": true,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.744425,
+   "lng": 127.169755
   },
   {
    "id": "A0029219",
@@ -3425,8 +3425,8 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:18:34",
-    "diesel": "2026-12-17 18:08:26",
+    "gasoline": "2026-12-18 15:18:48",
+    "diesel": "2026-12-18 15:41:01",
     "premium": null,
     "kerosene": "2026-12-17 13:46:23"
    },
@@ -3455,9 +3455,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:59:41",
-    "diesel": "2026-12-18 00:49:24",
-    "premium": "2026-12-17 22:51:07",
+    "gasoline": "2026-12-19 00:59:29",
+    "diesel": "2026-12-19 00:37:47",
+    "premium": "2026-12-19 00:34:00",
     "kerosene": null
    },
    "self": false,
@@ -3485,10 +3485,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:55:43",
-    "diesel": "2026-12-17 18:10:15",
+    "gasoline": "2026-12-18 22:21:52",
+    "diesel": "2026-12-18 20:21:08",
     "premium": null,
-    "kerosene": "2026-12-17 16:57:00"
+    "kerosene": "2026-12-18 14:34:47"
    },
    "self": true,
    "carWash": true,
@@ -3510,15 +3510,15 @@
    "phone": "041-556-5151",
    "prices": {
     "gasoline": 1797,
-    "diesel": 1827,
+    "diesel": 1797,
     "premium": null,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 09:05:34",
-    "diesel": "2026-12-17 09:05:34",
+    "gasoline": "2026-12-18 21:33:11",
+    "diesel": "2026-12-18 16:58:12",
     "premium": null,
-    "kerosene": "2026-12-17 09:05:34"
+    "kerosene": "2026-12-18 16:22:19"
    },
    "self": true,
    "carWash": true,
@@ -3545,10 +3545,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:13:35",
-    "diesel": "2026-12-17 18:01:12",
+    "gasoline": "2026-12-18 18:42:54",
+    "diesel": "2026-12-18 18:17:04",
     "premium": null,
-    "kerosene": "2026-12-17 16:53:19"
+    "kerosene": "2026-12-18 11:25:21"
    },
    "self": false,
    "carWash": false,
@@ -3575,10 +3575,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:11:03",
-    "diesel": "2026-12-17 16:11:14",
+    "gasoline": "2026-12-18 18:38:17",
+    "diesel": "2026-12-18 15:09:00",
     "premium": null,
-    "kerosene": "2026-12-17 15:34:00"
+    "kerosene": "2026-12-18 11:41:07"
    },
    "self": false,
    "carWash": false,
@@ -3605,10 +3605,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 12:24:10",
-    "diesel": "2026-12-17 12:24:10",
+    "gasoline": "2026-12-18 20:54:49",
+    "diesel": "2026-12-18 19:23:55",
     "premium": null,
-    "kerosene": "2026-12-17 12:24:10"
+    "kerosene": "2026-12-18 17:10:58"
    },
    "self": true,
    "carWash": true,
@@ -3635,8 +3635,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:05:36",
-    "diesel": "2026-12-17 22:51:17",
+    "gasoline": "2026-12-19 00:13:55",
+    "diesel": "2026-12-19 00:53:09",
     "premium": null,
     "kerosene": null
    },
@@ -3665,8 +3665,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:48:58",
-    "diesel": "2026-12-17 23:56:38",
+    "gasoline": "2026-12-18 22:46:02",
+    "diesel": "2026-12-19 00:43:58",
     "premium": null,
     "kerosene": null
    },
@@ -3695,8 +3695,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:58:26",
-    "diesel": "2026-12-17 20:09:54",
+    "gasoline": "2026-12-18 20:48:49",
+    "diesel": "2026-12-18 20:29:16",
     "premium": null,
     "kerosene": null
    },
@@ -3725,8 +3725,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:21:58",
-    "diesel": "2026-12-17 22:39:46",
+    "gasoline": "2026-12-18 23:42:06",
+    "diesel": "2026-12-18 23:17:31",
     "premium": null,
     "kerosene": null
    },
@@ -3755,10 +3755,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:08:27",
-    "diesel": "2026-12-17 22:08:01",
+    "gasoline": "2026-12-18 21:49:10",
+    "diesel": "2026-12-18 21:21:25",
     "premium": null,
-    "kerosene": "2026-12-17 21:09:56"
+    "kerosene": "2026-12-18 17:17:41"
    },
    "self": true,
    "carWash": false,
@@ -3768,36 +3768,6 @@
    "kpetro": false,
    "lat": 36.788249,
    "lng": 127.146897
-  },
-  {
-   "id": "A0016064",
-   "name": "㈜비타민셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 망향로 53",
-   "phone": "041-622-1175",
-   "prices": {
-    "gasoline": 1804,
-    "diesel": 1794,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:42:32",
-    "diesel": "2026-12-17 21:52:09",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.828973,
-   "lng": 127.169605
   },
   {
    "id": "A0015177",
@@ -3815,9 +3785,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:10:21",
-    "diesel": "2026-12-17 22:22:57",
-    "premium": "2026-12-17 22:57:28",
+    "gasoline": "2026-12-18 22:43:35",
+    "diesel": "2026-12-18 22:42:52",
+    "premium": "2026-12-18 21:49:15",
     "kerosene": null
    },
    "self": true,
@@ -3845,10 +3815,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:03:58",
-    "diesel": "2026-12-17 18:42:29",
+    "gasoline": "2026-12-18 18:10:07",
+    "diesel": "2026-12-18 18:40:54",
     "premium": null,
-    "kerosene": "2026-12-17 11:38:33"
+    "kerosene": "2026-12-18 18:53:53"
    },
    "self": false,
    "carWash": false,
@@ -3875,10 +3845,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:00:01",
-    "diesel": "2026-12-17 20:38:24",
+    "gasoline": "2026-12-18 19:33:17",
+    "diesel": "2026-12-18 20:16:52",
     "premium": null,
-    "kerosene": "2026-12-17 06:58:37"
+    "kerosene": "2026-12-18 13:21:17"
    },
    "self": true,
    "carWash": false,
@@ -3905,10 +3875,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:03:43",
-    "diesel": "2026-12-17 18:41:29",
+    "gasoline": "2026-12-18 18:16:25",
+    "diesel": "2026-12-18 18:16:23",
     "premium": null,
-    "kerosene": "2026-12-17 15:17:34"
+    "kerosene": "2026-12-18 18:09:33"
    },
    "self": true,
    "carWash": false,
@@ -3918,36 +3888,6 @@
    "kpetro": false,
    "lat": 36.762002,
    "lng": 127.300156
-  },
-  {
-   "id": "A0016210",
-   "name": "씨앤에스유통(주)목천주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 목천읍 학수소사길 213",
-   "phone": "041-566-6463",
-   "prices": {
-    "gasoline": 1825,
-    "diesel": 1795,
-    "premium": null,
-    "kerosene": 1550
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 18:02:12",
-    "diesel": "2026-12-17 18:29:42",
-    "premium": null,
-    "kerosene": "2026-12-12 16:08:11"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": true,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.744425,
-   "lng": 127.169755
   },
   {
    "id": "A0016110",
@@ -3965,10 +3905,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:14:41",
-    "diesel": "2026-12-17 15:14:36",
+    "gasoline": "2026-12-18 18:06:57",
+    "diesel": "2026-12-18 15:15:15",
     "premium": null,
-    "kerosene": "2026-12-17 15:08:59"
+    "kerosene": "2026-12-18 18:46:30"
    },
    "self": false,
    "carWash": true,
@@ -4025,10 +3965,10 @@
     "kerosene": 1620
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:48:20",
-    "diesel": "2026-12-17 18:20:38",
+    "gasoline": "2026-12-18 20:35:47",
+    "diesel": "2026-12-18 19:17:57",
     "premium": null,
-    "kerosene": "2026-12-17 15:21:44"
+    "kerosene": "2026-12-18 17:09:28"
    },
    "self": true,
    "carWash": true,
@@ -4055,10 +3995,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:32:31",
-    "diesel": "2026-12-17 17:52:37",
+    "gasoline": "2026-12-18 20:31:23",
+    "diesel": "2026-12-18 22:32:17",
     "premium": null,
-    "kerosene": "2026-12-17 17:21:39"
+    "kerosene": "2026-12-18 17:34:39"
    },
    "self": true,
    "carWash": true,
@@ -4085,10 +4025,10 @@
     "kerosene": 1540
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:44:08",
-    "diesel": "2026-12-17 16:42:54",
+    "gasoline": "2026-12-18 19:17:19",
+    "diesel": "2026-12-18 16:37:31",
     "premium": null,
-    "kerosene": "2026-12-17 16:46:13"
+    "kerosene": "2026-12-18 17:05:25"
    },
    "self": false,
    "carWash": false,
@@ -4145,8 +4085,8 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 16:07:25",
-    "diesel": "2026-12-17 15:21:56",
+    "gasoline": "2026-12-18 15:14:00",
+    "diesel": "2026-12-18 16:21:40",
     "premium": null,
     "kerosene": "2026-12-16 13:59:41"
    },
@@ -4175,10 +4115,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:24:13",
-    "diesel": "2026-12-17 20:36:01",
+    "gasoline": "2026-12-18 19:25:41",
+    "diesel": "2026-12-18 19:56:48",
     "premium": null,
-    "kerosene": "2026-12-17 15:48:07"
+    "kerosene": "2026-12-18 18:30:23"
    },
    "self": false,
    "carWash": false,
@@ -4205,10 +4145,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:01:03",
-    "diesel": "2026-12-17 17:10:56",
+    "gasoline": "2026-12-18 21:10:36",
+    "diesel": "2026-12-18 11:14:02",
     "premium": null,
-    "kerosene": "2026-12-16 18:27:08"
+    "kerosene": "2026-12-18 20:53:12"
    },
    "self": true,
    "carWash": false,
@@ -4235,10 +4175,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:09:23",
-    "diesel": "2026-12-17 15:46:26",
+    "gasoline": "2026-12-18 18:05:33",
+    "diesel": "2026-12-18 18:03:47",
     "premium": null,
-    "kerosene": "2026-12-17 17:21:12"
+    "kerosene": "2026-12-18 16:14:48"
    },
    "self": false,
    "carWash": false,
@@ -4265,10 +4205,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 15:05:54",
-    "diesel": "2026-12-17 15:00:28",
+    "gasoline": "2026-12-18 18:03:57",
+    "diesel": "2026-12-18 18:00:24",
     "premium": null,
-    "kerosene": "2026-12-15 15:03:06"
+    "kerosene": "2026-12-18 15:43:18"
    },
    "self": false,
    "carWash": false,
@@ -4295,10 +4235,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:03:42",
-    "diesel": "2026-12-17 15:17:43",
+    "gasoline": "2026-12-18 18:13:25",
+    "diesel": "2026-12-18 18:02:26",
     "premium": null,
-    "kerosene": "2026-12-17 15:05:28"
+    "kerosene": "2026-12-18 15:03:18"
    },
    "self": true,
    "carWash": true,
@@ -4325,8 +4265,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:33:04",
-    "diesel": "2026-12-17 14:00:49",
+    "gasoline": "2026-12-18 16:06:41",
+    "diesel": "2026-12-18 15:59:12",
     "premium": null,
     "kerosene": null
    },
@@ -4338,6 +4278,36 @@
    "kpetro": false,
    "lat": 36.811163,
    "lng": 127.376177
+  },
+  {
+   "id": "A0012094",
+   "name": "남양주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 광덕면 광풍로 987",
+   "phone": "041-558-5185",
+   "prices": {
+    "gasoline": 1848,
+    "diesel": 1838,
+    "premium": null,
+    "kerosene": 1600
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:40:14",
+    "diesel": "2026-12-18 22:03:27",
+    "premium": null,
+    "kerosene": "2026-12-18 14:59:28"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.711932,
+   "lng": 127.115291
   },
   {
    "id": "A0015489",
@@ -4355,10 +4325,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:02:10",
-    "diesel": "2026-12-17 20:23:53",
+    "gasoline": "2026-12-18 21:15:49",
+    "diesel": "2026-12-18 17:48:01",
     "premium": null,
-    "kerosene": "2026-12-17 14:17:19"
+    "kerosene": "2026-12-18 17:04:47"
    },
    "self": false,
    "carWash": false,
@@ -4385,10 +4355,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:47:51",
-    "diesel": "2026-12-17 18:31:44",
+    "gasoline": "2026-12-18 20:16:51",
+    "diesel": "2026-12-18 19:07:07",
     "premium": null,
-    "kerosene": "2026-12-17 11:56:51"
+    "kerosene": "2026-12-18 09:35:38"
    },
    "self": false,
    "carWash": false,
@@ -4398,6 +4368,66 @@
    "kpetro": false,
    "lat": 36.748614,
    "lng": 127.269437
+  },
+  {
+   "id": "A0016154",
+   "name": "(주)스마트셀프주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 쌍용대로 142 (봉명동)",
+   "phone": "041-577-5179",
+   "prices": {
+    "gasoline": 1854,
+    "diesel": 1854,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:37:46",
+    "diesel": "2026-12-18 13:35:50",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.810162,
+   "lng": 127.133699
+  },
+  {
+   "id": "A0016064",
+   "name": "㈜비타민셀프주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 망향로 53",
+   "phone": "041-622-1175",
+   "prices": {
+    "gasoline": 1854,
+    "diesel": 1834,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:35:56",
+    "diesel": "2026-12-18 10:25:29",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.828973,
+   "lng": 127.169605
   },
   {
    "id": "A0016151",
@@ -4445,8 +4475,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:42:10",
-    "diesel": "2026-12-17 20:59:26",
+    "gasoline": "2026-12-18 19:38:56",
+    "diesel": "2026-12-18 17:56:45",
     "premium": null,
     "kerosene": null
    },
@@ -4475,10 +4505,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:08:13",
-    "diesel": "2026-12-17 16:21:05",
+    "gasoline": "2026-12-18 18:06:35",
+    "diesel": "2026-12-18 21:50:57",
     "premium": null,
-    "kerosene": "2026-12-17 18:05:48"
+    "kerosene": "2026-12-18 15:22:47"
    },
    "self": false,
    "carWash": false,
@@ -4505,10 +4535,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:42:36",
-    "diesel": "2026-12-17 23:59:31",
+    "gasoline": "2026-12-19 00:37:13",
+    "diesel": "2026-12-18 20:02:04",
     "premium": null,
-    "kerosene": "2026-12-17 23:43:47"
+    "kerosene": "2026-12-18 23:41:48"
    },
    "self": true,
    "carWash": true,
@@ -4535,8 +4565,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:19:45",
-    "diesel": "2026-12-17 14:54:10",
+    "gasoline": "2026-12-18 21:28:40",
+    "diesel": "2026-12-18 19:24:20",
     "premium": null,
     "kerosene": null
    },
@@ -4565,10 +4595,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 15:50:28",
-    "diesel": "2026-12-17 16:56:18",
+    "gasoline": "2026-12-18 09:10:06",
+    "diesel": "2026-12-18 15:21:29",
     "premium": null,
-    "kerosene": "2026-12-16 10:14:11"
+    "kerosene": "2026-12-18 15:52:59"
    },
    "self": false,
    "carWash": false,
@@ -4595,8 +4625,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:49:17",
-    "diesel": "2026-12-17 19:40:39",
+    "gasoline": "2026-12-19 00:31:19",
+    "diesel": "2026-12-18 20:33:33",
     "premium": null,
     "kerosene": null
    },
@@ -4625,10 +4655,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:12:52",
-    "diesel": "2026-12-17 16:37:44",
-    "premium": "2026-12-15 11:45:12",
-    "kerosene": "2026-12-14 16:13:46"
+    "gasoline": "2026-12-18 21:32:55",
+    "diesel": "2026-12-18 21:13:14",
+    "premium": "2026-12-18 09:15:51",
+    "kerosene": "2026-12-18 21:05:00"
    },
    "self": false,
    "carWash": true,
@@ -4655,8 +4685,8 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:04:41",
-    "diesel": "2026-12-17 17:59:23",
+    "gasoline": "2026-12-18 18:46:38",
+    "diesel": "2026-12-18 19:12:05",
     "premium": null,
     "kerosene": "2026-12-11 17:21:47"
    },
@@ -4685,10 +4715,10 @@
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:01:26",
-    "diesel": "2026-12-17 18:32:58",
+    "gasoline": "2026-12-18 20:39:55",
+    "diesel": "2026-12-18 06:38:24",
     "premium": null,
-    "kerosene": "2026-12-15 10:02:12"
+    "kerosene": "2026-12-18 19:31:09"
    },
    "self": false,
    "carWash": false,
@@ -4698,36 +4728,6 @@
    "kpetro": false,
    "lat": 36.745979,
    "lng": 127.290896
-  },
-  {
-   "id": "A0012094",
-   "name": "남양주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 광덕면 광풍로 987",
-   "phone": "041-558-5185",
-   "prices": {
-    "gasoline": 1898,
-    "diesel": 1898,
-    "premium": null,
-    "kerosene": 1600
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 22:06:29",
-    "diesel": "2026-12-17 16:47:36",
-    "premium": null,
-    "kerosene": "2026-12-17 17:06:37"
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.711932,
-   "lng": 127.115291
   },
   {
    "id": "A0015905",
@@ -4745,8 +4745,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:39:45",
-    "diesel": "2026-12-17 17:09:49",
+    "gasoline": "2026-12-18 19:47:22",
+    "diesel": "2026-12-18 20:34:17",
     "premium": null,
     "kerosene": "2026-12-14 18:26:05"
    },
@@ -4775,8 +4775,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-16 11:16:20",
-    "diesel": "2026-12-17 12:46:15",
+    "gasoline": "2026-12-18 17:01:45",
+    "diesel": "2026-12-18 13:38:34",
     "premium": null,
     "kerosene": "2026-12-14 10:41:04"
    },
@@ -4805,7 +4805,7 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:47:29",
+    "gasoline": "2026-12-18 17:34:25",
     "diesel": "2026-12-17 11:04:32",
     "premium": null,
     "kerosene": "2026-12-05 15:37:27"
@@ -4835,10 +4835,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:57:00",
-    "diesel": "2026-12-17 18:26:16",
+    "gasoline": "2026-12-18 18:05:56",
+    "diesel": "2026-12-18 18:46:48",
     "premium": null,
-    "kerosene": "2026-12-17 15:00:15"
+    "kerosene": "2026-12-18 17:07:53"
    },
    "self": false,
    "carWash": true,
@@ -4865,8 +4865,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:18:13",
-    "diesel": "2026-12-17 16:36:58",
+    "gasoline": "2026-12-18 18:27:50",
+    "diesel": "2026-12-18 15:33:19",
     "premium": null,
     "kerosene": null
    },
@@ -4890,15 +4890,15 @@
    "phone": "041-549-5189",
    "prices": {
     "gasoline": 1764,
-    "diesel": 1785,
-    "premium": 2299,
-    "kerosene": 1540
+    "diesel": 1775,
+    "premium": 2199,
+    "kerosene": null
    },
    "priceUpdated": {
     "gasoline": "2026-12-16 05:26:31",
-    "diesel": "2026-12-16 05:26:31",
-    "premium": "2026-12-14 09:59:26",
-    "kerosene": "2026-12-11 12:15:22"
+    "diesel": "2026-12-18 08:49:14",
+    "premium": "2026-12-18 08:49:14",
+    "kerosene": null
    },
    "self": true,
    "carWash": true,
@@ -4925,9 +4925,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:02:54",
-    "diesel": "2026-12-17 23:07:16",
-    "premium": "2026-12-17 22:28:43",
+    "gasoline": "2026-12-18 23:17:23",
+    "diesel": "2026-12-18 22:50:24",
+    "premium": "2026-12-18 23:17:11",
     "kerosene": null
    },
    "self": true,
@@ -4955,8 +4955,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:22:50",
-    "diesel": "2026-12-17 22:12:33",
+    "gasoline": "2026-12-18 23:50:19",
+    "diesel": "2026-12-18 23:56:38",
     "premium": null,
     "kerosene": null
    },
@@ -4968,6 +4968,36 @@
    "kpetro": false,
    "lat": 36.786649,
    "lng": 126.982207
+  },
+  {
+   "id": "A0016051",
+   "name": "미라클에너지㈜",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 음봉면 아산온천로 240",
+   "phone": "041-549-6778",
+   "prices": {
+    "gasoline": 1768,
+    "diesel": 1765,
+    "premium": 2168,
+    "kerosene": 1420
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:02:05",
+    "diesel": "2026-12-19 00:32:40",
+    "premium": "2026-12-19 00:34:40",
+    "kerosene": "2026-12-18 09:02:02"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.853072,
+   "lng": 126.983114
   },
   {
    "id": "A0016080",
@@ -5000,6 +5030,96 @@
    "lng": 127.00896
   },
   {
+   "id": "A0016228",
+   "name": "㈜화이너지(서해안주유소)",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 도고면 온천대로 102",
+   "phone": "041-000-0000",
+   "prices": {
+    "gasoline": 1775,
+    "diesel": 1765,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:36:19",
+    "diesel": "2026-12-19 00:24:24",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": true,
+   "kpetro": false,
+   "lat": 36.74646,
+   "lng": 126.866436
+  },
+  {
+   "id": "A0001602",
+   "name": "도고온천주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 도고면 온천대로 342",
+   "phone": "041-533-5189",
+   "prices": {
+    "gasoline": 1775,
+    "diesel": 1765,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:33:42",
+    "diesel": "2026-12-18 18:03:58",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.751622,
+   "lng": 126.892385
+  },
+  {
+   "id": "A0016035",
+   "name": "디오티디아산멍멍이주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 인주면 서해로 525",
+   "phone": "041-533-5184",
+   "prices": {
+    "gasoline": 1775,
+    "diesel": 1775,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 13:04:42",
+    "diesel": "2026-12-18 13:04:42",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.877499,
+   "lng": 126.89783
+  },
+  {
    "id": "A0016071",
    "name": "카카오스테이션 ㈜오일컴퍼니",
    "brand": "HD현대오일뱅크",
@@ -5015,8 +5135,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 14:08:21",
-    "diesel": "2026-12-17 14:08:21",
+    "gasoline": "2026-12-18 19:41:13",
+    "diesel": "2026-12-18 19:42:57",
     "premium": null,
     "kerosene": null
    },
@@ -5028,6 +5148,66 @@
    "kpetro": false,
    "lat": 36.875956,
    "lng": 126.894575
+  },
+  {
+   "id": "A0015104",
+   "name": "학성주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 신창면 온천대로 798",
+   "phone": "041-541-2800",
+   "prices": {
+    "gasoline": 1775,
+    "diesel": 1785,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:46:50",
+    "diesel": "2026-12-18 20:42:31",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.774318,
+   "lng": 126.932741
+  },
+  {
+   "id": "A0016070",
+   "name": "희망찬주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 도고면 온천대로 476",
+   "phone": "041-542-0135",
+   "prices": {
+    "gasoline": 1775,
+    "diesel": 1765,
+    "premium": null,
+    "kerosene": 1500
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 09:03:27",
+    "diesel": "2026-12-18 09:03:27",
+    "premium": null,
+    "kerosene": "2026-12-18 09:03:28"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.75793,
+   "lng": 126.905486
   },
   {
    "id": "A0015756",
@@ -5060,6 +5240,36 @@
    "lng": 126.993508
   },
   {
+   "id": "A0016028",
+   "name": "㈜케이로지스",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 외암로 641",
+   "phone": "041-542-8190",
+   "prices": {
+    "gasoline": 1778,
+    "diesel": 1768,
+    "premium": null,
+    "kerosene": 1480
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 12:39:16",
+    "diesel": "2026-12-18 12:39:16",
+    "premium": null,
+    "kerosene": "2026-12-18 12:39:16"
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": true,
+   "kpetro": false,
+   "lat": 36.705691,
+   "lng": 126.993474
+  },
+  {
    "id": "A0016205",
    "name": "CJ대한통운㈜ 아산마루주유소",
    "brand": "GS칼텍스",
@@ -5071,13 +5281,13 @@
    "prices": {
     "gasoline": 1779,
     "diesel": 1789,
-    "premium": 2299,
+    "premium": 2199,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-15 11:53:30",
-    "diesel": "2026-12-15 11:53:30",
-    "premium": "2026-12-15 11:53:31",
+    "gasoline": "2026-12-18 09:21:14",
+    "diesel": "2026-12-18 09:21:15",
+    "premium": "2026-12-18 09:21:15",
     "kerosene": null
    },
    "self": true,
@@ -5088,36 +5298,6 @@
    "kpetro": false,
    "lat": 36.784656,
    "lng": 126.961137
-  },
-  {
-   "id": "A0016228",
-   "name": "㈜화이너지(서해안주유소)",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 도고면 온천대로 102",
-   "phone": "041-000-0000",
-   "prices": {
-    "gasoline": 1779,
-    "diesel": 1769,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 19:48:05",
-    "diesel": "2026-12-17 19:48:05",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": true,
-   "kpetro": false,
-   "lat": 36.74646,
-   "lng": 126.866436
   },
   {
    "id": "A0033726",
@@ -5210,36 +5390,6 @@
    "lng": 127.046084
   },
   {
-   "id": "A0001602",
-   "name": "도고온천주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 도고면 온천대로 342",
-   "phone": "041-533-5189",
-   "prices": {
-    "gasoline": 1779,
-    "diesel": 1769,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 08:22:04",
-    "diesel": "2026-12-18 08:26:00",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.751622,
-   "lng": 126.892385
-  },
-  {
    "id": "A0015608",
    "name": "두현주유소",
    "brand": "S-OIL",
@@ -5250,15 +5400,15 @@
    "phone": "041-541-3822",
    "prices": {
     "gasoline": 1779,
-    "diesel": 1789,
+    "diesel": 1769,
     "premium": null,
-    "kerosene": 1450
+    "kerosene": 1430
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:37:26",
-    "diesel": "2026-12-17 21:24:50",
+    "gasoline": "2026-12-18 21:57:26",
+    "diesel": "2026-12-18 22:21:14",
     "premium": null,
-    "kerosene": "2026-12-17 17:40:04"
+    "kerosene": "2026-12-18 17:47:51"
    },
    "self": true,
    "carWash": false,
@@ -5282,13 +5432,13 @@
     "gasoline": 1779,
     "diesel": 1769,
     "premium": null,
-    "kerosene": 1520
+    "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:41:02",
-    "diesel": "2026-12-18 00:49:31",
+    "gasoline": "2026-12-19 00:12:26",
+    "diesel": "2026-12-18 13:01:24",
     "premium": null,
-    "kerosene": "2026-12-16 09:31:07"
+    "kerosene": "2026-12-18 17:29:06"
    },
    "self": true,
    "carWash": false,
@@ -5298,6 +5448,36 @@
    "kpetro": false,
    "lat": 36.89825,
    "lng": 127.034956
+  },
+  {
+   "id": "A0015866",
+   "name": "주식회사 지우스타에너지",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 염치읍 아산로 807",
+   "phone": "041-532-5866",
+   "prices": {
+    "gasoline": 1779,
+    "diesel": 1779,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 00:07:32",
+    "diesel": "2026-12-19 00:04:52",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": false,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.845874,
+   "lng": 126.963539
   },
   {
    "id": "A0016217",
@@ -5315,9 +5495,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:59:11",
-    "diesel": "2026-12-17 21:11:50",
-    "premium": "2026-12-17 21:31:12",
+    "gasoline": "2026-12-18 21:58:01",
+    "diesel": "2026-12-18 21:34:17",
+    "premium": "2026-12-18 21:04:38",
     "kerosene": null
    },
    "self": true,
@@ -5360,36 +5540,6 @@
    "lng": 127.048143
   },
   {
-   "id": "A0016051",
-   "name": "미라클에너지㈜",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 음봉면 아산온천로 240",
-   "phone": "041-549-6778",
-   "prices": {
-    "gasoline": 1783,
-    "diesel": 1785,
-    "premium": 2185,
-    "kerosene": 1420
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:14:12",
-    "diesel": "2026-12-18 00:57:59",
-    "premium": "2026-12-17 20:04:03",
-    "kerosene": "2026-12-17 16:48:18"
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.853072,
-   "lng": 126.983114
-  },
-  {
    "id": "A0016019",
    "name": "(주)디오티디 아산꿀꿀이주유소",
    "brand": "SK에너지",
@@ -5405,8 +5555,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:37:43",
-    "diesel": "2026-12-17 21:36:09",
+    "gasoline": "2026-12-18 21:42:15",
+    "diesel": "2026-12-18 21:18:37",
     "premium": null,
     "kerosene": null
    },
@@ -5435,8 +5585,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:53:07",
-    "diesel": "2026-12-18 00:54:57",
+    "gasoline": "2026-12-19 00:45:09",
+    "diesel": "2026-12-19 00:51:58",
     "premium": null,
     "kerosene": null
    },
@@ -5465,8 +5615,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:43:18",
-    "diesel": "2026-12-17 21:30:53",
+    "gasoline": "2026-12-18 21:38:44",
+    "diesel": "2026-12-18 21:43:13",
     "premium": null,
     "kerosene": null
    },
@@ -5478,36 +5628,6 @@
    "kpetro": false,
    "lat": 36.890902,
    "lng": 126.958464
-  },
-  {
-   "id": "A0016035",
-   "name": "디오티디아산멍멍이주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 인주면 서해로 525",
-   "phone": "041-533-5184",
-   "prices": {
-    "gasoline": 1785,
-    "diesel": 1785,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 20:53:28",
-    "diesel": "2026-12-17 21:42:29",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.877499,
-   "lng": 126.89783
   },
   {
    "id": "A0033604",
@@ -5525,8 +5645,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:56:40",
-    "diesel": "2026-12-17 21:26:36",
+    "gasoline": "2026-12-18 21:59:59",
+    "diesel": "2026-12-18 21:20:28",
     "premium": null,
     "kerosene": null
    },
@@ -5555,8 +5675,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:26:19",
-    "diesel": "2026-12-17 21:31:46",
+    "gasoline": "2026-12-19 00:32:49",
+    "diesel": "2026-12-19 00:58:35",
     "premium": null,
     "kerosene": null
    },
@@ -5615,10 +5735,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:21:40",
-    "diesel": "2026-12-18 00:18:49",
+    "gasoline": "2026-12-18 23:32:48",
+    "diesel": "2026-12-19 00:31:07",
     "premium": null,
-    "kerosene": "2026-12-12 07:05:41"
+    "kerosene": "2026-12-18 17:06:15"
    },
    "self": true,
    "carWash": true,
@@ -5675,8 +5795,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:57:43",
-    "diesel": "2026-12-18 00:19:54",
+    "gasoline": "2026-12-19 00:42:40",
+    "diesel": "2026-12-19 00:27:50",
     "premium": null,
     "kerosene": null
    },
@@ -5735,9 +5855,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:02:28",
-    "diesel": "2026-12-17 22:59:35",
-    "premium": "2026-12-17 19:37:32",
+    "gasoline": "2026-12-18 22:54:27",
+    "diesel": "2026-12-18 19:50:41",
+    "premium": "2026-12-18 22:33:53",
     "kerosene": null
    },
    "self": true,
@@ -5748,126 +5868,6 @@
    "kpetro": false,
    "lat": 36.786165,
    "lng": 126.98102
-  },
-  {
-   "id": "A0015104",
-   "name": "학성주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 신창면 온천대로 798",
-   "phone": "041-541-2800",
-   "prices": {
-    "gasoline": 1785,
-    "diesel": 1785,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:27:21",
-    "diesel": "2026-12-17 22:18:09",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.774318,
-   "lng": 126.932741
-  },
-  {
-   "id": "A0016070",
-   "name": "희망찬주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 도고면 온천대로 476",
-   "phone": "041-542-0135",
-   "prices": {
-    "gasoline": 1785,
-    "diesel": 1785,
-    "premium": null,
-    "kerosene": 1500
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 22:25:27",
-    "diesel": "2026-12-17 20:52:36",
-    "premium": null,
-    "kerosene": "2026-12-17 19:00:13"
-   },
-   "self": true,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.75793,
-   "lng": 126.905486
-  },
-  {
-   "id": "A0015866",
-   "name": "주식회사 지우스타에너지",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 염치읍 아산로 807",
-   "phone": "041-532-5866",
-   "prices": {
-    "gasoline": 1789,
-    "diesel": 1779,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 22:21:52",
-    "diesel": "2026-12-18 00:43:21",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": false,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.845874,
-   "lng": 126.963539
-  },
-  {
-   "id": "A0033215",
-   "name": "강변셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 곡교천로 288",
-   "phone": "041-546-5189",
-   "prices": {
-    "gasoline": 1794,
-    "diesel": 1784,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-18 00:33:14",
-    "diesel": "2026-12-17 23:16:41",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.79564,
-   "lng": 127.010839
   },
   {
    "id": "A0033195",
@@ -5885,8 +5885,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:14:21",
-    "diesel": "2026-12-17 22:39:43",
+    "gasoline": "2026-12-19 00:44:12",
+    "diesel": "2026-12-19 00:26:35",
     "premium": null,
     "kerosene": null
    },
@@ -5915,10 +5915,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:58:46",
-    "diesel": "2026-12-17 23:53:38",
+    "gasoline": "2026-12-18 23:36:16",
+    "diesel": "2026-12-18 21:21:24",
     "premium": null,
-    "kerosene": "2026-12-17 21:10:13"
+    "kerosene": "2026-12-18 18:30:23"
    },
    "self": true,
    "carWash": true,
@@ -5940,13 +5940,13 @@
    "phone": "041-532-5152",
    "prices": {
     "gasoline": 1798,
-    "diesel": 1787,
+    "diesel": 1892,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:03:24",
-    "diesel": "2026-12-17 22:50:19",
+    "gasoline": "2026-12-18 22:47:22",
+    "diesel": "2026-12-18 21:55:56",
     "premium": null,
     "kerosene": null
    },
@@ -5958,36 +5958,6 @@
    "kpetro": false,
    "lat": 36.798803,
    "lng": 127.02798
-  },
-  {
-   "id": "A0016028",
-   "name": "㈜케이로지스",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 외암로 641",
-   "phone": "041-542-8190",
-   "prices": {
-    "gasoline": 1798,
-    "diesel": 1788,
-    "premium": null,
-    "kerosene": 1480
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 20:14:49",
-    "diesel": "2026-12-17 20:19:02",
-    "premium": null,
-    "kerosene": "2026-12-17 17:45:06"
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": true,
-   "kpetro": false,
-   "lat": 36.705691,
-   "lng": 126.993474
   },
   {
    "id": "A0015594",
@@ -6005,10 +5975,10 @@
     "kerosene": 1540
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:45:44",
-    "diesel": "2026-12-17 20:40:57",
+    "gasoline": "2026-12-18 21:33:04",
+    "diesel": "2026-12-18 20:12:39",
     "premium": null,
-    "kerosene": "2026-12-17 18:12:05"
+    "kerosene": "2026-12-18 18:35:14"
    },
    "self": true,
    "carWash": true,
@@ -6065,10 +6035,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:00:04",
-    "diesel": "2026-12-17 18:00:29",
+    "gasoline": "2026-12-18 18:03:27",
+    "diesel": "2026-12-18 18:01:17",
     "premium": null,
-    "kerosene": "2026-12-17 15:09:23"
+    "kerosene": "2026-12-18 16:10:44"
    },
    "self": false,
    "carWash": true,
@@ -6095,8 +6065,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:25:27",
-    "diesel": "2026-12-17 21:42:13",
+    "gasoline": "2026-12-18 21:26:01",
+    "diesel": "2026-12-18 20:49:04",
     "premium": null,
     "kerosene": null
    },
@@ -6125,8 +6095,8 @@
     "kerosene": 1630
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:16:57",
-    "diesel": "2026-12-17 23:58:11",
+    "gasoline": "2026-12-18 23:56:56",
+    "diesel": "2026-12-19 00:26:22",
     "premium": null,
     "kerosene": "2026-12-15 10:54:32"
    },
@@ -6138,36 +6108,6 @@
    "kpetro": false,
    "lat": 36.859769,
    "lng": 126.954642
-  },
-  {
-   "id": "A0033823",
-   "name": "탕정에너지",
-   "brand": "SK에너지",
-   "brandCode": "SKE",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 탕정면 새아산로 340",
-   "phone": "041-541-8285",
-   "prices": {
-    "gasoline": 1799,
-    "diesel": 1789,
-    "premium": 2189,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 21:53:19",
-    "diesel": "2026-12-17 21:58:22",
-    "premium": "2026-12-17 21:28:43",
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.811306,
-   "lng": 127.086633
   },
   {
    "id": "A0015617",
@@ -6185,9 +6125,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:51:26",
-    "diesel": "2026-12-17 23:01:11",
-    "premium": "2026-12-17 22:41:59",
+    "gasoline": "2026-12-18 23:56:02",
+    "diesel": "2026-12-18 23:26:33",
+    "premium": "2026-12-18 23:14:19",
     "kerosene": null
    },
    "self": true,
@@ -6215,10 +6155,10 @@
     "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:19:01",
-    "diesel": "2026-12-17 20:26:15",
+    "gasoline": "2026-12-18 20:25:23",
+    "diesel": "2026-12-18 17:33:08",
     "premium": null,
-    "kerosene": "2026-12-17 15:59:49"
+    "kerosene": "2026-12-18 20:05:46"
    },
    "self": false,
    "carWash": false,
@@ -6260,6 +6200,36 @@
    "lng": 127.017256
   },
   {
+   "id": "A0016065",
+   "name": "중부주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 영인면 장영실로 687",
+   "phone": "041-544-5147",
+   "prices": {
+    "gasoline": 1815,
+    "diesel": 1795,
+    "premium": null,
+    "kerosene": 1600
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 19:38:40",
+    "diesel": "2026-12-18 19:31:39",
+    "premium": null,
+    "kerosene": "2026-12-18 14:25:35"
+   },
+   "self": false,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.89882,
+   "lng": 126.98612
+  },
+  {
    "id": "A0016226",
    "name": "(주)소모 아산둔포주유소",
    "brand": "GS칼텍스",
@@ -6275,8 +6245,8 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:32:49",
-    "diesel": "2026-12-17 23:38:19",
+    "gasoline": "2026-12-18 23:37:21",
+    "diesel": "2026-12-18 22:27:10",
     "premium": null,
     "kerosene": "2026-12-17 18:24:51"
    },
@@ -6288,6 +6258,36 @@
    "kpetro": false,
    "lat": 36.921386,
    "lng": 127.045279
+  },
+  {
+   "id": "A0015602",
+   "name": "둔포주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 둔포면 아산호로 1004",
+   "phone": "041-532-4668",
+   "prices": {
+    "gasoline": 1818,
+    "diesel": 1818,
+    "premium": null,
+    "kerosene": 1500
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 12:59:08",
+    "diesel": "2026-12-18 12:59:07",
+    "premium": null,
+    "kerosene": "2026-12-18 12:59:08"
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.923037,
+   "lng": 127.01182
   },
   {
    "id": "A0016214",
@@ -6305,10 +6305,10 @@
     "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 16:29:12",
-    "diesel": "2026-12-17 17:52:31",
+    "gasoline": "2026-12-18 19:21:43",
+    "diesel": "2026-12-18 17:28:02",
     "premium": null,
-    "kerosene": "2026-12-17 13:58:15"
+    "kerosene": "2026-12-18 17:03:19"
    },
    "self": true,
    "carWash": true,
@@ -6318,6 +6318,66 @@
    "kpetro": false,
    "lat": 36.889915,
    "lng": 126.938995
+  },
+  {
+   "id": "A0028588",
+   "name": "백석주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 영인면 아산호로 318",
+   "phone": "041-544-5598",
+   "prices": {
+    "gasoline": 1819,
+    "diesel": 1809,
+    "premium": null,
+    "kerosene": 1450
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 08:06:38",
+    "diesel": "2026-12-18 11:13:30",
+    "premium": null,
+    "kerosene": "2026-12-18 08:06:54"
+   },
+   "self": false,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.890011,
+   "lng": 126.952095
+  },
+  {
+   "id": "A0015640",
+   "name": "삼화1주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 둔포면 충무로 1576",
+   "phone": "041-531-5189",
+   "prices": {
+    "gasoline": 1819,
+    "diesel": 1799,
+    "premium": null,
+    "kerosene": 1550
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 21:16:35",
+    "diesel": "2026-12-18 21:54:44",
+    "premium": null,
+    "kerosene": "2026-12-18 19:55:52"
+   },
+   "self": false,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.912266,
+   "lng": 127.034688
   },
   {
    "id": "A0000297",
@@ -6335,10 +6395,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:04:13",
-    "diesel": "2026-12-17 18:07:16",
+    "gasoline": "2026-12-18 18:54:44",
+    "diesel": "2026-12-18 18:14:31",
     "premium": null,
-    "kerosene": "2026-12-17 15:08:49"
+    "kerosene": "2026-12-18 09:16:38"
    },
    "self": false,
    "carWash": false,
@@ -6348,6 +6408,36 @@
    "kpetro": false,
    "lat": 36.799718,
    "lng": 126.940091
+  },
+  {
+   "id": "A0016054",
+   "name": "현대에너지",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 음봉면 음봉면로 192",
+   "phone": "041-532-9009",
+   "prices": {
+    "gasoline": 1828,
+    "diesel": 1828,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-19 07:35:01",
+    "diesel": "2026-12-19 07:35:01",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": false,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.860613,
+   "lng": 127.023225
   },
   {
    "id": "A0015610",
@@ -6360,15 +6450,15 @@
    "phone": "041-546-8675",
    "prices": {
     "gasoline": 1829,
-    "diesel": 1879,
+    "diesel": 1819,
     "premium": null,
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:45:22",
-    "diesel": "2026-12-17 18:30:03",
+    "gasoline": "2026-12-18 18:23:07",
+    "diesel": "2026-12-18 18:33:34",
     "premium": null,
-    "kerosene": "2026-12-17 18:19:38"
+    "kerosene": "2026-12-18 15:46:03"
    },
    "self": false,
    "carWash": false,
@@ -6378,6 +6468,36 @@
    "kpetro": false,
    "lat": 36.883375,
    "lng": 127.078786
+  },
+  {
+   "id": "A0033823",
+   "name": "탕정에너지",
+   "brand": "SK에너지",
+   "brandCode": "SKE",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 탕정면 새아산로 340",
+   "phone": "041-541-8285",
+   "prices": {
+    "gasoline": 1829,
+    "diesel": 1789,
+    "premium": 2269,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 18:53:20",
+    "diesel": "2026-12-18 21:12:44",
+    "premium": "2026-12-18 19:14:29",
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.811306,
+   "lng": 127.086633
   },
   {
    "id": "A0008131",
@@ -6395,10 +6515,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:00:15",
-    "diesel": "2026-12-17 19:18:19",
+    "gasoline": "2026-12-18 18:01:03",
+    "diesel": "2026-12-18 18:05:24",
     "premium": null,
-    "kerosene": "2026-12-17 11:34:02"
+    "kerosene": "2026-12-18 18:05:44"
    },
    "self": true,
    "carWash": false,
@@ -6425,8 +6545,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 16:45:36",
-    "diesel": "2026-12-17 20:53:45",
+    "gasoline": "2026-12-18 18:47:09",
+    "diesel": "2026-12-18 15:07:30",
     "premium": null,
     "kerosene": "2026-12-07 08:57:46"
    },
@@ -6455,8 +6575,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:27:59",
-    "diesel": "2026-12-17 23:45:12",
+    "gasoline": "2026-12-19 00:30:59",
+    "diesel": "2026-12-18 23:01:02",
     "premium": null,
     "kerosene": null
    },
@@ -6515,10 +6635,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 15:35:00",
-    "diesel": "2026-12-17 18:47:57",
+    "gasoline": "2026-12-18 19:46:14",
+    "diesel": "2026-12-18 19:18:45",
     "premium": null,
-    "kerosene": "2026-12-17 15:39:05"
+    "kerosene": "2026-12-18 17:06:27"
    },
    "self": false,
    "carWash": false,
@@ -6545,10 +6665,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:41:46",
-    "diesel": "2026-12-17 20:45:46",
+    "gasoline": "2026-12-18 20:22:35",
+    "diesel": "2026-12-18 20:43:46",
     "premium": null,
-    "kerosene": "2026-12-17 20:02:47"
+    "kerosene": "2026-12-18 17:43:51"
    },
    "self": true,
    "carWash": true,
@@ -6558,6 +6678,36 @@
    "kpetro": true,
    "lat": 36.769623,
    "lng": 127.079005
+  },
+  {
+   "id": "A0016120",
+   "name": "선도농협주유소",
+   "brand": "NH-OIL",
+   "brandCode": "NHO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 선장면 아산만로 603",
+   "phone": "041-543-4820",
+   "prices": {
+    "gasoline": 1839,
+    "diesel": 1829,
+    "premium": null,
+    "kerosene": 1500
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 18:41:24",
+    "diesel": "2026-12-18 17:14:54",
+    "premium": null,
+    "kerosene": "2026-12-18 10:57:03"
+   },
+   "self": false,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.793718,
+   "lng": 126.866362
   },
   {
    "id": "A0016068",
@@ -6575,10 +6725,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:48:19",
-    "diesel": "2026-12-17 18:43:46",
+    "gasoline": "2026-12-18 19:11:28",
+    "diesel": "2026-12-18 19:15:51",
     "premium": null,
-    "kerosene": "2026-12-17 16:49:46"
+    "kerosene": "2026-12-18 16:13:52"
    },
    "self": true,
    "carWash": true,
@@ -6588,6 +6738,36 @@
    "kpetro": false,
    "lat": 36.807384,
    "lng": 126.982823
+  },
+  {
+   "id": "A0016112",
+   "name": "온양농협주유소",
+   "brand": "NH-OIL",
+   "brandCode": "NHO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 신창면 서부북로 906",
+   "phone": "041-542-2584",
+   "prices": {
+    "gasoline": 1839,
+    "diesel": 1829,
+    "premium": null,
+    "kerosene": 1500
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 19:58:53",
+    "diesel": "2026-12-18 19:37:50",
+    "premium": null,
+    "kerosene": "2026-12-18 18:52:04"
+   },
+   "self": false,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": true,
+   "lat": 36.79108,
+   "lng": 126.960325
   },
   {
    "id": "A0016243",
@@ -6605,9 +6785,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:04:27",
-    "diesel": "2026-12-17 18:21:09",
-    "premium": "2026-12-17 18:34:39",
+    "gasoline": "2026-12-18 18:05:10",
+    "diesel": "2026-12-18 18:19:50",
+    "premium": "2026-12-18 18:35:06",
     "kerosene": null
    },
    "self": true,
@@ -6632,13 +6812,13 @@
     "gasoline": 1839,
     "diesel": 1829,
     "premium": null,
-    "kerosene": 1550
+    "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:01:25",
-    "diesel": "2026-12-17 18:37:25",
+    "gasoline": "2026-12-18 18:14:58",
+    "diesel": "2026-12-18 18:11:01",
     "premium": null,
-    "kerosene": "2026-12-17 08:45:41"
+    "kerosene": "2026-12-18 16:34:34"
    },
    "self": true,
    "carWash": true,
@@ -6648,6 +6828,36 @@
    "kpetro": false,
    "lat": 36.863761,
    "lng": 127.034941
+  },
+  {
+   "id": "A0015633",
+   "name": "좋은차주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 염치읍 현대로 152",
+   "phone": "041-543-9951",
+   "prices": {
+    "gasoline": 1839,
+    "diesel": 1879,
+    "premium": null,
+    "kerosene": 1550
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 18:21:57",
+    "diesel": "2026-12-18 12:38:22",
+    "premium": null,
+    "kerosene": "2026-12-15 12:55:36"
+   },
+   "self": false,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.819745,
+   "lng": 126.956748
   },
   {
    "id": "A0015576",
@@ -6665,10 +6875,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:12:24",
-    "diesel": "2026-12-17 15:52:22",
+    "gasoline": "2026-12-18 18:53:04",
+    "diesel": "2026-12-18 15:16:34",
     "premium": null,
-    "kerosene": "2026-12-17 20:05:18"
+    "kerosene": "2026-12-18 17:07:10"
    },
    "self": false,
    "carWash": true,
@@ -6695,10 +6905,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:15:03",
-    "diesel": "2026-12-17 18:30:54",
+    "gasoline": "2026-12-18 18:04:13",
+    "diesel": "2026-12-18 18:12:19",
     "premium": null,
-    "kerosene": "2026-12-17 16:55:28"
+    "kerosene": "2026-12-18 18:20:27"
    },
    "self": false,
    "carWash": false,
@@ -6708,36 +6918,6 @@
    "kpetro": false,
    "lat": 36.813994,
    "lng": 127.005045
-  },
-  {
-   "id": "A0016065",
-   "name": "중부주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 영인면 장영실로 687",
-   "phone": "041-544-5147",
-   "prices": {
-    "gasoline": 1845,
-    "diesel": 1825,
-    "premium": null,
-    "kerosene": 1600
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 19:39:21",
-    "diesel": "2026-12-17 19:13:24",
-    "premium": null,
-    "kerosene": "2026-12-17 20:29:07"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.89882,
-   "lng": 126.98612
   },
   {
    "id": "A0033759",
@@ -6755,8 +6935,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:26:47",
-    "diesel": "2026-12-18 00:30:32",
+    "gasoline": "2026-12-18 22:59:20",
+    "diesel": "2026-12-19 00:21:15",
     "premium": null,
     "kerosene": null
    },
@@ -6785,10 +6965,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:17:01",
-    "diesel": "2026-12-17 18:55:44",
+    "gasoline": "2026-12-18 18:20:20",
+    "diesel": "2026-12-18 18:11:00",
     "premium": null,
-    "kerosene": "2026-12-17 19:20:41"
+    "kerosene": "2026-12-18 15:27:50"
    },
    "self": true,
    "carWash": true,
@@ -6815,8 +6995,8 @@
     "kerosene": 1475
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:56:41",
-    "diesel": "2026-12-17 20:09:52",
+    "gasoline": "2026-12-18 20:20:44",
+    "diesel": "2026-12-18 18:51:23",
     "premium": null,
     "kerosene": "2026-12-17 16:38:38"
    },
@@ -6845,10 +7025,10 @@
     "kerosene": 1495
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:46:02",
-    "diesel": "2026-12-17 20:46:02",
+    "gasoline": "2026-12-18 19:36:30",
+    "diesel": "2026-12-18 18:13:15",
     "premium": null,
-    "kerosene": "2026-12-17 20:46:02"
+    "kerosene": "2026-12-18 21:37:03"
    },
    "self": true,
    "carWash": true,
@@ -6858,36 +7038,6 @@
    "kpetro": false,
    "lat": 36.861209,
    "lng": 126.866993
-  },
-  {
-   "id": "A0015633",
-   "name": "좋은차주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 염치읍 현대로 152",
-   "phone": "041-543-9951",
-   "prices": {
-    "gasoline": 1849,
-    "diesel": 1879,
-    "premium": null,
-    "kerosene": 1550
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 16:50:10",
-    "diesel": "2026-12-17 17:05:07",
-    "premium": null,
-    "kerosene": "2026-12-15 12:55:36"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.819745,
-   "lng": 126.956748
   },
   {
    "id": "A0016052",
@@ -6905,8 +7055,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:06:43",
-    "diesel": "2026-12-18 00:17:57",
+    "gasoline": "2026-12-19 00:51:51",
+    "diesel": "2026-12-18 22:51:57",
     "premium": null,
     "kerosene": null
    },
@@ -6935,9 +7085,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:43:44",
-    "diesel": "2026-12-17 23:20:35",
-    "premium": "2026-12-17 23:50:22",
+    "gasoline": "2026-12-18 23:01:54",
+    "diesel": "2026-12-18 23:36:26",
+    "premium": "2026-12-18 23:42:22",
     "kerosene": null
    },
    "self": true,
@@ -6965,10 +7115,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:17:17",
-    "diesel": "2026-12-17 19:50:33",
+    "gasoline": "2026-12-18 21:07:33",
+    "diesel": "2026-12-18 20:39:38",
     "premium": null,
-    "kerosene": "2026-12-17 17:08:34"
+    "kerosene": "2026-12-18 15:19:58"
    },
    "self": false,
    "carWash": false,
@@ -6978,36 +7128,6 @@
    "kpetro": false,
    "lat": 36.881403,
    "lng": 127.030402
-  },
-  {
-   "id": "A0016054",
-   "name": "현대에너지",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 음봉면 음봉면로 192",
-   "phone": "041-532-9009",
-   "prices": {
-    "gasoline": 1858,
-    "diesel": 1881,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-15 09:41:06",
-    "diesel": "2026-12-15 09:41:56",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": false,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.860613,
-   "lng": 127.023225
   },
   {
    "id": "A0007553",
@@ -7022,13 +7142,13 @@
     "gasoline": 1859,
     "diesel": 1849,
     "premium": null,
-    "kerosene": 1550
+    "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:01:48",
-    "diesel": "2026-12-17 18:29:45",
+    "gasoline": "2026-12-18 19:33:40",
+    "diesel": "2026-12-18 18:51:13",
     "premium": null,
-    "kerosene": "2026-12-16 09:18:49"
+    "kerosene": "2026-12-18 11:43:57"
    },
    "self": true,
    "carWash": true,
@@ -7070,64 +7190,34 @@
    "lng": 126.967402
   },
   {
-   "id": "A0028588",
-   "name": "백석주유소",
+   "id": "A0033215",
+   "name": "강변셀프주유소",
    "brand": "HD현대오일뱅크",
    "brandCode": "HDO",
    "city": "아산",
    "district": "아산시",
-   "address": "충남 아산시 영인면 아산호로 318",
-   "phone": "041-544-5598",
+   "address": "충남 아산시 곡교천로 288",
+   "phone": "041-546-5189",
    "prices": {
-    "gasoline": 1859,
-    "diesel": 1809,
+    "gasoline": 1864,
+    "diesel": 1854,
     "premium": null,
-    "kerosene": 1450
+    "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 11:07:11",
-    "diesel": "2026-12-17 15:15:06",
+    "gasoline": "2026-12-19 00:48:55",
+    "diesel": "2026-12-19 00:34:15",
     "premium": null,
-    "kerosene": "2026-12-16 09:01:03"
+    "kerosene": null
    },
-   "self": false,
+   "self": true,
    "carWash": false,
-   "open24": false,
+   "open24": true,
    "maintenance": false,
    "convenience": false,
    "kpetro": false,
-   "lat": 36.890011,
-   "lng": 126.952095
-  },
-  {
-   "id": "A0015640",
-   "name": "삼화1주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 둔포면 충무로 1576",
-   "phone": "041-531-5189",
-   "prices": {
-    "gasoline": 1859,
-    "diesel": 1839,
-    "premium": null,
-    "kerosene": 1550
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 21:54:43",
-    "diesel": "2026-12-17 19:27:06",
-    "premium": null,
-    "kerosene": "2026-12-17 21:48:28"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.912266,
-   "lng": 127.034688
+   "lat": 36.79564,
+   "lng": 127.010839
   },
   {
    "id": "A0016061",
@@ -7145,10 +7235,10 @@
     "kerosene": 1475
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 16:08:50",
-    "diesel": "2026-12-17 21:50:51",
+    "gasoline": "2026-12-18 19:17:32",
+    "diesel": "2026-12-18 19:54:51",
     "premium": null,
-    "kerosene": "2026-12-15 08:50:29"
+    "kerosene": "2026-12-18 20:02:32"
    },
    "self": false,
    "carWash": false,
@@ -7175,10 +7265,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:52:25",
-    "diesel": "2026-12-17 17:42:38",
+    "gasoline": "2026-12-18 18:06:58",
+    "diesel": "2026-12-18 17:18:49",
     "premium": null,
-    "kerosene": "2026-12-17 17:35:14"
+    "kerosene": "2026-12-18 18:17:10"
    },
    "self": true,
    "carWash": true,
@@ -7188,36 +7278,6 @@
    "kpetro": false,
    "lat": 36.756444,
    "lng": 126.868306
-  },
-  {
-   "id": "A0016112",
-   "name": "온양농협주유소",
-   "brand": "NH-OIL",
-   "brandCode": "NHO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 신창면 서부북로 906",
-   "phone": "041-542-2584",
-   "prices": {
-    "gasoline": 1869,
-    "diesel": 1869,
-    "premium": null,
-    "kerosene": 1550
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 19:09:39",
-    "diesel": "2026-12-17 19:10:58",
-    "premium": null,
-    "kerosene": "2026-12-17 17:19:39"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": true,
-   "lat": 36.79108,
-   "lng": 126.960325
   },
   {
    "id": "A0016060",
@@ -7235,8 +7295,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:44:51",
-    "diesel": "2026-12-17 19:26:07",
+    "gasoline": "2026-12-18 23:16:56",
+    "diesel": "2026-12-18 23:15:31",
     "premium": null,
     "kerosene": null
    },
@@ -7248,36 +7308,6 @@
    "kpetro": false,
    "lat": 36.780895,
    "lng": 127.018701
-  },
-  {
-   "id": "A0015602",
-   "name": "둔포주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 둔포면 아산호로 1004",
-   "phone": "041-532-4668",
-   "prices": {
-    "gasoline": 1878,
-    "diesel": 1878,
-    "premium": null,
-    "kerosene": 1550
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-15 09:38:52",
-    "diesel": "2026-12-15 09:39:41",
-    "premium": null,
-    "kerosene": "2026-12-15 09:40:35"
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.923037,
-   "lng": 127.01182
   },
   {
    "id": "A0020390",
@@ -7295,8 +7325,8 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:00:17",
-    "diesel": "2026-12-17 16:39:43",
+    "gasoline": "2026-12-18 16:35:46",
+    "diesel": "2026-12-18 17:25:10",
     "premium": null,
     "kerosene": "2026-12-15 10:22:02"
    },
@@ -7320,13 +7350,13 @@
    "phone": "041-533-2024",
    "prices": {
     "gasoline": 1879,
-    "diesel": 1849,
+    "diesel": 1829,
     "premium": null,
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 11:42:43",
-    "diesel": "2026-12-17 15:42:53",
+    "gasoline": "2026-12-18 07:54:48",
+    "diesel": "2026-12-18 15:07:06",
     "premium": null,
     "kerosene": "2026-12-16 14:35:37"
    },
@@ -7355,9 +7385,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 23:37:43",
-    "diesel": "2026-12-17 23:03:02",
-    "premium": "2026-12-18 00:57:28",
+    "gasoline": "2026-12-18 22:04:48",
+    "diesel": "2026-12-18 22:52:49",
+    "premium": "2026-12-18 17:58:59",
     "kerosene": null
    },
    "self": true,
@@ -7368,6 +7398,36 @@
    "kpetro": false,
    "lat": 36.758985,
    "lng": 127.017222
+  },
+  {
+   "id": "A0015888",
+   "name": "신인주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 순천향로 530",
+   "phone": "041-546-3305",
+   "prices": {
+    "gasoline": 1879,
+    "diesel": 1869,
+    "premium": null,
+    "kerosene": 1550
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 16:30:57",
+    "diesel": "2026-12-18 16:30:57",
+    "premium": null,
+    "kerosene": "2026-12-18 16:30:57"
+   },
+   "self": false,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.751788,
+   "lng": 126.981759
   },
   {
    "id": "A0016231",
@@ -7385,10 +7445,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-15 16:19:47",
-    "diesel": "2026-12-17 17:09:09",
+    "gasoline": "2026-12-18 14:32:00",
+    "diesel": "2026-12-18 18:11:07",
     "premium": null,
-    "kerosene": "2026-12-15 16:17:41"
+    "kerosene": "2026-12-18 09:01:29"
    },
    "self": true,
    "carWash": true,
@@ -7415,10 +7475,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-18 00:55:15",
-    "diesel": "2026-12-17 22:20:25",
+    "gasoline": "2026-12-19 00:57:15",
+    "diesel": "2026-12-18 22:11:52",
     "premium": null,
-    "kerosene": "2026-12-17 22:26:59"
+    "kerosene": "2026-12-18 21:35:55"
    },
    "self": true,
    "carWash": true,
@@ -7445,10 +7505,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:19:59",
-    "diesel": "2026-12-17 19:28:37",
+    "gasoline": "2026-12-18 18:36:20",
+    "diesel": "2026-12-18 16:28:08",
     "premium": null,
-    "kerosene": "2026-12-15 13:13:18"
+    "kerosene": "2026-12-18 16:27:16"
    },
    "self": false,
    "carWash": false,
@@ -7475,10 +7535,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 22:52:51",
-    "diesel": "2026-12-17 22:38:07",
-    "premium": "2026-12-17 22:09:57",
-    "kerosene": "2026-12-17 21:17:15"
+    "gasoline": "2026-12-18 22:29:02",
+    "diesel": "2026-12-18 19:58:44",
+    "premium": "2026-12-18 22:50:46",
+    "kerosene": "2026-12-18 19:20:10"
    },
    "self": true,
    "carWash": true,
@@ -7488,6 +7548,36 @@
    "kpetro": false,
    "lat": 36.789858,
    "lng": 126.996239
+  },
+  {
+   "id": "A0015549",
+   "name": "아산주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 염치읍 서원길 14",
+   "phone": "041-544-9514",
+   "prices": {
+    "gasoline": 1885,
+    "diesel": 1845,
+    "premium": null,
+    "kerosene": 1550
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-18 17:22:17",
+    "diesel": "2026-12-18 16:05:33",
+    "premium": null,
+    "kerosene": "2026-12-18 12:04:51"
+   },
+   "self": false,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.838519,
+   "lng": 126.965741
   },
   {
    "id": "A0015675",
@@ -7502,13 +7592,13 @@
     "gasoline": 1889,
     "diesel": 1879,
     "premium": null,
-    "kerosene": 1700
+    "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:59:39",
-    "diesel": "2026-12-17 20:08:06",
+    "gasoline": "2026-12-18 20:31:56",
+    "diesel": "2026-12-18 19:33:19",
     "premium": null,
-    "kerosene": "2026-12-15 10:00:05"
+    "kerosene": "2026-12-18 16:40:28"
    },
    "self": false,
    "carWash": false,
@@ -7518,36 +7608,6 @@
    "kpetro": false,
    "lat": 36.783497,
    "lng": 126.946438
-  },
-  {
-   "id": "A0016120",
-   "name": "선도농협주유소",
-   "brand": "NH-OIL",
-   "brandCode": "NHO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 선장면 아산만로 603",
-   "phone": "041-543-4820",
-   "prices": {
-    "gasoline": 1889,
-    "diesel": 1869,
-    "premium": null,
-    "kerosene": 1600
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 17:48:04",
-    "diesel": "2026-12-17 18:27:30",
-    "premium": null,
-    "kerosene": "2026-12-17 17:59:53"
-   },
-   "self": false,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.793718,
-   "lng": 126.866362
   },
   {
    "id": "A0015496",
@@ -7560,13 +7620,13 @@
    "phone": "041-533-5182",
    "prices": {
     "gasoline": 1889,
-    "diesel": 1829,
+    "diesel": 1789,
     "premium": null,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 16:04:00",
-    "diesel": "2026-12-17 16:32:06",
+    "gasoline": "2026-12-18 19:17:41",
+    "diesel": "2026-12-18 18:47:36",
     "premium": null,
     "kerosene": "2026-12-09 12:16:20"
    },
@@ -7595,8 +7655,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 10:14:03",
-    "diesel": "2026-12-17 16:52:06",
+    "gasoline": "2026-12-18 17:15:46",
+    "diesel": "2026-12-18 12:57:37",
     "premium": null,
     "kerosene": null
    },
@@ -7625,10 +7685,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:29:02",
-    "diesel": "2026-12-17 18:42:46",
+    "gasoline": "2026-12-18 18:19:01",
+    "diesel": "2026-12-18 18:07:27",
     "premium": null,
-    "kerosene": "2026-12-17 15:15:31"
+    "kerosene": "2026-12-18 18:37:22"
    },
    "self": false,
    "carWash": false,
@@ -7655,10 +7715,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:44:41",
-    "diesel": "2026-12-17 17:31:27",
+    "gasoline": "2026-12-18 21:03:34",
+    "diesel": "2026-12-18 20:04:20",
     "premium": null,
-    "kerosene": "2026-12-15 12:39:28"
+    "kerosene": "2026-12-18 08:45:26"
    },
    "self": false,
    "carWash": true,
@@ -7685,10 +7745,10 @@
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:03:50",
-    "diesel": "2026-12-17 18:06:57",
+    "gasoline": "2026-12-18 18:10:22",
+    "diesel": "2026-12-18 15:18:40",
     "premium": null,
-    "kerosene": "2026-12-17 18:41:57"
+    "kerosene": "2026-12-18 18:23:07"
    },
    "self": false,
    "carWash": false,
@@ -7710,13 +7770,13 @@
    "phone": "041-533-8591",
    "prices": {
     "gasoline": 1899,
-    "diesel": 1874,
+    "diesel": 1889,
     "premium": null,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:24:37",
-    "diesel": "2026-12-17 15:18:17",
+    "gasoline": "2026-12-18 20:12:05",
+    "diesel": "2026-12-18 14:41:16",
     "premium": null,
     "kerosene": "2026-12-14 16:52:15"
    },
@@ -7745,10 +7805,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:10:40",
-    "diesel": "2026-12-17 19:50:45",
+    "gasoline": "2026-12-18 20:37:46",
+    "diesel": "2026-12-18 18:41:16",
     "premium": null,
-    "kerosene": "2026-12-17 18:31:01"
+    "kerosene": "2026-12-18 18:53:59"
    },
    "self": false,
    "carWash": true,
@@ -7775,10 +7835,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:14:15",
-    "diesel": "2026-12-17 16:39:44",
+    "gasoline": "2026-12-18 18:00:31",
+    "diesel": "2026-12-18 18:22:25",
     "premium": null,
-    "kerosene": "2026-12-17 08:06:23"
+    "kerosene": "2026-12-18 18:30:17"
    },
    "self": true,
    "carWash": true,
@@ -7805,10 +7865,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 16:13:36",
-    "diesel": "2026-12-17 11:30:52",
+    "gasoline": "2026-12-18 18:13:28",
+    "diesel": "2026-12-18 15:12:09",
     "premium": null,
-    "kerosene": "2026-12-17 09:26:05"
+    "kerosene": "2026-12-18 19:55:49"
    },
    "self": false,
    "carWash": false,
@@ -7835,10 +7895,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 18:04:28",
-    "diesel": "2026-12-17 18:29:23",
+    "gasoline": "2026-12-18 18:05:04",
+    "diesel": "2026-12-18 18:30:10",
     "premium": null,
-    "kerosene": "2026-12-17 15:15:15"
+    "kerosene": "2026-12-18 20:39:47"
    },
    "self": true,
    "carWash": true,
@@ -7848,36 +7908,6 @@
    "kpetro": false,
    "lat": 36.734975,
    "lng": 127.011349
-  },
-  {
-   "id": "A0015888",
-   "name": "신인주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 순천향로 530",
-   "phone": "041-546-3305",
-   "prices": {
-    "gasoline": 1899,
-    "diesel": 1899,
-    "premium": null,
-    "kerosene": 1550
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 18:04:17",
-    "diesel": "2026-12-17 18:19:18",
-    "premium": null,
-    "kerosene": "2026-12-17 18:31:23"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.751788,
-   "lng": 126.981759
   },
   {
    "id": "A0015564",
@@ -7895,8 +7925,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 17:58:36",
-    "diesel": "2026-12-17 15:29:52",
+    "gasoline": "2026-12-18 17:29:55",
+    "diesel": "2026-12-18 19:22:05",
     "premium": null,
     "kerosene": "2026-12-07 09:20:01"
    },
@@ -7925,8 +7955,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:35:54",
-    "diesel": "2026-12-17 20:32:22",
+    "gasoline": "2026-12-18 21:17:29",
+    "diesel": "2026-12-18 20:36:10",
     "premium": null,
     "kerosene": null
    },
@@ -7955,10 +7985,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:45:07",
-    "diesel": "2026-12-17 20:14:30",
+    "gasoline": "2026-12-18 23:26:48",
+    "diesel": "2026-12-18 17:00:26",
     "premium": null,
-    "kerosene": "2026-12-17 13:09:45"
+    "kerosene": "2026-12-18 15:15:41"
    },
    "self": true,
    "carWash": true,
@@ -7985,10 +8015,10 @@
     "kerosene": 1750
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 20:20:02",
-    "diesel": "2026-12-17 20:00:15",
+    "gasoline": "2026-12-18 21:00:28",
+    "diesel": "2026-12-18 19:22:27",
     "premium": null,
-    "kerosene": "2026-12-17 18:14:52"
+    "kerosene": "2026-12-18 14:52:18"
    },
    "self": true,
    "carWash": true,
@@ -8015,10 +8045,10 @@
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 21:12:09",
-    "diesel": "2026-12-17 19:54:28",
+    "gasoline": "2026-12-18 19:43:51",
+    "diesel": "2026-12-18 19:25:12",
     "premium": null,
-    "kerosene": "2026-12-17 16:29:15"
+    "kerosene": "2026-12-18 14:06:49"
    },
    "self": false,
    "carWash": true,
@@ -8028,36 +8058,6 @@
    "kpetro": false,
    "lat": 36.795174,
    "lng": 126.996022
-  },
-  {
-   "id": "A0015549",
-   "name": "아산주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 염치읍 서원길 14",
-   "phone": "041-544-9514",
-   "prices": {
-    "gasoline": 1945,
-    "diesel": 1895,
-    "premium": null,
-    "kerosene": 1650
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-17 13:23:26",
-    "diesel": "2026-12-17 18:35:23",
-    "premium": null,
-    "kerosene": "2026-12-15 11:12:30"
-   },
-   "self": false,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.838519,
-   "lng": 126.965741
   },
   {
    "id": "A0013623",
@@ -8075,8 +8075,8 @@
     "kerosene": 1750
    },
    "priceUpdated": {
-    "gasoline": "2026-12-17 19:04:34",
-    "diesel": "2026-12-17 18:57:17",
+    "gasoline": "2026-12-18 19:17:11",
+    "diesel": "2026-12-18 17:08:13",
     "premium": null,
     "kerosene": "2026-12-15 12:37:59"
    },
@@ -8100,14 +8100,14 @@
    "phone": "041-547-5182",
    "prices": {
     "gasoline": null,
-    "diesel": 1892,
-    "premium": 2295,
+    "diesel": 1812,
+    "premium": 2244,
     "kerosene": null
    },
    "priceUpdated": {
     "gasoline": null,
-    "diesel": "2026-12-17 11:51:57",
-    "premium": "2026-12-17 18:21:49",
+    "diesel": "2026-12-18 11:38:01",
+    "premium": "2026-12-18 20:45:21",
     "kerosene": null
    },
    "self": false,
