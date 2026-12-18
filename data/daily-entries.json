@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T08:25:00+09:00",
+  "updatedAt": "2026-12-18T10:35:00+09:00",
   "source": "공공기관·지자체 공식 공고와 응모 폼 직접 확인 (이벤트 목록 참고: ddalkak.work)",
-  "note": "마감이 지난 항목은 넣지 않습니다. 확인하지 못한 값은 null 또는 '미공지'로 둡니다. 12-18 갱신: 12-17 마감 3건(국민연금공단 '온에어' 초성 퀴즈·조세심판원 우수심판례 투표·영상물등급위원회 미디어 서약 설문) 제외. 신규 3건(성평등가족부 누리집 만족도·새만금개발공사 홈페이지 만족도·한국환경공단 에어코리아 고객만족도) 추가. Cue 07:30 갱신본이 없어 피클이 직접 수집·검증. 지역·이용자 제한(평택 남·서부, 여수, 서울 지하철 이용객, 김포 플랫폼 이용자, 광주시가족센터 이용자), AI 자동응모 금지 명시(서울 중구청 순신 이벤트), SNS 팔로우·인증샷 필수(경륜·경정 공감도, 새만금 SNS 만족도, 국가유산돌봄)는 넣지 않았습니다. 부산관광공사(2027-01-04, 12-17 응모 완료)는 마감 임박 15건 상한에서 이번 판을 비웁니다.",
+  "note": "마감이 지난 항목은 넣지 않습니다. 확인하지 못한 값은 null 또는 '미공지'로 둡니다. 12-18 갱신: 12-17 마감 3건(국민연금공단 '온에어' 초성 퀴즈·조세심판원 우수심판례 투표·영상물등급위원회 미디어 서약 설문) 제외. 신규 3건(성평등가족부 누리집 만족도·새만금개발공사 홈페이지 만족도·한국환경공단 에어코리아 고객만족도) 추가. Cue 07:30 갱신본이 없어 피클이 직접 수집·검증. 지역·이용자 제한(평택 남·서부, 여수, 서울 지하철 이용객, 김포 플랫폼 이용자, 광주시가족센터 이용자), AI 자동응모 금지 명시(서울 중구청 순신 이벤트), SNS 팔로우·인증샷 필수(경륜·경정 공감도, 새만금 SNS 만족도, 국가유산돌봄)는 넣지 않았습니다. 부산관광공사(2027-01-04, 12-17 응모 완료)는 마감 임박 15건 상한에서 이번 판을 비웁니다. 12-18 10시 루틴: 성평등가족부·한국환경공단 에어코리아·한국소비자원 2건(국정과제·혁신과제) 응모 완료로 표시하고 신규 2건 추가. 새만금개발공사 홈페이지 만족도는 12-12 응모 완료분이라 완료로 정정. 서울문화재단 블로그 올해의 콘텐츠 투표(네이버 블로그 이웃 추가·닉네임 필수)와 한국수목원정원관리원 사보 만족도(사보 웹진 당일 접속 불가)는 응모하지 않아 completed=false로 남깁니다.",
   "items": [
     {
       "id": "yangpyeong-pr-preference-survey-2612",
@@ -233,8 +233,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdIvNcy4cWzKbQ2arJKsKiT1SoMTA5BWM5B-rzerEYkbArwhQ/viewform",
       "announceDate": "2026-12-24",
       "announceNote": "당첨자 발표 (방식 미공지)",
-      "completed": false,
-      "verifiedAt": "2026-12-18T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-18T10:30:00+09:00",
       "source": "성평등가족부 온라인 이벤트 공지"
     },
     {
@@ -251,8 +251,8 @@
       "applyUrl": "https://form.naver.com/response/JwRc40jOXhC",
       "announceDate": "2026-12-23",
       "announceNote": "당첨자 발표 (방식 미공지)",
-      "completed": false,
-      "verifiedAt": "2026-12-18T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-18T10:30:00+09:00",
       "source": "https://ddalkak.work/events/sdco-homepage-survey-2612"
     },
     {
@@ -269,9 +269,45 @@
       "applyUrl": "https://www.airkorea.or.kr/web/eventPopup",
       "announceDate": "2027-01-08",
       "announceNote": "당첨자 개별 안내 (공식 공지 기준)",
-      "completed": false,
-      "verifiedAt": "2026-12-18T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-18T10:30:00+09:00",
       "source": "에어코리아 누리집 이벤트 팝업"
+    },
+    {
+      "id": "kca-national-agenda-survey-2612",
+      "title": "한국소비자원 · 2026년 KCA 국정과제 국민체감도 설문조사",
+      "event": "2026년 KCA 국정과제 국민체감도 설문조사",
+      "org": "한국소비자원",
+      "type": "survey",
+      "eligibility": "누구나 · 로그인 불필요",
+      "prize": "디지털 온누리상품권 2만원권 (50명)",
+      "deadline": "2026-12-23",
+      "deadlineNote": "12.23(수)까지 · 마감 시각 미공지",
+      "url": "https://blog.naver.com/with_kca/224518831431",
+      "applyUrl": "https://form.naver.com/response/IT7o18tHJUg",
+      "announceDate": null,
+      "announceNote": "당첨자 개별 연락 (공지에 발표일 없음)",
+      "completed": true,
+      "verifiedAt": "2026-12-18T10:20:00+09:00",
+      "source": "https://ddalkak.work/events/kca-national-agenda-survey-2612"
+    },
+    {
+      "id": "kca-innovation-survey-2612",
+      "title": "한국소비자원 · 2026년 KCA 혁신과제 국민 체감도 조사",
+      "event": "2026년 KCA 혁신과제 국민 체감도 조사",
+      "org": "한국소비자원",
+      "type": "survey",
+      "eligibility": "누구나 · 로그인 불필요",
+      "prize": "디지털 온누리상품권 2만원권 (60명)",
+      "deadline": "2026-12-23",
+      "deadlineNote": "12.23(수)까지 · 마감 시각 미공지",
+      "url": "https://blog.naver.com/with_kca/224518842188",
+      "applyUrl": "https://form.naver.com/response/78Jo0sCkMwQ",
+      "announceDate": null,
+      "announceNote": "당첨자 개별 연락 (공지에 발표일 없음)",
+      "completed": true,
+      "verifiedAt": "2026-12-18T10:20:00+09:00",
+      "source": "https://ddalkak.work/events/kca-innovation-survey-2612"
     }
   ]
 }
