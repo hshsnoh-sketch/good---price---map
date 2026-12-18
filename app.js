@@ -1550,14 +1550,14 @@
   }
 
   // 🔥 인기메뉴(결제많은순) — 가게설명(리스트 카드)과 지도 말풍선에 같은 블록
-  //   기본 1~3위만 보여주고, 4위 이상 메뉴가 있을 때만 ‘내용 늘리기 ▼/접기 ▲’ 토글을 둔다.
-  const PP_BASE = 3;
-  function tPlusBlock(pp, cls) {
+  //   가게 카드: 기본 1~3위 노출(4위 이상이 있으면 ‘내용 늘리기 ▼/접기 ▲’ 토글)
+  //   지도 말풍선: 기본 1위만 노출(2위 이상이 있으면 같은 토글로 5위까지 펼침, 1개인 매장은 토글 없음)
+  function tPlusBlock(pp, cls, baseCount = 3) {
     if (!pp) return '';
     const ms = (pp.popularMenus || []).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
     if (!ms.length) return '';
-    const extra = ms.length > PP_BASE;
-    const rows = ms.map((m, i) => `<li class="pp-item${i >= PP_BASE ? ' pp-item--extra' : ''}">`
+    const extra = ms.length > baseCount;
+    const rows = ms.map((m, i) => `<li class="pp-item${i >= baseCount ? ' pp-item--extra' : ''}">`
       + `<span class="pp-r">${m.rank ?? i + 1}</span>`
       + `<span class="pp-n">${esc(m.name)}</span>`
       + (m.orderShare != null ? `<span class="pp-s">${m.orderShare}%</span>` : '')
@@ -1570,8 +1570,8 @@
       <ol class="pp-list">${rows}</ol>
     </div>`;
   }
-  const tPlus = (r) => tPlusBlock(r.placePlus, 't-plus');
-  const tPlusPopup = (r) => tPlusBlock(r.placePlus, 'p-plus');
+  const tPlus = (r) => tPlusBlock(r.placePlus, 't-plus', 3);
+  const tPlusPopup = (r) => tPlusBlock(r.placePlus, 'p-plus', 1);
   function togglePpBlock(btn) {
     const box = btn.closest('.pp-block');
     if (!box) return;
