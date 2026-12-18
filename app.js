@@ -1549,6 +1549,60 @@
     return `<p class="t-wait">${bits.join('')}<span class="wait-meta">${link} · 토·일 실측</span></p>`;
   }
 
+  // 🔥 인기메뉴(결제많은순) — 가게설명(리스트 카드)과 지도 말풍선에 같은 블록
+  //   기본 1~3위만 보여주고, 4위 이상 메뉴가 있을 때만 ‘내용 늘리기 ▼/접기 ▲’ 토글을 둔다.
+  const PP_BASE = 3;
+  function tPlusBlock(pp, cls) {
+    if (!pp) return '';
+    const ms = (pp.popularMenus || []).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+    if (!ms.length) return '';
+    const extra = ms.length > PP_BASE;
+    const rows = ms.map((m, i) => `<li class="pp-item${i >= PP_BASE ? ' pp-item--extra' : ''}">`
+      + `<span class="pp-r">${m.rank ?? i + 1}</span>`
+      + `<span class="pp-n">${esc(m.name)}</span>`
+      + (m.orderShare != null ? `<span class="pp-s">${m.orderShare}%</span>` : '')
+      + `</li>`).join('');
+    return `<div class="pp-block ${cls}">
+      <div class="pp-head">
+        <span class="pp-title">인기메뉴(결제많은순)</span>
+        ${extra ? `<button type="button" class="pp-toggle" data-pp-toggle aria-expanded="false" aria-label="인기메뉴 더보기"><span class="pp-toggle-txt">내용 늘리기</span><span class="pp-caret" aria-hidden="true">▼</span></button>` : ''}
+      </div>
+      <ol class="pp-list">${rows}</ol>
+    </div>`;
+  }
+  const tPlus = (r) => tPlusBlock(r.placePlus, 't-plus');
+  const tPlusPopup = (r) => tPlusBlock(r.placePlus, 'p-plus');
+  function togglePpBlock(btn) {
+    const box = btn.closest('.pp-block');
+    if (!box) return;
+    const open = box.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? '인기메뉴 접기' : '인기메뉴 더보기');
+    const txt = btn.querySelector('.pp-toggle-txt');
+    if (txt) txt.textContent = open ? '접기' : '내용 늘리기';
+    const caret = btn.querySelector('.pp-caret');
+    if (caret) caret.textContent = open ? '▲' : '▼';
+  }
+  function bindPpToggle() {
+    // 말풍선은 Leaflet이 팝업 안 클릭의 전파를 막으므로(document까지 오지 않음) 캡처 단계에서 받는다.
+    // 카드에서는 이 버튼 클릭이 가게 선택(tFocusOn)으로 번지지 않게 여기서 끊는다.
+    document.addEventListener('click', (ev) => {
+      const tg = ev.target.closest('[data-pp-toggle]');
+      if (!tg) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      togglePpBlock(tg);
+    }, true);
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const tg = ev.target.closest('[data-pp-toggle]');
+      if (!tg) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      togglePpBlock(tg);
+    }, true);
+  }
+
   function tDisc(r) {
     const ds = r.discount || [];
     if (!ds.length) {
@@ -1575,6 +1629,7 @@
         <p class="c-sub">${esc(r.cat)} · ${esc(area)}</p>
         <p class="c-meta"><span>${esc(r.addr)}</span>${d != null ? `<span class="c-dist">${fmtDist(d)}</span>` : ''}</p>
         ${tWaiting(r)}
+        ${tPlus(r)}
         ${tMenu(r)}
         ${tReason(r)}
         ${tRate(r)}
@@ -1632,6 +1687,7 @@
       <div class="p-row"><span>주소</span><b>${esc(r.addr)}</b></div>
       ${hasMenu ? `<div class="p-row"><span>대표메뉴</span><b>${esc(r.menu)}</b></div>` : ''}
       ${rateHtml}
+      ${tPlusPopup(r)}
       ${hasReason ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(displayReason).map(esc).join('<br>')}</p>` : ''}
       ${hasDiscount ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>` : ''}
       <div class="p-acts">
@@ -1842,6 +1898,7 @@
   }
 
   function bindTasty() {
+    bindPpToggle();
     document.addEventListener('click', (ev) => {
       const tf = ev.target.closest('[data-tfocus]');
       if (tf) { tFocusOn(tf.dataset.tfocus); return; }
@@ -1910,6 +1967,14 @@
     if (!res.ok) throw new Error(res.status);
     const d = await res.json();
     TASTY = d.restaurants;
+    try {
+      const ppRes = await fetch('data/tasty_place_plus_all.json', { cache: 'no-cache' });
+      if (ppRes.ok) {
+        const ppData = await ppRes.json();
+        const ppMap = new Map((ppData.restaurants || []).filter(x => x.hasPlacePlus && x.placePlus).map(x => [x.id, x.placePlus]));
+        TASTY.forEach(x => { if (ppMap.has(x.id)) x.placePlus = ppMap.get(x.id); });
+      }
+    } catch (e) { /* 데이터가 없으면 기존 화면 그대로 표시 */ }
     tastyMeta = d.meta;
     tastyReady = true;
     renderTastyStats();

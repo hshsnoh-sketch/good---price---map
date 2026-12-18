@@ -786,3 +786,25 @@ body.mode-money .list-head-top{display:none}
   .modes .mode{font-size:10px;padding:6px 2px;gap:2px}
   .modes .mode-e{font-size:12px}
 }
+
+/* ── 🔥 인기메뉴(결제많은순) — 가게설명 카드·지도 말풍선 공통 블록 ── */
+.pp-block{padding:7px 10px 6px;border:1px solid #cfe0d7;border-radius:10px;background:#f5faf7}
+.t-plus{margin:7px 13px 4px}
+/* 말풍선: 블록 안쪽 여백은 카드(.pp-block)와 같게 두고 좌우 마진만 0으로 맞춘다.
+   제목은 <p>가 아닌 <span>이라 Leaflet 기본 `.leaflet-popup-content p{margin:17px 0}`의 간섭을 받지 않는다. */
+.pop .p-plus{margin:7px 0;padding:7px 10px 6px}
+.pp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 3px}
+.pp-title{display:block;margin:0;font-size:11.5px;font-weight:800;color:#2f5747;line-height:1.35;letter-spacing:-.01em;white-space:nowrap}
+.pp-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border:1px solid #bfd6ca;border-radius:999px;background:#fff;color:#2f5747;font-family:inherit;font-size:10px;font-weight:800;line-height:1.35;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pp-toggle:hover{border-color:#8fb6a3;background:#eef6f1}
+.pp-toggle:active{transform:scale(.97)}
+.pp-toggle:focus-visible{outline:2px solid #3f7464;outline-offset:1px}
+.pp-caret{font-size:8px;line-height:1;transform:translateY(.5px)}
+.pp-list{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.45}
+.pop .pp-list{font-size:11.5px}
+.pp-item{display:flex;align-items:baseline;gap:5px;padding:1.5px 0}
+.pp-item--extra{display:none}
+.pp-block.is-open .pp-item--extra{display:flex}
+.pp-r{flex:0 0 13px;font-weight:800;color:#3f7464;font-variant-numeric:tabular-nums}
+.pp-n{flex:1 1 auto;min-width:0;color:var(--ink);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.pp-s{flex:0 0 auto;color:#6f8a7c;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
