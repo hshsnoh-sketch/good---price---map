@@ -41,7 +41,7 @@ def main():
                 page.goto(f'http://127.0.0.1:{PORT}/entries/index.html', wait_until='networkidle')
                 page.wait_for_selector('.entry', timeout=15000)
                 page.wait_for_timeout(300)
-                path = OUT / f'entries-{tag}-20261216.png'
+                path = OUT / f'entries-{tag}-{time.strftime("%Y%m%d")}.png'
                 page.screenshot(path=str(path))
                 info = page.evaluate('''() => ({
                     count: document.querySelectorAll('.entry').length,
