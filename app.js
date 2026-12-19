@@ -513,8 +513,8 @@
         <div class="c-price">${s.price != null ? won(s.price) : '—'}<small>${esc(s.menu || '대표메뉴')}</small></div>
       </div>
       <div class="card-acts">
-        <a class="act act--nav" href="${naverUrl(s.name, s.addr)}" target="_blank" rel="noopener">네이버 지도</a>
-        <a class="act act--kakao" href="${kakaoUrl(s.name, s.lat, s.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(s.name, s.addr, s.lat, s.lng)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(s.name, s.lat, s.lng, s.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
         ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
       </div>
       ${s.onnuri ? `<div class="zone-body"><div class="zone-summary"><button class="zs" data-open-zone="${s.onnuri.zoneId}" style="border:0;cursor:pointer;font-family:inherit">온누리 명단에 같은 이름 · <b>${esc(s.onnuri.zone)}</b> (${s.onnuri.dist}m) →</button></div></div>` : ''}
@@ -542,8 +542,8 @@
       <p class="warn">${z.pu ? '일부 점포의 개별 주소 미확인 · 상권 중심 반경 200m 범위' : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
       <div class="card-acts">
         <button class="act" data-zone="${z.id}">${open ? '접기' : '점포 목록'}</button>
-        <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버 지도</a>
-        <a class="act act--kakao" href="${kakaoUrl(z.name, z.lat, z.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(z.name, z.addr, z.lat, z.lng)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(z.name, z.lat, z.lng, z.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
       </div>
       ${open ? zoneBody(z, f) : ''}
     </article>`;
@@ -567,8 +567,8 @@
         <div class="c-price c-price--text">${esc(f.benefit)}<small>대표 혜택</small></div>
       </div>
       <div class="card-acts">
-        <a class="act act--nav" href="${naverUrl(f.name, f.addr)}" target="_blank" rel="noopener">네이버 지도</a>
-        <a class="act act--kakao" href="${kakaoUrl(f.name, f.lat, f.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(f.name, f.addr, f.lat, f.lng)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(f.name, f.lat, f.lng, f.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
         ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
       </div>
     </article>`;
@@ -620,7 +620,7 @@
       <p class="warn">농할·수산대전 환급 행사는 2026-12-02·11-29 종료 · 온누리 디지털은 12.31까지 특별 10%(상시 7% · 지류 5%)</p>
       <div class="card-acts">
         <button class="act" data-zone="${z.id}">점포 목록</button>
-        <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--nav" href="${naverUrl(z.name, z.addr, z.lat, z.lng)}" target="_blank" rel="noopener">네이버 지도</a>
       </div>
     </article>`;
   }
@@ -932,8 +932,8 @@
       <div class="p-row"><span>결제</span><b>${esc(s.pay)}</b></div>
       ${s.onnuri ? '<p class="p-warn">온누리 명단에 같은 이름이 있는 곳입니다(구역 단위 표시)</p>' : ''}
       <div class="p-acts">
-        <a class="act act--nav" href="${naverUrl(s.name, s.addr)}" target="_blank" rel="noopener">네이버</a>
-        <a class="act act--kakao" href="${kakaoUrl(s.name, s.lat, s.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(s.name, s.addr, s.lat, s.lng)}" target="_blank" rel="noopener">네이버</a>
+        <a class="act act--kakao" href="${kakaoUrl(s.name, s.lat, s.lng, s.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
         ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
       </div>
     </div>`;
@@ -954,7 +954,7 @@
       <p class="p-warn">${z.pu ? '일부 점포의 개별 주소 미확인 · 상권 중심 반경 200m 범위' : '모든 점포 위치 확인됨'} · 구역 안 모든 점포가 가맹점은 아닙니다</p>
       <div class="p-acts">
         <button class="act" data-open-zone="${z.id}">점포 목록 보기</button>
-        <a class="act act--nav" href="${naverUrl(z.name, z.addr)}" target="_blank" rel="noopener">네이버</a>
+        <a class="act act--nav" href="${naverUrl(z.name, z.addr, z.lat, z.lng)}" target="_blank" rel="noopener">네이버</a>
       </div>
     </div>`;
   }
@@ -977,8 +977,8 @@
       <div class="p-row"><span>출처</span><b>${esc(srcName)}</b></div>
       <p class="p-warn">건물 좌표로 표시합니다. 가맹 여부·영업은 결제 전 확인하세요.</p>
       <div class="p-acts">
-        <a class="act act--nav" href="${naverUrl(p.name, p.addr)}" target="_blank" rel="noopener">네이버</a>
-        <a class="act act--kakao" href="${kakaoUrl(p.name, p.lat, p.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(p.name, p.addr, p.lat, p.lng)}" target="_blank" rel="noopener">네이버</a>
+        <a class="act act--kakao" href="${kakaoUrl(p.name, p.lat, p.lng, p.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
         ${z ? `<button class="act" data-open-zone="${z.id}">구역 점포</button>` : ''}
       </div>
     </div>`;
@@ -997,19 +997,35 @@
       <p class="p-sub">${esc(f.detail)}</p>
       <p class="p-warn">${esc(f.cond)}</p>
       <div class="p-acts">
-        <a class="act act--nav" href="${naverUrl(f.name, f.addr)}" target="_blank" rel="noopener">네이버</a>
-        <a class="act act--kakao" href="${kakaoUrl(f.name, f.lat, f.lng)}" target="_blank" rel="noopener">카카오</a>
+        <a class="act act--nav" href="${naverUrl(f.name, f.addr, f.lat, f.lng)}" target="_blank" rel="noopener">네이버</a>
+        <a class="act act--kakao" href="${kakaoUrl(f.name, f.lat, f.lng, f.addr)}" target="_blank" rel="noopener">카카오</a>
       </div>
     </div>`;
   }
 
 
   // ── 외부 지도 링크 ─────────────────────────────────────
-  function naverUrl(name, addr) {
+  // 좌표가 있으면 텍스트 검색 대신 좌표 핀(네이버)·좌표 길찾기(카카오) 링크를 쓴다.
+  // 텍스트 검색은 표기가 조금만 달라도 "검색 결과 없음"이 떠서 좌표를 우선한다.
+  function hasValidCoords(lat, lng) {
+    if (lat === null || lat === undefined || lat === '' || lng === null || lng === undefined || lng === '') return false;
+    const y = Number(lat), x = Number(lng);
+    return Number.isFinite(y) && Number.isFinite(x) && y >= 33 && y <= 39 && x >= 124 && x <= 132;
+  }
+  function naverPinUrl(name, lat, lng) {
+    const title = encodeURIComponent(String(name == null ? '' : name).trim() || '위치');
+    const inner = `https://m.map.naver.com/?lng=${lng}&lat=${lat}&title=${title}&app=N&appMenu=location&menu=location&version=2&pinType=site`;
+    return `https://app.map.naver.com/launchApp/?app=Y&appMenu=location&fallbackUrl=${encodeURIComponent(inner)}&lat=${lat}&lng=${lng}&menu=location&pinType=site&title=${title}&version=2`;
+  }
+  function naverUrl(name, addr, lat, lng, naverId) {
+    if (naverId) return 'https://map.naver.com/p/entry/place/' + encodeURIComponent(naverId);
+    if (hasValidCoords(lat, lng)) return naverPinUrl(name, lat, lng);
     return 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' ' + (addr || ''));
   }
-  function kakaoUrl(name, lat, lng) {
-    return `https://map.kakao.com/link/to/${encodeURIComponent(name)},${lat},${lng}`;
+  function kakaoUrl(name, lat, lng, addr) {
+    const safeName = String(name == null ? '' : name).replace(/,/g, ' ').trim();
+    if (hasValidCoords(lat, lng)) return `https://map.kakao.com/link/to/${encodeURIComponent(safeName)},${lat},${lng}`;
+    return 'https://map.kakao.com/link/search/' + encodeURIComponent(safeName + ' ' + (addr || ''));
   }
 
   // ── 상호작용 ───────────────────────────────────────────
@@ -1525,7 +1541,7 @@
     }
     if (!bits.length) {
       return `<p class="t-rate"><span class="muted">리뷰 정보 없음 ·</span>`
-        + ` <a href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버에서 보기</a></p>`;
+        + ` <a href="${naverUrl(r.name, r.addr, r.lat, r.lng, r.naverPlaceId)}" target="_blank" rel="noopener">네이버에서 보기</a></p>`;
     }
     return `<p class="t-rate">${bits.join('<span class="muted">·</span>')}</p>`;
   }
@@ -1636,8 +1652,8 @@
         ${tDisc(r)}
       </div>
       <div class="card-acts">
-        <a class="act act--nav" href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버 지도</a>
-        <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(r.name, r.addr, r.lat, r.lng, r.naverPlaceId)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng, r.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
         ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
       </div>
     </article>`;
@@ -1691,8 +1707,8 @@
       ${hasReason ? `<p class="p-warn p-warn--reason"><b>선정 배경</b><br>${r.reason.slice(0, 3).map(displayReason).map(esc).join('<br>')}</p>` : ''}
       ${hasDiscount ? `<p class="p-warn p-warn--ok">💸 우리동네 할인 지도 연동 · ${r.discount.map(x => esc(DISC_LABEL[x] || x)).join(' · ')}</p>` : ''}
       <div class="p-acts">
-        <a class="act act--nav" href="${naverUrl(r.name, r.addr)}" target="_blank" rel="noopener">네이버 지도</a>
-        <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng)}" target="_blank" rel="noopener">카카오 길찾기</a>
+        <a class="act act--nav" href="${naverUrl(r.name, r.addr, r.lat, r.lng, r.naverPlaceId)}" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="act act--kakao" href="${kakaoUrl(r.name, r.lat, r.lng, r.addr)}" target="_blank" rel="noopener">카카오 길찾기</a>
         ${tel ? `<a class="act act--tel" href="${tel}" aria-label="전화">${telIcon}</a>` : ''}
       </div>
     </div>`;
@@ -1972,7 +1988,11 @@
       if (ppRes.ok) {
         const ppData = await ppRes.json();
         const ppMap = new Map((ppData.restaurants || []).filter(x => x.hasPlacePlus && x.placePlus).map(x => [x.id, x.placePlus]));
-        TASTY.forEach(x => { if (ppMap.has(x.id)) x.placePlus = ppMap.get(x.id); });
+        const npMap = new Map((ppData.restaurants || []).filter(x => x.naverPlaceId).map(x => [x.id, x.naverPlaceId]));
+        TASTY.forEach(x => {
+          if (ppMap.has(x.id)) x.placePlus = ppMap.get(x.id);
+          if (npMap.has(x.id)) x.naverPlaceId = npMap.get(x.id);
+        });
       }
     } catch (e) { /* 데이터가 없으면 기존 화면 그대로 표시 */ }
     tastyMeta = d.meta;
