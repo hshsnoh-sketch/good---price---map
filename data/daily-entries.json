@@ -215,7 +215,7 @@
       "applyUrl": "https://form.naver.com/response/EBjpd7nubty",
       "announceDate": "2026-12-21",
       "announceNote": "12.21(월) 이후 개별 문자 (가족친화지원사업 누리집 소통게시판 공지)",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-19T08:12:00+09:00",
       "source": "https://ddalkak.work/events/kihf-family-friendly-content-survey-2612"
     },
@@ -233,7 +233,7 @@
       "applyUrl": "https://forms.gle/3VBYRpbVJTVwHKQz6",
       "announceDate": "2026-12-24",
       "announceNote": "지진안전 누리집 공지",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-19T08:12:00+09:00",
       "source": "https://www.xn--le5b23c9wbqa.com/communication/event.php?code=event02&ptype=list"
     },
@@ -251,7 +251,7 @@
       "applyUrl": "https://mpb.opentest.kr/",
       "announceDate": "2026-12-30",
       "announceNote": "12.30(수)~31(목) 당첨자 문자 발송 (미당첨자 별도 안내 없음)",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-19T08:12:00+09:00",
       "source": "https://modu.go.kr/fron/jdgmn/jdgmnList.do"
     },
@@ -269,7 +269,7 @@
       "applyUrl": "https://form.naver.com/response/Gd9NxO7tNxg",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-19T08:12:00+09:00",
       "source": "https://ddalkak.work/events/mofe-polarization-policy-survey-2612"
     }
