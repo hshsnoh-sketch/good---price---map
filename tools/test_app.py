@@ -219,7 +219,7 @@ def main():
           ctx.eval('__VECTOR_STYLE'))
     check('초기 지도 핀 2,344개(225+44+2,068+7)', ctx.eval("__pinCount()") == 2344, ctx.eval("__pinCount()"))
     check('네이버 링크 포함', 'map.naver.com/p/search/' in html)
-    check('카카오 길찾기 링크 포함', 'map.kakao.com/link/to/' in html)
+    check('카카오 지도 링크 포함', 'map.kakao.com/link/map/' in html)
 
     # 혜택 필터: 온누리
     ctx.eval("__clickChip('onnuri')")

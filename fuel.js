@@ -34,7 +34,7 @@ function regionLabel(row) { const key = regionKey(row); return key === '아산�
 function telHref(phone) { return `tel:${String(phone || '').replace(/[^\d+]/g, '')}`; }
 // 네이버 지도는 바로 길찾기(/p/directions/) 대신 장소 정보가 뜨는 검색(/p/search/)으로 연다.
 // 가게명 + 풀 도로명주소(번지·층·호)로 검색하면 표기가 조금만 달라도 "검색 결과가 없습니다"가 떠서
-// 가게명 + 시(천안/아산) + 읍·면·동(없으면 구)까지만 짧게 붙인다. 카카오는 좌표 길찾기를 쓴다.
+// 가게명 + 시(천안/아산) + 읍·면·동(없으면 구)까지만 짧게 붙인다. 카카오는 좌표 핀 보기(link/map)를 쓴다.
 function buildNaverSearchQuery(name, addr, extra) {
   const clean = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
   const nm = clean(name);
@@ -71,7 +71,7 @@ function mapLinks(row) {
   const coords = hasCoordinates(row);
   return {
     naver: naverSearchUrl(name, addr, region),
-    kakao: coords ? `https://map.kakao.com/link/to/${encodeURIComponent(safeName)},${row.lat},${row.lng}` : `https://map.kakao.com/link/search/${query}`,
+    kakao: coords ? `https://map.kakao.com/link/map/${encodeURIComponent(safeName)},${row.lat},${row.lng}` : `https://map.kakao.com/link/search/${query}`,
   };
 }
 function parseTime(value) {
@@ -276,7 +276,7 @@ function popupHtml(row) {
     ${badges.length ? `<div class="popup-badges">${badges.join('')}</div>` : ''}
     <div class="popup-sub">${escapeHtml(row.address)}</div>
     <div class="popup-sub">운영기관 ${escapeHtml(row.operator || '미확인')}</div>
-    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 길찾기</a></div>
+    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a></div>
     <div class="popup-src">출처 한국환경공단 전기차충전소 정보 · 실시간 충전 여부 미제공</div>`;
   }
   const rank = topRank(row);
@@ -298,7 +298,7 @@ function popupHtml(row) {
     ${badges.length ? `<div class="popup-badges">${badges.join('')}</div>` : ''}
     ${row.phone ? `<a class="popup-tel" href="${telHref(row.phone)}">☎ ${escapeHtml(row.phone)}</a>` : ''}
     <div class="popup-sub">${escapeHtml(row.address)}</div>
-    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 길찾기</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 길찾기</a></div>
+    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 길찾기</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a></div>
     <div class="popup-src">출처 한국석유공사 오피넷</div>`;
 }
 function openPopup(row, marker) {
@@ -344,7 +344,7 @@ function renderDetail(row) {
     ${coordNote}
     <div class="detail-actions">
       <a class="detail-action" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a>
-      <a class="detail-action" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 길찾기</a>
+      <a class="detail-action" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a>
     </div>`;
     return;
   }
@@ -373,7 +373,7 @@ function renderDetail(row) {
     </div>
     <div class="detail-actions">
       <a class="detail-action" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a>
-      <a class="detail-action" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 길찾기</a>
+      <a class="detail-action" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a>
       ${row.phone ? `<a class="detail-action detail-action--tel" href="${telHref(row.phone)}">전화 ${escapeHtml(row.phone)}</a>` : ''}
     </div>`;
 }
