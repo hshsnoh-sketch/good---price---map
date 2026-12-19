@@ -16,9 +16,9 @@ function formatSpaces(value) { return value == null || value === '' ? '면수 �
 function hasRestriction(value) { const text = String(value ?? '').trim(); return Boolean(text && !['0','없음','해당없음','-'].includes(text)); }
 function hasCoordinates(row) { return row?.lat != null && row?.lng != null && row.lat !== '' && row.lng !== '' && Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng)) && Number(row.lat) >= 33 && Number(row.lat) <= 39 && Number(row.lng) >= 124 && Number(row.lng) <= 132; }
 function naverPinUrl(name, lat, lng) {
-  const title = encodeURIComponent(String(name == null ? '' : name).trim() || '위치');
-  const inner = `https://m.map.naver.com/?lng=${lng}&lat=${lat}&title=${title}&app=N&appMenu=location&menu=location&version=2&pinType=site`;
-  return `https://app.map.naver.com/launchApp/?app=Y&appMenu=location&fallbackUrl=${encodeURIComponent(inner)}&lat=${lat}&lng=${lng}&menu=location&pinType=site&title=${title}&version=2`;
+  // 최신 네이버 지도 길찾기 URL: 지점 칸은 경도,위도,이름,장소ID,종류 5칸(이름에 쉼표가 들어가면 파싱이 깨져 공백으로 치환).
+  const title = encodeURIComponent(String(name == null ? '' : name).replace(/,/g, ' ').trim() || '위치');
+  return `https://map.naver.com/p/directions/-/${lng},${lat},${title},,/-/car`;
 }
 function priceKinds(row) {
   const values = [row.priceType, ...(Array.isArray(row.priceTypes) ? row.priceTypes : []), ...(Array.isArray(row.feeTypes) ? row.feeTypes : [])].map((v) => String(v || '').trim());
