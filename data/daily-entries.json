@@ -35,7 +35,7 @@
       "applyUrl": "https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-20T08:15:00+09:00",
       "source": "ICT 통계포털(ITSTAT) 2026년 이용자 만족도 조사 페이지"
     },
@@ -161,7 +161,7 @@
       "applyUrl": "https://form.naver.com/response/85CTF0wqK8r",
       "announceDate": "2026-12-31",
       "announceNote": "12.31(목) 오후 5시 웹진 공지",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-20T08:15:00+09:00",
       "source": "국민연금 웹진 <내 곁에 국민연금> 206호 초성 퀴즈 이벤트 페이지"
     },
@@ -179,7 +179,7 @@
       "applyUrl": "https://form.naver.com/response/GPydxAZDVPH",
       "announceDate": "2026-12-31",
       "announceNote": "12.31(목) 오후 5시 웹진 공지",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-20T08:15:00+09:00",
       "source": "국민연금 웹진 <내 곁에 국민연금> 206호 OX 퀴즈 이벤트 페이지"
     },
