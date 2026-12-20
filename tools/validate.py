@@ -394,6 +394,7 @@ def main():
         if len(fuel_items) < 200:
             errors.append(f'주유 데이터 건수가 너무 적음: {len(fuel_items)}')
         seen_fuel = set()
+        no_price_fuel = []
         for row in fuel_items:
             fid = row.get('id')
             if not fid or fid in seen_fuel:
@@ -404,7 +405,14 @@ def main():
             if not (36.5 <= float(row.get('lat', 0)) <= 37.1 and 126.7 <= float(row.get('lng', 0)) <= 127.5):
                 errors.append(f'주유 좌표 범위 밖: {row.get("name")} {row.get("lat")},{row.get("lng")}')
             if not row.get('prices', {}).get('gasoline') and not row.get('prices', {}).get('diesel'):
-                errors.append(f'주유 가격 모두 없음: {row.get("name")}')
+                no_price_fuel.append(row.get('name'))
+        # 2026-12-21: 오피넷이 주유소 하나의 가격을 99999·기준시각 공백(미등록)으로 내려보내는 경우가 실제로 생긴다.
+        # 1~2곳은 원자료 그대로 두고 주의로만 알리며, 그 이상이면 수집·파싱 이상으로 본다.
+        if len(no_price_fuel) > 2:
+            errors.append(f'주유 가격 모두 없는 곳이 {len(no_price_fuel)}곳: ' + ', '.join(str(x) for x in no_price_fuel[:5]))
+        else:
+            for nm in no_price_fuel:
+                warns.append(f'주유 가격 모두 없음(오피넷 미등록·미판매): {nm}')
     except Exception as exc:
         errors.append(f'주유 데이터 확인 실패: {exc}')
     # 2026-12-16: 세차장 정보는 화면에서 빼기로 했다. 원자료(data/fuel.json)에는 남겨도 사용자 화면 표기는 없어야 한다.
