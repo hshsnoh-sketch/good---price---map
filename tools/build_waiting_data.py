@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tasty.json 에 주말 4회차 웨이팅 실측(토·일 점심·저녁)을 반영한다.
+"""tasty.json 에 주말 8회차 웨이팅 실측(2026-12-12~12-20 토·일 점심·저녁)을 반영한다.
 
-- 점심 최대 = 1회차(토 점심)·3회차(일 점심) 중 큰 값, 저녁 최대 = 2회차(토 저녁)·4회차(일 저녁) 중 큰 값
-- downloads/waiting-peak-records.json : 155곳 전수 실측(1·3회차 점심, 2·4회차 저녁)
+- 점심 최대 = 토·일 점심(1·3·5·7회차) 중 큰 값, 저녁 최대 = 토·일 저녁(2·4·6·8회차) 중 큰 값
+- downloads/waiting-peak-records.json : 토·일 4일 전수 실측(회차별 155~156곳)
 - downloads/waiting-cheonan-asan.json : 캐치테이블 114 + 테이블링 41 매장 주소·좌표·업종·전화
 - 좌표·도로명주소는 카카오 place/지오코딩으로 다시 검증한 값으로 덮어쓴다(추정 좌표 금지).
 """
@@ -95,6 +95,20 @@ V = {
     '서가장인곱창 본점': ('천안시 동남구 터미널9길 12', 36.8229193955872, 127.153804694041, '0415225595', '신부동', 'kakao-place'),
     'TSG통삼국 신불당점': ('천안시 서북구 불당32길 3-9', 36.8087681, 127.1051745, '', '불당동', 'platform-geocode'),
     '도온돈 본점': ('천안시 서북구 오성로 3', 36.8306618201499, 127.127847403046, '0414170576', '성정동', 'kakao-place'),
+    # ── 5~8회차(12-19·12-20)에서 3팀 이상으로 새로 확인된 매장 (카카오맵 2026-12-21 확인) ──
+    '가희양꼬치 신불당점': ('천안시 서북구 불당33길 33', 36.81188047, 127.10733103, '0415542588', '불당동', 'kakao-place'),
+    '거창숯불쪽갈비 아산점': ('아산시 탕정면 탕정면로8번길 33-11', 36.7977613, 127.05921553, '', '탕정면', 'kakao-place'),
+    '다로씨': ('아산시 탕정면 매곡한들10길 13', 36.78418107, 127.08131847, '0415333927', '탕정면', 'kakao-place'),
+    '반지하 불당점': ('천안시 서북구 불당22대로 86', 36.81558252, 127.10800416, '', '불당동', 'kakao-place'),
+    '봄담아 천안동남점': ('천안시 동남구 풍세로 712', 36.77314493, 127.14047761, '0415791232', '구룡동', 'kakao-place'),
+    '불당해물점빵': ('천안시 서북구 불당33길 33', 36.81190841, 127.1073277, '050713244490', '불당동', 'kakao-place'),
+    '삼쿡시대 법원점': ('천안시 동남구 청수14로 66', 36.78431059, 127.15364236, '050714557712', '청당동', 'kakao-place'),
+    '스시이안앤 천안신부점': ('천안시 동남구 먹거리4길 11', 36.8177969, 127.15633413, '', '신부동', 'kakao-place'),
+    '진원소우 아산테크노밸리점': ('아산시 둔포면 아산밸리중앙로 96', 36.92331694, 127.05841462, '0415312292', '둔포면', 'kakao-place'),
+    '촌장골': ('아산시 아산로141번길 4', 36.79327023, 126.99246628, '0415410801', '실옥동', 'kakao-place'),
+    '텟펜': ('천안시 서북구 불당31길 46', 36.81058167, 127.10462839, '01073342006', '불당동', 'kakao-place'),
+    '풍장닭갈비': ('천안시 서북구 불당26로 100-10', 36.81689271, 127.10703205, '0415618053', '불당동', 'kakao-place'),
+    '한성횟집 본점': ('천안시 서북구 봉정로 396', 36.83730842, 127.14582238, '0415666223', '두정동', 'kakao-place'),
 }
 
 # 업종(플랫폼 표기) → tasty.json 의 5분류
@@ -118,12 +132,16 @@ def _maxvals(vals):
     return max(got) if got else None
 
 
+LUNCH_RUNS = (1, 3, 5, 7)   # 토 점심(1)·일 점심(3)·토 점심(5)·일 점심(7)
+DINNER_RUNS = (2, 4, 6, 8)  # 토 저녁(2)·일 저녁(4)·토 저녁(6)·일 저녁(8)
+
+
 def lmax_of(s):
-    return _maxvals([runval(s, 1), runval(s, 3)]) or 0
+    return _maxvals([runval(s, r) for r in LUNCH_RUNS]) or 0
 
 
 def dmax_of(s):
-    return _maxvals([runval(s, 2), runval(s, 4)]) or 0
+    return _maxvals([runval(s, r) for r in DINNER_RUNS]) or 0
 
 
 lunch_shops = [s for s in PEAK['shops'] if lmax_of(s) >= 3]
@@ -131,10 +149,11 @@ dinner_shops = [s for s in PEAK['shops'] if dmax_of(s) >= 3]
 targets = {}
 for s in lunch_shops + dinner_shops:
     targets[s['name']] = s
-assert len(targets) == 64, len(targets)
+assert len(targets) == 80, len(targets)
 
-LUNCH_WIN = '토 12:37~12:52 · 일 12:33~12:39'
-DINNER_WIN = '토 18:36~18:41 · 일 18:33~18:37'
+LUNCH_WIN = '토 12:35~12:55 · 일 12:33~12:40'
+DINNER_WIN = '토 18:36~18:50 · 일 18:33~18:37'
+OBSERVED_DAY = '2026-12-12(토)·12-13(일)·12-19(토)·12-20(일)'
 
 rs = TASTY['restaurants']
 by_name = {}
@@ -146,8 +165,8 @@ next_id = max(int(x[1:]) for x in used_ids) + 1
 added, merged = [], []
 for name, shop in targets.items():
     pf, rec = REC[norm(name)]
-    lmax = _maxvals([runval(shop, 1), runval(shop, 3)])
-    dmax = _maxvals([runval(shop, 2), runval(shop, 4)])
+    lmax = _maxvals([runval(shop, r) for r in LUNCH_RUNS])
+    dmax = _maxvals([runval(shop, r) for r in DINNER_RUNS])
     waiting = {
         'lunch_max': lmax,
         'dinner_max': dmax,
@@ -158,16 +177,23 @@ for name, shop in targets.items():
         'lunch_at': LUNCH_WIN if lmax else '',
         'dinner_at': DINNER_WIN if dmax else '',
         'unit': '팀',
-        'observed_day': '2026-12-12(토)·12-13(일)',
+        'observed_day': OBSERVED_DAY,
         'runs': {
-            'lunch': {'1': runval(shop, 1), '3': runval(shop, 3)},
-            'dinner': {'2': runval(shop, 2), '4': runval(shop, 4)},
+            'lunch': {str(r): runval(shop, r) for r in LUNCH_RUNS},
+            'dinner': {str(r): runval(shop, r) for r in DINNER_RUNS},
         },
     }
     hit = by_name.get(norm(name))
     if hit:
         r = hit[0]
         r['waiting'] = waiting
+        # 12-21 카카오맵 재확인: 기존 좌표·전화가 어긋난 곳은 바로잡는다
+        if name == '올웨이즈샤브 천안성성점':
+            r['lat'], r['lng'] = 36.842234, 127.125287
+            r['tel'] = '0415659697'
+            r['geo'] = 'kakao-place'
+        elif name == '심도' and not r.get('tel'):
+            r['tel'] = '01037112392'
         merged.append(r['name'])
         continue
     road, lat, lng, tel, dong, geo = V[name]
@@ -224,19 +250,20 @@ c['waitingTotal'] = len(targets)
 c['waitingLunch'] = len(lunch_shops)
 c['waitingDinner'] = len(dinner_shops)
 c['waitingAdded'] = len(added)
-m['built'] = '2026-12-13'
+m['built'] = '2026-12-21'
 m['waiting'] = {
     'title': '주말 피크타임 웨이팅(원격 줄서기) 실측',
     'criteria': '주말(토·일) 점심·저녁 피크타임에 실제 대기 3팀 이상 발생한 매장',
-    'method': '캐치테이블·테이블링 천안·아산 웨이팅 매장 155곳(캐치테이블 114 · 테이블링 41)을 2026-12-12(토)·13(일) 점심 12:30 · 저녁 18:30에 4회 전수 조회해 시간대별 최대 대기 팀 수를 기록',
+    'method': '캐치테이블·테이블링 천안·아산 웨이팅 매장(회차별 155~156곳 · 캐치테이블 114→115 · 테이블링 41)을 2026-12-12(토)~12-20(일) 토·일 4일 점심 12:30 · 저녁 18:30에 8회 전수 조회해 시간대별 최대 대기 팀 수를 기록',
     'runs': [
-        {'run': 1, 'label': '2026-12-12(토) 점심', 'observed': '12:37~12:52', 'shops': 155, 'failed': 0},
-        {'run': 2, 'label': '2026-12-12(토) 저녁', 'observed': '18:36~18:41', 'shops': 155, 'failed': 0},
-        {'run': 3, 'label': '2026-12-13(일) 점심', 'observed': '12:33~12:39', 'shops': 155, 'failed': 0},
-        {'run': 4, 'label': '2026-12-13(일) 저녁', 'observed': '18:33~18:37', 'shops': 155, 'failed': 0},
+        {'run': r['run'], 'label': r['label'],
+         'observed': r['observedAt'].split(' ', 1)[1],
+         'shops': r['catchtable']['shops'] + r['tabling']['shops'],
+         'failed': r['catchtable'].get('failed', 0) + r['tabling'].get('failed', 0)}
+        for r in PEAK['meta']['runs']
     ],
     'unit': '팀',
-    'update': '주말(토·일) 실측 데이터를 누적해 매월 1일 정기 업데이트',
+    'update': '주말(토·일) 실측 데이터를 누적해 매주 일요일 저녁 8시(20:00) 정기 업데이트',
     'sources': [
         {'name': '캐치테이블 웹앱 — 천안/아산 웨이팅 매장 카드의 현재 대기 팀 수', 'url': 'https://app.catchtable.co.kr/ct/map/search-map?location=CAT044001&locationLabel=%EC%B2%9C%EC%95%88%2F%EC%95%84%EC%82%B0&serviceType=WAITING'},
         {'name': '테이블링 매장 API — waitingCount·원격줄서기 상태', 'url': 'https://www.tabling.co.kr/'},

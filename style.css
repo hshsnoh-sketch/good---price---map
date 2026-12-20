@@ -494,7 +494,7 @@ body.is-list .list-pane{max-width:880px;margin:0 auto;width:100%;border-right:0}
 .sw--matjip{background:var(--matjip)} .sw--best{background:var(--best)}
 .sw--hyg{background:var(--hyg)} .sw--blue{background:var(--blue)} .sw--disc{background:var(--disc)}
 .sw--tv{background:var(--tv)}
-/* 웨이팅맛집(점심·저녁) — 2026-12-12(토)·13(일) 피크타임 4회 실측 */
+/* 웨이팅맛집(점심·저녁) — 2026-12-12(토)~12-20(일) 토·일 피크타임 8회 실측 */
 .tchip.is-on.tchip--wait{background:var(--wait);border-color:var(--wait)}
 .tchip.is-on.tchip--wait-l{background:var(--wait-l);border-color:var(--wait-l);color:#fff}
 .tchip.is-on.tchip--wait-d{background:var(--wait-d);border-color:var(--wait-d);color:#fff}
