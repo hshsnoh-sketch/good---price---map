@@ -269,7 +269,7 @@
       "applyUrl": "https://forms.gle/XTnEtYx66NSn94hB6",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-21T08:15:00+09:00",
       "source": "https://data.mafra.go.kr/bbs/notice/indexNoticeView.do?bbs_no=852"
     }
