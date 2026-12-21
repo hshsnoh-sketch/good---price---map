@@ -254,7 +254,7 @@ m['built'] = '2026-12-21'
 m['waiting'] = {
     'title': '주말 피크타임 웨이팅(원격 줄서기) 실측',
     'criteria': '주말(토·일) 점심·저녁 피크타임에 실제 대기 3팀 이상 발생한 매장',
-    'method': '캐치테이블·테이블링 천안·아산 웨이팅 매장(회차별 155~156곳 · 캐치테이블 114→115 · 테이블링 41)을 2026-12-12(토)~12-20(일) 토·일 4일 점심 12:30 · 저녁 18:30에 8회 전수 조회해 시간대별 최대 대기 팀 수를 기록',
+    'method': '캐치테이블·테이블링 천안·아산 매장을 매주 토·일 점심(12:30)·저녁(18:30) 실측해 시간대별 최대 대기 팀 수를 기록',
     'runs': [
         {'run': r['run'], 'label': r['label'],
          'observed': r['observedAt'].split(' ', 1)[1],
@@ -263,7 +263,7 @@ m['waiting'] = {
         for r in PEAK['meta']['runs']
     ],
     'unit': '팀',
-    'update': '주말(토·일) 실측 데이터를 누적해 매주 일요일 저녁 8시(20:00) 정기 업데이트',
+    'update': '매주 토·일 실측 데이터를 반영',
     'sources': [
         {'name': '캐치테이블 웹앱 — 천안/아산 웨이팅 매장 카드의 현재 대기 팀 수', 'url': 'https://app.catchtable.co.kr/ct/map/search-map?location=CAT044001&locationLabel=%EC%B2%9C%EC%95%88%2F%EC%95%84%EC%82%B0&serviceType=WAITING'},
         {'name': '테이블링 매장 API — waitingCount·원격줄서기 상태', 'url': 'https://www.tabling.co.kr/'},
