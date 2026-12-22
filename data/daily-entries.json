@@ -251,7 +251,7 @@
       "applyUrl": "https://kepcoquiz.kr/",
       "announceDate": "2027-01-07",
       "announceNote": "당첨자 개별 문자 연락 및 기프티콘 발송",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-22T08:15:00+09:00",
       "source": "https://kepcoquiz.kr/"
     },
@@ -269,7 +269,7 @@
       "applyUrl": "https://form.naver.com/response/1sMoU0ZbSt3",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-22T08:15:00+09:00",
       "source": "https://info.korail.com/info/selectBbsNttView.do?bbsNo=199&key=911&nttNo=27715"
     }
