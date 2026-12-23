@@ -5,14 +5,14 @@
   "source": "한국석유공사 오피넷",
   "sourceName": "오피넷 싼 주유소 찾기 (지역별 조회)",
   "sourceUrl": "https://www.opinet.co.kr/searRgSelect.do",
-  "collectedAt": "2026-12-23T08:36:02+09:00",
-  "priceLatest": "2026-12-23 08:16:04",
+  "collectedAt": "2026-12-24T08:35:42+09:00",
+  "priceLatest": "2026-12-24 07:59:59",
   "counts": {
    "total": 267,
    "서북구": 75,
    "동남구": 84,
    "아산시": 108,
-   "gasoline": 266,
+   "gasoline": 265,
    "diesel": 267,
    "premium": 46,
    "kerosene": 140,
@@ -22,27 +22,27 @@
   },
   "stats": {
    "gasoline": {
-    "count": 266,
+    "count": 265,
     "min": 1759,
-    "avg": 1812.2,
+    "avg": 1811.5,
     "max": 2098
    },
    "diesel": {
     "count": 267,
-    "min": 1748,
-    "avg": 1805.2,
+    "min": 1747,
+    "avg": 1803.8,
     "max": 2045
    },
    "premium": {
     "count": 46,
     "min": 2115,
-    "avg": 2218.8,
+    "avg": 2212.8,
     "max": 2415
    },
    "kerosene": {
     "count": 140,
     "min": 1420,
-    "avg": 1554.3,
+    "avg": 1550.4,
     "max": 1750
    }
   },
@@ -52,13 +52,13 @@
     "gasoline": {
      "count": 75,
      "min": 1759,
-     "avg": 1800.9,
+     "avg": 1800.5,
      "max": 2098
     },
     "diesel": {
      "count": 75,
      "min": 1752,
-     "avg": 1794.1,
+     "avg": 1793.7,
      "max": 2045
     },
     "self": 57,
@@ -69,14 +69,14 @@
     "count": 84,
     "gasoline": {
      "count": 84,
-     "min": 1764,
-     "avg": 1812.1,
+     "min": 1763,
+     "avg": 1810.4,
      "max": 1944
     },
     "diesel": {
      "count": 84,
-     "min": 1748,
-     "avg": 1804.9,
+     "min": 1747,
+     "avg": 1802.7,
      "max": 1933
     },
     "self": 58,
@@ -86,15 +86,15 @@
    "아산시": {
     "count": 108,
     "gasoline": {
-     "count": 107,
-     "min": 1764,
+     "count": 106,
+     "min": 1765,
      "avg": 1820.1,
      "max": 1979
     },
     "diesel": {
      "count": 108,
-     "min": 1758,
-     "avg": 1813.1,
+     "min": 1754,
+     "avg": 1811.8,
      "max": 1969
     },
     "self": 71,
@@ -122,13 +122,13 @@
     "gasoline": 1759,
     "diesel": 1754,
     "premium": null,
-    "kerosene": 1500
+    "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:47:03",
-    "diesel": "2026-12-23 00:48:16",
+    "gasoline": "2026-12-24 00:42:36",
+    "diesel": "2026-12-24 00:19:13",
     "premium": null,
-    "kerosene": "2026-12-21 16:03:19"
+    "kerosene": "2026-12-23 11:15:14"
    },
    "self": true,
    "carWash": true,
@@ -155,8 +155,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 02:12:33",
-    "diesel": "2026-12-23 02:12:34",
+    "gasoline": "2026-12-24 00:59:00",
+    "diesel": "2026-12-24 00:58:33",
     "premium": null,
     "kerosene": null
    },
@@ -200,6 +200,96 @@
    "lng": 127.21733
   },
   {
+   "id": "A0016062",
+   "name": "㈜서부탑주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 서부대로 596",
+   "phone": "041-577-8951",
+   "prices": {
+    "gasoline": 1764,
+    "diesel": 1764,
+    "premium": 2125,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 07:32:14",
+    "diesel": "2026-12-24 07:32:14",
+    "premium": "2026-12-24 07:32:14",
+    "kerosene": "2026-12-24 07:32:14"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.820486,
+   "lng": 127.131786
+  },
+  {
+   "id": "A0001991",
+   "name": "비타민 스테이션 ㈜제이메시비타민지점",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구  쌍용대로 220",
+   "phone": "041-577-1151",
+   "prices": {
+    "gasoline": 1764,
+    "diesel": 1764,
+    "premium": 2125,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:57:42",
+    "diesel": "2026-12-24 00:59:50",
+    "premium": "2026-12-23 20:37:39",
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.816935,
+   "lng": 127.135546
+  },
+  {
+   "id": "A0016123",
+   "name": "선영셀프주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 백석로 248",
+   "phone": "041-577-5533",
+   "prices": {
+    "gasoline": 1764,
+    "diesel": 1764,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 07:53:08",
+    "diesel": "2026-12-24 07:53:08",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.818232,
+   "lng": 127.13718
+  },
+  {
    "id": "A0011966",
    "name": "신창에너지㈜직영 천안셀프주유소",
    "brand": "S-OIL",
@@ -215,8 +305,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:10:34",
-    "diesel": "2026-12-22 23:20:51",
+    "gasoline": "2026-12-23 23:16:08",
+    "diesel": "2026-12-23 23:19:45",
     "premium": null,
     "kerosene": null
    },
@@ -275,9 +365,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 15:55:08",
-    "diesel": "2026-12-22 15:55:08",
-    "premium": "2026-12-22 09:09:32",
+    "gasoline": "2026-12-23 23:52:57",
+    "diesel": "2026-12-23 22:15:42",
+    "premium": "2026-12-23 22:07:46",
     "kerosene": null
    },
    "self": true,
@@ -305,9 +395,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:17:01",
-    "diesel": "2026-12-22 15:55:25",
-    "premium": "2026-12-22 09:09:21",
+    "gasoline": "2026-12-23 23:35:56",
+    "diesel": "2026-12-23 22:24:45",
+    "premium": "2026-12-24 00:12:25",
     "kerosene": null
    },
    "self": true,
@@ -320,64 +410,34 @@
    "lng": 127.134768
   },
   {
-   "id": "A0001991",
-   "name": "비타민 스테이션 ㈜제이메시비타민지점",
+   "id": "A0015961",
+   "name": "굿모닝주유소",
    "brand": "HD현대오일뱅크",
    "brandCode": "HDO",
    "city": "천안",
    "district": "서북구",
-   "address": "충남 천안시 서북구  쌍용대로 220",
-   "phone": "041-577-1151",
+   "address": "충남 천안시 서북구 봉정로 246",
+   "phone": "041-571-5159",
    "prices": {
     "gasoline": 1768,
     "diesel": 1768,
-    "premium": 2125,
+    "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:57:11",
-    "diesel": "2026-12-23 00:12:45",
-    "premium": "2026-12-22 21:19:22",
+    "gasoline": "2026-12-24 00:56:38",
+    "diesel": "2026-12-24 00:59:22",
+    "premium": null,
     "kerosene": null
    },
-   "self": true,
+   "self": false,
    "carWash": true,
    "open24": false,
    "maintenance": false,
    "convenience": false,
    "kpetro": false,
-   "lat": 36.816935,
-   "lng": 127.135546
-  },
-  {
-   "id": "A0016123",
-   "name": "선영셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 백석로 248",
-   "phone": "041-577-5533",
-   "prices": {
-    "gasoline": 1768,
-    "diesel": 1768,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:46:50",
-    "diesel": "2026-12-23 00:46:36",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.818232,
-   "lng": 127.13718
+   "lat": 36.823931,
+   "lng": 127.144327
   },
   {
    "id": "A0016029",
@@ -395,10 +455,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:58:20",
-    "diesel": "2026-12-22 18:58:20",
+    "gasoline": "2026-12-23 23:20:58",
+    "diesel": "2026-12-23 20:30:39",
     "premium": null,
-    "kerosene": "2026-12-22 18:58:21"
+    "kerosene": "2026-12-23 14:55:55"
    },
    "self": true,
    "carWash": true,
@@ -408,6 +468,36 @@
    "kpetro": false,
    "lat": 36.848399,
    "lng": 127.155021
+  },
+  {
+   "id": "A0016038",
+   "name": "왕대박셀프주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성정9길 23-29 (성정동)",
+   "phone": "041-553-5149",
+   "prices": {
+    "gasoline": 1768,
+    "diesel": 1789,
+    "premium": 2125,
+    "kerosene": 1650
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:58:52",
+    "diesel": "2026-12-23 23:10:42",
+    "premium": "2026-12-24 00:30:28",
+    "kerosene": "2026-12-23 13:42:31"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.81669,
+   "lng": 127.142183
   },
   {
    "id": "A0016260",
@@ -455,8 +545,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:49:17",
-    "diesel": "2026-12-22 23:49:17",
+    "gasoline": "2026-12-24 00:34:50",
+    "diesel": "2026-12-23 23:10:06",
     "premium": null,
     "kerosene": null
    },
@@ -485,8 +575,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 06:28:26",
-    "diesel": "2026-12-23 00:17:43",
+    "gasoline": "2026-12-24 00:11:48",
+    "diesel": "2026-12-24 00:05:10",
     "premium": null,
     "kerosene": null
    },
@@ -515,7 +605,7 @@
     "kerosene": 1480
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:37:17",
+    "gasoline": "2026-12-23 17:07:56",
     "diesel": "2026-12-23 05:50:40",
     "premium": null,
     "kerosene": "2026-12-22 14:52:07"
@@ -528,66 +618,6 @@
    "kpetro": false,
    "lat": 36.906741,
    "lng": 127.169596
-  },
-  {
-   "id": "A0016062",
-   "name": "㈜서부탑주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 서부대로 596",
-   "phone": "041-577-8951",
-   "prices": {
-    "gasoline": 1774,
-    "diesel": 1774,
-    "premium": 2198,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:58:44",
-    "diesel": "2026-12-23 00:45:51",
-    "premium": "2026-12-23 00:45:21",
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.820486,
-   "lng": 127.131786
-  },
-  {
-   "id": "A0015961",
-   "name": "굿모닝주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 봉정로 246",
-   "phone": "041-571-5159",
-   "prices": {
-    "gasoline": 1774,
-    "diesel": 1774,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:56:27",
-    "diesel": "2026-12-23 00:35:54",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.823931,
-   "lng": 127.144327
   },
   {
    "id": "A0015674",
@@ -605,8 +635,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:38:39",
-    "diesel": "2026-12-22 23:29:17",
+    "gasoline": "2026-12-23 23:50:14",
+    "diesel": "2026-12-23 23:43:00",
     "premium": null,
     "kerosene": null
    },
@@ -635,9 +665,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:46:04",
-    "diesel": "2026-12-23 00:58:53",
-    "premium": "2026-12-23 00:06:33",
+    "gasoline": "2026-12-24 00:52:15",
+    "diesel": "2026-12-24 00:57:05",
+    "premium": "2026-12-23 23:27:21",
     "kerosene": null
    },
    "self": true,
@@ -648,36 +678,6 @@
    "kpetro": true,
    "lat": 36.853674,
    "lng": 127.1809
-  },
-  {
-   "id": "A0016038",
-   "name": "왕대박셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 성정9길 23-29 (성정동)",
-   "phone": "041-553-5149",
-   "prices": {
-    "gasoline": 1774,
-    "diesel": 1789,
-    "premium": 2198,
-    "kerosene": 1650
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:53:54",
-    "diesel": "2026-12-22 23:15:47",
-    "premium": "2026-12-22 23:11:30",
-    "kerosene": "2026-12-22 17:42:54"
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.81669,
-   "lng": 127.142183
   },
   {
    "id": "A0015980",
@@ -695,10 +695,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:18:11",
-    "diesel": "2026-12-22 22:31:03",
-    "premium": "2026-12-22 21:52:06",
-    "kerosene": "2026-12-22 14:39:04"
+    "gasoline": "2026-12-24 00:44:21",
+    "diesel": "2026-12-23 22:04:54",
+    "premium": "2026-12-24 00:44:27",
+    "kerosene": "2026-12-23 08:08:49"
    },
    "self": true,
    "carWash": true,
@@ -725,8 +725,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:49:16",
-    "diesel": "2026-12-23 00:42:29",
+    "gasoline": "2026-12-24 00:39:13",
+    "diesel": "2026-12-24 00:28:00",
     "premium": null,
     "kerosene": null
    },
@@ -755,10 +755,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:54:03",
-    "diesel": "2026-12-22 22:02:07",
+    "gasoline": "2026-12-24 00:46:02",
+    "diesel": "2026-12-24 00:37:24",
     "premium": null,
-    "kerosene": "2026-12-22 16:45:57"
+    "kerosene": "2026-12-23 19:49:48"
    },
    "self": true,
    "carWash": true,
@@ -780,13 +780,13 @@
    "phone": "041-558-5189",
    "prices": {
     "gasoline": 1778,
-    "diesel": 1778,
+    "diesel": 1768,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-16 10:06:37",
-    "diesel": "2026-12-16 10:06:37",
+    "gasoline": "2026-12-23 09:18:01",
+    "diesel": "2026-12-23 10:47:21",
     "premium": null,
     "kerosene": null
    },
@@ -815,8 +815,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:27:59",
-    "diesel": "2026-12-22 22:16:47",
+    "gasoline": "2026-12-23 23:50:22",
+    "diesel": "2026-12-23 23:46:33",
     "premium": null,
     "kerosene": null
    },
@@ -828,6 +828,36 @@
    "kpetro": false,
    "lat": 36.845203,
    "lng": 127.155021
+  },
+  {
+   "id": "A0015643",
+   "name": "㈜오앤유에너지 선녀주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "천안",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 천안대로 1394",
+   "phone": "041-581-0979",
+   "prices": {
+    "gasoline": 1779,
+    "diesel": 1759,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-23 12:05:32",
+    "diesel": "2026-12-23 12:05:32",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.865172,
+   "lng": 127.150086
   },
   {
    "id": "A0009976",
@@ -845,8 +875,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:32:30",
-    "diesel": "2026-12-23 00:08:15",
+    "gasoline": "2026-12-24 00:14:11",
+    "diesel": "2026-12-24 00:24:20",
     "premium": null,
     "kerosene": null
    },
@@ -875,10 +905,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:05:19",
-    "diesel": "2026-12-22 19:30:51",
+    "gasoline": "2026-12-23 20:23:27",
+    "diesel": "2026-12-23 22:04:35",
     "premium": null,
-    "kerosene": "2026-12-22 20:26:08"
+    "kerosene": "2026-12-23 14:06:57"
    },
    "self": false,
    "carWash": false,
@@ -905,10 +935,10 @@
     "kerosene": 1490
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:49:43",
-    "diesel": "2026-12-22 19:53:15",
+    "gasoline": "2026-12-23 20:39:20",
+    "diesel": "2026-12-23 18:41:32",
     "premium": null,
-    "kerosene": "2026-12-22 18:17:36"
+    "kerosene": "2026-12-23 15:46:26"
    },
    "self": false,
    "carWash": false,
@@ -918,36 +948,6 @@
    "kpetro": false,
    "lat": 36.923286,
    "lng": 127.119303
-  },
-  {
-   "id": "A0015643",
-   "name": "㈜오앤유에너지 선녀주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "천안",
-   "district": "서북구",
-   "address": "충남 천안시 서북구 천안대로 1394",
-   "phone": "041-581-0979",
-   "prices": {
-    "gasoline": 1784,
-    "diesel": 1770,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-16 09:29:56",
-    "diesel": "2026-12-16 09:29:56",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.865172,
-   "lng": 127.150086
   },
   {
    "id": "A0016122",
@@ -962,13 +962,13 @@
     "gasoline": 1784,
     "diesel": 1774,
     "premium": null,
-    "kerosene": 1500
+    "kerosene": 1480
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:58:09",
-    "diesel": "2026-12-22 20:09:12",
+    "gasoline": "2026-12-23 20:53:21",
+    "diesel": "2026-12-23 21:00:33",
     "premium": null,
-    "kerosene": "2026-12-22 17:17:18"
+    "kerosene": "2026-12-23 15:57:14"
    },
    "self": true,
    "carWash": true,
@@ -995,10 +995,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:52:56",
-    "diesel": "2026-12-22 12:51:40",
-    "premium": "2026-12-22 22:47:05",
-    "kerosene": "2026-12-20 10:01:35"
+    "gasoline": "2026-12-23 23:56:24",
+    "diesel": "2026-12-23 23:40:23",
+    "premium": "2026-12-24 00:13:08",
+    "kerosene": "2026-12-23 14:00:26"
    },
    "self": true,
    "carWash": true,
@@ -1025,10 +1025,10 @@
     "kerosene": 1480
    },
    "priceUpdated": {
-    "gasoline": "2026-12-16 23:03:59",
-    "diesel": "2026-12-16 23:03:58",
+    "gasoline": "2026-12-23 09:25:12",
+    "diesel": "2026-12-23 09:25:12",
     "premium": null,
-    "kerosene": "2026-12-16 23:03:59"
+    "kerosene": "2026-12-23 09:25:12"
    },
    "self": true,
    "carWash": false,
@@ -1055,9 +1055,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:44:55",
-    "diesel": "2026-12-22 21:42:53",
-    "premium": "2026-12-22 21:31:01",
+    "gasoline": "2026-12-23 22:45:05",
+    "diesel": "2026-12-23 22:08:50",
+    "premium": "2026-12-23 21:49:18",
     "kerosene": null
    },
    "self": true,
@@ -1085,10 +1085,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:51:06",
-    "diesel": "2026-12-22 21:44:44",
+    "gasoline": "2026-12-23 21:46:19",
+    "diesel": "2026-12-23 21:45:13",
     "premium": null,
-    "kerosene": "2026-12-22 17:03:44"
+    "kerosene": "2026-12-23 19:56:34"
    },
    "self": true,
    "carWash": true,
@@ -1115,8 +1115,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:37:55",
-    "diesel": "2026-12-22 21:16:34",
+    "gasoline": "2026-12-24 00:15:02",
+    "diesel": "2026-12-23 21:49:07",
     "premium": null,
     "kerosene": null
    },
@@ -1145,8 +1145,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:31:23",
-    "diesel": "2026-12-22 22:01:21",
+    "gasoline": "2026-12-23 22:23:03",
+    "diesel": "2026-12-24 00:34:10",
     "premium": null,
     "kerosene": null
    },
@@ -1170,15 +1170,15 @@
    "phone": "041-622-5189",
    "prices": {
     "gasoline": 1789,
-    "diesel": 1773,
+    "diesel": 1788,
     "premium": 2249,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:46:15",
-    "diesel": "2026-12-23 00:51:29",
-    "premium": "2026-12-22 23:55:44",
-    "kerosene": "2026-12-22 21:21:07"
+    "gasoline": "2026-12-24 00:43:54",
+    "diesel": "2026-12-23 23:41:19",
+    "premium": "2026-12-23 22:37:32",
+    "kerosene": "2026-12-23 22:28:31"
    },
    "self": true,
    "carWash": true,
@@ -1235,10 +1235,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:29:26",
-    "diesel": "2026-12-22 18:54:21",
+    "gasoline": "2026-12-23 18:44:16",
+    "diesel": "2026-12-23 19:18:18",
     "premium": null,
-    "kerosene": "2026-12-22 13:27:37"
+    "kerosene": "2026-12-23 14:27:59"
    },
    "self": true,
    "carWash": false,
@@ -1295,9 +1295,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 07:21:20",
-    "diesel": "2026-12-23 07:21:20",
-    "premium": "2026-12-23 07:21:20",
+    "gasoline": "2026-12-24 07:59:49",
+    "diesel": "2026-12-24 07:59:49",
+    "premium": "2026-12-24 07:59:49",
     "kerosene": null
    },
    "self": true,
@@ -1325,10 +1325,10 @@
     "kerosene": 1575
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 07:21:19",
-    "diesel": "2026-12-23 07:21:19",
-    "premium": "2026-12-23 07:21:19",
-    "kerosene": "2026-12-23 07:21:19"
+    "gasoline": "2026-12-24 07:59:49",
+    "diesel": "2026-12-24 07:59:49",
+    "premium": "2026-12-24 07:59:49",
+    "kerosene": "2026-12-24 07:59:49"
    },
    "self": true,
    "carWash": true,
@@ -1355,8 +1355,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:43:06",
-    "diesel": "2026-12-22 20:29:03",
+    "gasoline": "2026-12-23 20:24:54",
+    "diesel": "2026-12-23 20:23:58",
     "premium": null,
     "kerosene": null
    },
@@ -1385,8 +1385,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:58:26",
-    "diesel": "2026-12-22 20:25:45",
+    "gasoline": "2026-12-23 21:14:57",
+    "diesel": "2026-12-23 21:36:44",
     "premium": null,
     "kerosene": null
    },
@@ -1415,8 +1415,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:54:12",
-    "diesel": "2026-12-22 20:25:18",
+    "gasoline": "2026-12-23 20:25:46",
+    "diesel": "2026-12-23 20:36:44",
     "premium": null,
     "kerosene": null
    },
@@ -1475,8 +1475,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:17:01",
-    "diesel": "2026-12-22 21:26:36",
+    "gasoline": "2026-12-24 00:11:11",
+    "diesel": "2026-12-23 22:29:17",
     "premium": null,
     "kerosene": null
    },
@@ -1505,10 +1505,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:04:09",
-    "diesel": "2026-12-22 21:46:19",
+    "gasoline": "2026-12-23 22:08:45",
+    "diesel": "2026-12-23 21:50:34",
     "premium": null,
-    "kerosene": "2026-12-21 11:16:38"
+    "kerosene": "2026-12-23 21:19:21"
    },
    "self": true,
    "carWash": true,
@@ -1535,9 +1535,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:48:53",
-    "diesel": "2026-12-22 22:30:52",
-    "premium": "2026-12-22 22:16:51",
+    "gasoline": "2026-12-23 23:33:14",
+    "diesel": "2026-12-23 23:37:11",
+    "premium": "2026-12-23 23:49:18",
     "kerosene": null
    },
    "self": true,
@@ -1565,10 +1565,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:55:50",
-    "diesel": "2026-12-22 20:17:56",
+    "gasoline": "2026-12-23 20:51:56",
+    "diesel": "2026-12-23 20:23:58",
     "premium": null,
-    "kerosene": "2026-12-22 17:26:40"
+    "kerosene": "2026-12-23 16:47:46"
    },
    "self": true,
    "carWash": true,
@@ -1595,9 +1595,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:05:30",
-    "diesel": "2026-12-22 22:30:40",
-    "premium": "2026-12-22 21:38:49",
+    "gasoline": "2026-12-23 23:29:01",
+    "diesel": "2026-12-23 23:30:34",
+    "premium": "2026-12-23 20:44:56",
     "kerosene": null
    },
    "self": true,
@@ -1625,8 +1625,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:49:56",
-    "diesel": "2026-12-22 16:56:38",
+    "gasoline": "2026-12-23 18:37:35",
+    "diesel": "2026-12-23 16:12:59",
     "premium": null,
     "kerosene": null
    },
@@ -1685,8 +1685,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:35:22",
-    "diesel": "2026-12-22 18:05:55",
+    "gasoline": "2026-12-23 18:06:53",
+    "diesel": "2026-12-23 18:43:33",
     "premium": null,
     "kerosene": null
    },
@@ -1715,10 +1715,10 @@
     "kerosene": 1520
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:50:34",
-    "diesel": "2026-12-22 18:51:25",
+    "gasoline": "2026-12-23 18:56:43",
+    "diesel": "2026-12-23 18:26:35",
     "premium": null,
-    "kerosene": "2026-12-22 17:55:07"
+    "kerosene": "2026-12-23 17:24:38"
    },
    "self": true,
    "carWash": true,
@@ -1745,10 +1745,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:45:52",
-    "diesel": "2026-12-22 23:12:46",
+    "gasoline": "2026-12-24 00:53:52",
+    "diesel": "2026-12-23 20:20:02",
     "premium": null,
-    "kerosene": "2026-12-22 19:44:21"
+    "kerosene": "2026-12-23 14:28:35"
    },
    "self": true,
    "carWash": true,
@@ -1775,9 +1775,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:45:49",
-    "diesel": "2026-12-23 00:34:04",
-    "premium": "2026-12-22 23:16:42",
+    "gasoline": "2026-12-24 00:43:53",
+    "diesel": "2026-12-24 00:19:25",
+    "premium": "2026-12-23 23:42:57",
     "kerosene": null
    },
    "self": true,
@@ -1805,8 +1805,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:03:16",
-    "diesel": "2026-12-22 20:22:43",
+    "gasoline": "2026-12-23 22:16:12",
+    "diesel": "2026-12-23 18:17:24",
     "premium": null,
     "kerosene": null
    },
@@ -1835,10 +1835,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:50:24",
-    "diesel": "2026-12-22 18:15:57",
+    "gasoline": "2026-12-23 15:47:38",
+    "diesel": "2026-12-23 18:25:11",
     "premium": null,
-    "kerosene": "2026-12-22 09:59:03"
+    "kerosene": "2026-12-23 18:37:25"
    },
    "self": false,
    "carWash": false,
@@ -1865,10 +1865,10 @@
     "kerosene": 1520
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 07:21:18",
-    "diesel": "2026-12-23 07:21:18",
+    "gasoline": "2026-12-24 07:59:46",
+    "diesel": "2026-12-24 07:59:46",
     "premium": null,
-    "kerosene": "2026-12-23 07:21:18"
+    "kerosene": "2026-12-24 07:59:46"
    },
    "self": false,
    "carWash": false,
@@ -1955,10 +1955,10 @@
     "kerosene": 1520
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:45:16",
-    "diesel": "2026-12-22 19:30:32",
+    "gasoline": "2026-12-23 20:25:35",
+    "diesel": "2026-12-23 19:50:12",
     "premium": null,
-    "kerosene": "2026-12-22 16:37:15"
+    "kerosene": "2026-12-23 12:34:15"
    },
    "self": false,
    "carWash": true,
@@ -1985,8 +1985,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:51:09",
-    "diesel": "2026-12-22 22:38:09",
+    "gasoline": "2026-12-23 22:05:52",
+    "diesel": "2026-12-23 22:03:14",
     "premium": null,
     "kerosene": null
    },
@@ -2015,10 +2015,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:22:50",
-    "diesel": "2026-12-22 18:07:27",
+    "gasoline": "2026-12-23 18:13:47",
+    "diesel": "2026-12-23 18:49:14",
     "premium": null,
-    "kerosene": "2026-12-22 17:06:56"
+    "kerosene": "2026-12-23 16:16:16"
    },
    "self": false,
    "carWash": false,
@@ -2045,8 +2045,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:51:51",
-    "diesel": "2026-12-22 19:21:26",
+    "gasoline": "2026-12-23 19:38:12",
+    "diesel": "2026-12-23 20:27:45",
     "premium": null,
     "kerosene": null
    },
@@ -2075,8 +2075,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:43:48",
-    "diesel": "2026-12-22 22:42:06",
+    "gasoline": "2026-12-23 23:43:28",
+    "diesel": "2026-12-23 22:59:50",
     "premium": null,
     "kerosene": null
    },
@@ -2105,8 +2105,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:46:08",
-    "diesel": "2026-12-22 18:01:08",
+    "gasoline": "2026-12-23 18:26:30",
+    "diesel": "2026-12-23 17:58:41",
     "premium": null,
     "kerosene": null
    },
@@ -2135,10 +2135,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:42:35",
-    "diesel": "2026-12-22 21:40:37",
+    "gasoline": "2026-12-23 21:25:33",
+    "diesel": "2026-12-23 19:32:15",
     "premium": null,
-    "kerosene": "2026-12-22 08:57:06"
+    "kerosene": "2026-12-23 16:54:30"
    },
    "self": true,
    "carWash": true,
@@ -2165,8 +2165,8 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:07:34",
-    "diesel": "2026-12-22 12:27:29",
+    "gasoline": "2026-12-23 17:16:50",
+    "diesel": "2026-12-23 09:46:15",
     "premium": null,
     "kerosene": "2026-12-22 15:03:25"
    },
@@ -2195,10 +2195,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:58:44",
-    "diesel": "2026-12-22 17:48:19",
+    "gasoline": "2026-12-23 20:34:31",
+    "diesel": "2026-12-23 19:21:49",
     "premium": null,
-    "kerosene": "2026-12-22 15:59:37"
+    "kerosene": "2026-12-23 15:13:10"
    },
    "self": false,
    "carWash": false,
@@ -2225,10 +2225,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:05:09",
-    "diesel": "2026-12-22 20:06:29",
+    "gasoline": "2026-12-23 18:07:13",
+    "diesel": "2026-12-23 19:24:02",
     "premium": null,
-    "kerosene": "2026-12-22 13:06:13"
+    "kerosene": "2026-12-23 15:41:01"
    },
    "self": true,
    "carWash": true,
@@ -2255,10 +2255,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:58:07",
-    "diesel": "2026-12-22 21:36:36",
+    "gasoline": "2026-12-23 19:13:57",
+    "diesel": "2026-12-23 20:47:57",
     "premium": null,
-    "kerosene": "2026-12-22 20:35:52"
+    "kerosene": "2026-12-23 15:07:14"
    },
    "self": false,
    "carWash": true,
@@ -2285,10 +2285,10 @@
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:54:43",
-    "diesel": "2026-12-22 19:41:10",
+    "gasoline": "2026-12-23 19:16:15",
+    "diesel": "2026-12-23 20:12:43",
     "premium": null,
-    "kerosene": "2026-12-22 17:45:16"
+    "kerosene": "2026-12-23 10:06:12"
    },
    "self": false,
    "carWash": true,
@@ -2315,10 +2315,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:19:11",
-    "diesel": "2026-12-22 18:18:31",
+    "gasoline": "2026-12-23 21:26:53",
+    "diesel": "2026-12-23 19:44:26",
     "premium": null,
-    "kerosene": "2026-12-22 18:18:11"
+    "kerosene": "2026-12-23 21:59:48"
    },
    "self": false,
    "carWash": true,
@@ -2345,8 +2345,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:26:30",
-    "diesel": "2026-12-23 00:26:20",
+    "gasoline": "2026-12-23 20:55:07",
+    "diesel": "2026-12-23 18:14:51",
     "premium": null,
     "kerosene": null
    },
@@ -2360,6 +2360,96 @@
    "lng": 127.128429
   },
   {
+   "id": "A0016224",
+   "name": "(주)대성제2주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 가마골1길 10 (신부동)",
+   "phone": "041-558-1240",
+   "prices": {
+    "gasoline": 1763,
+    "diesel": 1769,
+    "premium": null,
+    "kerosene": 1700
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:54:39",
+    "diesel": "2026-12-24 00:17:02",
+    "premium": null,
+    "kerosene": "2026-12-23 08:05:57"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.820978,
+   "lng": 127.163394
+  },
+  {
+   "id": "A0006842",
+   "name": "대성제5주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 청수로 135",
+   "phone": "041-555-5660",
+   "prices": {
+    "gasoline": 1763,
+    "diesel": 1759,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:30:09",
+    "diesel": "2026-12-24 00:10:47",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": true,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.794358,
+   "lng": 127.158641
+  },
+  {
+   "id": "A0016250",
+   "name": "아평주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 천안대로 784",
+   "phone": "041-000-0000",
+   "prices": {
+    "gasoline": 1763,
+    "diesel": 1749,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:48:50",
+    "diesel": "2026-12-24 00:35:20",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.81854,
+   "lng": 127.165109
+  },
+  {
    "id": "A0015671",
    "name": "다온주유소",
    "brand": "HD현대오일뱅크",
@@ -2370,13 +2460,13 @@
    "phone": "041-553-5189",
    "prices": {
     "gasoline": 1764,
-    "diesel": 1759,
+    "diesel": 1753,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:03:47",
-    "diesel": "2026-12-22 21:43:36",
+    "gasoline": "2026-12-24 00:50:37",
+    "diesel": "2026-12-23 23:31:22",
     "premium": null,
     "kerosene": null
    },
@@ -2390,34 +2480,64 @@
    "lng": 127.149219
   },
   {
-   "id": "A0016224",
-   "name": "(주)대성제2주유소",
+   "id": "A0016904",
+   "name": "진우11주유소",
    "brand": "GS칼텍스",
    "brandCode": "GSC",
    "city": "천안",
    "district": "동남구",
-   "address": "충남 천안시 동남구 가마골1길 10 (신부동)",
-   "phone": "041-558-1240",
+   "address": "충남 천안시 동남구 쌍용대로 175",
+   "phone": "041-578-9918",
    "prices": {
-    "gasoline": 1765,
-    "diesel": 1769,
+    "gasoline": 1764,
+    "diesel": 1764,
     "premium": null,
-    "kerosene": 1700
+    "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 08:05:57",
-    "diesel": "2026-12-22 23:57:20",
+    "gasoline": "2026-12-23 13:26:01",
+    "diesel": "2026-12-23 13:26:01",
     "premium": null,
-    "kerosene": "2026-12-23 08:05:57"
+    "kerosene": null
    },
    "self": true,
    "carWash": true,
-   "open24": true,
+   "open24": false,
    "maintenance": false,
    "convenience": false,
    "kpetro": false,
-   "lat": 36.820978,
-   "lng": 127.163394
+   "lat": 36.813102,
+   "lng": 127.133841
+  },
+  {
+   "id": "A0016189",
+   "name": "동일석유㈜천안동일주유소",
+   "brand": "SK에너지",
+   "brandCode": "SKE",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 천안대로 536 (구성동)",
+   "phone": "041-552-5166",
+   "prices": {
+    "gasoline": 1765,
+    "diesel": 1747,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 04:18:54",
+    "diesel": "2026-12-24 04:18:55",
+    "premium": "2026-12-24 04:18:54",
+    "kerosene": "2026-12-24 04:18:55"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.795902,
+   "lng": 127.165021
   },
   {
    "id": "A0009048",
@@ -2435,8 +2555,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:59:05",
-    "diesel": "2026-12-23 00:13:45",
+    "gasoline": "2026-12-23 23:56:27",
+    "diesel": "2026-12-24 00:40:24",
     "premium": null,
     "kerosene": null
    },
@@ -2448,66 +2568,6 @@
    "kpetro": false,
    "lat": 36.80688,
    "lng": 127.164017
-  },
-  {
-   "id": "A0016250",
-   "name": "아평주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 천안대로 784",
-   "phone": "041-000-0000",
-   "prices": {
-    "gasoline": 1767,
-    "diesel": 1754,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:53:45",
-    "diesel": "2026-12-23 00:46:13",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.81854,
-   "lng": 127.165109
-  },
-  {
-   "id": "A0016904",
-   "name": "진우11주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 쌍용대로 175",
-   "phone": "041-578-9918",
-   "prices": {
-    "gasoline": 1768,
-    "diesel": 1768,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 23:51:39",
-    "diesel": "2026-12-22 23:37:41",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.813102,
-   "lng": 127.133841
   },
   {
    "id": "A0016073",
@@ -2540,36 +2600,6 @@
    "lng": 127.126801
   },
   {
-   "id": "A0006842",
-   "name": "대성제5주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 청수로 135",
-   "phone": "041-555-5660",
-   "prices": {
-    "gasoline": 1769,
-    "diesel": 1765,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:05:32",
-    "diesel": "2026-12-22 18:03:15",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": true,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.794358,
-   "lng": 127.158641
-  },
-  {
    "id": "A0015525",
    "name": "대양석유㈜현진주유소",
    "brand": "SK에너지",
@@ -2585,9 +2615,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 09:33:54",
-    "diesel": "2026-12-22 09:33:54",
-    "premium": "2026-12-22 09:33:54",
+    "gasoline": "2026-12-23 23:14:47",
+    "diesel": "2026-12-23 23:11:09",
+    "premium": "2026-12-23 22:42:55",
     "kerosene": null
    },
    "self": true,
@@ -2598,36 +2628,6 @@
    "kpetro": false,
    "lat": 36.785776,
    "lng": 127.129838
-  },
-  {
-   "id": "A0016189",
-   "name": "동일석유㈜천안동일주유소",
-   "brand": "SK에너지",
-   "brandCode": "SKE",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 천안대로 536 (구성동)",
-   "phone": "041-552-5166",
-   "prices": {
-    "gasoline": 1769,
-    "diesel": 1748,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 08:16:03",
-    "diesel": "2026-12-23 08:16:03",
-    "premium": "2026-12-23 08:16:03",
-    "kerosene": "2026-12-23 08:16:04"
-   },
-   "self": true,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.795902,
-   "lng": 127.165021
   },
   {
    "id": "A0015501",
@@ -2645,9 +2645,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:24:34",
-    "diesel": "2026-12-23 00:10:31",
-    "premium": "2026-12-23 00:04:47",
+    "gasoline": "2026-12-23 23:45:15",
+    "diesel": "2026-12-23 23:34:12",
+    "premium": "2026-12-24 00:05:44",
     "kerosene": null
    },
    "self": false,
@@ -2675,9 +2675,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:46:20",
-    "diesel": "2026-12-22 23:31:15",
-    "premium": "2026-12-22 22:28:31",
+    "gasoline": "2026-12-23 21:44:21",
+    "diesel": "2026-12-23 20:57:52",
+    "premium": "2026-12-23 18:05:33",
     "kerosene": null
    },
    "self": true,
@@ -2688,6 +2688,36 @@
    "kpetro": false,
    "lat": 36.772401,
    "lng": 127.137004
+  },
+  {
+   "id": "A0016257",
+   "name": "서천안IC주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 광풍로 1687",
+   "phone": "041-567-5105",
+   "prices": {
+    "gasoline": 1769,
+    "diesel": 1764,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 03:59:48",
+    "diesel": "2026-12-24 03:59:49",
+    "premium": "2026-12-24 03:59:48",
+    "kerosene": "2026-12-24 03:59:49"
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.769372,
+   "lng": 127.142744
   },
   {
    "id": "A0016058",
@@ -2705,8 +2735,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:59:40",
-    "diesel": "2026-12-23 00:51:11",
+    "gasoline": "2026-12-24 00:33:01",
+    "diesel": "2026-12-24 00:30:53",
     "premium": null,
     "kerosene": null
    },
@@ -2718,6 +2748,96 @@
    "kpetro": false,
    "lat": 36.81328,
    "lng": 127.164456
+  },
+  {
+   "id": "A0015461",
+   "name": "필(Feel)충만주유소",
+   "brand": "GS칼텍스",
+   "brandCode": "GSC",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 광풍로 1795 (청당동)",
+   "phone": "041-554-5200",
+   "prices": {
+    "gasoline": 1769,
+    "diesel": 1764,
+    "premium": 2125,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-23 18:10:55",
+    "diesel": "2026-12-23 18:10:56",
+    "premium": "2026-12-23 18:10:55",
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.77882,
+   "lng": 127.144111
+  },
+  {
+   "id": "A0015784",
+   "name": "햇님주유소",
+   "brand": "SK에너지",
+   "brandCode": "SKE",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 충절로 461",
+   "phone": "041-551-0051",
+   "prices": {
+    "gasoline": 1769,
+    "diesel": 1753,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-23 21:57:34",
+    "diesel": "2026-12-23 21:33:24",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.781415,
+   "lng": 127.173036
+  },
+  {
+   "id": "A0016127",
+   "name": "㈜남영전구 천안(부산)주유소",
+   "brand": "알뜰(ex)",
+   "brandCode": "RTX",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 수신면 성남로 793-40",
+   "phone": "041-552-6367",
+   "prices": {
+    "gasoline": 1773,
+    "diesel": 1771,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:56:34",
+    "diesel": "2026-12-24 00:17:30",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": true,
+   "lat": 36.730649,
+   "lng": 127.265877
   },
   {
    "id": "A0016264",
@@ -2735,10 +2855,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:36:34",
-    "diesel": "2026-12-22 21:00:34",
+    "gasoline": "2026-12-23 23:20:47",
+    "diesel": "2026-12-24 00:55:13",
     "premium": null,
-    "kerosene": "2026-12-22 19:17:30"
+    "kerosene": "2026-12-23 14:52:02"
    },
    "self": true,
    "carWash": true,
@@ -2748,36 +2868,6 @@
    "kpetro": false,
    "lat": 36.740897,
    "lng": 127.128352
-  },
-  {
-   "id": "A0016257",
-   "name": "서천안IC주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 광풍로 1687",
-   "phone": "041-567-5105",
-   "prices": {
-    "gasoline": 1775,
-    "diesel": 1765,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 22:50:28",
-    "diesel": "2026-12-22 21:17:24",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.769372,
-   "lng": 127.142744
   },
   {
    "id": "A0015551",
@@ -2790,15 +2880,15 @@
    "phone": "041-555-5149",
    "prices": {
     "gasoline": 1775,
-    "diesel": 1765,
+    "diesel": 1750,
     "premium": 2115,
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:16:30",
-    "diesel": "2026-12-22 22:20:11",
-    "premium": "2026-12-23 00:37:37",
-    "kerosene": "2026-12-22 13:59:12"
+    "gasoline": "2026-12-24 00:13:06",
+    "diesel": "2026-12-24 00:59:46",
+    "premium": "2026-12-23 20:35:31",
+    "kerosene": "2026-12-23 17:21:47"
    },
    "self": true,
    "carWash": true,
@@ -2825,8 +2915,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:37:55",
-    "diesel": "2026-12-23 00:32:26",
+    "gasoline": "2026-12-23 23:52:14",
+    "diesel": "2026-12-23 22:19:04",
     "premium": null,
     "kerosene": null
    },
@@ -2840,34 +2930,34 @@
    "lng": 127.16992
   },
   {
-   "id": "A0015461",
-   "name": "필(Feel)충만주유소",
-   "brand": "GS칼텍스",
-   "brandCode": "GSC",
+   "id": "A0015559",
+   "name": "흑성주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
    "city": "천안",
    "district": "동남구",
-   "address": "충남 천안시 동남구 광풍로 1795 (청당동)",
-   "phone": "041-554-5200",
+   "address": "충남 천안시 동남구 목천읍 충절로 1175",
+   "phone": "041-557-3000",
    "prices": {
     "gasoline": 1775,
     "diesel": 1765,
-    "premium": 2195,
-    "kerosene": null
+    "premium": null,
+    "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:18:15",
-    "diesel": "2026-12-22 23:34:49",
-    "premium": "2026-12-22 22:31:53",
-    "kerosene": null
+    "gasoline": "2026-12-23 18:04:48",
+    "diesel": "2026-12-23 18:00:16",
+    "premium": null,
+    "kerosene": "2026-12-23 15:21:16"
    },
    "self": true,
-   "carWash": true,
+   "carWash": false,
    "open24": false,
    "maintenance": false,
    "convenience": false,
    "kpetro": false,
-   "lat": 36.77882,
-   "lng": 127.144111
+   "lat": 36.770084,
+   "lng": 127.23769
   },
   {
    "id": "A0001753",
@@ -2885,10 +2975,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:32:44",
-    "diesel": "2026-12-23 00:25:00",
-    "premium": "2026-12-22 22:58:30",
-    "kerosene": "2026-12-22 22:58:31"
+    "gasoline": "2026-12-23 16:33:53",
+    "diesel": "2026-12-23 16:33:53",
+    "premium": "2026-12-23 16:33:52",
+    "kerosene": "2026-12-23 16:33:53"
    },
    "self": true,
    "carWash": true,
@@ -2915,9 +3005,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:59:16",
-    "diesel": "2026-12-23 00:59:38",
-    "premium": "2026-12-22 23:32:28",
+    "gasoline": "2026-12-24 00:55:55",
+    "diesel": "2026-12-24 00:54:22",
+    "premium": "2026-12-23 22:02:05",
     "kerosene": null
    },
    "self": true,
@@ -2940,13 +3030,13 @@
    "phone": "041-522-5156",
    "prices": {
     "gasoline": 1779,
-    "diesel": 1748,
+    "diesel": 1747,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:29:36",
-    "diesel": "2026-12-23 07:15:36",
+    "gasoline": "2026-12-23 20:50:59",
+    "diesel": "2026-12-24 00:29:24",
     "premium": null,
     "kerosene": null
    },
@@ -2958,36 +3048,6 @@
    "kpetro": false,
    "lat": 36.818064,
    "lng": 127.165386
-  },
-  {
-   "id": "A0016127",
-   "name": "㈜남영전구 천안(부산)주유소",
-   "brand": "알뜰(ex)",
-   "brandCode": "RTX",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 수신면 성남로 793-40",
-   "phone": "041-552-6367",
-   "prices": {
-    "gasoline": 1779,
-    "diesel": 1771,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-23 00:48:45",
-    "diesel": "2026-12-23 00:26:59",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": true,
-   "lat": 36.730649,
-   "lng": 127.265877
   },
   {
    "id": "A0015648",
@@ -3005,8 +3065,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:00:54",
-    "diesel": "2026-12-22 18:00:10",
+    "gasoline": "2026-12-24 00:05:39",
+    "diesel": "2026-12-23 18:00:35",
     "premium": null,
     "kerosene": null
    },
@@ -3035,8 +3095,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:52:16",
-    "diesel": "2026-12-22 21:54:51",
+    "gasoline": "2026-12-24 00:27:30",
+    "diesel": "2026-12-23 23:03:02",
     "premium": null,
     "kerosene": null
    },
@@ -3048,36 +3108,6 @@
    "kpetro": false,
    "lat": 36.828105,
    "lng": 127.168667
-  },
-  {
-   "id": "A0015784",
-   "name": "햇님주유소",
-   "brand": "SK에너지",
-   "brandCode": "SKE",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 충절로 461",
-   "phone": "041-551-0051",
-   "prices": {
-    "gasoline": 1780,
-    "diesel": 1770,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 21:45:59",
-    "diesel": "2026-12-22 21:34:35",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.781415,
-   "lng": 127.173036
   },
   {
    "id": "A0008252",
@@ -3095,9 +3125,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:21:02",
-    "diesel": "2026-12-22 23:28:17",
-    "premium": "2026-12-22 19:40:19",
+    "gasoline": "2026-12-24 00:13:30",
+    "diesel": "2026-12-24 00:15:26",
+    "premium": "2026-12-23 21:28:57",
     "kerosene": null
    },
    "self": true,
@@ -3120,15 +3150,15 @@
    "phone": "041-569-8058",
    "prices": {
     "gasoline": 1782,
-    "diesel": 1764,
+    "diesel": 1754,
     "premium": null,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 17:33:18",
-    "diesel": "2026-12-22 17:33:18",
+    "gasoline": "2026-12-24 00:44:20",
+    "diesel": "2026-12-24 00:48:14",
     "premium": null,
-    "kerosene": "2026-12-22 17:33:19"
+    "kerosene": "2026-12-23 10:06:41"
    },
    "self": true,
    "carWash": false,
@@ -3155,10 +3185,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:16:01",
-    "diesel": "2026-12-22 20:13:19",
+    "gasoline": "2026-12-23 21:51:30",
+    "diesel": "2026-12-23 21:00:35",
     "premium": null,
-    "kerosene": "2026-12-22 14:00:16"
+    "kerosene": "2026-12-23 15:53:57"
    },
    "self": true,
    "carWash": false,
@@ -3185,10 +3215,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:31:17",
-    "diesel": "2026-12-23 00:24:51",
+    "gasoline": "2026-12-24 00:56:19",
+    "diesel": "2026-12-24 00:14:18",
     "premium": null,
-    "kerosene": "2026-12-22 12:33:39"
+    "kerosene": "2026-12-23 15:49:40"
    },
    "self": true,
    "carWash": false,
@@ -3230,36 +3260,6 @@
    "lng": 127.12639
   },
   {
-   "id": "A0015559",
-   "name": "흑성주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 목천읍 충절로 1175",
-   "phone": "041-557-3000",
-   "prices": {
-    "gasoline": 1785,
-    "diesel": 1775,
-    "premium": null,
-    "kerosene": 1530
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 18:02:23",
-    "diesel": "2026-12-22 18:11:55",
-    "premium": null,
-    "kerosene": "2026-12-22 16:05:02"
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.770084,
-   "lng": 127.23769
-  },
-  {
    "id": "A0016111",
    "name": "천안농협원성동 클린셀프주유소",
    "brand": "NH-OIL",
@@ -3275,10 +3275,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:48:31",
-    "diesel": "2026-12-22 21:47:39",
+    "gasoline": "2026-12-23 21:52:47",
+    "diesel": "2026-12-23 21:55:21",
     "premium": null,
-    "kerosene": "2026-12-22 20:33:40"
+    "kerosene": "2026-12-23 20:12:19"
    },
    "self": true,
    "carWash": true,
@@ -3305,10 +3305,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:33:10",
-    "diesel": "2026-12-22 20:37:25",
+    "gasoline": "2026-12-23 20:57:29",
+    "diesel": "2026-12-23 20:32:40",
     "premium": null,
-    "kerosene": "2026-12-22 15:13:23"
+    "kerosene": "2026-12-23 19:56:52"
    },
    "self": true,
    "carWash": true,
@@ -3332,13 +3332,13 @@
     "gasoline": 1788,
     "diesel": 1778,
     "premium": null,
-    "kerosene": 1600
+    "kerosene": 1570
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:45:01",
-    "diesel": "2026-12-22 23:12:06",
+    "gasoline": "2026-12-23 23:47:42",
+    "diesel": "2026-12-23 23:01:08",
     "premium": null,
-    "kerosene": "2026-12-22 18:32:12"
+    "kerosene": "2026-12-23 18:10:11"
    },
    "self": true,
    "carWash": false,
@@ -3365,8 +3365,8 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:19:30",
-    "diesel": "2026-12-22 20:02:11",
+    "gasoline": "2026-12-23 18:34:59",
+    "diesel": "2026-12-23 18:40:53",
     "premium": null,
     "kerosene": "2026-12-21 12:32:55"
    },
@@ -3395,8 +3395,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:01:02",
-    "diesel": "2026-12-23 00:18:34",
+    "gasoline": "2026-12-24 00:51:26",
+    "diesel": "2026-12-24 00:09:03",
     "premium": null,
     "kerosene": null
    },
@@ -3420,13 +3420,13 @@
    "phone": "041-575-6677",
    "prices": {
     "gasoline": 1792,
-    "diesel": 1768,
+    "diesel": 1792,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:12:24",
-    "diesel": "2026-12-22 16:47:45",
+    "gasoline": "2026-12-23 14:14:00",
+    "diesel": "2026-12-23 14:14:00",
     "premium": null,
     "kerosene": null
    },
@@ -3438,6 +3438,36 @@
    "kpetro": false,
    "lat": 36.813474,
    "lng": 127.13014
+  },
+  {
+   "id": "A0016064",
+   "name": "㈜비타민셀프주유소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 망향로 53",
+   "phone": "041-622-1175",
+   "prices": {
+    "gasoline": 1794,
+    "diesel": 1834,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-24 00:33:42",
+    "diesel": "2026-12-23 16:34:22",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.828973,
+   "lng": 127.169605
   },
   {
    "id": "A0016210",
@@ -3455,10 +3485,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:58:41",
-    "diesel": "2026-12-22 19:09:28",
+    "gasoline": "2026-12-23 15:04:33",
+    "diesel": "2026-12-23 18:01:25",
     "premium": null,
-    "kerosene": "2026-12-22 18:19:24"
+    "kerosene": "2026-12-23 12:01:35"
    },
    "self": false,
    "carWash": true,
@@ -3485,8 +3515,8 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:26:52",
-    "diesel": "2026-12-22 18:30:08",
+    "gasoline": "2026-12-23 19:19:42",
+    "diesel": "2026-12-23 18:43:37",
     "premium": null,
     "kerosene": "2026-12-22 16:13:09"
    },
@@ -3515,10 +3545,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:11:05",
-    "diesel": "2026-12-22 21:35:12",
+    "gasoline": "2026-12-23 23:07:43",
+    "diesel": "2026-12-23 23:38:23",
     "premium": null,
-    "kerosene": "2026-12-22 17:17:45"
+    "kerosene": "2026-12-23 18:22:47"
    },
    "self": true,
    "carWash": true,
@@ -3545,8 +3575,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:06:48",
-    "diesel": "2026-12-22 21:04:38",
+    "gasoline": "2026-12-23 21:27:14",
+    "diesel": "2026-12-23 20:22:22",
     "premium": null,
     "kerosene": "2026-12-22 17:08:01"
    },
@@ -3575,10 +3605,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:06:56",
-    "diesel": "2026-12-22 18:59:31",
+    "gasoline": "2026-12-23 18:07:30",
+    "diesel": "2026-12-23 18:03:05",
     "premium": null,
-    "kerosene": "2026-12-22 12:49:36"
+    "kerosene": "2026-12-23 09:45:56"
    },
    "self": false,
    "carWash": false,
@@ -3605,10 +3635,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:24:30",
-    "diesel": "2026-12-22 18:08:34",
+    "gasoline": "2026-12-23 18:06:16",
+    "diesel": "2026-12-23 15:07:43",
     "premium": null,
-    "kerosene": "2026-12-22 13:09:59"
+    "kerosene": "2026-12-23 09:42:43"
    },
    "self": false,
    "carWash": false,
@@ -3635,10 +3665,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:40:37",
-    "diesel": "2026-12-22 17:51:31",
+    "gasoline": "2026-12-23 19:06:24",
+    "diesel": "2026-12-23 20:40:15",
     "premium": null,
-    "kerosene": "2026-12-22 18:54:35"
+    "kerosene": "2026-12-23 08:32:54"
    },
    "self": true,
    "carWash": true,
@@ -3665,8 +3695,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:47:43",
-    "diesel": "2026-12-23 00:46:14",
+    "gasoline": "2026-12-24 00:08:03",
+    "diesel": "2026-12-23 22:08:48",
     "premium": null,
     "kerosene": null
    },
@@ -3695,8 +3725,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:23:52",
-    "diesel": "2026-12-23 00:22:00",
+    "gasoline": "2026-12-24 00:14:47",
+    "diesel": "2026-12-23 22:13:46",
     "premium": null,
     "kerosene": null
    },
@@ -3725,8 +3755,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:44:00",
-    "diesel": "2026-12-22 19:55:53",
+    "gasoline": "2026-12-23 20:55:59",
+    "diesel": "2026-12-23 17:59:52",
     "premium": null,
     "kerosene": null
    },
@@ -3755,8 +3785,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:47:38",
-    "diesel": "2026-12-22 23:40:45",
+    "gasoline": "2026-12-23 23:37:15",
+    "diesel": "2026-12-23 21:03:59",
     "premium": null,
     "kerosene": null
    },
@@ -3785,9 +3815,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:51:02",
-    "diesel": "2026-12-22 22:50:07",
-    "premium": "2026-12-22 22:36:59",
+    "gasoline": "2026-12-23 22:41:34",
+    "diesel": "2026-12-23 22:29:57",
+    "premium": "2026-12-23 22:17:39",
     "kerosene": null
    },
    "self": true,
@@ -3815,10 +3845,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:22:10",
-    "diesel": "2026-12-22 18:29:14",
+    "gasoline": "2026-12-23 18:09:52",
+    "diesel": "2026-12-23 18:49:52",
     "premium": null,
-    "kerosene": "2026-12-22 18:20:57"
+    "kerosene": "2026-12-23 11:31:55"
    },
    "self": false,
    "carWash": false,
@@ -3845,8 +3875,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:20:36",
-    "diesel": "2026-12-22 19:23:09",
+    "gasoline": "2026-12-23 18:18:52",
+    "diesel": "2026-12-23 18:46:57",
     "premium": null,
     "kerosene": "2026-12-22 11:20:34"
    },
@@ -3875,10 +3905,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:28:55",
-    "diesel": "2026-12-22 18:48:53",
+    "gasoline": "2026-12-23 18:10:58",
+    "diesel": "2026-12-23 19:09:10",
     "premium": null,
-    "kerosene": "2026-12-22 16:01:54"
+    "kerosene": "2026-12-23 18:34:12"
    },
    "self": true,
    "carWash": false,
@@ -3905,10 +3935,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:25:23",
-    "diesel": "2026-12-22 18:12:09",
+    "gasoline": "2026-12-23 18:16:19",
+    "diesel": "2026-12-23 18:00:17",
     "premium": null,
-    "kerosene": "2026-12-22 18:34:55"
+    "kerosene": "2026-12-23 19:07:49"
    },
    "self": false,
    "carWash": false,
@@ -3935,10 +3965,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:36:21",
-    "diesel": "2026-12-22 18:14:54",
+    "gasoline": "2026-12-23 18:02:58",
+    "diesel": "2026-12-23 18:02:09",
     "premium": null,
-    "kerosene": "2026-12-22 15:03:12"
+    "kerosene": "2026-12-23 15:13:12"
    },
    "self": false,
    "carWash": true,
@@ -3965,10 +3995,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:02:58",
-    "diesel": "2026-12-22 18:43:31",
+    "gasoline": "2026-12-23 15:15:14",
+    "diesel": "2026-12-23 18:24:21",
     "premium": null,
-    "kerosene": "2026-12-22 15:51:36"
+    "kerosene": "2026-12-23 17:47:45"
    },
    "self": false,
    "carWash": false,
@@ -3995,10 +4025,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 15:16:19",
-    "diesel": "2026-12-22 18:10:50",
+    "gasoline": "2026-12-23 15:40:11",
+    "diesel": "2026-12-23 15:21:42",
     "premium": null,
-    "kerosene": "2026-12-22 16:35:06"
+    "kerosene": "2026-12-23 15:06:39"
    },
    "self": false,
    "carWash": false,
@@ -4025,10 +4055,10 @@
     "kerosene": 1530
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:08:25",
-    "diesel": "2026-12-22 18:31:47",
+    "gasoline": "2026-12-23 18:09:37",
+    "diesel": "2026-12-23 15:01:37",
     "premium": null,
-    "kerosene": "2026-12-22 15:17:50"
+    "kerosene": "2026-12-23 15:41:53"
    },
    "self": true,
    "carWash": true,
@@ -4085,8 +4115,8 @@
     "kerosene": 1620
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:25:09",
-    "diesel": "2026-12-22 18:50:20",
+    "gasoline": "2026-12-23 19:06:31",
+    "diesel": "2026-12-23 20:38:01",
     "premium": null,
     "kerosene": "2026-12-20 17:55:49"
    },
@@ -4115,10 +4145,10 @@
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:18:59",
-    "diesel": "2026-12-23 00:18:07",
+    "gasoline": "2026-12-24 00:08:47",
+    "diesel": "2026-12-23 17:15:02",
     "premium": null,
-    "kerosene": "2026-12-21 15:39:17"
+    "kerosene": "2026-12-23 13:38:06"
    },
    "self": true,
    "carWash": true,
@@ -4140,15 +4170,15 @@
    "phone": "041-567-0373",
    "prices": {
     "gasoline": 1834,
-    "diesel": 1839,
+    "diesel": 1823,
     "premium": null,
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:57:12",
-    "diesel": "2026-12-22 15:00:55",
+    "gasoline": "2026-12-23 19:17:02",
+    "diesel": "2026-12-23 17:29:02",
     "premium": null,
-    "kerosene": "2026-12-22 16:46:24"
+    "kerosene": "2026-12-23 20:34:22"
    },
    "self": false,
    "carWash": false,
@@ -4175,10 +4205,10 @@
     "kerosene": 1564
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 07:21:15",
-    "diesel": "2026-12-23 07:21:15",
+    "gasoline": "2026-12-24 07:59:42",
+    "diesel": "2026-12-24 07:59:42",
     "premium": null,
-    "kerosene": "2026-12-23 07:21:15"
+    "kerosene": "2026-12-24 07:59:42"
    },
    "self": false,
    "carWash": false,
@@ -4202,13 +4232,13 @@
     "gasoline": 1837,
     "diesel": 1837,
     "premium": null,
-    "kerosene": 1650
+    "kerosene": 1520
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:37:52",
-    "diesel": "2026-12-22 18:58:19",
+    "gasoline": "2026-12-23 20:40:35",
+    "diesel": "2026-12-23 15:29:12",
     "premium": null,
-    "kerosene": "2026-12-18 19:31:09"
+    "kerosene": "2026-12-23 09:24:11"
    },
    "self": false,
    "carWash": false,
@@ -4232,13 +4262,13 @@
     "gasoline": 1838,
     "diesel": 1838,
     "premium": null,
-    "kerosene": 1530
+    "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 12:04:46",
-    "diesel": "2026-12-22 10:35:46",
+    "gasoline": "2026-12-23 17:49:03",
+    "diesel": "2026-12-23 10:50:48",
     "premium": null,
-    "kerosene": "2026-12-22 15:23:14"
+    "kerosene": "2026-12-23 09:45:34"
    },
    "self": false,
    "carWash": false,
@@ -4265,10 +4295,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 17:20:10",
-    "diesel": "2026-12-22 19:51:14",
+    "gasoline": "2026-12-23 20:54:51",
+    "diesel": "2026-12-23 21:01:41",
     "premium": null,
-    "kerosene": "2026-12-22 15:03:22"
+    "kerosene": "2026-12-23 14:33:52"
    },
    "self": false,
    "carWash": false,
@@ -4292,13 +4322,13 @@
     "gasoline": 1845,
     "diesel": 1835,
     "premium": null,
-    "kerosene": 1600
+    "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 15:06:05",
-    "diesel": "2026-12-22 18:25:11",
+    "gasoline": "2026-12-23 20:32:46",
+    "diesel": "2026-12-23 17:53:52",
     "premium": null,
-    "kerosene": "2026-12-22 16:46:26"
+    "kerosene": "2026-12-23 18:10:24"
    },
    "self": true,
    "carWash": false,
@@ -4320,13 +4350,13 @@
    "phone": "041-523-5151",
    "prices": {
     "gasoline": 1845,
-    "diesel": 1837,
+    "diesel": 1799,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 16:13:29",
-    "diesel": "2026-12-22 11:30:24",
+    "gasoline": "2026-12-23 18:17:56",
+    "diesel": "2026-12-23 16:09:49",
     "premium": null,
     "kerosene": null
    },
@@ -4355,10 +4385,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:00:00",
-    "diesel": "2026-12-22 20:29:45",
+    "gasoline": "2026-12-23 22:16:16",
+    "diesel": "2026-12-23 18:55:50",
     "premium": null,
-    "kerosene": "2026-12-21 11:46:43"
+    "kerosene": "2026-12-23 16:56:01"
    },
    "self": true,
    "carWash": true,
@@ -4385,10 +4415,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:32:00",
-    "diesel": "2026-12-22 20:38:58",
+    "gasoline": "2026-12-23 20:14:56",
+    "diesel": "2026-12-23 21:06:50",
     "premium": null,
-    "kerosene": "2026-12-22 20:36:59"
+    "kerosene": "2026-12-23 16:41:15"
    },
    "self": false,
    "carWash": false,
@@ -4415,10 +4445,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:44:15",
-    "diesel": "2026-12-22 20:12:54",
+    "gasoline": "2026-12-23 19:27:26",
+    "diesel": "2026-12-23 19:40:10",
     "premium": null,
-    "kerosene": "2026-12-22 08:12:13"
+    "kerosene": "2026-12-23 11:11:08"
    },
    "self": false,
    "carWash": false,
@@ -4445,8 +4475,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:59:52",
-    "diesel": "2026-12-22 20:21:54",
+    "gasoline": "2026-12-23 23:12:52",
+    "diesel": "2026-12-23 08:21:31",
     "premium": null,
     "kerosene": null
    },
@@ -4458,36 +4488,6 @@
    "kpetro": false,
    "lat": 36.810162,
    "lng": 127.133699
-  },
-  {
-   "id": "A0016064",
-   "name": "㈜비타민셀프주유소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 망향로 53",
-   "phone": "041-622-1175",
-   "prices": {
-    "gasoline": 1854,
-    "diesel": 1834,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 18:46:16",
-    "diesel": "2026-12-22 22:30:12",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.828973,
-   "lng": 127.169605
   },
   {
    "id": "A0016151",
@@ -4505,8 +4505,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 07:21:25",
-    "diesel": "2026-12-23 07:21:25",
+    "gasoline": "2026-12-24 07:59:59",
+    "diesel": "2026-12-24 07:59:59",
     "premium": null,
     "kerosene": null
    },
@@ -4535,8 +4535,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:51:13",
-    "diesel": "2026-12-22 20:20:41",
+    "gasoline": "2026-12-23 19:19:11",
+    "diesel": "2026-12-23 17:30:27",
     "premium": null,
     "kerosene": null
    },
@@ -4560,13 +4560,13 @@
    "phone": "041-567-5182",
    "prices": {
     "gasoline": 1857,
-    "diesel": 1895,
+    "diesel": 1847,
     "premium": null,
     "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:46:42",
-    "diesel": "2026-12-22 15:46:04",
+    "gasoline": "2026-12-23 18:14:33",
+    "diesel": "2026-12-23 15:00:44",
     "premium": null,
     "kerosene": "2026-12-20 13:51:41"
    },
@@ -4592,13 +4592,13 @@
     "gasoline": 1858,
     "diesel": 1848,
     "premium": null,
-    "kerosene": 1600
+    "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:21:41",
-    "diesel": "2026-12-22 15:04:00",
+    "gasoline": "2026-12-23 17:09:44",
+    "diesel": "2026-12-23 19:06:59",
     "premium": null,
-    "kerosene": "2026-12-19 16:50:16"
+    "kerosene": "2026-12-23 16:01:27"
    },
    "self": false,
    "carWash": false,
@@ -4625,9 +4625,9 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:12:03",
-    "diesel": "2026-12-22 21:54:56",
-    "premium": "2026-12-21 11:01:13",
+    "gasoline": "2026-12-23 21:28:34",
+    "diesel": "2026-12-23 21:41:02",
+    "premium": "2026-12-23 15:13:30",
     "kerosene": "2026-12-19 14:40:04"
    },
    "self": false,
@@ -4655,8 +4655,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:14:52",
-    "diesel": "2026-12-22 15:15:31",
+    "gasoline": "2026-12-23 17:18:28",
+    "diesel": "2026-12-23 17:16:52",
     "premium": null,
     "kerosene": "2026-12-21 15:47:57"
    },
@@ -4685,10 +4685,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:14:53",
-    "diesel": "2026-12-22 22:28:28",
+    "gasoline": "2026-12-23 22:40:25",
+    "diesel": "2026-12-24 00:59:19",
     "premium": null,
-    "kerosene": "2026-12-22 22:46:51"
+    "kerosene": "2026-12-23 19:33:54"
    },
    "self": true,
    "carWash": true,
@@ -4698,6 +4698,36 @@
    "kpetro": false,
    "lat": 36.802727,
    "lng": 127.14088
+  },
+  {
+   "id": "A0015473",
+   "name": "천안IC주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "천안",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 만남로 150 (신부동)",
+   "phone": "041-622-3377",
+   "prices": {
+    "gasoline": 1875,
+    "diesel": 1865,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-23 20:31:51",
+    "diesel": "2026-12-23 23:19:08",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": true,
+   "kpetro": false,
+   "lat": 36.825376,
+   "lng": 127.164633
   },
   {
    "id": "A0029455",
@@ -4715,8 +4745,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:44:58",
-    "diesel": "2026-12-22 14:14:27",
+    "gasoline": "2026-12-23 17:58:28",
+    "diesel": "2026-12-23 19:57:39",
     "premium": null,
     "kerosene": null
    },
@@ -4745,8 +4775,8 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 14:01:01",
-    "diesel": "2026-12-22 12:17:25",
+    "gasoline": "2026-12-23 15:17:10",
+    "diesel": "2026-12-23 15:16:10",
     "premium": null,
     "kerosene": "2026-12-22 15:30:50"
    },
@@ -4758,36 +4788,6 @@
    "kpetro": false,
    "lat": 36.82637,
    "lng": 127.273227
-  },
-  {
-   "id": "A0015473",
-   "name": "천안IC주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
-   "city": "천안",
-   "district": "동남구",
-   "address": "충남 천안시 동남구 만남로 150 (신부동)",
-   "phone": "041-622-3377",
-   "prices": {
-    "gasoline": 1895,
-    "diesel": 1895,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 23:27:12",
-    "diesel": "2026-12-22 21:24:53",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": true,
-   "kpetro": false,
-   "lat": 36.825376,
-   "lng": 127.164633
   },
   {
    "id": "A0015908",
@@ -4805,7 +4805,7 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 16:21:20",
+    "gasoline": "2026-12-23 12:52:07",
     "diesel": "2026-12-22 10:41:24",
     "premium": null,
     "kerosene": null
@@ -4832,13 +4832,13 @@
     "gasoline": 1900,
     "diesel": 1890,
     "premium": null,
-    "kerosene": 1650
+    "kerosene": 1700
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:05:20",
-    "diesel": "2026-12-22 18:50:20",
+    "gasoline": "2026-12-23 16:51:10",
+    "diesel": "2026-12-23 16:51:10",
     "premium": null,
-    "kerosene": "2026-12-22 14:20:15"
+    "kerosene": "2026-12-23 16:51:10"
    },
    "self": false,
    "carWash": true,
@@ -4878,36 +4878,6 @@
    "kpetro": false,
    "lat": 36.829655,
    "lng": 127.183914
-  },
-  {
-   "id": "A0016075",
-   "name": "㈜삼화에너지 아산",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 온천대로 1169",
-   "phone": "041-549-5189",
-   "prices": {
-    "gasoline": 1764,
-    "diesel": 1775,
-    "premium": 2199,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-16 05:26:31",
-    "diesel": "2026-12-18 08:49:14",
-    "premium": "2026-12-18 08:49:14",
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": true,
-   "open24": true,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.787176,
-   "lng": 126.968082
   },
   {
    "id": "A0015797",
@@ -4955,9 +4925,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:54:47",
-    "diesel": "2026-12-22 22:30:53",
-    "premium": "2026-12-22 21:21:41",
+    "gasoline": "2026-12-23 22:58:59",
+    "diesel": "2026-12-23 22:37:53",
+    "premium": "2026-12-23 21:54:05",
     "kerosene": null
    },
    "self": true,
@@ -5015,8 +4985,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:35:44",
-    "diesel": "2026-12-22 23:12:25",
+    "gasoline": "2026-12-23 23:47:42",
+    "diesel": "2026-12-23 20:37:25",
     "premium": null,
     "kerosene": null
    },
@@ -5045,10 +5015,10 @@
     "kerosene": 1420
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:30:25",
-    "diesel": "2026-12-23 00:34:14",
-    "premium": "2026-12-23 00:28:30",
-    "kerosene": "2026-12-22 15:27:48"
+    "gasoline": "2026-12-23 23:38:33",
+    "diesel": "2026-12-23 23:32:00",
+    "premium": "2026-12-23 20:24:15",
+    "kerosene": "2026-12-23 16:29:03"
    },
    "self": true,
    "carWash": true,
@@ -5105,8 +5075,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:44:51",
-    "diesel": "2026-12-22 19:44:51",
+    "gasoline": "2026-12-23 23:29:11",
+    "diesel": "2026-12-24 00:44:43",
     "premium": null,
     "kerosene": null
    },
@@ -5225,8 +5195,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:01:20",
-    "diesel": "2026-12-22 21:56:04",
+    "gasoline": "2026-12-23 21:42:33",
+    "diesel": "2026-12-23 21:39:15",
     "premium": null,
     "kerosene": null
    },
@@ -5255,8 +5225,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:56:57",
-    "diesel": "2026-12-23 00:15:26",
+    "gasoline": "2026-12-24 00:55:21",
+    "diesel": "2026-12-23 22:01:19",
     "premium": null,
     "kerosene": null
    },
@@ -5285,8 +5255,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:47:16",
-    "diesel": "2026-12-22 23:10:23",
+    "gasoline": "2026-12-24 00:07:46",
+    "diesel": "2026-12-24 00:32:31",
     "premium": null,
     "kerosene": null
    },
@@ -5315,8 +5285,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:43:37",
-    "diesel": "2026-12-22 22:49:29",
+    "gasoline": "2026-12-23 22:57:19",
+    "diesel": "2026-12-23 22:34:18",
     "premium": null,
     "kerosene": null
    },
@@ -5345,8 +5315,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:23:27",
-    "diesel": "2026-12-22 21:32:39",
+    "gasoline": "2026-12-23 20:52:45",
+    "diesel": "2026-12-23 21:18:57",
     "premium": null,
     "kerosene": null
    },
@@ -5375,8 +5345,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:22:50",
-    "diesel": "2026-12-22 19:52:30",
+    "gasoline": "2026-12-23 21:44:18",
+    "diesel": "2026-12-23 19:22:12",
     "premium": null,
     "kerosene": null
    },
@@ -5405,8 +5375,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:46:15",
-    "diesel": "2026-12-23 00:41:28",
+    "gasoline": "2026-12-23 21:31:24",
+    "diesel": "2026-12-23 21:29:13",
     "premium": null,
     "kerosene": null
    },
@@ -5465,10 +5435,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:24:22",
-    "diesel": "2026-12-23 00:06:40",
+    "gasoline": "2026-12-23 22:42:31",
+    "diesel": "2026-12-24 00:38:10",
     "premium": null,
-    "kerosene": "2026-12-22 12:35:33"
+    "kerosene": "2026-12-23 11:15:17"
    },
    "self": true,
    "carWash": true,
@@ -5525,8 +5495,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:05:32",
-    "diesel": "2026-12-23 00:56:32",
+    "gasoline": "2026-12-24 00:19:01",
+    "diesel": "2026-12-24 00:17:39",
     "premium": null,
     "kerosene": null
    },
@@ -5555,8 +5525,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:09:51",
-    "diesel": "2026-12-22 20:07:45",
+    "gasoline": "2026-12-23 19:38:16",
+    "diesel": "2026-12-23 20:02:07",
     "premium": null,
     "kerosene": null
    },
@@ -5585,8 +5555,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:59:40",
-    "diesel": "2026-12-22 21:47:45",
+    "gasoline": "2026-12-23 23:24:59",
+    "diesel": "2026-12-23 20:33:34",
     "premium": null,
     "kerosene": null
    },
@@ -5615,10 +5585,10 @@
     "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:41:45",
-    "diesel": "2026-12-22 21:40:42",
+    "gasoline": "2026-12-23 21:58:59",
+    "diesel": "2026-12-23 21:26:27",
     "premium": null,
-    "kerosene": "2026-12-22 17:25:11"
+    "kerosene": "2026-12-23 20:17:17"
    },
    "self": true,
    "carWash": true,
@@ -5645,8 +5615,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:03:31",
-    "diesel": "2026-12-22 21:58:44",
+    "gasoline": "2026-12-23 21:59:53",
+    "diesel": "2026-12-23 21:42:22",
     "premium": null,
     "kerosene": null
    },
@@ -5672,13 +5642,13 @@
     "gasoline": 1778,
     "diesel": 1768,
     "premium": null,
-    "kerosene": 1480
+    "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:49:58",
-    "diesel": "2026-12-22 20:23:10",
+    "gasoline": "2026-12-23 19:43:35",
+    "diesel": "2026-12-23 18:38:55",
     "premium": null,
-    "kerosene": "2026-12-22 11:30:49"
+    "kerosene": "2026-12-23 15:01:09"
    },
    "self": true,
    "carWash": false,
@@ -5705,8 +5675,8 @@
     "kerosene": 1430
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:19:45",
-    "diesel": "2026-12-22 21:23:15",
+    "gasoline": "2026-12-23 21:39:17",
+    "diesel": "2026-12-23 19:11:05",
     "premium": null,
     "kerosene": "2026-12-21 17:56:12"
    },
@@ -5735,10 +5705,10 @@
     "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:35:33",
-    "diesel": "2026-12-23 00:40:17",
+    "gasoline": "2026-12-24 00:32:26",
+    "diesel": "2026-12-23 23:28:07",
     "premium": null,
-    "kerosene": "2026-12-22 21:28:35"
+    "kerosene": "2026-12-23 19:39:36"
    },
    "self": true,
    "carWash": false,
@@ -5765,8 +5735,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:32:47",
-    "diesel": "2026-12-22 22:27:09",
+    "gasoline": "2026-12-24 00:22:07",
+    "diesel": "2026-12-24 00:01:57",
     "premium": null,
     "kerosene": null
    },
@@ -5795,9 +5765,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:59:18",
-    "diesel": "2026-12-22 21:46:15",
-    "premium": "2026-12-22 21:59:01",
+    "gasoline": "2026-12-23 22:01:53",
+    "diesel": "2026-12-23 21:31:39",
+    "premium": "2026-12-23 21:15:46",
     "kerosene": null
    },
    "self": true,
@@ -5820,14 +5790,14 @@
    "phone": "041-541-8285",
    "prices": {
     "gasoline": 1780,
-    "diesel": 1809,
+    "diesel": 1769,
     "premium": 2159,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:59:04",
-    "diesel": "2026-12-22 20:09:13",
-    "premium": "2026-12-22 21:36:09",
+    "gasoline": "2026-12-23 21:58:18",
+    "diesel": "2026-12-23 21:39:35",
+    "premium": "2026-12-23 21:53:44",
     "kerosene": null
    },
    "self": true,
@@ -5855,8 +5825,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:34:39",
-    "diesel": "2026-12-23 00:27:28",
+    "gasoline": "2026-12-23 21:39:16",
+    "diesel": "2026-12-23 22:30:32",
     "premium": null,
     "kerosene": null
    },
@@ -5880,13 +5850,13 @@
    "phone": "041-532-5152",
    "prices": {
     "gasoline": 1785,
-    "diesel": 1775,
+    "diesel": 1866,
     "premium": null,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:06:00",
-    "diesel": "2026-12-23 00:16:29",
+    "gasoline": "2026-12-23 23:14:53",
+    "diesel": "2026-12-23 21:26:37",
     "premium": null,
     "kerosene": null
    },
@@ -5915,8 +5885,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:53:16",
-    "diesel": "2026-12-22 20:13:27",
+    "gasoline": "2026-12-23 21:58:31",
+    "diesel": "2026-12-23 21:19:25",
     "premium": null,
     "kerosene": null
    },
@@ -5945,10 +5915,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:49:43",
-    "diesel": "2026-12-22 23:44:24",
+    "gasoline": "2026-12-23 23:51:06",
+    "diesel": "2026-12-23 22:53:20",
     "premium": null,
-    "kerosene": "2026-12-22 18:07:32"
+    "kerosene": "2026-12-23 21:30:48"
    },
    "self": true,
    "carWash": true,
@@ -6005,9 +5975,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:37:37",
-    "diesel": "2026-12-22 21:48:10",
-    "premium": "2026-12-22 21:26:23",
+    "gasoline": "2026-12-23 22:46:06",
+    "diesel": "2026-12-23 22:32:39",
+    "premium": "2026-12-23 21:54:10",
     "kerosene": null
    },
    "self": true,
@@ -6035,10 +6005,10 @@
     "kerosene": 1560
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:26:05",
-    "diesel": "2026-12-22 22:30:26",
+    "gasoline": "2026-12-24 00:25:38",
+    "diesel": "2026-12-23 20:10:20",
     "premium": null,
-    "kerosene": "2026-12-22 08:57:07"
+    "kerosene": "2026-12-23 16:27:57"
    },
    "self": true,
    "carWash": false,
@@ -6065,10 +6035,10 @@
     "kerosene": 1490
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:21:11",
-    "diesel": "2026-12-22 20:10:53",
+    "gasoline": "2026-12-23 21:20:48",
+    "diesel": "2026-12-23 20:46:43",
     "premium": null,
-    "kerosene": "2026-12-22 20:21:10"
+    "kerosene": "2026-12-23 17:28:41"
    },
    "self": true,
    "carWash": true,
@@ -6125,10 +6095,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:08:15",
-    "diesel": "2026-12-22 18:01:40",
+    "gasoline": "2026-12-23 18:02:23",
+    "diesel": "2026-12-23 18:00:37",
     "premium": null,
-    "kerosene": "2026-12-22 15:29:59"
+    "kerosene": "2026-12-23 19:22:41"
    },
    "self": false,
    "carWash": true,
@@ -6155,8 +6125,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:55:14",
-    "diesel": "2026-12-22 20:18:22",
+    "gasoline": "2026-12-24 00:58:57",
+    "diesel": "2026-12-23 21:16:28",
     "premium": null,
     "kerosene": null
    },
@@ -6185,8 +6155,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:30:15",
-    "diesel": "2026-12-22 20:42:28",
+    "gasoline": "2026-12-23 20:39:04",
+    "diesel": "2026-12-23 21:15:37",
     "premium": null,
     "kerosene": null
    },
@@ -6215,9 +6185,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:47:21",
-    "diesel": "2026-12-22 22:12:32",
-    "premium": "2026-12-22 23:10:53",
+    "gasoline": "2026-12-23 23:49:53",
+    "diesel": "2026-12-23 22:51:54",
+    "premium": "2026-12-23 22:44:08",
     "kerosene": null
    },
    "self": true,
@@ -6245,10 +6215,10 @@
     "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:14:39",
-    "diesel": "2026-12-22 19:26:34",
+    "gasoline": "2026-12-23 19:57:33",
+    "diesel": "2026-12-23 18:05:43",
     "premium": null,
-    "kerosene": "2026-12-22 19:02:37"
+    "kerosene": "2026-12-23 17:01:01"
    },
    "self": false,
    "carWash": false,
@@ -6275,9 +6245,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 07:21:18",
-    "diesel": "2026-12-23 07:21:18",
-    "premium": "2026-12-23 07:21:18",
+    "gasoline": "2026-12-24 07:59:47",
+    "diesel": "2026-12-24 07:59:47",
+    "premium": "2026-12-24 07:59:47",
     "kerosene": null
    },
    "self": false,
@@ -6305,10 +6275,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:05:14",
-    "diesel": "2026-12-22 18:14:54",
+    "gasoline": "2026-12-23 20:43:14",
+    "diesel": "2026-12-23 19:18:06",
     "premium": null,
-    "kerosene": "2026-12-22 08:59:54"
+    "kerosene": "2026-12-23 14:54:17"
    },
    "self": false,
    "carWash": false,
@@ -6335,10 +6305,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:39:18",
-    "diesel": "2026-12-22 18:59:29",
+    "gasoline": "2026-12-23 20:28:51",
+    "diesel": "2026-12-23 19:09:22",
     "premium": null,
-    "kerosene": "2026-12-19 16:15:16"
+    "kerosene": "2026-12-23 11:50:39"
    },
    "self": false,
    "carWash": true,
@@ -6365,8 +6335,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:19:29",
-    "diesel": "2026-12-22 16:32:21",
+    "gasoline": "2026-12-23 15:17:27",
+    "diesel": "2026-12-23 15:10:58",
     "premium": null,
     "kerosene": "2026-12-19 12:07:17"
    },
@@ -6425,10 +6395,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:58:29",
-    "diesel": "2026-12-22 22:50:53",
+    "gasoline": "2026-12-23 23:26:11",
+    "diesel": "2026-12-23 22:59:19",
     "premium": null,
-    "kerosene": "2026-12-22 09:51:49"
+    "kerosene": "2026-12-23 17:48:48"
    },
    "self": true,
    "carWash": true,
@@ -6480,15 +6450,15 @@
    "phone": "041-542-8928",
    "prices": {
     "gasoline": 1818,
-    "diesel": 1837,
+    "diesel": 1817,
     "premium": null,
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:55:30",
-    "diesel": "2026-12-22 15:18:17",
+    "gasoline": "2026-12-23 19:08:46",
+    "diesel": "2026-12-23 18:32:18",
     "premium": null,
-    "kerosene": "2026-12-22 16:08:23"
+    "kerosene": "2026-12-23 16:40:48"
    },
    "self": true,
    "carWash": true,
@@ -6510,15 +6480,15 @@
    "phone": "041-544-5598",
    "prices": {
     "gasoline": 1819,
-    "diesel": 1809,
+    "diesel": 1754,
     "premium": null,
     "kerosene": 1450
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 17:29:46",
-    "diesel": "2026-12-22 13:53:16",
+    "gasoline": "2026-12-23 08:43:44",
+    "diesel": "2026-12-23 16:53:31",
     "premium": null,
-    "kerosene": "2026-12-21 16:56:55"
+    "kerosene": "2026-12-23 17:15:37"
    },
    "self": false,
    "carWash": false,
@@ -6545,8 +6515,8 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:52:53",
-    "diesel": "2026-12-22 20:54:05",
+    "gasoline": "2026-12-23 21:51:49",
+    "diesel": "2026-12-23 20:44:15",
     "premium": null,
     "kerosene": "2026-12-22 10:09:24"
    },
@@ -6575,10 +6545,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 15:01:52",
-    "diesel": "2026-12-22 19:30:29",
+    "gasoline": "2026-12-23 19:57:33",
+    "diesel": "2026-12-23 18:52:47",
     "premium": null,
-    "kerosene": "2026-12-22 19:36:37"
+    "kerosene": "2026-12-23 16:39:48"
    },
    "self": false,
    "carWash": false,
@@ -6605,10 +6575,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:16:55",
-    "diesel": "2026-12-22 18:08:54",
+    "gasoline": "2026-12-23 18:07:18",
+    "diesel": "2026-12-23 18:00:19",
     "premium": null,
-    "kerosene": "2026-12-22 19:53:01"
+    "kerosene": "2026-12-23 11:42:00"
    },
    "self": false,
    "carWash": false,
@@ -6660,15 +6630,15 @@
    "phone": "041-541-5621",
    "prices": {
     "gasoline": 1829,
-    "diesel": 1794,
+    "diesel": 1809,
     "premium": null,
     "kerosene": 1475
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:32:05",
-    "diesel": "2026-12-22 19:00:42",
+    "gasoline": "2026-12-23 16:15:44",
+    "diesel": "2026-12-23 18:03:23",
     "premium": null,
-    "kerosene": "2026-12-22 10:24:03"
+    "kerosene": "2026-12-23 10:51:22"
    },
    "self": false,
    "carWash": false,
@@ -6692,13 +6662,13 @@
     "gasoline": 1829,
     "diesel": 1819,
     "premium": null,
-    "kerosene": 1700
+    "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:29:15",
-    "diesel": "2026-12-22 20:34:16",
+    "gasoline": "2026-12-23 19:02:51",
+    "diesel": "2026-12-23 20:39:43",
     "premium": null,
-    "kerosene": "2026-12-22 11:14:12"
+    "kerosene": "2026-12-23 12:59:50"
    },
    "self": false,
    "carWash": false,
@@ -6725,10 +6695,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:23:14",
-    "diesel": "2026-12-22 15:33:39",
+    "gasoline": "2026-12-23 18:02:36",
+    "diesel": "2026-12-23 18:11:07",
     "premium": null,
-    "kerosene": "2026-12-22 12:08:04"
+    "kerosene": "2026-12-23 18:10:44"
    },
    "self": false,
    "carWash": false,
@@ -6755,8 +6725,8 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:46:04",
-    "diesel": "2026-12-22 15:00:32",
+    "gasoline": "2026-12-23 20:03:19",
+    "diesel": "2026-12-23 19:15:53",
     "premium": null,
     "kerosene": "2026-12-22 16:24:45"
    },
@@ -6768,6 +6738,36 @@
    "kpetro": false,
    "lat": 36.82815,
    "lng": 126.968957
+  },
+  {
+   "id": "A0015869",
+   "name": "무지개주유소",
+   "brand": "S-OIL",
+   "brandCode": "SOL",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 염치읍 충무로 381",
+   "phone": "041-541-4443",
+   "prices": {
+    "gasoline": 1830,
+    "diesel": 1820,
+    "premium": null,
+    "kerosene": 1550
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-23 18:11:39",
+    "diesel": "2026-12-23 18:19:08",
+    "premium": null,
+    "kerosene": "2026-12-23 18:09:13"
+   },
+   "self": false,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": true,
+   "kpetro": false,
+   "lat": 36.813994,
+   "lng": 127.005045
   },
   {
    "id": "A0033134",
@@ -6785,9 +6785,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:33:37",
-    "diesel": "2026-12-23 00:37:08",
-    "premium": "2026-12-22 21:42:33",
+    "gasoline": "2026-12-24 00:39:17",
+    "diesel": "2026-12-23 20:37:29",
+    "premium": "2026-12-23 19:15:47",
     "kerosene": null
    },
    "self": true,
@@ -6815,10 +6815,10 @@
     "kerosene": 1495
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:41:56",
-    "diesel": "2026-12-22 17:16:48",
+    "gasoline": "2026-12-23 20:24:10",
+    "diesel": "2026-12-23 17:57:03",
     "premium": null,
-    "kerosene": "2026-12-22 16:09:13"
+    "kerosene": "2026-12-23 16:24:53"
    },
    "self": true,
    "carWash": true,
@@ -6845,8 +6845,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:07:44",
-    "diesel": "2026-12-22 18:00:08",
+    "gasoline": "2026-12-23 17:47:50",
+    "diesel": "2026-12-23 16:19:23",
     "premium": null,
     "kerosene": "2026-12-21 17:46:51"
    },
@@ -6890,6 +6890,36 @@
    "lng": 126.936772
   },
   {
+   "id": "A0016246",
+   "name": "㈜이순신휴게소",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 염치읍 아산로 625",
+   "phone": "041-541-9224",
+   "prices": {
+    "gasoline": 1839,
+    "diesel": 1829,
+    "premium": null,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": "2026-12-23 09:19:07",
+    "diesel": "2026-12-23 09:19:07",
+    "premium": null,
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": false,
+   "open24": false,
+   "maintenance": false,
+   "convenience": true,
+   "kpetro": false,
+   "lat": 36.829579,
+   "lng": 126.967402
+  },
+  {
    "id": "A0015622",
    "name": "구성주유소",
    "brand": "SK에너지",
@@ -6905,10 +6935,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:39:47",
-    "diesel": "2026-12-22 15:47:39",
+    "gasoline": "2026-12-23 19:03:29",
+    "diesel": "2026-12-23 18:15:35",
     "premium": null,
-    "kerosene": "2026-12-22 18:15:44"
+    "kerosene": "2026-12-23 16:01:04"
    },
    "self": false,
    "carWash": false,
@@ -6935,10 +6965,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:45:40",
-    "diesel": "2026-12-22 20:32:47",
+    "gasoline": "2026-12-23 20:34:32",
+    "diesel": "2026-12-23 20:14:52",
     "premium": null,
-    "kerosene": "2026-12-22 16:56:01"
+    "kerosene": "2026-12-23 20:33:17"
    },
    "self": true,
    "carWash": true,
@@ -6965,10 +6995,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:52:17",
-    "diesel": "2026-12-22 19:24:48",
+    "gasoline": "2026-12-23 18:05:47",
+    "diesel": "2026-12-23 18:31:45",
     "premium": null,
-    "kerosene": "2026-12-21 20:11:50"
+    "kerosene": "2026-12-23 17:12:42"
    },
    "self": false,
    "carWash": false,
@@ -6995,10 +7025,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:02:38",
-    "diesel": "2026-12-22 18:00:07",
+    "gasoline": "2026-12-23 18:08:35",
+    "diesel": "2026-12-23 18:11:37",
     "premium": null,
-    "kerosene": "2026-12-22 09:42:55"
+    "kerosene": "2026-12-23 18:00:54"
    },
    "self": true,
    "carWash": true,
@@ -7025,10 +7055,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:06:04",
-    "diesel": "2026-12-22 17:35:52",
+    "gasoline": "2026-12-23 18:09:17",
+    "diesel": "2026-12-23 16:54:00",
     "premium": null,
-    "kerosene": "2026-12-22 16:14:07"
+    "kerosene": "2026-12-23 16:12:12"
    },
    "self": false,
    "carWash": false,
@@ -7055,10 +7085,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:53:50",
-    "diesel": "2026-12-22 18:44:33",
+    "gasoline": "2026-12-23 19:40:30",
+    "diesel": "2026-12-23 18:56:31",
     "premium": null,
-    "kerosene": "2026-12-22 17:33:53"
+    "kerosene": "2026-12-23 17:42:51"
    },
    "self": true,
    "carWash": true,
@@ -7085,10 +7115,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:10:38",
-    "diesel": "2026-12-22 17:48:34",
+    "gasoline": "2026-12-23 19:21:02",
+    "diesel": "2026-12-23 18:27:45",
     "premium": null,
-    "kerosene": "2026-12-22 19:01:56"
+    "kerosene": "2026-12-23 16:37:53"
    },
    "self": false,
    "carWash": true,
@@ -7111,13 +7141,13 @@
    "prices": {
     "gasoline": 1839,
     "diesel": 1829,
-    "premium": 2295,
+    "premium": 2235,
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:26:28",
-    "diesel": "2026-12-22 18:08:26",
-    "premium": "2026-12-22 20:20:26",
+    "gasoline": "2026-12-23 18:04:12",
+    "diesel": "2026-12-23 19:25:31",
+    "premium": "2026-12-23 18:26:09",
     "kerosene": null
    },
    "self": true,
@@ -7145,10 +7175,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:00:16",
-    "diesel": "2026-12-22 18:50:06",
+    "gasoline": "2026-12-23 18:04:35",
+    "diesel": "2026-12-23 18:38:21",
     "premium": null,
-    "kerosene": "2026-12-22 18:12:08"
+    "kerosene": "2026-12-23 15:47:40"
    },
    "self": true,
    "carWash": true,
@@ -7175,8 +7205,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:34:40",
-    "diesel": "2026-12-22 20:32:18",
+    "gasoline": "2026-12-23 21:17:30",
+    "diesel": "2026-12-23 20:59:42",
     "premium": null,
     "kerosene": null
    },
@@ -7205,10 +7235,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:44:51",
-    "diesel": "2026-12-22 23:41:30",
+    "gasoline": "2026-12-23 23:38:40",
+    "diesel": "2026-12-23 22:03:52",
     "premium": null,
-    "kerosene": "2026-12-22 22:54:12"
+    "kerosene": "2026-12-23 14:41:57"
    },
    "self": true,
    "carWash": true,
@@ -7235,8 +7265,8 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:46:36",
-    "diesel": "2026-12-22 15:22:47",
+    "gasoline": "2026-12-23 18:32:24",
+    "diesel": "2026-12-23 15:29:54",
     "premium": null,
     "kerosene": "2026-12-19 11:37:12"
    },
@@ -7265,10 +7295,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:37:54",
-    "diesel": "2026-12-22 18:04:55",
+    "gasoline": "2026-12-23 18:12:44",
+    "diesel": "2026-12-23 16:55:32",
     "premium": null,
-    "kerosene": "2026-12-22 15:11:33"
+    "kerosene": "2026-12-23 16:59:58"
    },
    "self": false,
    "carWash": true,
@@ -7295,8 +7325,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:52:30",
-    "diesel": "2026-12-22 17:39:57",
+    "gasoline": "2026-12-23 18:28:56",
+    "diesel": "2026-12-23 16:35:52",
     "premium": null,
     "kerosene": "2026-12-21 15:14:30"
    },
@@ -7310,34 +7340,34 @@
    "lng": 126.905684
   },
   {
-   "id": "A0015869",
-   "name": "무지개주유소",
-   "brand": "S-OIL",
-   "brandCode": "SOL",
+   "id": "A0009337",
+   "name": "동인석유 주식회사",
+   "brand": "SK에너지",
+   "brandCode": "SKE",
    "city": "아산",
    "district": "아산시",
-   "address": "충남 아산시 염치읍 충무로 381",
-   "phone": "041-541-4443",
+   "address": "충남 아산시 순천향로 738 (장존동)",
+   "phone": "041-534-5145",
    "prices": {
     "gasoline": 1840,
-    "diesel": 1830,
+    "diesel": 1850,
     "premium": null,
-    "kerosene": 1550
+    "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:19:03",
-    "diesel": "2026-12-22 18:01:38",
+    "gasoline": "2026-12-23 19:10:19",
+    "diesel": "2026-12-23 20:03:24",
     "premium": null,
-    "kerosene": "2026-12-21 17:07:25"
+    "kerosene": "2026-12-23 18:01:43"
    },
    "self": false,
-   "carWash": false,
+   "carWash": true,
    "open24": false,
    "maintenance": false,
-   "convenience": true,
+   "convenience": false,
    "kpetro": false,
-   "lat": 36.813994,
-   "lng": 127.005045
+   "lat": 36.75289,
+   "lng": 127.004572
   },
   {
    "id": "A0015736",
@@ -7355,10 +7385,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:01:28",
-    "diesel": "2026-12-22 16:28:58",
+    "gasoline": "2026-12-23 18:09:10",
+    "diesel": "2026-12-23 18:04:51",
     "premium": null,
-    "kerosene": "2026-12-22 18:33:23"
+    "kerosene": "2026-12-23 15:54:29"
    },
    "self": true,
    "carWash": true,
@@ -7385,10 +7415,10 @@
     "kerosene": 1475
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:24:28",
-    "diesel": "2026-12-22 18:31:49",
+    "gasoline": "2026-12-23 19:06:03",
+    "diesel": "2026-12-23 18:11:17",
     "premium": null,
-    "kerosene": "2026-12-22 11:04:27"
+    "kerosene": "2026-12-23 20:08:53"
    },
    "self": false,
    "carWash": true,
@@ -7415,9 +7445,9 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:49:32",
-    "diesel": "2026-12-23 00:01:38",
-    "premium": "2026-12-23 00:22:51",
+    "gasoline": "2026-12-24 00:48:26",
+    "diesel": "2026-12-23 23:12:39",
+    "premium": "2026-12-23 20:13:58",
     "kerosene": null
    },
    "self": true,
@@ -7445,8 +7475,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:37:33",
-    "diesel": "2026-12-22 19:42:57",
+    "gasoline": "2026-12-23 23:52:55",
+    "diesel": "2026-12-23 19:41:27",
     "premium": null,
     "kerosene": "2026-12-22 14:22:05"
    },
@@ -7475,8 +7505,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:31:51",
-    "diesel": "2026-12-22 18:59:55",
+    "gasoline": "2026-12-24 00:42:27",
+    "diesel": "2026-12-24 00:09:42",
     "premium": null,
     "kerosene": null
    },
@@ -7488,36 +7518,6 @@
    "kpetro": false,
    "lat": 36.773208,
    "lng": 127.039343
-  },
-  {
-   "id": "A0016246",
-   "name": "㈜이순신휴게소",
-   "brand": "HD현대오일뱅크",
-   "brandCode": "HDO",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 염치읍 아산로 625",
-   "phone": "041-541-9224",
-   "prices": {
-    "gasoline": 1859,
-    "diesel": 1869,
-    "premium": null,
-    "kerosene": null
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-16 09:21:50",
-    "diesel": "2026-12-16 09:22:45",
-    "premium": null,
-    "kerosene": null
-   },
-   "self": true,
-   "carWash": false,
-   "open24": false,
-   "maintenance": false,
-   "convenience": true,
-   "kpetro": false,
-   "lat": 36.829579,
-   "lng": 126.967402
   },
   {
    "id": "A0015862",
@@ -7535,8 +7535,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 19:46:48",
-    "diesel": "2026-12-22 18:36:08",
+    "gasoline": "2026-12-23 18:26:54",
+    "diesel": "2026-12-23 17:57:39",
     "premium": null,
     "kerosene": "2026-12-22 17:59:50"
    },
@@ -7565,10 +7565,10 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 23:01:15",
-    "diesel": "2026-12-22 21:34:07",
-    "premium": "2026-12-22 20:48:42",
-    "kerosene": "2026-12-22 18:40:36"
+    "gasoline": "2026-12-23 22:47:00",
+    "diesel": "2026-12-23 20:53:56",
+    "premium": "2026-12-23 19:02:47",
+    "kerosene": "2026-12-23 22:11:30"
    },
    "self": true,
    "carWash": true,
@@ -7595,8 +7595,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-23 00:28:07",
-    "diesel": "2026-12-22 23:10:35",
+    "gasoline": "2026-12-24 00:24:43",
+    "diesel": "2026-12-24 00:11:07",
     "premium": null,
     "kerosene": null
    },
@@ -7620,15 +7620,15 @@
    "phone": "041-541-6161",
    "prices": {
     "gasoline": 1868,
-    "diesel": 1813,
+    "diesel": 1828,
     "premium": null,
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:01:15",
-    "diesel": "2026-12-22 21:06:51",
+    "gasoline": "2026-12-23 18:58:25",
+    "diesel": "2026-12-23 19:12:53",
     "premium": null,
-    "kerosene": "2026-12-22 11:38:30"
+    "kerosene": "2026-12-23 11:46:34"
    },
    "self": true,
    "carWash": true,
@@ -7638,36 +7638,6 @@
    "kpetro": false,
    "lat": 36.756444,
    "lng": 126.868306
-  },
-  {
-   "id": "A0009337",
-   "name": "동인석유 주식회사",
-   "brand": "SK에너지",
-   "brandCode": "SKE",
-   "city": "아산",
-   "district": "아산시",
-   "address": "충남 아산시 순천향로 738 (장존동)",
-   "phone": "041-534-5145",
-   "prices": {
-    "gasoline": 1870,
-    "diesel": 1850,
-    "premium": null,
-    "kerosene": 1500
-   },
-   "priceUpdated": {
-    "gasoline": "2026-12-22 18:12:24",
-    "diesel": "2026-12-22 18:12:13",
-    "premium": null,
-    "kerosene": "2026-12-22 17:50:56"
-   },
-   "self": false,
-   "carWash": true,
-   "open24": false,
-   "maintenance": false,
-   "convenience": false,
-   "kpetro": false,
-   "lat": 36.75289,
-   "lng": 127.004572
   },
   {
    "id": "A0016060",
@@ -7685,8 +7655,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 22:13:03",
-    "diesel": "2026-12-22 21:20:09",
+    "gasoline": "2026-12-23 22:40:45",
+    "diesel": "2026-12-23 19:32:58",
     "premium": null,
     "kerosene": null
    },
@@ -7715,10 +7685,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 16:05:25",
-    "diesel": "2026-12-22 15:23:08",
+    "gasoline": "2026-12-23 17:11:38",
+    "diesel": "2026-12-23 18:22:01",
     "premium": null,
-    "kerosene": "2026-12-22 11:17:13"
+    "kerosene": "2026-12-23 14:11:46"
    },
    "self": false,
    "carWash": false,
@@ -7742,13 +7712,13 @@
     "gasoline": 1879,
     "diesel": 1875,
     "premium": null,
-    "kerosene": 1600
+    "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:54:18",
-    "diesel": "2026-12-22 16:15:17",
+    "gasoline": "2026-12-23 18:11:05",
+    "diesel": "2026-12-23 18:22:14",
     "premium": null,
-    "kerosene": "2026-12-22 16:48:38"
+    "kerosene": "2026-12-23 12:45:04"
    },
    "self": false,
    "carWash": false,
@@ -7775,10 +7745,10 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:21:45",
-    "diesel": "2026-12-22 16:13:27",
+    "gasoline": "2026-12-23 18:24:14",
+    "diesel": "2026-12-23 18:29:18",
     "premium": null,
-    "kerosene": "2026-12-22 11:10:02"
+    "kerosene": "2026-12-23 15:58:17"
    },
    "self": false,
    "carWash": true,
@@ -7800,15 +7770,15 @@
    "phone": "041-548-2122",
    "prices": {
     "gasoline": 1879,
-    "diesel": 1865,
+    "diesel": 1829,
     "premium": null,
-    "kerosene": 1700
+    "kerosene": 1550
    },
    "priceUpdated": {
     "gasoline": "2026-12-19 11:07:12",
-    "diesel": "2026-12-22 16:30:36",
+    "diesel": "2026-12-23 16:24:21",
     "premium": null,
-    "kerosene": "2026-12-22 09:57:21"
+    "kerosene": "2026-12-23 14:53:31"
    },
    "self": true,
    "carWash": true,
@@ -7835,8 +7805,8 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 16:55:39",
-    "diesel": "2026-12-22 17:32:16",
+    "gasoline": "2026-12-23 16:41:49",
+    "diesel": "2026-12-23 17:14:10",
     "premium": null,
     "kerosene": "2026-12-22 17:27:22"
    },
@@ -7865,8 +7835,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 15:16:43",
-    "diesel": "2026-12-22 14:30:33",
+    "gasoline": "2026-12-23 13:16:21",
+    "diesel": "2026-12-23 13:01:13",
     "premium": null,
     "kerosene": null
    },
@@ -7895,8 +7865,8 @@
     "kerosene": 1600
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:25:34",
-    "diesel": "2026-12-22 18:20:54",
+    "gasoline": "2026-12-23 20:43:32",
+    "diesel": "2026-12-23 19:16:02",
     "premium": null,
     "kerosene": "2026-12-21 16:26:20"
    },
@@ -7925,8 +7895,8 @@
     "kerosene": 1550
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 14:06:24",
-    "diesel": "2026-12-22 20:14:09",
+    "gasoline": "2026-12-23 16:34:17",
+    "diesel": "2026-12-23 16:42:18",
     "premium": null,
     "kerosene": "2026-12-21 14:15:46"
    },
@@ -7955,10 +7925,10 @@
     "kerosene": 1500
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:18:11",
-    "diesel": "2026-12-22 18:09:16",
+    "gasoline": "2026-12-23 18:15:29",
+    "diesel": "2026-12-23 11:00:04",
     "premium": null,
-    "kerosene": "2026-12-22 11:20:36"
+    "kerosene": "2026-12-23 08:38:39"
    },
    "self": true,
    "carWash": true,
@@ -7985,8 +7955,8 @@
     "kerosene": null
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:32:33",
-    "diesel": "2026-12-22 13:25:33",
+    "gasoline": "2026-12-23 17:11:44",
+    "diesel": "2026-12-23 12:48:26",
     "premium": null,
     "kerosene": null
    },
@@ -8015,10 +7985,10 @@
     "kerosene": 1750
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 21:59:39",
-    "diesel": "2026-12-22 14:49:53",
+    "gasoline": "2026-12-23 21:53:01",
+    "diesel": "2026-12-23 19:14:30",
     "premium": null,
-    "kerosene": "2026-12-22 19:16:56"
+    "kerosene": "2026-12-23 16:29:58"
    },
    "self": true,
    "carWash": true,
@@ -8045,10 +8015,10 @@
     "kerosene": 1650
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 18:58:51",
-    "diesel": "2026-12-22 18:25:25",
+    "gasoline": "2026-12-23 20:33:08",
+    "diesel": "2026-12-23 19:16:43",
     "premium": null,
-    "kerosene": "2026-12-22 18:08:18"
+    "kerosene": "2026-12-23 13:24:32"
    },
    "self": false,
    "carWash": true,
@@ -8075,10 +8045,10 @@
     "kerosene": 1750
    },
    "priceUpdated": {
-    "gasoline": "2026-12-22 20:08:43",
-    "diesel": "2026-12-22 18:16:33",
+    "gasoline": "2026-12-23 17:12:10",
+    "diesel": "2026-12-23 15:22:12",
     "premium": null,
-    "kerosene": "2026-12-22 15:19:00"
+    "kerosene": "2026-12-23 15:07:41"
    },
    "self": false,
    "carWash": true,
@@ -8100,14 +8070,14 @@
    "phone": "041-547-5182",
    "prices": {
     "gasoline": null,
-    "diesel": 1872,
+    "diesel": 1806,
     "premium": 2244,
     "kerosene": null
    },
    "priceUpdated": {
     "gasoline": null,
-    "diesel": "2026-12-22 16:06:09",
-    "premium": "2026-12-22 19:50:34",
+    "diesel": "2026-12-23 14:14:38",
+    "premium": "2026-12-23 21:00:57",
     "kerosene": null
    },
    "self": false,
@@ -8118,6 +8088,36 @@
    "kpetro": false,
    "lat": 36.798362,
    "lng": 127.028547
+  },
+  {
+   "id": "A0016075",
+   "name": "㈜삼화에너지 아산",
+   "brand": "HD현대오일뱅크",
+   "brandCode": "HDO",
+   "city": "아산",
+   "district": "아산시",
+   "address": "충남 아산시 온천대로 1169",
+   "phone": "041-549-5189",
+   "prices": {
+    "gasoline": null,
+    "diesel": 1775,
+    "premium": 2199,
+    "kerosene": null
+   },
+   "priceUpdated": {
+    "gasoline": null,
+    "diesel": "2026-12-18 08:49:14",
+    "premium": "2026-12-18 08:49:14",
+    "kerosene": null
+   },
+   "self": true,
+   "carWash": true,
+   "open24": true,
+   "maintenance": false,
+   "convenience": false,
+   "kpetro": false,
+   "lat": 36.787176,
+   "lng": 126.968082
   }
  ]
 }
