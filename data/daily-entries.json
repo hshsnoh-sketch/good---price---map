@@ -125,7 +125,7 @@
       "applyUrl": "https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-23T08:13:27+09:00",
       "source": "마약청정 대한민국 누리집 [공지사항]"
     },
@@ -251,7 +251,7 @@
       "applyUrl": "https://forms.gle/o78LJytqFRx8U7L79",
       "announceDate": null,
       "announceNote": "공지에 없음 (경품 응모자 중 추첨)",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-23T08:13:27+09:00",
       "source": "부산항만공사 누리집 메인 팝업"
     },
@@ -269,7 +269,7 @@
       "applyUrl": "https://forms.gle/XLTfK7MViU1tvqmx5",
       "announceDate": null,
       "announceNote": "공지에 없음 (당첨 시 휴대폰 번호로 모바일 기프티콘 발송)",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-23T08:13:27+09:00",
       "source": "월간 통상 웹진 이벤트 페이지"
     }
