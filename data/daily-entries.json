@@ -71,7 +71,7 @@
       "applyUrl": "https://form.naver.com/response/ACscBoq8Alf",
       "announceDate": null,
       "announceNote": "공지에 없음 (경품 개별 발송)",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-24T08:16:00+09:00",
       "source": "https://ddalkak.work/events/bepa-best-support-vote-2612"
     },
@@ -269,7 +269,7 @@
       "applyUrl": "https://form.naver.com/response/j36IRASjSb",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
+      "completed": true,
       "verifiedAt": "2026-12-24T08:16:00+09:00",
       "source": "https://ddalkak.work/events/gm-citizen-talk-presurvey-2612"
     }
