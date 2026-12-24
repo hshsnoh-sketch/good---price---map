@@ -512,9 +512,9 @@ def main():
     parking_css_path = os.path.join(ROOT, 'parking.css')
     parking_data_path = os.path.join(ROOT, 'data', 'parking_cheonansi.json')
     for required in ('parking.html', 'parking.css', 'parking.js', 'tools/build_parking_union.py',
-                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20250716.csv',
+                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20260731.csv',
                      'data/source/asan-facilities-public-parking-20251231.csv',
-                     'data/source/cheonan-parking-20250716-v310.json',
+                     'data/source/cheonan-parking-20260731-v311.json',
                      'benefits/index.html', 'site.css'):
         if not os.path.exists(os.path.join(ROOT, required)):
             errors.append(f'주차지도 필수 파일 없음: {required}')
@@ -523,15 +523,15 @@ def main():
         parking_items = parking_data.get('items') or []
         parking_meta = parking_data.get('meta') or {}
         parking_counts = parking_meta.get('csvSummary') or {}
-        if parking_counts.get('rowCount') != 55:
-            errors.append('천안 CSV 기준 행 수(55)가 meta에 없음')
+        if parking_counts.get('rowCount') != 57:
+            errors.append('천안 CSV 기준 행 수(57)가 meta에 없음')
         if parking_meta.get('sourceUrl') != 'https://www.data.go.kr/data/15110970/fileData.do':
             errors.append('주차 데이터 공식 출처 URL 오류')
         cheonan_rows = [x for x in parking_items if str(x.get('id', '')).startswith('cheon-an-')]
         asan_rows = [x for x in parking_items if str(x.get('id', '')).startswith('asan-public-')]
         operator_rows = [x for x in parking_items if x not in cheonan_rows and x not in asan_rows]
-        if len(parking_items) != 82 or len(cheonan_rows) != 55 or len(asan_rows) != 26 or len(operator_rows) != 1:
-            errors.append(f'주차 데이터 구성이 천안 55·아산 26·운영자 확인 1과 다름: 전체 {len(parking_items)} · '
+        if len(parking_items) != 84 or len(cheonan_rows) != 57 or len(asan_rows) != 26 or len(operator_rows) != 1:
+            errors.append(f'주차 데이터 구성이 천안 57·아산 26·운영자 확인 1과 다름: 전체 {len(parking_items)} · '
                           f'{len(cheonan_rows)}/{len(asan_rows)}/{len(operator_rows)}')
         for key, value in (('totalSpaces', sum(x.get('totalSpaces', 0) for x in cheonan_rows)),
                            ('evSpaces', sum(x.get('evSpaces', 0) or 0 for x in cheonan_rows)),
@@ -568,13 +568,13 @@ def main():
                 break
         # ── 공식 주차요금 보강 검증 (v3.10) ──
         FEE_UNLISTED = '공식 자료에 미기재'
-        FEE_CONFIRMED = {'cheon-an-001', 'cheon-an-003', 'cheon-an-004', 'cheon-an-005', 'cheon-an-006', 'cheon-an-009', 'cheon-an-011'}
-        FEE_UNMATCHED = {'cheon-an-002', 'cheon-an-007', 'cheon-an-008', 'cheon-an-010'}
+        FEE_CONFIRMED = {'cheon-an-001', 'cheon-an-003', 'cheon-an-004', 'cheon-an-005', 'cheon-an-006', 'cheon-an-009', 'cheon-an-011', 'cheon-an-056', 'cheon-an-058'}
+        FEE_UNMATCHED = {'cheon-an-002', 'cheon-an-007', 'cheon-an-008', 'cheon-an-010', 'cheon-an-015', 'cheon-an-057'}
         FEE_SOURCES = {'https://www.cauc.or.kr/_parking/main.asp?no=2', 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html'}
         paid_rows = [x for x in cheonan_rows if x.get('priceType') == '유료']
         free_rows = [x for x in cheonan_rows if x.get('priceType') == '무료']
-        if len(paid_rows) != 11 or len(free_rows) != 44:
-            errors.append(f'주차 CSV 무료·유료 구분이 원자료(무료 44·유료 11)와 다름: 무료 {len(free_rows)}·유료 {len(paid_rows)}')
+        if len(paid_rows) != 15 or len(free_rows) != 42:
+            errors.append(f'주차 CSV 무료·유료 구분이 원자료(무료 42·유료 15)와 다름: 무료 {len(free_rows)}·유료 {len(paid_rows)}')
         if any('feeInfo' in x for x in free_rows):
             errors.append('무료 주차장에 요금 정보가 임의로 붙음')
         fee_confirmed = {x['id'] for x in paid_rows if (x.get('feeInfo') or {}).get('status') == 'confirmed'}
@@ -582,8 +582,8 @@ def main():
         if fee_confirmed != FEE_CONFIRMED or fee_unmatched != FEE_UNMATCHED:
             errors.append(f'요금 매칭 시설이 공식 대조 결과와 다름: 확인 {sorted(fee_confirmed)} · 미매칭 {sorted(fee_unmatched)}')
         fee_meta = parking_meta.get('feeEnrichment') or {}
-        if fee_meta.get('confirmedSchedules') != 7 or fee_meta.get('unmatchedSchedules') != 4:
-            errors.append('요금 보강 요약 수치(7곳 확인·4곳 미매칭) 오류')
+        if fee_meta.get('confirmedSchedules') != 9 or fee_meta.get('unmatchedSchedules') != 6:
+            errors.append('요금 보강 요약 수치(9곳 확인·6곳 미매칭) 오류')
         if not FEE_SOURCES.issubset(set(fee_meta.get('officialSources') or [])):
             errors.append('주차 데이터에 공식 요금 출처 링크 누락')
         for row in paid_rows:

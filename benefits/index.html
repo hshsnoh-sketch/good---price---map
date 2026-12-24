@@ -31,9 +31,9 @@
   })();
 </script>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f4eb">
-  <meta name="description" content="2026년 12월 6일 기준 천안·아산 주민 대상 정부·지역 혜택 검토 미리보기">
+  <meta name="description" content="정부와 천안·아산의 지원 혜택을 신청 상태·분야별로 모았습니다.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="천안·아산 우리동네 한곳에">
   <meta property="og:locale" content="ko_KR">
@@ -97,6 +97,7 @@
     .srcbar-k { font-weight: 800; color: #49604f; letter-spacing: .02em; }
     .srcbar-i { white-space: nowrap; }
     .srcbar-i:has(+ .srcbar-i)::after { content: "·"; color: #a6b1a2; margin-left: 6px; }
+    .srcbar-stale { color: #7c6a4c; font-weight: 700; }
     .banner-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
     .now-label {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
@@ -255,9 +256,24 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
-  <link rel="stylesheet" href="../site.css?v=20261216-1">
+  <link rel="stylesheet" href="../site.css?v=20261224-1">
   <link rel="stylesheet" href="../footer.css?v=20261211-1">
 <link rel="stylesheet" href="../filters.css?v=20261211-2">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "천안·아산 우리동네 혜택 안내",
+  "description": "정부와 천안·아산의 지원 혜택을 신청 상태·분야별로 모았습니다.",
+  "url": "https://hshsnoh-sketch.github.io/good---price---map/benefits/",
+  "inLanguage": "ko-KR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "천안·아산 생활지도",
+    "url": "https://hshsnoh-sketch.github.io/"
+  }
+}
+</script>
 </head>
 <body>
   <header class="benefit-banner">
@@ -284,14 +300,15 @@
         <p class="srcbar">
           <span class="srcbar-k">기준</span>
           <span class="srcbar-i">공식 안내 확인 2026.12.06</span>
-          <span class="srcbar-i">정적 미리보기 · 신청 기능 없음</span>
+          <span class="srcbar-i">공식 안내 기준 · 신청은 각 기관 누리집</span>
+          <span class="srcbar-i srcbar-stale" id="srcbar-stale" hidden>기준일 확인 필요</span>
         </p>
       </div>
       <div class="banner-now" id="banner-now" aria-live="polite"></div>
     </div>
   </header>
 
-  <div class="notice-bar"><span class="notice-mark" aria-hidden="true">i</span><p><strong>먼저 확인해 주세요.</strong> 이 페이지는 2026년 12월 6일 기준 정적 미리보기입니다. 실시간 자격 판정·신청은 제공하지 않으며, 실제 대상·지급액·예산·접수 여부는 공식 안내와 담당기관에서 다시 확인해 주세요.</p></div>
+  <div class="notice-bar"><span class="notice-mark" aria-hidden="true">i</span><p><strong>먼저 확인해 주세요.</strong> 이 페이지는 2026년 12월 6일 공식 안내 기준입니다. 실시간 자격 판정·신청은 제공하지 않으며, 실제 대상·지급액·예산·접수 여부는 공식 안내와 담당기관에서 다시 확인해 주세요.</p></div>
 
   <section class="filters" aria-label="혜택 필터">
     <div class="filters-in">
@@ -329,7 +346,7 @@
 
     <aside class="map-note">
       <div class="map-icon" aria-hidden="true">⌖</div>
-      <div><strong>전국 혜택은 핀 대신 목록으로 정리했어요.</strong><p>이 페이지는 혜택 자체를 지도 위치처럼 표시하지 않습니다. 추후 지도에 연결한다면 읍·면·동 행정복지센터, 보건소 등 실제 신청처 위치만 별도 레이어로 표시하는 구성이 적절합니다.</p></div>
+      <div><strong>전국 혜택은 핀 대신 목록으로 정리했어요.</strong><p>이 페이지는 혜택 자체를 지도 위치처럼 표시하지 않습니다. 신청·상담은 가까운 읍·면·동 행정복지센터나 보건소, 또는 각 사업의 공식 안내에서 확인해 주세요.</p></div>
     </aside>
   </main>
 
@@ -364,7 +381,7 @@ window.MAP_SITE = {
   <script>
     const programs = [
       {area:'정부', category:'에너지', status:'접수중', title:'에너지바우처', eligible:'생계·의료·주거·교육급여 수급 세대 중 노인·영유아·장애인·임산부·한부모·다자녀 등 세대원 특성을 충족하는 가구', amount:'1인 295,200원 · 2인 407,500원 · 3인 532,700원 · 4인 이상 701,300원', how:'주민센터 · 복지로 · 직권신청 가능', deadline:'신청 2026.12.31까지 · 사용 2027.05.31까지', checked:'2026.12.06', note:'자격과 세대원 특성 확인 필요. 예산·심사에 따라 달라질 수 있어요.', sources:[['에너지바우처 안내','https://www.energyv.or.kr/info/apl_info.do'],['지원내용','https://www.energyv.or.kr/info/support_info.do']]},
-      {area:'정부', category:'소상공인', status:'접수중', title:'소상공인 경영안정 바우처', eligible:'2025년 매출 0원 초과 1억 400만원 미만, 2025.12.31 이전 개업하고 신청일 현재 영업 중인 소상공인', amount:'업체당 최대 25만원 한도', how:'소상공인24 · 전용 누리집', deadline:'2026.12.18 18:00까지 · 예산 소진 시 조기 마감', checked:'2026.12.06', note:'공과금·4대보험·사업용 차량 연료비·전통시장 화재공제료 등에 사용.', sources:[['전용 신청 누리집','https://voucher.sbiz24.kr/'],['시행공고','https://credit.sbiz24.kr/pdf/notice.pdf']]},
+      {area:'정부', category:'소상공인', status:'마감', title:'소상공인 경영안정 바우처', eligible:'2025년 매출 0원 초과 1억 400만원 미만, 2025.12.31 이전 개업하고 신청일 현재 영업 중인 소상공인', amount:'업체당 최대 25만원 한도', how:'소상공인24 · 전용 누리집', deadline:'2026.12.18 18:00까지 · 예산 소진 시 조기 마감', checked:'2026.12.06', note:'공과금·4대보험·사업용 차량 연료비·전통시장 화재공제료 등에 사용.', sources:[['전용 신청 누리집','https://voucher.sbiz24.kr/'],['시행공고','https://credit.sbiz24.kr/pdf/notice.pdf']]},
       {area:'정부', category:'출산·양육', status:'상시', title:'첫만남이용권', eligible:'2022년 1월 1일 이후 출생해 주민등록된 아동', amount:'첫째 200만원 · 둘째 이상 300만원 1회 전자바우처 (2024.1.1 이후 출생아부터 적용)', how:'읍·면·동 · 정부24 행복출산 · 복지로', deadline:'상시 신청 · 2024년 이후 출생아는 생년월일로부터 2년, 그 전 출생아는 1년 내 사용', checked:'2026.12.06', note:'출생신고와 함께 신청할 수 있고, 지급·사용 세부조건을 확인하세요.', sources:[['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004656'],['정부24 행복출산','https://www.gov.kr/portal/onestopSvc/happyBirth']]},
       {area:'정부', category:'출산·양육', status:'상시', title:'부모급여', eligible:'0~23개월 아동 · 소득기준 없음', amount:'0세 월 100만원 · 1세 월 50만원', how:'주민센터 · 복지로 · 정부24 행복출산', deadline:'상시 신청 · 2세 생일 전 달까지 최대 24개월', checked:'2026.12.06', note:'어린이집 이용 시 지급방식과 차액이 달라질 수 있어요.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10711030600'],['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004657']]},
       {area:'정부', category:'출산·양육', status:'상시', title:'아동수당', eligible:'대한민국 국적·주민등록이 있는 만 9세 미만 아동', amount:'월 10만~13만원 · 천안·아산 우대액·지역화폐 적용은 별도 확인 필요', how:'주민센터 · 복지로 · 정부24 행복출산', deadline:'상시 신청 · 별도 신청기간 없음', checked:'2026.12.06', note:'지역별 추가 지급 여부와 실제 적용액은 확인이 필요합니다.', sources:[['보건복지부','https://www.mohw.go.kr/menu.es?mid=a10711030100'],['복지로','https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001171']]},
@@ -431,6 +448,66 @@ window.MAP_SITE = {
       {area:'아산', category:'출산·양육', status:'상시', title:'산후조리도우미 본인부담금 지원(충남 연계)', eligible:'신생아 출생일 기준 6개월 전부터 충남 주소를 둔 출산부부 중 산모·신생아 건강관리 서비스 이용 가정 · 첫째는 기준중위소득 150% 이하, 둘째 이상은 소득 무관', amount:'서비스 본인부담금의 90% · 최대 40만원', how:'서비스 이용 후 주소지 보건소 방문', deadline:'서비스 이용 후 6개월 이내 신청', checked:'2026.12.06', note:'전국 산모·신생아 건강관리 바우처와 별개의 본인부담금 지원입니다.', sources:[['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]},
       {area:'아산', category:'출산·양육', status:'상시', title:'다자녀 맘 산후 건강관리 지원(충남 연계)', eligible:'신청일 6개월 전부터 충남 거주하고 2자녀 이상을 출산한 산모 · 첫째 출산 후 유·사산 포함', amount:'산후치료 진료·약제 본인부담금 연 1회 최대 20만원', how:'주소지 보건소 방문', deadline:'출산 후 1년 이내 진료 및 신청 · 임신·출산 진료비 바우처 소진 이후 진료분', checked:'2026.12.06', note:'충남 연계 지원이며 산후치료 목적의 진료·약제비만 해당합니다.', sources:[['아산시 출산지원 안내','https://www.asan.go.kr/main/cms/?no=432']]}
     ];
+
+    // 기준일(checked)이 7일 이상 지나면 기준 줄에 차분히 '기준일 확인 필요'를 표시한다.
+    const STALE_DAYS = 7;
+    function kstToday() {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+      const o = {}; parts.forEach(x => { o[x.type] = x.value; });
+      return `${o.year}-${o.month}-${o.day}`;
+    }
+    function kstMinutes() {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      const o = {}; parts.forEach(x => { o[x.type] = x.value; });
+      return (+o.hour) * 60 + (+o.minute);
+    }
+    function dayNumber(ymd) {
+      const m = /^(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})/.exec(String(ymd || '').trim());
+      if (!m) return null;
+      return Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000;
+    }
+    // deadline 문구에서 신청·접수·마감 기준 날짜를 보수적으로 읽는다. '사용 …까지' 조각은 건너뛴다.
+    function deadlineMoment(text) {
+      let best = null;
+      for (const raw of String(text || '').split('·')) {
+        const part = raw.trim();
+        if (!part) continue;
+        if (/사용/.test(part) && !/(신청|접수|발급|마감)/.test(part)) continue;
+        let m = /(\d{4})\s*[.]\s*(\d{1,2})\s*[.]\s*(\d{1,2})(?:\s*(\d{1,2}):(\d{2}))?/.exec(part);
+        if (m) {
+          const v = { day: Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000, minutes: m[4] ? (+m[4]) * 60 + (+m[5]) : 23 * 60 + 59 };
+          if (!best || v.day < best.day) best = v;
+          continue;
+        }
+        m = /(\d{4})\s*년\s*(\d{1,2})\s*월\s*한\s*달/.exec(part);
+        if (m) {
+          const end = new Date(Date.UTC(+m[1], +m[2], 0));
+          const v = { day: end.getTime() / 86400000, minutes: 23 * 60 + 59 };
+          if (!best || v.day < best.day) best = v;
+        }
+      }
+      return best;
+    }
+    // 마감일이 지난 접수중·기간 한정 사업은 화면에서 자동으로 '마감'으로 판정·집계한다.
+    function applyDeadlines() {
+      const todayDay = dayNumber(kstToday());
+      const nowMin = kstMinutes();
+      programs.forEach(item => {
+        if (!(item.status === '접수중' || item.status === '기간 한정')) return;
+        const dl = deadlineMoment(item.deadline);
+        if (!dl) return;
+        if (dl.day < todayDay || (dl.day === todayDay && nowMin > dl.minutes)) item.status = '마감';
+      });
+    }
+    function applyCheckedFreshness() {
+      const todayDay = dayNumber(kstToday());
+      const days = programs.map(item => dayNumber(item.checked)).filter(v => v != null);
+      if (!days.length) return;
+      if (todayDay - Math.min(...days) >= STALE_DAYS) {
+        const flag = $('srcbar-stale');
+        if (flag) flag.hidden = false;
+      }
+    }
 
     const statusOrder = ['접수중','기간 한정','상시','마감','예정','상태 미확인'];
     const areas = {
@@ -532,6 +609,8 @@ window.MAP_SITE = {
     });
     $('search-input').addEventListener('input', event => { query = event.target.value.trim(); renderCards(); });
     const requestedArea = new URLSearchParams(location.search).get('area');
+    applyDeadlines();
+    applyCheckedFreshness();
     setArea(['정부','천안','아산'].includes(requestedArea) ? requestedArea : '정부');
   </script>
   <script src="../filters.js?v=20261211-1" defer></script>

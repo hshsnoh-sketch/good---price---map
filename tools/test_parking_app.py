@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""편한 주차지도 브라우저 회귀 테스트 (v3.12: 천안 55 · 아산 26 · 운영자 확인 1, 전기차충전은 주유 탭으로 이동)."""
+"""편한 주차지도 브라우저 회귀 테스트 (v3.12: 천안 57 · 아산 26 · 운영자 확인 1, 전기차충전은 주유 탭으로 이동)."""
 import json
 import os
 import threading
@@ -77,7 +77,7 @@ def main():
             check('상단 여덟 탭 한 줄·화면 넘침 없음', len(set(tops)) == 1 and widths['scroll'] <= widths['client'] + 1, f'top={tops}, width={widths}')
             check('공통 제목·부제 표시', page.locator('.unified-brand-title').inner_text().strip() == '천안ㆍ아산 우리동네 한곳에'
                   and page.locator('.unified-brand-meta').inner_text().strip() == '2026.12')
-            check('전체 레코드 렌더링(천안 55 + 아산 26 + 운영자 확인 1)', TOTAL == 82 and page.locator('#result-list .result-item').count() == TOTAL)
+            check('전체 레코드 렌더링(천안 57 + 아산 26 + 운영자 확인 1)', TOTAL == 84 and page.locator('#result-list .result-item').count() == TOTAL)
             cluster_pins = page.evaluate("() => [...Object.values(window.__parkingMap._layers)].filter(x=>x._topClusterLevel)[0]?._topClusterLevel.getAllChildMarkers().length")
             check('좌표 확인 시설만 지도 핀 표시', len(WITH_COORDS) == TOTAL
                   and page.locator('.leaflet-container').count() == 1 and cluster_pins == len(WITH_COORDS),
@@ -88,15 +88,15 @@ def main():
                   and all(36.68 <= r['lat'] <= 36.93 and 126.85 <= r['lng'] <= 127.12 for r in ASAN))
             check('화면에 시설 수 배지·헤더 없음',
                   page.locator('#results-count, #list-count, .results-count').count() == 0
-                  and '82곳 표시' not in page.locator('body').inner_text() and '82개 시설' not in page.locator('body').inner_text())
+                  and '84곳 표시' not in page.locator('body').inner_text() and '84개 시설' not in page.locator('body').inner_text())
 
             paid_items = [row for row in ITEMS if row['priceType'] == '유료']
             matched_fees = [row for row in paid_items if row.get('feeInfo', {}).get('status') == 'confirmed']
             unmatched_fees = [row for row in paid_items if row.get('feeInfo', {}).get('status') == 'unmatched']
-            check('천안 유료 11곳 중 7곳 요금표 매칭·4곳 미매칭',
-                  sum(1 for r in paid_items if r.get('region') == '천안') == 11
-                  and sum(1 for r in paid_items if r.get('region') == '천안' and r['feeInfo'].get('status') == 'confirmed') == 7
-                  and sum(1 for r in paid_items if r.get('region') == '천안' and r['feeInfo'].get('status') == 'unmatched') == 4,
+            check('천안 유료 15곳 중 9곳 요금표 매칭·6곳 미매칭',
+                  sum(1 for r in paid_items if r.get('region') == '천안') == 15
+                  and sum(1 for r in paid_items if r.get('region') == '천안' and r['feeInfo'].get('status') == 'confirmed') == 9
+                  and sum(1 for r in paid_items if r.get('region') == '천안' and r['feeInfo'].get('status') == 'unmatched') == 6,
                   f'유료 {len(paid_items)}, 확인 {len(matched_fees)}, 미매칭 {len(unmatched_fees)}')
             check('미매칭 시설에 추정 금액 없음', all(
                 row['feeInfo']['hourlyFee'] == row['feeInfo']['dailyFee'] == row['feeInfo']['monthlyFee'] == '공식 자료에 미기재'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# NOTE(v3.11): 이 스크립트는 천안 CSV 55행 기준본만 만듭니다. 지금 배포본(82행)은
+# NOTE(v3.11): 이 스크립트는 천안 CSV 57행 원자료 정규화만 합니다. 지금 배포본(82행)은
 #   tools/build_parking_union.py 로 재생성하세요. (이 파일을 그대로 실행하면 아산·운영자 확인분이 빠집니다.)
 # -*- coding: utf-8 -*-
 """Build normalized parking data from the official Cheonan City Corporation CSV."""
@@ -12,10 +12,10 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data/source/cheonan-city-corporation-parking-20250716.csv"
+SOURCE = ROOT / "data/source/cheonan-city-corporation-parking-20260731.csv"
 OUTPUT = ROOT / "data/parking_cheonansi.json"
 SOURCE_URL = "https://www.data.go.kr/data/15110970/fileData.do"
-SOURCE_DATE = "2025-07-16"
+SOURCE_DATE = "2026-07-31"
 
 
 def number(value: str | None) -> int:

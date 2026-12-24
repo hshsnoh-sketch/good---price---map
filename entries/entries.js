@@ -13,6 +13,7 @@
   var updatedEl = document.getElementById('updatedAt');
   var stats = {
     all: document.getElementById('statAll'),
+    done: document.getElementById('statDone'),
     quiz: document.getElementById('statQuiz'),
     survey: document.getElementById('statSurvey'),
     hot: document.getElementById('statHot')
@@ -184,11 +185,11 @@
 
     var act = el('div', 'entry-act');
     if (item.applyUrl) {
-      var apply = el('a', 'ent-btn ent-btn--apply', '응모하기 ↗');
+      var apply = el('a', 'ent-btn ent-btn--apply' + (item.completed ? ' is-done' : ''), item.completed ? '다시 보기 ↗' : '응모하기 ↗');
       apply.href = item.applyUrl;
       apply.target = '_blank';
       apply.rel = 'noopener noreferrer';
-      apply.setAttribute('aria-label', item.title + ' 응모 페이지 새 창에서 열기');
+      apply.setAttribute('aria-label', item.title + (item.completed ? ' 응모 페이지 다시 열기' : ' 응모 페이지 새 창에서 열기'));
       act.appendChild(apply);
     }
     if (item.url) {
@@ -228,12 +229,14 @@
   function updateCounts() {
     var now = new Date();
     var hot = visible.filter(function (it) { return !it.unknownDeadline && it.dday !== null && it.dday <= 3; }).length;
+    var done = visible.filter(function (it) { return it.completed; }).length;
     var q = visible.filter(function (it) { return it.type === 'quiz'; }).length;
     var s = visible.filter(function (it) { return it.type === 'survey'; }).length;
     counts.all.textContent = String(visible.length);
     counts.quiz.textContent = String(q);
     counts.survey.textContent = String(s);
     stats.all.textContent = String(visible.length);
+    stats.done.textContent = String(done);
     stats.quiz.textContent = String(q);
     stats.survey.textContent = String(s);
     stats.hot.textContent = String(hot);
@@ -254,7 +257,7 @@
     emptyEl.hidden = false;
     emptyTextEl.textContent = message;
     emptyEl.querySelector('b').textContent = '응모 목록을 불러오지 못했습니다';
-    ['all', 'quiz', 'survey'].forEach(function (k) { stats[k].textContent = '–'; });
+    ['all', 'done', 'quiz', 'survey'].forEach(function (k) { stats[k].textContent = '–'; });
   }
 
   function load() {

@@ -130,7 +130,8 @@ def main():
                   page.locator('#result-list .result-item').first.inner_text()[:60])
 
             page.click('[data-condition="self"]')
-            self_expected = sum(1 for row in FUEL_ITEMS if row.get('self') and (row.get('prices') or {}).get('gasoline'))
+            # 앱의 셀프 조건은 헤더 통계(셀프 186곳)와 같이 휘발유 가격 미신고 셀프 매장(㈜삼화에너지 아산)도 포함한다.
+            self_expected = sum(1 for row in FUEL_ITEMS if row.get('self'))
             page.wait_for_timeout(300)
             check('셀프 조건 필터(검색·조건과 무관하게 TOP 5 유지)',
                   page.locator('#result-list .result-item').count() <= self_expected

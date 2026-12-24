@@ -298,7 +298,7 @@ function popupHtml(row) {
     ${badges.length ? `<div class="popup-badges">${badges.join('')}</div>` : ''}
     ${row.phone ? `<a class="popup-tel" href="${telHref(row.phone)}">☎ ${escapeHtml(row.phone)}</a>` : ''}
     <div class="popup-sub">${escapeHtml(row.address)}</div>
-    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 길찾기</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a></div>
+    <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a></div>
     <div class="popup-src">출처 한국석유공사 오피넷</div>`;
 }
 function openPopup(row, marker) {
@@ -600,7 +600,7 @@ function locate() {
 function ensureEvData() {
   if (state.evRows.length) return Promise.resolve(true);
   if (state.evPromise) return state.evPromise;
-  state.evPromise = fetch(EV_DATA_URL, { cache: 'no-store' })
+  state.evPromise = fetch(EV_DATA_URL, { cache: 'no-cache' })
     .then((response) => {
       if (!response.ok) throw new Error(`전기차충전소 데이터 응답 ${response.status}`);
       return response.json();
@@ -722,7 +722,7 @@ async function start() {
   wireControls();
   syncModeChrome();
   try {
-    const response = await fetch(DATA_URL, { cache: 'no-store' });
+    const response = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`주유소 데이터 응답 ${response.status}`);
     const data = await response.json();
     state.fuelRows = data.items || [];

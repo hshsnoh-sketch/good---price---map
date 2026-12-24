@@ -88,6 +88,8 @@ html { scroll-behavior: smooth; }
 .ent-stat b { font-size: 14px; font-weight: 900; letter-spacing: -.03em; color: #2f6144; }
 .ent-stat--hot { border-color: var(--ent-amber-line); background: var(--ent-amber-soft); color: #8b5a1e; }
 .ent-stat--hot b { color: var(--ent-amber); }
+.ent-stat--done { border-color: var(--ent-sage-line); background: var(--ent-sage-soft); color: var(--ent-sage); }
+.ent-stat--done b { color: #2f6144; }
 
 /* ── 목록 틀 ── */
 .entries-main { max-width: 1360px; margin: 0 auto; padding: 16px 18px 30px; }
@@ -161,7 +163,10 @@ html { scroll-behavior: smooth; }
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
 .entry:hover { border-color: #cdd8c9; box-shadow: 0 10px 24px rgba(48, 67, 54, .07); transform: translateY(-1px); }
-.entry.is-completed { background: linear-gradient(180deg, #fcfcf7 0%, #f8f8f1 100%); }
+.entry.is-completed { background: linear-gradient(180deg, #f9faf5 0%, #f2f5ec 100%); border-color: #dbe4d8; box-shadow: none; }
+.entry.is-completed .entry-title { color: #5c6f62; }
+.entry.is-completed .ent-dday { border-color: #d9e2d7; background: #eef2ea; color: #6a7d70; }
+.entry.is-completed.is-hot .ent-dday, .entry.is-completed.is-today .ent-dday { border-color: #d9e2d7; background: #eef2ea; color: #6a7d70; }
 .entry.is-hot { border-color: var(--ent-amber-line); }
 .entry.is-today { border-color: var(--ent-rose-line); }
 
@@ -255,6 +260,8 @@ html { scroll-behavior: smooth; }
 }
 .entries-body .ent-btn--apply { border: 1px solid #467358; background: #467358; color: #f8fbf4; }
 .entries-body .ent-btn--apply:hover { background: #3a624a; border-color: #3a624a; color: #f8fbf4; }
+.entries-body .ent-btn--apply.is-done { border: 1px solid #cfdaca; background: #eef3e9; color: #486152; }
+.entries-body .ent-btn--apply.is-done:hover { background: #e4ecdf; border-color: #bfcfba; color: #3d5646; }
 .entries-body .ent-btn--notice { border: 1px solid #d7ded3; background: #fbfcf7; color: #55675c; }
 .entries-body .ent-btn--notice:hover { border-color: #c3d0bf; background: #f2f6ee; color: #33493c; }
 .ent-btn:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }

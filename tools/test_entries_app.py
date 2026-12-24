@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""응모 7번째 탭 회귀 점검 — 데이터 분리·마감 필터·7탭 링크·모바일 넘침.
+"""응모 8번째 탭 회귀 점검 — 데이터 분리·마감 필터·8탭 링크·모바일 넘침.
 
 실행: python3 tools/test_entries_app.py
 """
@@ -22,8 +22,8 @@ PAGE = BASE + '/entries/index.html'
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 ENTRIES = GPM + 'entries/'
-LABELS = ['할인', '맛집', '학원', '주차', '병원·약국', '혜택', '응모']
-LINKS = [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../medical.html', '../benefits/', './']
+LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모']
+LINKS = [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', '../benefits/', './']
 FEED = os.path.join(ROOT, 'data', 'daily-entries.json')
 
 
@@ -91,7 +91,7 @@ def main():
                 "els => els.map(x => x.innerText.replace(/\\s+/g,' ').trim())")
             hrefs = page.locator('.modes .mode').evaluate_all(
                 "els => els.map(x => x.getAttribute('href')).filter(Boolean)")
-            check(labels == LABELS, f'7개 탭 라벨·순서 {labels}')
+            check(labels == LABELS, f'8개 탭 라벨·순서 {labels}')
             check(hrefs == LINKS, f'응모 포함 탭 링크 {hrefs}')
             check(page.locator('.modes .mode.is-on').first.get_attribute('aria-current') == 'page'
                   and page.locator('.modes .mode.is-on .mode-t').inner_text().strip() == '응모',
@@ -215,7 +215,7 @@ def main():
                     ddayW: Math.round(card.querySelector('.ent-dday').getBoundingClientRect().width)};
                 }""")
                 check(st['sw'] <= st['cw'] + 1, f'{tag}px 가로 넘침 없음 ({st["sw"]}/{st["cw"]})')
-                check(len(set(st['tops'])) == 1 and max(st['trunc']) <= 1, f'{tag}px 일곱 탭 한 줄·잘림 없음')
+                check(len(set(st['tops'])) == 1 and max(st['trunc']) <= 1, f'{tag}px 여덟 탭 한 줄·잘림 없음')
                 check(st['h1'] == '24px', f'{tag}px 제목 글꼴 {st["h1"]}')
                 check(st['left'] >= 10 and st['cardW'] <= st['cw'] - 20, f'{tag}px 카드 폭 {st["cardW"]}')
                 check(st['btnH'] >= 40, f'{tag}px 응모 버튼 높이 {st["btnH"]}px')

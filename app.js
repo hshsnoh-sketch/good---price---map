@@ -2100,10 +2100,24 @@
     return null;
   }
 
+  // 탭 클릭으로 모드를 바꾸면 주소창도 함께 맞춘다(새로고침·공유 시 맛집 유지).
+  function syncModeUrl(mode) {
+    try {
+      const url = new URL(location.href);
+      if (mode === 'tasty') url.searchParams.set('mode', 'tasty');
+      else url.searchParams.delete('mode');
+      if (url.hash === '#tasty' || url.hash === '#money') url.hash = '';
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) { /* 주소 갱신이 막혀도 모드 전환은 유지 */ }
+  }
+
   function initModes() {
     $$('.mode').forEach(b => {
       if (!b.dataset.mode) return;   // 링크 탭은 눌리면 그냥 이동
-      b.addEventListener('click', () => setMode(b.dataset.mode));
+      b.addEventListener('click', () => {
+        setMode(b.dataset.mode);
+        syncModeUrl(b.dataset.mode);
+      });
     });
     bindTasty();
     const fromUrl = modeFromUrl();

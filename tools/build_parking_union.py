@@ -3,18 +3,20 @@
 """주차 데이터 v3.11 재생성 스크립트.
 
 입력(모두 저장소 안에 있음):
-  data/source/cheonan-parking-20250716-v310.json  — v3.10 천안 55곳(요금 보강 포함) 기준본
+  data/source/cheonan-city-corporation-parking-20260731.csv — 천안도시공사 최신 공식 CSV(EUC-KR, 57행, 2026-07-31 기준)
+  data/source/cheonan-parking-20260731-v311.json  — 위 CSV를 정리한 천안 57곳 기준본(요금 보강 포함)
   data/source/asan-facilities-public-parking-20251231.csv — 아산시시설관리공단 공식 CSV(EUC-KR, 26행)
   data/source/keco-ev-cheonan-asan-undated.csv — 환경공단 지역 추출본(참고용, 좌표·커넥터로 쓰지 않음)
 
-출력: data/parking_cheonansi.json (천안 55 + 아산 공영 26 + 운영자 확인 1 = 82, 좌표가 확인된 56곳만 핀)
+출력: data/parking_cheonansi.json (천안 57 + 아산 공영 26 + 운영자 확인 1 = 84, 전부 좌표 확인)
 
 규칙:
   · 원본에 없는 좌표·요금·운영시간은 만들지 않는다. 확인되지 않은 값은 null 또는 '공식 자료에 미기재'.
-  · 천안 55곳 필드·요금 정보는 건드리지 않고 출처·지역·운영자 필드만 보강한다.
-  · 아산 26행은 좌표를 만들지 않으므로 지도 핀 없이 목록·상세에만 나온다.
+  · 천안 57곳 필드·요금 정보는 기준본 값을 유지하고 출처·지역·운영자 필드만 보강한다.
+  · 아산 26행은 카카오맵에서 확인한 좌표만 쓴다(추정치 없음).
 """
 import csv
+import hashlib
 import json
 import os
 from collections import Counter
@@ -237,9 +239,11 @@ def operator_row():
 
 
 def build():
-    data = json.load(open(os.path.join(SRC, 'cheonan-parking-20250716-v310.json'), encoding='utf-8'))
+    base_path = os.path.join(SRC, 'cheonan-parking-20260731-v311.json')
+    raw_csv_path = os.path.join(SRC, 'cheonan-city-corporation-parking-20260731.csv')
+    data = json.load(open(base_path, encoding='utf-8'))
     base = data['items']
-    assert len(base) == 55, len(base)
+    assert len(base) == 57, len(base)
     for row in base:
         row.update(region='천안', parkingCategory='공영', operator='천안도시공사',
                    sourceUrl=CHEONAN_CSV, operatingHours=None)
@@ -259,22 +263,62 @@ def build():
     data['items'] = items
     counts = Counter(row['priceType'] for row in items)
     with_coords = sum(1 for row in items if row.get('lat') is not None and row.get('lng') is not None)
-    data['meta']['coverage'] = '천안도시공사 공영 55개, 아산 시설관리공단 공영 26개 및 운영자 확인 주차장 1개; 전체 목록이 아님'
+    cheonan = [r for r in items if str(r.get('id', '')).startswith('cheon-an-')]
+    paid_cheonan = [r for r in cheonan if r.get('priceType') == '유료']
+    fee_confirmed = sum(1 for r in paid_cheonan if (r.get('feeInfo') or {}).get('status') == 'confirmed')
+    fee_unmatched = sum(1 for r in paid_cheonan if (r.get('feeInfo') or {}).get('status') == 'unmatched')
+    raw_csv = open(raw_csv_path, 'rb').read()
+
+    data['meta']['sourceTitle'] = '천안도시공사_주차장 현황'
+    data['meta']['sourceUrl'] = CHEONAN_CSV
+    data['meta']['sourceDate'] = '2026-07-31'
+    data['meta']['sourceUpdateCycle'] = '연간'
+    data['meta']['sourceNextExpectedDate'] = '2027-12-10'
+    data['meta']['sourceSha256'] = hashlib.sha256(raw_csv).hexdigest()
+    data['meta']['sourceEncoding'] = 'EUC-KR'
+    data['meta']['pageNarrativeClaims'] = {'facilities': 57}
+    data['meta']['csvSummary'] = {
+        'rowCount': len(cheonan),
+        'paidCount': sum(1 for r in cheonan if r.get('priceType') == '유료'),
+        'freeCount': sum(1 for r in cheonan if r.get('priceType') == '무료'),
+        'totalSpaces': sum(r.get('totalSpaces', 0) for r in cheonan),
+        'accessibleSpaces': sum(r.get('accessibleSpaces', 0) or 0 for r in cheonan),
+        'pregnantSpaces': sum(r.get('pregnantSpaces', 0) or 0 for r in cheonan),
+        'compactSpaces': sum(r.get('compactSpaces', 0) or 0 for r in cheonan),
+        'evSpaces': sum(r.get('evSpaces', 0) or 0 for r in cheonan),
+        'restrictedFacilities': sum(bool(str(r.get('restrictions') or '').strip() and str(r.get('restrictions')).strip() not in ('0', '없음', '해당없음')) for r in cheonan),
+        'coordinatesValid': sum(1 for r in cheonan if r.get('lat') is not None and r.get('lng') is not None),
+    }
+    data['meta']['coverage'] = '천안도시공사 공영 57개, 아산 시설관리공단 공영 26개 및 운영자 확인 주차장 1개; 전체 목록이 아님'
     data['meta']['limitations'] = [
-        '공공데이터 설명문과 다운로드 CSV의 행 수·일부 합계가 달라 지도는 CSV 원본 값을 기준으로 함.',
+        '데이터 설명문의 총 57개소와 다운로드 CSV 57행이 일치함(등록 2026-08-03 · 수정 2026-12-10 · 파일명 20260803).',
         'CSV에는 운영시간과 세부 요금이 없어 해당 항목은 제공하지 않음.',
         'CSV의 전기차 값은 전기차 구획 수이며 충전기 타입·운영사·출력·실시간 상태가 아님.',
         '아산 공영주차장 좌표는 카카오맵 장소·주소로 확인한 값이며 추정치를 넣지 않았고, 확인되지 않은 시설은 목록에서만 보여 줌.',
-        '아산 원본은 2025-12-31 기준이며 현재 운영·요금과 다를 수 있음.',
+        '아산 원본은 2025-12-31 기준, 천안 원본은 2026-07-31 기준이며 현재 운영·요금과 다를 수 있음.',
     ]
+    data['meta']['feeEnrichment'] = {
+        'checkedOn': '2026-12-24',
+        'feeGuideContentDate': '2026-08-04',
+        'paidFacilities': len(paid_cheonan),
+        'confirmedSchedules': fee_confirmed,
+        'unmatchedSchedules': fee_unmatched,
+        'officialSources': ['https://www.cauc.or.kr/_parking/main.asp?no=2', 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html', CAUC_INFO],
+        'limitations': [
+            '2026-07-31 CSV의 무료·유료 구분을 그대로 유지했습니다.',
+            '시간·일·월 요금은 시설명·주소 또는 공식 전용 목록으로 적용 구역이 확인된 경우에만 표시합니다.',
+            '공식 페이지의 요금 안내 게시 기준일(2026-08-04)은 CSV 시설현황 기준일과 다르며, 별도 시행일은 확인되지 않아 방문 전 운영기관의 최신 안내를 확인해야 합니다.',
+            '공식 구역 미매칭 %d곳은 요금액을 표시하지 않습니다. 신부 제4·일봉공원·삼거리공원은 공식 야간 무료 개방 시간(21:00~익일 09:00)만 별도로 안내합니다.' % fee_unmatched,
+        ],
+    }
     data['meta']['extraSources'] = [
         {'title': '아산시시설관리공단 공영주차장 운영현황', 'url': ASAN_CSV, 'date': '2025-12-31', 'count': 26},
         {'title': '코레일네트웍스 천안아산역 광장2', 'url': KORAIL, 'checkedOn': '2026-12-06', 'count': 1},
         {'title': '카카오맵 아산 공영주차장 위치·전기차충전소', 'url': KAKAO_HOME, 'checkedOn': '2026-12-11', 'count': len(ASAN_COORD)},
-        {'title': '천안도시공사 공영주차장 시설이용안내', 'url': CAUC_INFO, 'checkedOn': '2026-12-06'},
+        {'title': '천안도시공사 공영주차장 시설이용안내', 'url': CAUC_INFO, 'checkedOn': '2026-12-24'},
     ]
     data['meta']['datasetSummary'] = {
-        'updatedOn': '2026-12-11',
+        'updatedOn': '2026-12-24',
         'total': len(items),
         'cheonanPublic': sum(1 for r in items if r.get('region') == '천안'),
         'asanPublic': sum(1 for r in items if str(r.get('id', '')).startswith('asan-public')),
@@ -288,7 +332,8 @@ def build():
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
     print(f"OK: 천안 {len(base)} + 아산 {len(items) - len(base) - 1} + 운영자 확인 1 = {len(items)}곳 · "
-          f"좌표 {with_coords}곳 · 전기차충전소 확인 {data['meta']['datasetSummary']['evStationConfirmed']}곳")
+          f"좌표 {with_coords}곳 · 전기차충전소 확인 {data['meta']['datasetSummary']['evStationConfirmed']}곳 · "
+          f"요금 확인 {fee_confirmed} / 미매칭 {fee_unmatched}")
 
 
 if __name__ == '__main__':
