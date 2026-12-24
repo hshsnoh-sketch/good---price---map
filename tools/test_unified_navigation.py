@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""7탭 통합 상단(제목·부제·탭·폰트) 회귀 점검 — good-price-map."""
+"""9탭 통합 상단(제목·부제·탭·폰트·모바일 가로 스크롤) 회귀 점검 — good-price-map."""
 import functools
 import http.server
 import os
@@ -14,10 +14,13 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8261
 PAGES = ['index.html', 'parking.html', 'fuel.html', 'medical.html', 'benefits/index.html', 'entries/index.html']
-LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모']
+LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모', '공연·행사']
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 ENTRIES = GPM + 'entries/'
+EVENTS = GPM + 'events/'
+ACTIVE = {'index.html': '할인', 'parking.html': '주차', 'fuel.html': '주유', 'medical.html': '병원·약국',
+          'benefits/index.html': '혜택', 'entries/index.html': '응모'}
 # 페이지별 기대 한 줄 제목 · 상단 히어로 · 본문 틀(좌측 목록 / 우측 지도)
 HERO_TEXT = {'index.html': None, 'parking.html': '천안·아산 편한 주차지도',
              'fuel.html': '천안·아산 주유소·전기차충전 지도',
@@ -50,12 +53,12 @@ def route_request(route):
     if host in ANALYTICS_HOSTS:
         return route.fulfill(status=204, body='')
     return route.abort()
-LINKED = {'index.html': [EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
-          'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
-          'fuel.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
-          'medical.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES],
-          'benefits/index.html': ['../index.html', '../index.html?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', './index.html', ENTRIES],
-          'entries/index.html': [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', '../benefits/', './']}
+LINKED = {'index.html': [EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES, './events/'],
+          'parking.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES, './events/'],
+          'fuel.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES, './events/'],
+          'medical.html': ['./index.html', './index.html?mode=tasty', EDU, './parking.html', './fuel.html', './medical.html', './benefits/', ENTRIES, './events/'],
+          'benefits/index.html': ['../index.html', '../index.html?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', './index.html', ENTRIES, '../events/'],
+          'entries/index.html': [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', '../benefits/', './', '../events/']}
 
 
 def serve():
@@ -164,27 +167,68 @@ def main():
                         check(loc['zoom'] == 0 and loc['fab'] == 0,
                               f'{rel}: 줌·지도크게 버튼과 겹침 없음 (줌 {loc["zoom"]} · 지도크게 {loc["fab"]})')
                 page.set_viewport_size({'width': 390, 'height': 844})
-                page.wait_for_timeout(140)
-                m = page.evaluate("""() => ({
-                  sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-                  tops: [...document.querySelectorAll('.modes .mode')].map(x => Math.round(x.getBoundingClientRect().top)),
-                  trunc: [...document.querySelectorAll('.modes .mode-t')].map(x => x.scrollWidth - x.clientWidth),
-                  brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth,
-                  h1: getComputedStyle(document.querySelector('h1.unified-page-title')).fontSize
-                })""")
+                page.wait_for_timeout(240)
+                m = page.evaluate("""() => {
+                  const inEl = document.querySelector('.modes-in');
+                  const nav = document.querySelector('.modes');
+                  const tabs = [...document.querySelectorAll('.modes .mode')];
+                  const on = document.querySelector('.modes .mode.is-on');
+                  const view = inEl.getBoundingClientRect();
+                  const ob = on ? on.getBoundingClientRect() : null;
+                  const next = nav.querySelector('.modes-more.is-next');
+                  const shown = (b) => !!(b && !b.hidden && getComputedStyle(b).display !== 'none');
+                  const nr = next ? next.getBoundingClientRect() : null;
+                  return {
+                    sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+                    tops: tabs.map(x => Math.round(x.getBoundingClientRect().top)),
+                    trunc: tabs.map(x => x.querySelector('.mode-t').scrollWidth - x.querySelector('.mode-t').clientWidth),
+                    brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth,
+                    h1: getComputedStyle(document.querySelector('h1.unified-page-title')).fontSize,
+                    labels: tabs.map(x => x.querySelector('.mode-t').innerText.trim()),
+                    onText: on ? on.querySelector('.mode-t').innerText.trim() : null,
+                    onVisible: ob ? (ob.left >= view.left - 1 && ob.right <= view.right + 1) : false,
+                    stripSw: inEl.scrollWidth, stripCw: inEl.clientWidth, left: Math.round(inEl.scrollLeft),
+                    prevShown: shown(nav.querySelector('.modes-more.is-prev')), nextShown: shown(next),
+                    handleW: nr ? Math.round(nr.width) : 0,
+                    handleRadius: next ? getComputedStyle(next).borderRadius : ''
+                  };
+                }""")
                 check(m['sw'] <= m['cw'] + 1, f'{rel}: 390px 가로 넘침 없음 ({m["sw"]}/{m["cw"]})')
                 check(m['brandTrunc'] <= 1 and m['h1'] == '24px', f'{rel}: 390px 제목 잘림 없음·글꼴 ({m["h1"]})')
-                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 여덟 탭 한 줄·잘림 없음')
+                check(len(m['labels']) == 9 and len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1,
+                      f'{rel}: 390px 아홉 탭 한 줄·잘림 없음 ({len(m["labels"])}개)')
+                check(m['stripSw'] > m['stripCw'], f'{rel}: 390px 탭 가로 스크롤 ({m["stripSw"]}>{m["stripCw"]})')
+                check(m['onText'] == ACTIVE[rel] and m['onVisible'], f'{rel}: 390px 활성 탭({m["onText"]}) 보임')
+                check(m['nextShown'] and m['handleW'] >= 24 and m['handleRadius'] == '50%',
+                      f'{rel}: 390px › 손잡이 표시 ({m["handleW"]}px · {m["handleRadius"]})')
+                before = m['left']
+                page.locator('.modes .modes-more.is-next').click()
+                page.wait_for_timeout(750)
+                after = page.evaluate("() => Math.round(document.querySelector('.modes-in').scrollLeft)")
+                check(after > before, f'{rel}: 탭 손잡이 눌러 스크롤 {before}→{after}')
+                check(page.locator('.modes .modes-more.is-prev').is_visible(), f'{rel}: 스크롤 후 ‹ 손잡이 표시')
                 page.set_viewport_size({'width': 320, 'height': 740})
-                page.wait_for_timeout(140)
-                n = page.evaluate("""() => ({
-                  sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-                  tops: [...document.querySelectorAll('.modes .mode')].map(x => Math.round(x.getBoundingClientRect().top)),
-                  trunc: [...document.querySelectorAll('.modes .mode-t')].map(x => x.scrollWidth - x.clientWidth),
-                  brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth
-                })""")
+                page.wait_for_timeout(240)
+                n = page.evaluate("""() => {
+                  const inEl = document.querySelector('.modes-in');
+                  const tabs = [...document.querySelectorAll('.modes .mode')];
+                  const on = document.querySelector('.modes .mode.is-on');
+                  const view = inEl.getBoundingClientRect();
+                  const ob = on ? on.getBoundingClientRect() : null;
+                  return {
+                    sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+                    tops: tabs.map(x => Math.round(x.getBoundingClientRect().top)),
+                    trunc: tabs.map(x => x.querySelector('.mode-t').scrollWidth - x.querySelector('.mode-t').clientWidth),
+                    brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth,
+                    labels: tabs.map(x => x.querySelector('.mode-t').innerText.trim()),
+                    onVisible: ob ? (ob.left >= view.left - 1 && ob.right <= view.right + 1) : false,
+                    stripSw: inEl.scrollWidth, stripCw: inEl.clientWidth
+                  };
+                }""")
                 check(n['sw'] <= n['cw'] + 1 and n['brandTrunc'] <= 1, f'{rel}: 320px 가로 넘침·제목 잘림 없음')
-                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 여덟 탭 한 줄')
+                check(len(n['labels']) == 9 and len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1,
+                      f'{rel}: 320px 아홉 탭 한 줄·잘림 없음')
+                check(n['stripSw'] > n['stripCw'] and n['onVisible'], f'{rel}: 320px 탭 가로 스크롤·활성 탭 보임')
             browser.close()
     finally:
         httpd.shutdown()

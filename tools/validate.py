@@ -362,10 +362,12 @@ def main():
     if 'href="https://hshsnoh-sketch.github.io/edu-map/"' not in html:
         errors.append('index.html 상단 탭에 학원 지도 링크 없음')
     if '<span class="mode-t">학원</span>' not in html or '<span class="mode-t">혜택</span>' not in html \
-            or '<span class="mode-t">응모</span>' not in html:
-        errors.append('index.html 상단 탭에 학원·혜택·응모 라벨 없음')
+            or '<span class="mode-t">응모</span>' not in html or '<span class="mode-t">공연·행사</span>' not in html:
+        errors.append('index.html 상단 탭에 학원·혜택·응모·공연·행사 라벨 없음')
     if 'href="https://hshsnoh-sketch.github.io/good---price---map/entries/"' not in html:
         errors.append('index.html 상단 탭에 응모 지도 링크 없음')
+    if 'href="./events/"' not in html:
+        errors.append('index.html 상단 탭에 공연·행사 지도 링크 없음')
     if '<span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>' not in html \
             or '<span class="unified-brand-meta">2026.12</span>' not in html:
         errors.append('index.html 공통 제목(천안ㆍ아산 우리동네 한곳에 · 2026.12) 없음')
@@ -379,9 +381,10 @@ def main():
     _i_medical = html.find('<span class="mode-t">병원·약국</span>')
     _i_benefits = html.find('<span class="mode-t">혜택</span>')
     _i_entries = html.find('<span class="mode-t">응모</span>')
-    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_fuel, _i_medical, _i_benefits, _i_entries) < 0 or not (
-            _i_money < _i_tasty < _i_edu < _i_parking < _i_fuel < _i_medical < _i_benefits < _i_entries):
-        errors.append('8개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 주유 → 병원·약국 → 혜택 → 응모가 아님')
+    _i_events = html.find('<span class="mode-t">공연·행사</span>')
+    if min(_i_money, _i_tasty, _i_edu, _i_parking, _i_fuel, _i_medical, _i_benefits, _i_entries, _i_events) < 0 or not (
+            _i_money < _i_tasty < _i_edu < _i_parking < _i_fuel < _i_medical < _i_benefits < _i_entries < _i_events):
+        errors.append('9개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 주유 → 병원·약국 → 혜택 → 응모 → 공연·행사가 아님')
     if 'href="./parking.html"' not in html or 'href="./fuel.html"' not in html or 'href="./benefits/"' not in html or 'href="./medical.html"' not in html:
         errors.append('index.html 주차·주유·병원·약국·혜택 상대경로 링크 없음')
     # 주유 탭 (로컬 시안) — 파일·데이터 존재와 좌표 범위
@@ -829,6 +832,7 @@ def main():
         print(f"병원·약국 지도  {_mc.get('total', 0)}곳  (응급실 {_mc.get('er', 0)} · 달빛어린이 {_mc.get('moonlight', 0)} · 휴일·야간 "
               f"병·의원 {_mc.get('night', 0)} · 심야·휴일 약국 {_mc.get('pharmacy', 0)})  좌표 {_coords}/{_mc.get('total', 0)}")
     check_entries()
+    check_events()
 
     print('── 점검 결과 ──────────────────────────────')
     for w in warns:
@@ -935,6 +939,74 @@ def check_entries():
     for secret in ('010-7457-5252', '01074575252', '노형석', 'hshsnoh@gmail.com'):
         if secret in blob:
             errors.append('응모 탭에 개인정보가 들어감: ' + secret)
+
+
+def check_events():
+    """9번째 탭 공연·행사 — 배포 메타 포함, 데이터 분포, 사용자 노출 문구, 종료 숨김 코드 점검."""
+    for f in ('events/index.html', 'events/events.css', 'events/events.js', 'events/events.json'):
+        if not os.path.exists(os.path.join(ROOT, f)):
+            errors.append('공연·행사 탭 필수 파일 없음: ' + f)
+            return
+    html = open(os.path.join(ROOT, 'events', 'index.html'), encoding='utf-8').read()
+    js = open(os.path.join(ROOT, 'events', 'events.js'), encoding='utf-8').read()
+    css = open(os.path.join(ROOT, 'events', 'events.css'), encoding='utf-8').read()
+    data = json.load(open(os.path.join(ROOT, 'events', 'events.json'), encoding='utf-8'))
+    # 배포 메타: 초안 표기(noindex·초안) 제거, canonical·OG·JSON-LD·GA4 연결
+    if 'noindex' in html or '초안' in html:
+        errors.append('events/index.html에 초안·noindex 표기가 남음')
+    for need in ('rel="canonical"', 'property="og:title"', 'property="og:image"', 'application/ld+json',
+                 'G-WZ8F4ZRRYD', 'gtag(', 'site.css?v=', 'footer.js?v='):
+        if need not in html:
+            errors.append('events/index.html 배포 메타·공통 자산 누락: ' + need)
+    for need in ("href=\"../index.html\"", "href=\"../parking.html\"", "href=\"../fuel.html\"",
+                 "href=\"../medical.html\"", "href=\"../benefits/\"", "href=\"../entries/\"",
+                 'href="https://hshsnoh-sketch.github.io/edu-map/"', 'href="./index.html"',
+                 'aria-current="page"', '<span class="mode-t">공연·행사</span>'):
+        if need not in html:
+            errors.append('events/index.html 9탭 링크·현재 탭 표시 누락: ' + need)
+    # 다른 탭 페이지에도 9번째 탭이 있어야 한다.
+    pages = [('index.html', 'href="./events/"'), ('parking.html', 'href="./events/"'),
+             ('fuel.html', 'href="./events/"'), ('medical.html', 'href="./events/"'),
+             ('benefits/index.html', 'href="../events/"'), ('entries/index.html', 'href="../events/"')]
+    for rel, href in pages:
+        ph = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+        if href not in ph or '<span class="mode-t">공연·행사</span>' not in ph:
+            errors.append('공연·행사 탭 링크 누락: ' + rel)
+    # 공용 모바일 가로 스크롤(≤900px) 스타일
+    site_css = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read()
+    for need in ('.modes-more', 'overflow-x: auto', '@media (max-width: 900px)'):
+        if need not in site_css:
+            errors.append('site.css 9탭 모바일 가로 스크롤 스타일 누락: ' + need)
+    if 'repeat(8,' in site_css or 'repeat(8,' in css:
+        errors.append('8탭 그리드 규칙이 남아 있음')
+    # 데이터 분포: 전체 74 / 공연 26 · 전시 23 · 축제·행사 10(+아파트 8) · 체험 7
+    if not isinstance(data, list) or len(data) != 74:
+        errors.append('events.json 항목 수가 74가 아님: %r' % (len(data) if isinstance(data, list) else type(data)))
+    counts = Counter(x.get('category') for x in data)
+    apt = [x for x in data if x.get('sub_category') == '아파트 행사']
+    if counts.get('공연') != 26 or counts.get('전시') != 23 or counts.get('축제·행사') != 18 or counts.get('체험') != 7:
+        errors.append('events.json 구분 분포 오류: %r' % dict(counts))
+    if len(apt) != 8:
+        errors.append('아파트 행사 수가 8이 아님: %d' % len(apt))
+    for x in data:
+        if x.get('sub_category') in ('강연', '북토크') and x.get('category') != '축제·행사':
+            errors.append('강연·북토크가 축제·행사로 분류되지 않음: ' + str(x.get('id')))
+    # 사용자 노출 문구: HTTP 200 같은 내부 검증 용어 제거, 아파트 관람료 '현장 확인'
+    for name, blob in (('events/index.html', html), ('events/events.js', js)):
+        for gone in ('HTTP 200', 'HTTP 403', '봇 차단'):
+            if gone in blob:
+                errors.append(f'{name}에 내부 검증 용어가 남음: {gone}')
+    if '현장 확인' not in js or "아파트 행사' ? '현장 확인'" not in js:
+        errors.append('아파트 행사 관람료 현장 확인 표기 누락')
+    # 종료 행사 자동 숨김
+    if "row.end_date >= TODAY" not in js or "timeZone: 'Asia/Seoul'" not in js:
+        errors.append('종료 행사(end_date < 오늘) 기본 숨김 처리가 없음')
+    # sitemap에 events 포함
+    sm = open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
+    if 'https://hshsnoh-sketch.github.io/good---price---map/events/' not in sm:
+        errors.append('sitemap.xml에 공연·행사 URL 없음')
+    print(f"공연·행사 지도  {len(data)}건  (공연 {counts.get('공연', 0)} · 전시 {counts.get('전시', 0)} · "
+          f"축제·행사 {counts.get('축제·행사', 0) - len(apt)} · 체험 {counts.get('체험', 0)} · 아파트 행사 {len(apt)})")
 
 
 if __name__ == '__main__':

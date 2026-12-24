@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ8F4ZRRYD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WZ8F4ZRRYD');
+</script>
+<!-- GA4 이벤트: 전화(tel:)·길찾기(네이버·카카오 지도) 클릭. 실패해도 화면 동작에는 영향 없음 -->
+<script>
+  (function () {
+    try {
+      document.addEventListener('click', function (e) {
+        var el = e.target;
+        if (!el || !el.closest || typeof gtag !== 'function') return;
+        var a = el.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) {
+          gtag('event', 'tel_click');
+        } else if (href.indexOf('map.naver.com') > -1 || href.indexOf('map.kakao.com') > -1) {
+          gtag('event', 'directions_click', {
+            target: href.indexOf('map.naver.com') > -1 ? 'naver' : 'kakao'
+          });
+        }
+      }, true);
+    } catch (err) {}
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2e9">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>천안·아산 공연·전시·축제 행사 지도 (공식 안내·예매 링크)</title>
+<meta name="description" content="천안·아산에서 지금 열리거나 곧 시작하는 공연·전시·축제·행사·체험 74건을 지도와 목록으로 모았습니다. 일시·장소·관람료와 공식 안내·예매 링크를 함께 확인하세요.">
+<link rel="canonical" href="https://hshsnoh-sketch.github.io/good---price---map/events/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="천안·아산 우리동네 한곳에">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="천안·아산 공연·전시·축제 행사 지도">
+<meta property="og:description" content="지금 열리거나 곧 시작하는 공연·전시·축제·행사·체험을 지도와 목록으로. 일시·장소·관람료와 공식 안내·예매 링크를 함께 확인하세요.">
+<meta property="og:url" content="https://hshsnoh-sketch.github.io/good---price---map/events/">
+<meta property="og:image" content="https://hshsnoh-sketch.github.io/good---price---map/assets/og-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="천안·아산 우리동네 한곳에 — 공연·행사 지도">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="../vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="../vendor/leaflet/MarkerCluster.Default.css">
+<link rel="stylesheet" href="../filters.css?v=20261211-2">
+<link rel="stylesheet" href="../site.css?v=20261225-1">
+<link rel="stylesheet" href="../footer.css?v=20261211-1">
+<link rel="stylesheet" href="events.css?v=20261225-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "천안·아산 공연·전시·축제 행사 지도",
+  "description": "천안·아산에서 지금 열리거나 곧 시작하는 공연·전시·축제·행사·체험 74건을 지도와 목록으로 모았습니다. 일시·장소·관람료와 공식 안내·예매 링크를 함께 확인하세요.",
+  "url": "https://hshsnoh-sketch.github.io/good---price---map/events/",
+  "inLanguage": "ko-KR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "천안·아산 생활지도",
+    "url": "https://hshsnoh-sketch.github.io/"
+  }
+}
+</script>
+</head>
+<body>
+<header class="ev-banner">
+  <div class="ev-stamp unified-brand">
+    <span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>
+    <span class="unified-brand-meta">2026.12</span>
+  </div>
+  <nav class="modes modes-9" aria-label="지도 선택">
+    <div class="modes-in" id="modesIn">
+      <a class="mode" href="../index.html" title="할인 지도"><span class="mode-t">할인</span></a>
+      <a class="mode" href="../index.html?mode=tasty" title="맛집 지도"><span class="mode-t">맛집</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/edu-map/" title="학원 지도"><span class="mode-t">학원</span></a>
+      <a class="mode" href="../parking.html" title="주차 지도"><span class="mode-t">주차</span></a>
+      <a class="mode" href="../fuel.html" title="주유소 최저가 지도"><span class="mode-t">주유</span></a>
+      <a class="mode" href="../medical.html" title="병원·약국 지도"><span class="mode-t">병원·약국</span></a>
+      <a class="mode" href="../benefits/" title="지역 혜택 안내"><span class="mode-t">혜택</span></a>
+      <a class="mode" href="../entries/" title="공공기관 응모"><span class="mode-t">응모</span></a>
+      <a class="mode is-on" href="./index.html" title="공연·행사 지도" aria-current="page"><span class="mode-t">공연·행사</span></a>
+    </div>
+    <button class="modes-more is-prev" id="modesPrev" type="button" aria-label="이전 탭 보기" hidden>‹</button>
+    <button class="modes-more is-next" id="modesMore" type="button" aria-label="다음 탭 보기" hidden>›</button>
+  </nav>
+  <div class="ev-hero">
+    <div class="ev-lead">
+      <h1 class="unified-page-title">천안·아산 공연·전시·축제 행사</h1>
+      <p class="sub">지금 열리거나 곧 시작하는 공연·전시·축제·행사·체험 <span id="evHeroTotal">74</span>건. 항목을 누르면 일시·장소·관람료와 <b>공식 안내·예매 링크</b>를 함께 볼 수 있습니다.</p>
+      <p class="ev-srcbar">
+        <span class="ev-srcbar-k">자료</span>
+        <span class="ev-srcbar-i">KOPIS 공연예술통합전산망</span>
+        <span class="ev-srcbar-i">충남문화포털</span>
+        <span class="ev-srcbar-i">지자체·시설 공식 안내</span>
+        <span class="ev-srcbar-i">기준일 2026-12-25 확인</span>
+      </p>
+    </div>
+    <div class="ev-stats">
+      <span class="ev-stat" id="evStatTotal">총 74건</span>
+      <span class="ev-stat" id="evStatRegion">천안 48 · 아산 26</span>
+      <span class="ev-stat" id="evStatFree">무료 29건</span>
+    </div>
+  </div>
+</header>
+
+<section class="filters fbar ev-filters" aria-label="공연·행사 검색과 조건 필터">
+  <div class="filters-in">
+    <div class="filter-row">
+      <div class="seg" role="group" aria-label="지역">
+        <button class="seg-b is-on" data-region="all" type="button" aria-pressed="true">전체</button>
+        <button class="seg-b" data-region="천안" type="button" aria-pressed="false">천안</button>
+        <button class="seg-b" data-region="아산" type="button" aria-pressed="false">아산</button>
+      </div>
+      <label class="search-box" for="ev-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="ev-search" type="search" placeholder="제목·장소·주최 검색 (예: 예술의전당, 뮤지컬, 알뜰)" autocomplete="off"></label>
+    </div>
+    <div class="filter-line"><span class="flabel" id="ev-cat-label">구분</span>
+      <div class="chips-wrap">
+        <div class="chip-list" id="ev-cat-chips" role="group" aria-label="구분 선택">
+          <button class="chip filter-chip" data-cat="all" type="button" aria-pressed="true">전체 <span class="chip-n" data-cat-n="all">74</span></button>
+          <button class="chip filter-chip" data-cat="공연" type="button" aria-pressed="false"><span class="chip-dot" style="background:#7c5fa3"></span>공연 <span class="chip-n" data-cat-n="공연">26</span></button>
+          <button class="chip filter-chip" data-cat="전시" type="button" aria-pressed="false"><span class="chip-dot" style="background:#4d8177"></span>전시 <span class="chip-n" data-cat-n="전시">23</span></button>
+          <button class="chip filter-chip" data-cat="축제·행사" type="button" aria-pressed="false"><span class="chip-dot" style="background:#b8904a"></span>축제·행사 <span class="chip-n" data-cat-n="축제·행사">10</span></button>
+          <button class="chip filter-chip" data-cat="체험" type="button" aria-pressed="false"><span class="chip-dot" style="background:#668b67"></span>체험 <span class="chip-n" data-cat-n="체험">7</span></button>
+          <button class="chip filter-chip" data-cat="아파트 행사" type="button" aria-pressed="false"><span class="chip-dot" style="background:#a56a5a"></span>아파트 행사 <span class="chip-n" data-cat-n="아파트 행사">8</span></button>
+        </div>
+        <button class="chips-more" type="button" aria-label="구분 더 보기" hidden>›</button>
+      </div>
+    </div>
+    <div class="filter-line"><span class="flabel">조건</span>
+      <div class="chips-wrap">
+        <div class="chip-list" id="ev-cond-chips" role="group" aria-label="상태·가격 조건">
+          <button class="chip filter-chip" data-cond="ongoing" type="button" aria-pressed="false">진행중</button>
+          <button class="chip filter-chip" data-cond="free" type="button" aria-pressed="false">무료</button>
+        </div>
+        <button class="chips-more" type="button" aria-label="조건 더 보기" hidden>›</button>
+      </div>
+    </div>
+    <p class="data-availability">기준일 2026-12-25 · 일정·요금은 바뀔 수 있어 방문 전 공식 안내로 확인하세요. <span class="ev-avail-extra">‘요금 확인 필요’는 원문에 관람료가 없는 항목이고, 아파트 행사는 ‘현장 확인’으로 표시합니다.</span></p>
+  </div>
+</section>
+
+<main class="ev-main">
+  <div class="apt-banner" id="aptBanner" hidden>
+    <p class="apt-banner-text"><b>아파트 행사</b> 정기 알뜰장터 위주 · 비정기 단지 플리마켓/야시장은 제보로 추가</p>
+    <button class="apt-banner-btn" type="button" data-map-footer="feedback">행사 제보하기</button>
+  </div>
+  <div class="results-heading">
+    <div class="results-summary" id="results-summary" aria-live="polite">공연·행사 정보를 불러오는 중입니다</div>
+  </div>
+
+  <div class="ev-layout">
+    <section class="list-card" aria-label="공연·행사 목록">
+      <div class="list-head"><strong>공연·행사 목록</strong><span id="list-sort-label">마감 임박순 · 반복 행사는 뒤로</span></div>
+      <div class="ev-list" id="result-list"><div class="empty-results">공연·행사 정보를 불러오는 중입니다.</div></div>
+    </section>
+
+    <section class="map-card" aria-label="천안·아산 공연·행사 위치 지도">
+      <div id="ev-map" role="application" aria-label="천안·아산 공연·행사 위치 지도"></div>
+      <div class="map-toolbar"><button class="locate-button" id="locate-me" type="button">현재 내 위치</button></div>
+      <div class="map-legend" id="ev-legend" aria-label="지도 범례">
+        <span class="legend-item"><i class="legend-dot d-show"></i>공연</span>
+        <span class="legend-item"><i class="legend-dot d-exhibit"></i>전시</span>
+        <span class="legend-item"><i class="legend-dot d-festival"></i>축제·행사</span>
+        <span class="legend-item"><i class="legend-dot d-exp"></i>체험</span>
+        <span class="legend-item"><i class="legend-dot d-apt"></i>아파트 행사</span>
+      </div>
+      <div class="map-status" id="map-status" aria-live="polite">핀을 누르면 상세 정보가 열립니다.</div>
+    </section>
+  </div>
+</main>
+
+<div class="ev-sheet" id="evSheet" hidden>
+  <div class="ev-sheet-backdrop" data-sheet-close></div>
+  <section class="ev-sheet-card" id="evSheetCard" role="dialog" aria-modal="true" aria-labelledby="evSheetTitle" tabindex="-1">
+    <span class="ev-sheet-grab" aria-hidden="true"></span>
+    <div class="ev-sheet-head">
+      <div class="ev-sheet-headtext">
+        <div class="ev-sheet-badges" id="evSheetBadges"></div>
+        <h2 class="ev-sheet-title" id="evSheetTitle"></h2>
+      </div>
+      <button class="site-modal-x" id="evSheetClose" type="button" aria-label="상세 닫기">✕</button>
+    </div>
+    <div class="ev-sheet-body" id="evSheetBody"></div>
+    <div class="ev-sheet-foot" id="evSheetFoot"></div>
+  </section>
+</div>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer-in">
+    <span class="site-footer-copy">© 2026 천안·아산 생활지도</span>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="guide" aria-haspopup="dialog">안내</button>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="feedback" aria-haspopup="dialog">수정·제보</button>
+  </div>
+</footer>
+<script>
+window.MAP_SITE = {
+  page: '공연·행사',
+  guide: {
+    title: '공연·행사 지도 안내',
+    subtitle: '공식 공고·안내와 공연예술통합전산망(KOPIS) 자료를 기준일 2026-12-25에 확인한 값입니다.',
+    rows: [
+      ['자료', '공연 — KOPIS·충남문화포털·주최 기관 공식 안내 / 전시 — 갤러리·미술관 공식 페이지와 민트다이어리 / 축제·행사·체험 — 천안시·아산시·문화재단·시설 공식 공지 / 아파트 행사 — K-apt 입찰공고 원문 정리'],
+      ['상태', '진행중 — 기준일에 이미 시작해 열리고 있는 행사 · D-N — 시작일까지 남은 날 · 오늘 마감 — 기준일이 마지막 날 · 반복 — 매주 등 주기적으로 열리는 행사(아파트 알뜰장터 등)'],
+      ['관람료', '원문에 적힌 가격을 그대로 옮겼고, 원문에 없으면 ‘요금 확인 필요’, 아파트 행사는 ‘현장 확인’으로 표시합니다.'],
+      ['출처 구분', '공식 — 주최·주관 기관의 공식 페이지 링크 · 재정리 — 공식 공고·안내를 정리한 페이지 링크'],
+      ['아파트 행사', '기준일 현재 유효한 K-apt 공고를 바탕으로 한 정기 알뜰장터 위주입니다. 비정기 단지 플리마켓·야시장은 제보로 추가합니다.']
+    ],
+    notes: [
+      '일정·요금·관람 연령은 바뀔 수 있습니다. 방문 전에 공식 안내나 예매처에서 확인하세요.',
+      '아파트 행사의 기간은 계약·운영 사실을 바탕으로 한 검색 범위이며 실제 행사 종료일이 아닙니다.',
+      '예매 페이지 보안 설정으로 일부 환경에서 ‘예매하기’ 링크가 바로 열리지 않을 수 있어요. 그때는 공식 안내 페이지에서 예매처를 확인해 주세요.',
+      '종료일이 지난 행사는 목록과 지도에서 자동으로 빠집니다.',
+      '지도 핀을 누르면 상세 정보가 열리고, 목록에서 항목을 눌러도 같은 상세 창이 열립니다.'
+    ],
+    links: [
+      ['KOPIS 공연예술통합전산망', 'https://www.kopis.or.kr/']
+    ]
+  }
+};
+</script>
+<script type="module" src="../vendor/maplibre/maplibre-leaflet.js"></script>
+<script type="module" src="../vendor/leaflet/leaflet.markercluster.js"></script>
+<script type="module" src="events.js?v=20261225-1"></script>
+<script src="../filters.js?v=20261211-1" defer></script>
+<script src="../footer.js?v=20261225-1" defer></script>
+</body>
+</html>

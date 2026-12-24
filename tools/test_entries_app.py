@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""응모 8번째 탭 회귀 점검 — 데이터 분리·마감 필터·8탭 링크·모바일 넘침.
+"""응모 8번째 탭 회귀 점검 — 데이터 분리·마감 필터·9탭 링크·모바일 넘침(가로 스크롤).
 
 실행: python3 tools/test_entries_app.py
 """
@@ -22,8 +22,8 @@ PAGE = BASE + '/entries/index.html'
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 ENTRIES = GPM + 'entries/'
-LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모']
-LINKS = [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', '../benefits/', './']
+LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모', '공연·행사']
+LINKS = [GPM, GPM + '?mode=tasty', EDU, '../parking.html', '../fuel.html', '../medical.html', '../benefits/', './', '../events/']
 FEED = os.path.join(ROOT, 'data', 'daily-entries.json')
 
 
@@ -91,7 +91,7 @@ def main():
                 "els => els.map(x => x.innerText.replace(/\\s+/g,' ').trim())")
             hrefs = page.locator('.modes .mode').evaluate_all(
                 "els => els.map(x => x.getAttribute('href')).filter(Boolean)")
-            check(labels == LABELS, f'8개 탭 라벨·순서 {labels}')
+            check(labels == LABELS, f'9개 탭 라벨·순서 {labels}')
             check(hrefs == LINKS, f'응모 포함 탭 링크 {hrefs}')
             check(page.locator('.modes .mode.is-on').first.get_attribute('aria-current') == 'page'
                   and page.locator('.modes .mode.is-on .mode-t').inner_text().strip() == '응모',
@@ -200,22 +200,43 @@ def main():
                 ctx, page, errors = open_page(browser, w, h)
                 page.goto(PAGE, wait_until='networkidle')
                 page.wait_for_selector('.entry', timeout=15000)
+                page.wait_for_timeout(200)
                 st = page.evaluate("""() => {
+                  const inEl = document.querySelector('.modes-in');
+                  const nav = document.querySelector('.modes');
                   const modes = [...document.querySelectorAll('.modes .mode')];
+                  const on = document.querySelector('.modes .mode.is-on');
+                  const view = inEl.getBoundingClientRect();
+                  const ob = on ? on.getBoundingClientRect() : null;
                   const card = document.querySelector('.entry');
                   const btn = card.querySelector('.ent-btn--apply');
                   const cs = getComputedStyle(document.querySelector('h1.unified-page-title'));
+                  const shown = (b) => !!(b && !b.hidden && getComputedStyle(b).display !== 'none');
                   return {sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
                     tops: modes.map(x => Math.round(x.getBoundingClientRect().top)),
                     trunc: modes.map(x => x.querySelector('.mode-t').scrollWidth - x.querySelector('.mode-t').clientWidth),
                     h1: cs.fontSize,
+                    onText: on ? on.querySelector('.mode-t').innerText.trim() : null,
+                    onVisible: ob ? (ob.left >= view.left - 1 && ob.right <= view.right + 1) : false,
+                    stripSw: inEl.scrollWidth, stripCw: inEl.clientWidth, left: Math.round(inEl.scrollLeft),
+                    prevShown: shown(nav.querySelector('.modes-more.is-prev')), nextShown: shown(nav.querySelector('.modes-more.is-next')),
                     cardW: Math.round(card.getBoundingClientRect().width),
                     left: Math.round(card.getBoundingClientRect().left),
                     btnH: Math.round(btn.getBoundingClientRect().height),
                     ddayW: Math.round(card.querySelector('.ent-dday').getBoundingClientRect().width)};
                 }""")
                 check(st['sw'] <= st['cw'] + 1, f'{tag}px 가로 넘침 없음 ({st["sw"]}/{st["cw"]})')
-                check(len(set(st['tops'])) == 1 and max(st['trunc']) <= 1, f'{tag}px 여덟 탭 한 줄·잘림 없음')
+                check(len(st['tops']) == 9 and len(set(st['tops'])) == 1 and max(st['trunc']) <= 1,
+                      f'{tag}px 아홉 탭 한 줄·잘림 없음')
+                check(st['stripSw'] > st['stripCw'], f'{tag}px 탭 가로 스크롤 ({st["stripSw"]}>{st["stripCw"]})')
+                check(st['onText'] == '응모' and st['onVisible'], f'{tag}px 활성 탭(응모) 보임')
+                check(st['prevShown'] and st['nextShown'], f'{tag}px ‹/› 손잡이 표시')
+                if tag == '390':
+                    before = st['left']
+                    page.locator('.modes .modes-more.is-next').click()
+                    page.wait_for_timeout(750)
+                    after = page.evaluate("() => Math.round(document.querySelector('.modes-in').scrollLeft)")
+                    check(after > before, f'390px 탭 손잡이 눌러 스크롤 {before}→{after}')
                 check(st['h1'] == '24px', f'{tag}px 제목 글꼴 {st["h1"]}')
                 check(st['left'] >= 10 and st['cardW'] <= st['cw'] - 20, f'{tag}px 카드 폭 {st["cardW"]}')
                 check(st['btnH'] >= 40, f'{tag}px 응모 버튼 높이 {st["btnH"]}px')
