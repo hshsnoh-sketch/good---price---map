@@ -76,7 +76,7 @@ def main():
             # ── PC 1440 ──
             ctx, page, errors = open_page(browser, 1440, 900)
             page.goto(PAGE, wait_until='load')
-            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 73", timeout=20000)
+            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 70", timeout=20000)
             labels = page.locator('.modes .mode-t').evaluate_all(
                 "els => els.map(x => x.innerText.replace(/\\s+/g,' ').trim())")
             hrefs = page.locator('.modes .mode').evaluate_all(
@@ -86,19 +86,19 @@ def main():
             check(page.locator('.modes .mode.is-on').get_attribute('aria-current') == 'page'
                   and page.locator('.modes .mode.is-on .mode-t').inner_text().strip() == '공연·행사',
                   '공연·행사 탭이 현재 화면(aria-current)으로 표시')
-            check(page.locator('.ev-card').count() == 73, 'PC 목록 73건 렌더')
-            check('전체 73건' in page.inner_text('#results-summary'), '요약 전체 73건')
+            check(page.locator('.ev-card').count() == 70, 'PC 목록 70건 렌더')
+            check('전체 70건' in page.inner_text('#results-summary'), '요약 전체 70건')
 
             counts = page.evaluate("""() => Object.fromEntries(
                 [...document.querySelectorAll('[data-cat-n]')].map(el => [el.dataset.catN, el.textContent.trim()]))""")
-            check(counts == {'all': '73', '공연': '26', '전시': '23', '축제·행사': '9', '체험': '7', '아파트 행사': '8'},
+            check(counts == {'all': '70', '공연': '24', '전시': '22', '축제·행사': '9', '체험': '7', '아파트 행사': '8'},
                   f'구분별 건수 {counts}')
             hero = page.evaluate("""() => ({
                 total: document.getElementById('evHeroTotal').textContent,
                 stat: document.getElementById('evStatTotal').textContent,
                 region: document.getElementById('evStatRegion').textContent,
                 free: document.getElementById('evStatFree').textContent })""")
-            check(hero['total'] == '73' and hero['stat'] == '총 73건' and hero['region'] == '천안 47 · 아산 26',
+            check(hero['total'] == '70' and hero['stat'] == '총 70건' and hero['region'] == '천안 48 · 아산 22',
                   f'히어로 건수 표시 {hero}')
 
             # 강연·북토크가 축제·행사로 이동
@@ -166,19 +166,19 @@ def main():
             page.route('**/events/events.json', lambda route: route.fulfill(
                 status=200, content_type='application/json', body=payload))
             page.goto(PAGE, wait_until='load')
-            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 74", timeout=20000)
+            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 71", timeout=20000)
             ids = page.evaluate("() => [...document.querySelectorAll('.ev-card')].map(c => c.dataset.id)")
-            check('zzz-expired-test' not in ids and 'zzz-today-test' in ids and len(ids) == 74,
+            check('zzz-expired-test' not in ids and 'zzz-today-test' in ids and len(ids) == 71,
                   '종료일이 지난 행사는 기본 목록에서 숨김(오늘 포함은 노출)')
-            check(page.inner_text('#evHeroTotal') == '74' and '전체 74건' in page.inner_text('#results-summary'),
-                  '숨김 반영 건수 표시 74')
+            check(page.inner_text('#evHeroTotal') == '71' and '전체 71건' in page.inner_text('#results-summary'),
+                  '숨김 반영 건수 표시 71')
             ctx.close()
 
             # ── 모바일 390 / 320 ──
             for tag, w, h in (('390', 390, 844), ('320', 320, 740)):
                 ctx, page, errors = open_page(browser, w, h)
                 page.goto(PAGE, wait_until='load')
-                page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 73", timeout=20000)
+                page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 70", timeout=20000)
                 page.wait_for_timeout(250)
                 st = page.evaluate("""() => {
                   const inEl = document.querySelector('.modes-in');
