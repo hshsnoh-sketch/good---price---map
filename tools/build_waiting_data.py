@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""tasty.json 에 주말 8회차 웨이팅 실측(2026-12-12~12-20 토·일 점심·저녁)을 반영한다.
+"""tasty.json 에 주말 12회차 웨이팅 실측(2026-12-12~12-27 토·일 점심·저녁)을 반영한다.
 
-- 점심 최대 = 토·일 점심(1·3·5·7회차) 중 큰 값, 저녁 최대 = 토·일 저녁(2·4·6·8회차) 중 큰 값
-- downloads/waiting-peak-records.json : 토·일 4일 전수 실측(회차별 155~156곳)
+- 점심 최대 = 토·일 점심(1·3·5·7·9·11회차) 중 큰 값, 저녁 최대 = 토·일 저녁(2·4·6·8·10·12회차) 중 큰 값
+- downloads/waiting-peak-records.json : 토·일 6일 전수 실측(회차별 155~157곳)
 - downloads/waiting-cheonan-asan.json : 캐치테이블 114 + 테이블링 41 매장 주소·좌표·업종·전화
 - 좌표·도로명주소는 카카오 place/지오코딩으로 다시 검증한 값으로 덮어쓴다(추정 좌표 금지).
 """
@@ -34,6 +34,11 @@ for s in PLAT['catchtable']['shops']:
     REC[norm(s['name'])] = ('catchtable', s)
 for s in PLAT['tabling']['waiting_shops']:
     REC[norm(s['name'])] = ('tabling', s)
+# 12-19 5회차 목록에 새로 노출된 캐치테이블 매장(12-11 기준 조사 목록에는 없음) — 캐치테이블 매장 정보 API에서 확인
+REC[norm('문화')] = ('catchtable', {
+    'name': '문화', 'category': '한식',
+    'url': 'https://app.catchtable.co.kr/ct/shop/munhwa_',
+})
 
 # ── 검증값(카카오 place/지오코딩, 2026-12-12 조회) ─────────────────────────────
 # name: (도로명주소, lat, lng, tel, dong, geo)
@@ -109,6 +114,11 @@ V = {
     '텟펜': ('천안시 서북구 불당31길 46', 36.81058167, 127.10462839, '01073342006', '불당동', 'kakao-place'),
     '풍장닭갈비': ('천안시 서북구 불당26로 100-10', 36.81689271, 127.10703205, '0415618053', '불당동', 'kakao-place'),
     '한성횟집 본점': ('천안시 서북구 봉정로 396', 36.83730842, 127.14582238, '0415666223', '두정동', 'kakao-place'),
+    # ── 9~12회차(12-26·12-27)에서 3팀 이상으로 새로 확인된 매장 (2026-12-27 확인) ──
+    # 달빛에구운고등어 공식홈페이지·테이블링 공개정보에서 주소·전화·좌표 확인
+    '달빛에구운고등어 천안신방점': ('천안시 동남구 충무로 48-12', 36.7857311, 127.1182758, '0415763392', '신방동', 'tabling-official'),
+    # 캐치테이블 매장 정보 API(주소·좌표·전화)에서 확인
+    '문화': ('천안시 서북구 불당26로 50 아파트 상가 7동 G101호', 36.8119192, 127.1053785, '01083220319', '불당동', 'catchtable-api'),
 }
 
 # 업종(플랫폼 표기) → tasty.json 의 5분류
@@ -132,8 +142,8 @@ def _maxvals(vals):
     return max(got) if got else None
 
 
-LUNCH_RUNS = (1, 3, 5, 7)   # 토 점심(1)·일 점심(3)·토 점심(5)·일 점심(7)
-DINNER_RUNS = (2, 4, 6, 8)  # 토 저녁(2)·일 저녁(4)·토 저녁(6)·일 저녁(8)
+LUNCH_RUNS = (1, 3, 5, 7, 9, 11)    # 토·일 점심 6회(12-12·13·19·20·26·27)
+DINNER_RUNS = (2, 4, 6, 8, 10, 12)  # 토·일 저녁 6회(12-12·13·19·20·26·27)
 
 
 def lmax_of(s):
@@ -149,11 +159,11 @@ dinner_shops = [s for s in PEAK['shops'] if dmax_of(s) >= 3]
 targets = {}
 for s in lunch_shops + dinner_shops:
     targets[s['name']] = s
-assert len(targets) == 80, len(targets)
+assert len(targets) == 82, len(targets)
 
-LUNCH_WIN = '토 12:35~12:55 · 일 12:33~12:40'
-DINNER_WIN = '토 18:36~18:50 · 일 18:33~18:37'
-OBSERVED_DAY = '2026-12-12(토)·12-13(일)·12-19(토)·12-20(일)'
+LUNCH_WIN = '토 12:35~12:55 · 일 12:33~12:50'
+DINNER_WIN = '토 18:35~18:50 · 일 18:33~18:41'
+OBSERVED_DAY = '2026-12-12(토)·12-13(일)·12-19(토)·12-20(일)·12-26(토)·12-27(일)'
 
 rs = TASTY['restaurants']
 by_name = {}
@@ -250,7 +260,7 @@ c['waitingTotal'] = len(targets)
 c['waitingLunch'] = len(lunch_shops)
 c['waitingDinner'] = len(dinner_shops)
 c['waitingAdded'] = len(added)
-m['built'] = '2026-12-21'
+m['built'] = '2026-12-27'
 m['waiting'] = {
     'title': '주말 피크타임 웨이팅(원격 줄서기) 실측',
     'criteria': '주말(토·일) 점심·저녁 피크타임에 실제 대기 3팀 이상 발생한 매장',
