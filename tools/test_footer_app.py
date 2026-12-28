@@ -7,7 +7,7 @@
 확인 항목:
   · 1440 / 390 / 320px 에서 푸터가 한 줄로 들어가고 가로 넘침이 없는지, 버튼 터치 영역
   · '안내' 창: 공통 안내(GA4·위치·가격 변동) + 화면별 자료 기준
-  · '출처' 창: 탭별 공식 출처·이용 조건(오피넷·E-Gen·대한약사회·OpenFreeMap 등) · 모바일 390 잘림 없음
+  · '출처' 창: 탭별 공식 출처·이용 조건(오피넷·국립중앙의료원 공공데이터포털 15000736·15000576·OpenFreeMap 등) · 모바일 390 잘림 없음
   · '수정·제보' 창: 구분·탭·장소·내용·연락처, 빈 내용 막기, 전송 성공·실패 표시
   · ESC 로 닫기, 콘솔 오류 0
 """
@@ -172,8 +172,11 @@ def main():
         check('출처 창 열림', page.is_visible('#siteSourcesModal'))
         src = page.inner_text('#siteSourcesModal')
         for need in ('출처·이용조건', '15172358', '3060079', '15083033', '15015298',
-                     '한국석유공사', 'E-Gen', '대한약사회', 'OpenFreeMap © OpenMapTiles'):
+                     '15000736', '15000576', '국립중앙의료원', '이용허락범위 제한 없음',
+                     '한국석유공사', 'OpenFreeMap © OpenMapTiles'):
             check('출처 창에 ' + need, need in src, src[:160])
+        for gone in ('E-Gen', '휴일지킴이약국', '© 대한약사회', '© 중앙응급의료센터'):
+            check('출처 창에 옛 표기 없음: ' + gone, gone not in src, src[:160])
         page.keyboard.press('Escape')
         page.wait_for_timeout(200)
         check('ESC 로 출처 창 닫힘', page.is_hidden('#siteSourcesModal'))

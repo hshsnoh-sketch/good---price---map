@@ -127,9 +127,11 @@ def capture_fuel(browser, base_gp, out):
     src = page.inner_text('#siteSourcesModal')
     for need in ('착한가격업소', '15172358', '온누리상품권', '3060079', '15083033',
                  '나이스 학원·교습소', '15015298', '15045045', '15110970', '15140259',
-                 '15119741', '© 한국석유공사', 'opinet.co.kr', '© 중앙응급의료센터', 'E-Gen', '© 대한약사회',
+                 '15119741', '© 한국석유공사', 'opinet.co.kr', '15000736', '15000576', '국립중앙의료원',
                  'KOPIS', 'OpenFreeMap © OpenMapTiles · Data from OpenStreetMap', '이용허락범위 제한 없음'):
         check('출처 모달 내용: ' + need, need in src)
+    for gone in ('E-Gen', '© 중앙응급의료센터', '© 대한약사회', '휴일지킴이약국'):
+        check('출처 모달에 옛 표기 없음: ' + gone, gone not in src)
     page.screenshot(path=os.path.join(out, 'sources-modal-pc-1440.png'))
     report['shots'].append(os.path.join(out, 'sources-modal-pc-1440.png'))
     page.evaluate("() => { const b = document.querySelector('#siteSourcesModal .site-modal-body'); b.scrollTop = b.scrollHeight; }")

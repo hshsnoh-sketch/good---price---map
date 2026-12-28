@@ -1,5 +1,5 @@
-/* 천안·아산 병원·약국 지도 (v1.0) — 응급실 · 달빛어린이병원 · 공공심야/휴일지킴이 약국 전용 */
-const DATA_URL = 'data/medical_cheonansi.json?v=20261208-2';
+/* 천안·아산 병원·약국 지도 (v1.0) — 응급실 · 달빛어린이병원 · 공공심야/일요일·공휴일 운영 약국 전용 */
+const DATA_URL = 'data/medical_cheonansi.json?v=20261228-2';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const KIND = {
   er: { label: '응급실', short: '응급', mark: '응', cls: 'er' },
@@ -17,13 +17,15 @@ function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) 
 function hasCoordinates(row) { return Number.isFinite(row?.lat) && Number.isFinite(row?.lng) && row.lat >= 33 && row.lat <= 39 && row.lng >= 124 && row.lng <= 132; }
 function primaryKind(row) { return row.kinds.includes('er') ? 'er' : row.kinds.includes('moonlight') ? 'moonlight' : row.kinds.includes('night') ? 'night' : 'pharmacy'; }
 function kindLabel(row) { return KIND[primaryKind(row)].short; }
-function badges(row) {
+const HOLIDAY_PHARMACY_LABEL = '일요일·공휴일 운영 약국';
+const HOLIDAY_PHARMACY_SHORT = '휴일·공휴일 약국';
+function badges(row, compact = false) {
   const out = [];
   if (row.kinds.includes('er')) out.push(['er', row.grade || '응급실']);
   if (row.kinds.includes('moonlight')) out.push(['moon', '달빛어린이병원']);
   if (row.kinds.includes('night')) out.push(['night', (row.grade || '').replace('휴일·야간 진료', '').replace(/[()]/g, '') || '휴일·야간 진료']);
   if (row.kinds.includes('midnight')) out.push(['midnight', '공공심야약국']);
-  else if (row.kinds.includes('holiday')) out.push(['holiday', '휴일지킴이약국']);
+  else if (row.kinds.includes('holiday')) out.push(['holiday', compact ? HOLIDAY_PHARMACY_SHORT : HOLIDAY_PHARMACY_LABEL]);
   return out;
 }
 function badgeHtml(row) { return badges(row).map(([cls, text]) => `<span class="badge badge--${cls}">${escapeHtml(text)}</span>`).join(''); }
@@ -126,12 +128,11 @@ function renderDetail(row) {
   const phoneText = row.phone || '전화번호 미확인';
   const noteParts = [];
   if (row.note) noteParts.push(row.note);
-  if (row.updated) noteParts.push(row.source === 'pharmacy' ? `약사회 등록 갱신 ${row.updated}` : `E-Gen 등록 갱신 ${row.updated}`);
   const kindText = [row.specialty, row.category].filter(Boolean).join(' · ') || '진료과목 미표시';
   detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">NIGHT · HOLIDAY CARE</div><h2>${escapeHtml(row.name)}</h2></div><span class="badge badge--${primaryKind(row) === 'pharmacy' ? 'holiday' : primaryKind(row)}">${escapeHtml(kindLabel(row))}</span></div>
     <div class="badge-row">${badgeHtml(row)}</div>
     <div class="hours-box"><div class="hours-head"><h3>문 여는 시간</h3><span class="hours-state${row.hours?.length ? '' : ' is-unknown'}">${row.hours?.length ? '확인된 값' : '별도 확인'}</span></div>${hours}
-      <p class="hours-note">휴진·명절·임시휴진으로 달라질 수 있습니다. 방문 전 전화 확인을 권합니다.</p></div>    <div class="detail-grid">
+      <p class="hours-note">${row.source === 'pharmacy' ? '일요일·공휴일 운영시간은 바뀔 수 있습니다. 방문 전 전화 확인을 꼭 해 주세요.' : '휴진·명절·임시휴진으로 달라질 수 있습니다. 방문 전 전화 확인을 권합니다.'}</p></div>    <div class="detail-grid">
       <div class="detail-field wide"><span class="detail-label">주소</span><span class="detail-value">${escapeHtml(row.address)}</span></div>
       <div class="detail-field"><span class="detail-label">진료과목</span><span class="detail-value">${escapeHtml(kindText)}</span></div>
       <div class="detail-field"><span class="detail-label">전화</span><span class="detail-value">${escapeHtml(phoneText)}</span></div>
@@ -151,7 +152,7 @@ function popupHtml(row) {
   return `<div class="popup-title">${escapeHtml(row.name)}</div>
     <div class="popup-sub">${escapeHtml(row.address)}</div>
     <div class="popup-hours">${escapeHtml(hoursFirst(row))}</div>
-    <div class="popup-badges">${badges(row).map(([, t]) => `<span class="popup-badge">${escapeHtml(t)}</span>`).join('')}${row.phone ? `<span class="popup-badge">${escapeHtml(row.phone)}</span>` : ''}</div>
+    <div class="popup-badges">${badges(row, true).map(([, t]) => `<span class="popup-badge">${escapeHtml(t)}</span>`).join('')}${row.phone ? `<span class="popup-badge">${escapeHtml(row.phone)}</span>` : ''}</div>
     <div class="popup-links"><a class="popup-link" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도로 열기 ↗</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도로 열기 ↗</a></div>`;
 }
 

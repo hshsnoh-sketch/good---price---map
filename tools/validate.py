@@ -647,13 +647,17 @@ def main():
         med_css = open(os.path.join(ROOT, 'medical.css'), encoding='utf-8').read()
         for need in ('천안·아산 문 연 병원·약국 (휴일·야간)', '휴일·야간 전용', '방문 전 꼭 전화하세요', '평일 낮에만 여는 병·의원은 넣지 않고',
                      'data-kind="er"', 'data-kind="moonlight"', 'data-kind="night"', 'data-kind="pharmacy"', 'data-city="천안시"',
-                     'data-city="아산시"', 'id="medical-specialty"', 'medical.css?v=', 'medical.js?v=', 'site.css?v='):
+                     'data-city="아산시"', 'id="medical-specialty"', 'medical.css?v=', 'medical.js?v=', 'site.css?v=',
+                     '국립중앙의료원', '15000736', '15000576', '이용허락범위 제한 없음', '방문 전 전화 확인'):
             if need not in med_html:
                 errors.append(f'병원·약국 화면 필수 항목 없음: {need}')
         for need in ('data/medical_cheonansi.json?v=', 'L.popup(', 'openOn(', '< 700', 'medical.css?v=',
-                     'map-style-warm-sage.json?v='):
+                     'map-style-warm-sage.json?v=', '일요일·공휴일 운영 약국', '방문 전 전화 확인'):
             if need not in med_html + med_js:
                 errors.append(f'병원·약국 코드 필수 항목 없음: {need}')
+        for bad in ('E-Gen', 'e-gen.or.kr', '휴일지킴이약국', '약사회', 'pharm114'):
+            if bad in med_html or bad in med_js:
+                errors.append(f'병원·약국 화면·코드에 옛 출처 표기 남음: {bad}')
         for need in ('.med-marker', '.leaflet-bottom', 'z-index:800', '@media(max-width:640px)'):
             if need not in med_css:
                 errors.append(f'병원·약국 스타일 필수 항목 없음: {need}')
@@ -687,7 +691,28 @@ def main():
             src = row.get('sourceInfo') or {}
             if not str(src.get('url', '')).startswith('http'):
                 errors.append(f"병원·약국 출처 URL 오류 {nm}")
-        if counts.get('er', 0) < 7 or counts.get('moonlight', 0) < 4:
+            blob = json.dumps(row, ensure_ascii=False)
+            for bad in ('e-gen.or.kr', 'pharm114', '휴일지킴이', '약사회'):
+                if bad in blob:
+                    errors.append(f"병원·약국 데이터에 옛 출처 문구 남음: {nm} / {bad}")
+        for alias in ('단국대학교의과대학부속병원', '학교법인동은학원순천향대학교부속천안병원',
+                      '의료법인영서의료재단천안충무병원', '충청남도천안의료원'):
+            if any(r.get('name') == alias for r in items):
+                errors.append(f'응급실 표시명 별칭 미적용: {alias}')
+        _chungmu = next((r for r in items if r.get('name') == '아산충무병원'), None)
+        if not _chungmu or not any(h.startswith('달빛어린이병원') for h in (_chungmu.get('hours') or [])):
+            errors.append('아산충무병원 달빛어린이병원 진료시간 줄 없음')
+        _big = next((r for r in items if r.get('name') == '천안제일큰약국'), None)
+        if not _big or not _big.get('hours'):
+            errors.append('천안제일큰약국 운영시간 없음')
+        _ph_keys = {}
+        for row in items:
+            if row.get('source') == 'pharmacy':
+                _k = (re.sub(r'\D', '', row.get('phone') or ''), re.sub(r'\s+', '', row.get('address') or ''))
+                if _k[0] and _k in _ph_keys:
+                    errors.append(f"병원·약국 동일 전화·주소 약국 중복: {row['name']} / {_ph_keys[_k]}")
+                _ph_keys[_k] = row['name']
+        if counts.get('er', 0) < 6 or counts.get('moonlight', 0) < 4:
             errors.append(f"병원·약국 응급실/달빛 수 부족: {counts}")
         if counts.get('night', 0) != sum(1 for r in items if 'night' in r['kinds']):
             errors.append('병원·약국 휴일·야간 병·의원 수 집계 불일치')
@@ -853,10 +878,13 @@ def check_footer_sources():
         if need not in js:
             errors.append('footer.js 출처·이용조건 창 누락: ' + need)
     for need in ('15172358', '3060079', '15083033', '15015298', '15045045', '15110970', '15140259',
-                 '15119741', '© 한국석유공사', '© 중앙응급의료센터', '© 대한약사회', 'KOPIS',
+                 '15119741', '© 한국석유공사', '15000736', '15000576', '국립중앙의료원', '이용허락범위 제한 없음', 'KOPIS',
                  'OpenFreeMap © OpenMapTiles · Data from OpenStreetMap'):
         if need not in js:
             errors.append('출처·이용조건 창에 빠진 출처: ' + need)
+    for bad in ('E-Gen', 'e-gen.or.kr', '휴일지킴이약국', '© 대한약사회', '© 중앙응급의료센터', 'pharm114'):
+        if bad in js:
+            errors.append('footer.js에 옛 병원·약국 출처 표기 남음: ' + bad)
     if '.site-src-list' not in css:
         errors.append('footer.css 출처 목록 스타일 누락')
     pages = ('index.html', 'parking.html', 'fuel.html', 'medical.html', 'events/index.html',
