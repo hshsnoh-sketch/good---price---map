@@ -76,7 +76,7 @@ def main():
             # ── PC 1440 ──
             ctx, page, errors = open_page(browser, 1440, 900)
             page.goto(PAGE, wait_until='load')
-            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 68", timeout=20000)
+            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 70", timeout=20000)
             labels = page.locator('.modes .mode-t').evaluate_all(
                 "els => els.map(x => x.innerText.replace(/\\s+/g,' ').trim())")
             hrefs = page.locator('.modes .mode').evaluate_all(
@@ -86,19 +86,19 @@ def main():
             check(page.locator('.modes .mode.is-on').get_attribute('aria-current') == 'page'
                   and page.locator('.modes .mode.is-on .mode-t').inner_text().strip() == '공연·행사',
                   '공연·행사 탭이 현재 화면(aria-current)으로 표시')
-            check(page.locator('.ev-card').count() == 68, 'PC 목록 68건 렌더')
-            check('전체 68건' in page.inner_text('#results-summary'), '요약 전체 68건')
+            check(page.locator('.ev-card').count() == 70, 'PC 목록 70건 렌더')
+            check('전체 70건' in page.inner_text('#results-summary'), '요약 전체 70건')
 
             counts = page.evaluate("""() => Object.fromEntries(
                 [...document.querySelectorAll('[data-cat-n]')].map(el => [el.dataset.catN, el.textContent.trim()]))""")
-            check(counts == {'all': '68', '공연': '22', '전시': '23', '축제·행사': '8', '체험': '7', '아파트 행사': '8'},
+            check(counts == {'all': '70', '공연': '28', '전시': '19', '축제·행사': '8', '체험': '7', '아파트 행사': '8'},
                   f'구분별 건수 {counts}')
             hero = page.evaluate("""() => ({
                 total: document.getElementById('evHeroTotal').textContent,
                 stat: document.getElementById('evStatTotal').textContent,
                 region: document.getElementById('evStatRegion').textContent,
                 free: document.getElementById('evStatFree').textContent })""")
-            check(hero['total'] == '68' and hero['stat'] == '총 68건' and hero['region'] == '천안 49 · 아산 19',
+            check(hero['total'] == '70' and hero['stat'] == '총 70건' and hero['region'] == '천안 51 · 아산 19',
                   f'히어로 건수 표시 {hero}')
 
             # 강연·북토크가 축제·행사로 이동
@@ -130,21 +130,13 @@ def main():
             # 상세 패널: 내부 검증 용어(HTTP 200) 없음, 출처 문구 사용자용
             page.locator('#ev-cat-chips .chip[data-cat="all"]').click()
             page.wait_for_timeout(250)
-            page.locator('.ev-card[data-id="cheonan-songnyeon-concert-20261227"]').click()
+            page.locator('.ev-card[data-id="cheonan-parkdain-flute-20261229"]').click()
             page.wait_for_timeout(450)
             sheet = page.inner_text('#evSheet')
             check(page.locator('#evSheet').is_visible() and 'HTTP' not in sheet and '403' not in sheet,
                   '상세 패널에 HTTP·403 내부 용어 없음')
             check('공식 페이지 확인' in page.inner_text('.ev-src') and '확인일 2026-12-25' in page.inner_text('.ev-src'),
                   f'출처 박스 사용자용 문구: {page.inner_text(".ev-src").replace(chr(10), " ")}')
-            page.keyboard.press('Escape')
-            page.wait_for_timeout(200)
-
-            # 예매 링크 403 안내는 부드럽게
-            page.locator('.ev-card[data-id="cheonan-nabimyeon-kkuldongri-20261226"]').click()
-            page.wait_for_timeout(400)
-            note = page.locator('.ev-cta-note').inner_text() if page.locator('.ev-cta-note').count() else ''
-            check('보안 설정' in note and 'HTTP' not in note and '봇' not in note, f'예매 링크 안내 문구 {note}')
             page.keyboard.press('Escape')
             page.wait_for_timeout(200)
 
@@ -161,24 +153,34 @@ def main():
             base = dict(data[0])
             expired = dict(base, id='zzz-expired-test', title='테스트 종료 행사', start_date=expired_day, end_date=expired_day)
             alive = dict(base, id='zzz-today-test', title='테스트 오늘 행사', start_date=today_str, end_date=today_str)
-            payload = json.dumps(data + [expired, alive], ensure_ascii=False)
+            blocked = dict(base, id='zzz-403-test', title='테스트 예매 링크 행사', start_date=today_str, end_date=today_str,
+                           booking_url='https://example.com/ticket',
+                           booking_link_status='HTTP 403(봇 차단, 브라우저 접속 필요)')
+            payload = json.dumps(data + [expired, alive, blocked], ensure_ascii=False)
             ctx, page, errors = open_page(browser, 1440, 900)
             page.route('**/events/events.json', lambda route: route.fulfill(
                 status=200, content_type='application/json', body=payload))
             page.goto(PAGE, wait_until='load')
-            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 69", timeout=20000)
+            page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 72", timeout=20000)
             ids = page.evaluate("() => [...document.querySelectorAll('.ev-card')].map(c => c.dataset.id)")
-            check('zzz-expired-test' not in ids and 'zzz-today-test' in ids and len(ids) == 69,
+            check('zzz-expired-test' not in ids and 'zzz-today-test' in ids and len(ids) == 72,
                   '종료일이 지난 행사는 기본 목록에서 숨김(오늘 포함은 노출)')
-            check(page.inner_text('#evHeroTotal') == '69' and '전체 69건' in page.inner_text('#results-summary'),
-                  '숨김 반영 건수 표시 69')
+            check(page.inner_text('#evHeroTotal') == '72' and '전체 72건' in page.inner_text('#results-summary'),
+                  '숨김 반영 건수 표시 72')
+            # 예매 링크 403 안내는 부드럽게 (합성 데이터)
+            page.locator('.ev-card[data-id="zzz-403-test"]').click()
+            page.wait_for_timeout(400)
+            note = page.locator('.ev-cta-note').inner_text() if page.locator('.ev-cta-note').count() else ''
+            check('보안 설정' in note and 'HTTP' not in note and '봇' not in note, f'예매 링크 안내 문구 {note}')
+            page.keyboard.press('Escape')
+            page.wait_for_timeout(200)
             ctx.close()
 
             # ── 모바일 390 / 320 ──
             for tag, w, h in (('390', 390, 844), ('320', 320, 740)):
                 ctx, page, errors = open_page(browser, w, h)
                 page.goto(PAGE, wait_until='load')
-                page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 68", timeout=20000)
+                page.wait_for_function("() => document.querySelectorAll('.ev-card').length === 70", timeout=20000)
                 page.wait_for_timeout(250)
                 st = page.evaluate("""() => {
                   const inEl = document.querySelector('.modes-in');
