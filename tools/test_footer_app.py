@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""맨 아래 한 줄 푸터 · '안내' / '수정·제보' 창 회귀 점검 (두 저장소 공용).
+"""맨 아래 한 줄 푸터 · '안내' / '출처' / '수정·제보' 창 회귀 점검 (두 저장소 공용).
 
   python3 tools/test_footer_app.py
 
 확인 항목:
   · 1440 / 390 / 320px 에서 푸터가 한 줄로 들어가고 가로 넘침이 없는지, 버튼 터치 영역
   · '안내' 창: 공통 안내(GA4·위치·가격 변동) + 화면별 자료 기준
+  · '출처' 창: 탭별 공식 출처·이용 조건(오피넷·E-Gen·대한약사회·OpenFreeMap 등) · 모바일 390 잘림 없음
   · '수정·제보' 창: 구분·탭·장소·내용·연락처, 빈 내용 막기, 전송 성공·실패 표시
   · ESC 로 닫기, 콘솔 오류 0
 """
@@ -30,9 +31,11 @@ if IS_GOOD_PRICE:
     PAGES = [
         ('할인·맛집', 'index.html', '할인'),
         ('주차', 'parking.html', '주차'),
+        ('주유', 'fuel.html', '주유'),
         ('병원·약국', 'medical.html', '병원·약국'),
         ('응모', 'entries/index.html', '응모'),
         ('혜택', 'benefits/index.html', '혜택'),
+        ('공연·행사', 'events/index.html', '공연·행사'),
     ]
 else:
     PAGES = [
@@ -110,7 +113,7 @@ def main():
                 check(tag + ' 한 줄(요소 높이차 ≤ 28)', info['lines'] <= 28, info['lines'])
                 check(tag + ' 푸터 높이 ≤ 44', info['height'] <= 44, info['height'])
                 check(tag + ' 가로 넘침 없음', info['docScroll'] <= info['docClient'], info)
-                check(tag + ' 문구 일치', info['text'] == '© 2026 천안·아산 생활지도 · 안내 · 수정·제보', info['text'])
+                check(tag + ' 문구 일치', info['text'] == '© 2026 천안·아산 생활지도 · 안내 · 출처 · 수정·제보', info['text'])
                 check(tag + ' 버튼 터치 높이 ≥ 28 · 폭 ≥ 34',
                       all(b['h'] >= 28 and b['w'] >= 34 for b in info['btns']), info['btns'])
                 n_wrap = page.evaluate("""() => {
@@ -120,6 +123,27 @@ def main():
                     return r.height > lh * 1.7 ? 1 : 0;
                 }""")
                 check(tag + ' 저작권 문구 줄바꿈 없음', n_wrap == 0, n_wrap)
+                if width == 390 and rel == 'index.html':
+                    page.click('footer.site-footer [data-map-footer="sources"]')
+                    page.wait_for_timeout(250)
+                    fit = page.evaluate("""() => {
+                        const m = document.querySelector('#siteSourcesModal');
+                        const c = m ? m.querySelector('.site-modal-card') : null;
+                        const b = m ? m.querySelector('.site-modal-body') : null;
+                        if (!m || !c || !b) return { visible: false };
+                        const r = c.getBoundingClientRect();
+                        return {
+                            visible: !m.hidden,
+                            within: r.left >= 0 && r.right <= window.innerWidth + 1 && r.top >= 0 && r.bottom <= window.innerHeight + 1,
+                            hOverflow: b.scrollWidth - b.clientWidth,
+                            docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
+                        };
+                    }""")
+                    check('모바일(390) 출처 창 열림·화면 안에 들어옴', bool(fit.get('visible')) and bool(fit.get('within')), fit)
+                    check('모바일(390) 출처 창 가로 잘림 없음', fit.get('hOverflow', 99) <= 1 and fit.get('docOverflow', 99) <= 1, fit)
+                    page.click('#siteSourcesModal .site-modal-x')
+                    page.wait_for_timeout(150)
+                    check('출처 창 닫기 버튼으로 닫힘', page.is_hidden('#siteSourcesModal'))
                 if width == 390:
                     check(tag + ' 콘솔 오류 0', not errors, errors[:3])
                 ctx.close()
@@ -142,6 +166,17 @@ def main():
         page.keyboard.press('Escape')
         page.wait_for_timeout(200)
         check('ESC 로 안내 창 닫힘', page.is_hidden('#siteGuideModal'))
+
+        page.click('footer.site-footer [data-map-footer="sources"]')
+        page.wait_for_timeout(250)
+        check('출처 창 열림', page.is_visible('#siteSourcesModal'))
+        src = page.inner_text('#siteSourcesModal')
+        for need in ('출처·이용조건', '15172358', '3060079', '15083033', '15015298',
+                     '한국석유공사', 'E-Gen', '대한약사회', 'OpenFreeMap © OpenMapTiles'):
+            check('출처 창에 ' + need, need in src, src[:160])
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(200)
+        check('ESC 로 출처 창 닫힘', page.is_hidden('#siteSourcesModal'))
 
         page.click('footer.site-footer [data-map-footer="feedback"]')
         page.wait_for_timeout(250)

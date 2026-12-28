@@ -312,7 +312,7 @@ function popupHtml(row) {
     ${row.phone ? `<a class="popup-tel" href="${telHref(row.phone)}">☎ ${escapeHtml(row.phone)}</a>` : ''}
     <div class="popup-sub">${escapeHtml(row.address)}</div>
     <div class="popup-links"><a class="popup-link naver" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도</a></div>
-    <div class="popup-src">출처 한국석유공사 오피넷</div>`;
+    <div class="popup-src">출처 © 한국석유공사 (오피넷)</div>`;
 }
 function openPopup(row, marker) {
   state.lastPinTapAt = Date.now();
@@ -382,7 +382,7 @@ function renderDetail(row) {
       <div class="detail-field"><span class="detail-label">가격 기준시각</span><span class="detail-value">${updated ? escapeHtml(fmtFull(updated)) : '기준시각 미확인'}</span></div>
       <div class="detail-field wide"><span class="detail-label">주소</span><span class="detail-value">${escapeHtml(row.address)}</span></div>
       ${row.phone ? `<div class="detail-field"><span class="detail-label">전화</span><span class="detail-value"><a href="${telHref(row.phone)}">${escapeHtml(row.phone)}</a></span></div>` : ''}
-      <div class="detail-field"><span class="detail-label">출처</span><span class="detail-value"><a href="https://www.opinet.co.kr/searRgSelect.do" target="_blank" rel="noopener noreferrer">한국석유공사 오피넷 ↗</a></span></div>
+      <div class="detail-field"><span class="detail-label">출처</span><span class="detail-value"><a href="https://www.opinet.co.kr" target="_blank" rel="noopener noreferrer">© 한국석유공사 (오피넷) ↗</a></span></div>
     </div>
     <div class="detail-actions">
       <a class="detail-action" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도</a>

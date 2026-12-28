@@ -787,7 +787,7 @@ body.mode-money .list-head-top{display:none}
   .modes .mode-e{font-size:12px}
 }
 
-/* ── 🔥 인기메뉴(결제많은순) — 가게설명 카드·지도 말풍선 공통 블록 ── */
+/* ── 🔥 대표 메뉴 — 가게설명 카드·지도 말풍선 공통 블록 ── */
 .pp-block{padding:7px 10px 6px;border:1px solid #cfe0d7;border-radius:10px;background:#f5faf7}
 .t-plus{margin:7px 13px 4px}
 /* 말풍선: 블록 안쪽 여백은 카드(.pp-block)와 같게 두고 좌우 마진만 0으로 맞춘다.
@@ -805,6 +805,5 @@ body.mode-money .list-head-top{display:none}
 .pp-item{display:flex;align-items:baseline;gap:5px;padding:1.5px 0}
 .pp-item--extra{display:none}
 .pp-block.is-open .pp-item--extra{display:flex}
-.pp-r{flex:0 0 13px;font-weight:800;color:#3f7464;font-variant-numeric:tabular-nums}
+.pp-r{flex:0 0 auto;min-width:16px;font-weight:800;color:#3f7464;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pp-n{flex:1 1 auto;min-width:0;color:var(--ink);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
-.pp-s{flex:0 0 auto;color:#6f8a7c;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}

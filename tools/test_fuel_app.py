@@ -146,6 +146,14 @@ def main():
             check('주유소 통계 표시', '주유소' in page.locator('#fuelStats').inner_text(),
                   page.locator('#fuelStats').inner_text())
             check('자료 출처에 오피넷 표시', '오피넷' in page.locator('.fuel-srcbar').inner_text())
+            check('자료 출처에 © 한국석유공사 (오피넷) 표기',
+                  '© 한국석유공사 (오피넷)' in page.locator('.fuel-srcbar').inner_text(),
+                  page.locator('.fuel-srcbar').inner_text())
+            credit = page.locator('.fuel-credit')
+            check('하단 유가 출처·공식 URL 표시',
+                  credit.count() == 1 and '© 한국석유공사 (오피넷)' in credit.inner_text()
+                  and credit.locator('a[href="https://www.opinet.co.kr"]').count() == 1,
+                  credit.inner_text() if credit.count() else 'missing')
             cheapest = sorted((row for row in FUEL_ITEMS if (row.get('prices') or {}).get('gasoline')),
                               key=lambda r: r['prices']['gasoline'])[0]
             check('최저가 1위 매장이 TOP 1 배지', cheapest['name'] in page.locator('#result-list .result-item').first.inner_text(),
@@ -255,6 +263,19 @@ def main():
             page.click('[data-fuel="ev"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL_EV}")
             check('다시 전기차충전으로 전환(자료 재사용)', page.locator('#result-list .result-item').count() == TOTAL_EV)
+
+            page.click('[data-fuel="gasoline"]')
+            page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL_FUEL}")
+            page.locator('#result-list .result-item').first.click()
+            page.wait_for_timeout(500)
+            fuel_detail = page.locator('#fuel-detail').inner_text()
+            check('주유소 상세 출처에 © 한국석유공사 (오피넷)', '© 한국석유공사 (오피넷)' in fuel_detail, fuel_detail[-160:])
+            check('주유소 상세 출처 링크가 공식 URL',
+                  page.locator('#fuel-detail a[href="https://www.opinet.co.kr"]').count() == 1)
+            if page.locator('.leaflet-popup').count():
+                check('주유소 팝업 출처에 © 한국석유공사 (오피넷)',
+                      '© 한국석유공사 (오피넷)' in page.locator('.leaflet-popup').inner_text(),
+                      page.locator('.leaflet-popup').inner_text()[-80:])
 
             if shots:
                 page.screenshot(path=os.path.join(shots, 'fuel-desktop.png'))

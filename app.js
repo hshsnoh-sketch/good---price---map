@@ -1587,7 +1587,7 @@
     return `<p class="t-wait">${bits.join('')}<span class="wait-meta">${link} · 토·일 실측</span></p>`;
   }
 
-  // 🔥 인기메뉴(결제많은순) — 가게설명(리스트 카드)과 지도 말풍선에 같은 블록
+  // 🔥 대표 메뉴 — 가게설명(리스트 카드)과 지도 말풍선에 같은 블록
   //   가게 카드: 기본 1~3위 노출(4위 이상이 있으면 ‘내용 늘리기 ▼/접기 ▲’ 토글)
   //   지도 말풍선: 기본 1위만 노출(2위 이상이 있으면 같은 토글로 5위까지 펼침, 1개인 매장은 토글 없음)
   function tPlusBlock(pp, cls, baseCount = 3) {
@@ -1596,14 +1596,13 @@
     if (!ms.length) return '';
     const extra = ms.length > baseCount;
     const rows = ms.map((m, i) => `<li class="pp-item${i >= baseCount ? ' pp-item--extra' : ''}">`
-      + `<span class="pp-r">${m.rank ?? i + 1}</span>`
+      + `<span class="pp-r">${m.rank ?? i + 1}위</span>`
       + `<span class="pp-n">${esc(m.name)}</span>`
-      + (m.orderShare != null ? `<span class="pp-s">${m.orderShare}%</span>` : '')
       + `</li>`).join('');
     return `<div class="pp-block ${cls}">
       <div class="pp-head">
-        <span class="pp-title">인기메뉴(결제많은순)</span>
-        ${extra ? `<button type="button" class="pp-toggle" data-pp-toggle aria-expanded="false" aria-label="인기메뉴 더보기"><span class="pp-toggle-txt">내용 늘리기</span><span class="pp-caret" aria-hidden="true">▼</span></button>` : ''}
+        <span class="pp-title">대표 메뉴</span>
+        ${extra ? `<button type="button" class="pp-toggle" data-pp-toggle aria-expanded="false" aria-label="대표 메뉴 더보기"><span class="pp-toggle-txt">내용 늘리기</span><span class="pp-caret" aria-hidden="true">▼</span></button>` : ''}
       </div>
       <ol class="pp-list">${rows}</ol>
     </div>`;
@@ -1615,7 +1614,7 @@
     if (!box) return;
     const open = box.classList.toggle('is-open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? '인기메뉴 접기' : '인기메뉴 더보기');
+    btn.setAttribute('aria-label', open ? '대표 메뉴 접기' : '대표 메뉴 더보기');
     const txt = btn.querySelector('.pp-toggle-txt');
     if (txt) txt.textContent = open ? '접기' : '내용 늘리기';
     const caret = btn.querySelector('.pp-caret');

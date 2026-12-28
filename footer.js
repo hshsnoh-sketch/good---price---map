@@ -1,4 +1,4 @@
-/* 천안·아산 생활지도 — 맨 아래 한 줄 푸터의 '안내' · '수정·제보' 창
+/* 천안·아산 생활지도 — 맨 아래 한 줄 푸터의 '안내' · '출처' · '수정·제보' 창
    두 저장소(good---price---map, edu-map)에 같은 파일을 둡니다.
    페이지별 내용은 각 HTML의 window.MAP_SITE 로 넘깁니다.
 
@@ -25,6 +25,53 @@
     ['현재 위치', '‘현재 내 위치’는 브라우저 안에서만 쓰이고, 서버로 보내거나 저장하지 않습니다.'],
     ['변동 안내', '영업 여부·가격·요금·운영시간은 바뀔 수 있습니다. 방문 전에 전화나 공식 안내로 확인해 주세요.'],
     ['수정·제보', '보내 주신 내용은 지도 고치는 데만 씁니다. 회신 받을 연락처를 적은 경우에만 답을 드립니다.']
+  ];
+  /* 출처·이용조건 — 전 화면 공통 (공공데이터포털 이용허락범위·기관 약관 확인 2026-12-28) */
+  var SOURCE_ROWS = [
+    ['할인', [
+      '행정안전부 착한가격업소 — 공공데이터포털 15172358 · goodprice.go.kr (2026.11)',
+      '소상공인시장진흥공단 온누리상품권 가맹점 — 3060079 (2026.07)',
+      '소상공인 상가(상권)정보 — 15083033 (좌표 대조)'
+    ], '공공데이터포털 "이용허락범위 제한 없음"'],
+    ['맛집', [
+      '천안시 「천안맛집」·「천안빵소」 · 행정안전부 모범음식점 15076765 · 식약처 위생등급',
+      '블루리본 2026 · 소상공인 백년가게 15132695 · 착한가격업소·온누리 연동',
+      'TV·유튜브 방영 확인 · 웨이팅 실측(캐치테이블·테이블링) · 별점(구글 지도)·리뷰 수(카카오맵)'
+    ], '공공데이터포털 "이용허락범위 제한 없음" · 기관 공개 자료는 기준일별'],
+    ['학원', [
+      '나이스 학원·교습소 정보 — 교육부·시도교육청 (2026.12)',
+      '충청남도교육청 학원 및 교습소 현황 — 15015298 (교습비)',
+      '행정안전부 체육시설업 인허가 — 15045045·15045047·15045048·15045108·15045110',
+      '소상공인 상가(상권)정보 — 15083033 (좌표 대조)'
+    ], '"이용허락범위 제한 없음" · 나이스는 출처 표시 조건'],
+    ['주차', [
+      '천안도시공사 주차장 현황 — 15110970 (2026.07)',
+      '아산시시설관리공단 공영주차장 운영현황 — 15140259 (2025.12)'
+    ], '공공데이터포털 "이용허락범위 제한 없음"'],
+    ['주유', [
+      '한국석유공사 오피넷 — © 한국석유공사 · https://www.opinet.co.kr',
+      '한국환경공단 전기차 충전소 위치 및 운영정보 — 15119741'
+    ], '오피넷 © 한국석유공사 · 상업 이용은 공사 사전 협의 필요 · 환경공단 "제한 없음"(API는 출처표시 제1유형)'],
+    ['병원·약국', [
+      '응급의료포털 E-Gen — © 중앙응급의료센터 · 충남 응급의료지원단',
+      '대한약사회 휴일지킴이약국 — © 대한약사회'
+    ], 'E-Gen·대한약사회 © 각 기관 · 상업 이용은 사전 협의 필요'],
+    ['혜택·응모', [
+      '정부·천안시·아산시 공식 안내 (혜택)',
+      '공공기관·지자체 공식 공고와 응모 폼 (응모)'
+    ], '각 기관 공식 안내 기준'],
+    ['공연·행사', [
+      'KOPIS 공연예술통합전산망 — 예술경영지원센터 15097805·15097841',
+      '천안시·아산시·문화재단·시설 공식 공지 · 공식·예매 링크 안내'
+    ], 'KOPIS "이용허락범위 제한 없음" · 지자체·재단 안내는 사실 요약(원문 복제 아님)'],
+    ['지도', [
+      'OpenFreeMap · OpenMapTiles · OpenStreetMap'
+    ], 'OpenFreeMap © OpenMapTiles · Data from OpenStreetMap (OSM ODbL)']
+  ];
+  var SOURCE_NOTES = [
+    '각 기관의 공개 자료를 정리해 안내하며, 원문과 이용 조건은 해당 기관의 공식 페이지에서 확인할 수 있습니다.',
+    '출처 표기가 필요한 자료는 각 기관 이름을 화면에 표시합니다.',
+    '일부 자료(오피넷 유가, E-Gen 병원 정보, 대한약사회 약국 정보)는 원 기관 약관상 상업적 이용 시 사전 협의가 필요합니다.'
   ];
   var OPEN_BUTTONS = '[data-map-footer]';
   var lastFocus = null;
@@ -151,6 +198,52 @@
     ptable.appendChild(pbody);
     privacyBlock.appendChild(ptable);
     body.appendChild(privacyBlock);
+
+    card.appendChild(head);
+    card.appendChild(body);
+    modal.appendChild(card);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(modal); });
+    x.addEventListener('click', function () { closeModal(modal); });
+    return modal;
+  }
+
+  /* ── 출처·이용조건 창 ─────────────────────────────────────── */
+  function buildSources() {
+    var modal = el('div', { class: 'site-modal', id: 'siteSourcesModal', role: 'presentation', hidden: 'hidden' });
+    var card = el('div', {
+      class: 'site-modal-card', role: 'dialog', 'aria-modal': 'true',
+      'aria-labelledby': 'siteSourcesTitle'
+    });
+    var head = el('div', { class: 'site-modal-head' });
+    var titles = el('div');
+    titles.appendChild(el('h2', { id: 'siteSourcesTitle' }, '천안·아산 생활지도 출처·이용조건'));
+    titles.appendChild(el('p', { class: 'site-modal-sub' }, '공공데이터포털 이용허락범위·기관 약관 기준 (2026-12-28 확인)'));
+    var x = el('button', { class: 'site-modal-x', type: 'button', 'aria-label': '출처·이용조건 창 닫기', 'data-autofocus': '' }, '✕');
+    head.appendChild(titles);
+    head.appendChild(x);
+
+    var body = el('div', { class: 'site-modal-body' });
+    var block = el('div', { class: 'site-guide-block' });
+    block.appendChild(el('p', { class: 'site-guide-block-title' }, '탭별 데이터 출처'));
+    var table = el('table', { class: 'site-guide-table site-src-table' });
+    var tbody = el('tbody');
+    SOURCE_ROWS.forEach(function (row) {
+      var tr = el('tr');
+      tr.appendChild(el('th', null, row[0]));
+      var td = el('td');
+      var list = el('ul', { class: 'site-src-list' });
+      row[1].forEach(function (line) { list.appendChild(el('li', null, line)); });
+      td.appendChild(list);
+      td.appendChild(el('p', { class: 'site-src-cond' }, row[2]));
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    block.appendChild(table);
+    var notes = el('ul', { class: 'site-guide-notes' });
+    SOURCE_NOTES.forEach(function (note) { notes.appendChild(el('li', null, note)); });
+    block.appendChild(notes);
+    body.appendChild(block);
 
     card.appendChild(head);
     card.appendChild(body);
@@ -450,6 +543,9 @@
     if (!document.getElementById('siteGuideModal')) {
       document.body.appendChild(buildGuide());
     }
+    if (!document.getElementById('siteSourcesModal')) {
+      document.body.appendChild(buildSources());
+    }
     if (!document.getElementById('siteFeedbackModal')) {
       document.body.appendChild(buildFeedback());
     }
@@ -464,7 +560,9 @@
       e.preventDefault();
       ensure();
       var which = btn.getAttribute('data-map-footer');
-      openModal(document.getElementById(which === 'feedback' ? 'siteFeedbackModal' : 'siteGuideModal'));
+      var modalId = which === 'feedback' ? 'siteFeedbackModal'
+        : which === 'sources' ? 'siteSourcesModal' : 'siteGuideModal';
+      openModal(document.getElementById(modalId));
     });
     document.addEventListener('keydown', function (e) {
       var open = document.querySelector('.site-modal:not([hidden])');

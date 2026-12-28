@@ -42,6 +42,8 @@ button{cursor:pointer}
 .chip:active:not(:disabled){transform:scale(.98)}
 .chip .chip-dot{width:8px;height:8px;border-radius:50%;background:#8ca395;flex:0 0 auto}
 .data-availability{margin:1px 0 0;color:#7c897f;font-size:10.5px;line-height:1.45}
+.fuel-credit{margin:14px 2px 0;color:#7c897f;font-size:10.5px;line-height:1.5;word-break:keep-all}
+.fuel-credit a{color:#3f6a52;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 /* hidden 속성은 브라우저 기본값보다 칩 풀·소스바의 display 규칙이 세므로 직접 끈다(모드별 칩 전뭐) */
 #fuel-cond-chips[hidden],#ev-cond-chips[hidden],.fuel-srcbar-i[hidden]{display:none!important}
 .results-heading{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 2px 9px}
@@ -209,6 +211,7 @@ button{cursor:pointer}
   .search-box{flex:1 1 100%;max-width:none;height:36px}
   .chip{min-height:32px;padding:6px 10px;font-size:11.5px}
   .data-availability{font-size:10px}
+  .fuel-credit{margin:10px 0 0;font-size:10px}
   .fuel-main{padding:9px 10px 24px}
   .results-heading{margin:0 2px 8px}
   .results-summary{font-size:10px}

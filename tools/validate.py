@@ -833,6 +833,7 @@ def main():
               f"병·의원 {_mc.get('night', 0)} · 심야·휴일 약국 {_mc.get('pharmacy', 0)})  좌표 {_coords}/{_mc.get('total', 0)}")
     check_entries()
     check_events()
+    check_footer_sources()
 
     print('── 점검 결과 ──────────────────────────────')
     for w in warns:
@@ -842,6 +843,48 @@ def main():
     print(f"  오류 {len(errors)}건 · 주의 {len(warns)}건")
     return 1 if errors else 0
 
+
+
+def check_footer_sources():
+    """전 화면 공통 푸터의 '출처' 버튼·출처·이용조건 창·주유·맛집 표기 점검 (2026-12-28)."""
+    js = open(os.path.join(ROOT, 'footer.js'), encoding='utf-8').read()
+    css = open(os.path.join(ROOT, 'footer.css'), encoding='utf-8').read()
+    for need in ('siteSourcesModal', '천안·아산 생활지도 출처·이용조건', "which === 'sources'"):
+        if need not in js:
+            errors.append('footer.js 출처·이용조건 창 누락: ' + need)
+    for need in ('15172358', '3060079', '15083033', '15015298', '15045045', '15110970', '15140259',
+                 '15119741', '© 한국석유공사', '© 중앙응급의료센터', '© 대한약사회', 'KOPIS',
+                 'OpenFreeMap © OpenMapTiles · Data from OpenStreetMap'):
+        if need not in js:
+            errors.append('출처·이용조건 창에 빠진 출처: ' + need)
+    if '.site-src-list' not in css:
+        errors.append('footer.css 출처 목록 스타일 누락')
+    pages = ('index.html', 'parking.html', 'fuel.html', 'medical.html', 'events/index.html',
+             'entries/index.html', 'benefits/index.html')
+    for rel in pages:
+        ph = open(os.path.join(ROOT, rel), encoding='utf-8').read()
+        if 'data-map-footer="sources" aria-haspopup="dialog">출처<' not in ph:
+            errors.append('푸터 출처 버튼 누락: ' + rel)
+        for pat, label in ((r'footer\.js\?v=\d{8}-\d+', 'footer.js'), (r'footer\.css\?v=\d{8}-\d+', 'footer.css')):
+            if not re.search(pat, ph):
+                errors.append(f'{rel} {label} 캐시버스터 누락')
+    # 주유 탭 — © 한국석유공사 (오피넷) + 공식 URL
+    fuel_html = open(os.path.join(ROOT, 'fuel.html'), encoding='utf-8').read()
+    fuel_js = open(os.path.join(ROOT, 'fuel.js'), encoding='utf-8').read()
+    if '© 한국석유공사 (오피넷)' not in fuel_html or 'https://www.opinet.co.kr' not in fuel_html:
+        errors.append('주유 탭(HTML)에 © 한국석유공사 (오피넷)·공식 URL 표기 누락')
+    if '© 한국석유공사 (오피넷)' not in fuel_js or 'https://www.opinet.co.kr' not in fuel_js:
+        errors.append('주유 탭(JS)에 © 한국석유공사 (오피넷)·공식 URL 표기 누락')
+    # 맛집 탭 — '대표 메뉴'(순위+메뉴명만, 퍼센테이지 없음)
+    app = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    if '인기메뉴' in app or '결제많은순' in app:
+        errors.append('맛집 탭에 옛 인기메뉴 표기가 남음')
+    if '<span class="pp-title">대표 메뉴</span>' not in app:
+        errors.append('맛집 탭 대표 메뉴 제목 누락')
+    if 'orderShare}%' in app:
+        errors.append('맛집 탭 대표 메뉴에 퍼센테이지 표기가 남음')
+    if '}위</span>' not in app:
+        errors.append('맛집 탭 대표 메뉴 순위(1위) 표기 누락')
 
 
 ENTRY_FIELDS = ('id', 'title', 'event', 'org', 'type', 'eligibility', 'prize', 'deadline',
