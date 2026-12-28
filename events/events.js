@@ -8,7 +8,7 @@ const CAT_META = {
   '전시': { cls: 'cat-exhibit', dot: '#4d8177', glyph: '전' },
   '축제·행사': { cls: 'cat-festival', dot: '#b8904a', glyph: '축' },
   '체험': { cls: 'cat-exp', dot: '#668b67', glyph: '체' },
-  '아파트 행사': { cls: 'cat-apt', dot: '#a56a5a', glyph: '집' }
+  '아파트 행사': { cls: 'cat-apt', dot: '#a56a5a', glyph: '아' }
 };
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 

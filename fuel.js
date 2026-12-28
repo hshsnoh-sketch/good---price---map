@@ -1,6 +1,7 @@
 /* 천안·아산 주유소 최저가 지도 (v1.1) — 오피넷 주유소 가격 + 한국환경공단(KECO) 전기차충전소
    · 지역 4칸 세그먼트(전체 · 천안 서북 · 천안 동남 · 아산) + 검색 + 유종(휘발유·경유·전기차충전)
-   · 휘발유·경유: 선택한 지역·유종 기준 최저가 TOP 5를 목록 배지와 지도 핀(딥그린 #467358)으로 강조
+   · 휘발유·경유: 유종 기준 최저가 TOP 5를 목록 배지와 지도 핀(진한 오커/골드 #B86B1A)으로 강조
+     (전체 보기는 서북구·동남구·아산시를 각각 따로 정렬해 지역마다 1~5위 · 총 15곳)
    · 전기차충전: 조건 칩이 급속·완속으로 바뀌고, 충전소별 이용가능 충전기 대수·급속 보유로 목록·핀을 표시
      (data/ev_chargers.json 은 전기차충전을 처음 고를 때 한 번만 불러온다) */
 const DATA_URL = 'data/fuel.json?v=20261216-1';
@@ -12,6 +13,8 @@ const REGION_LABEL = { all: '천안·아산 전체', '서북구': '천안 서북
 const CONDITION_LABEL = { self: '셀프', open24: '24시간' };
 const EV_CONDITION_LABEL = { fast: '급속', slow: '완속' };
 const TOP_N = 5;
+const TOP_REGIONS = ['서북구', '동남구', '아산시'];
+const REGION_SHORT = { '서북구': '서북', '동남구': '동남', '아산시': '아산' };
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const EV_SOURCE_URL = 'https://www.ev.or.kr/';
 const EV_EMPTY_HTML = '<div class="detail-top"><div><div class="detail-kicker">EV INFO</div><h2>충전소 상세 정보</h2></div><span class="type-badge">충전소 선택 전</span></div><p class="detail-empty"><b>지도 핀이나 목록에서 충전소를 선택해 보세요.</b><br>한국환경공단에 등록된 천안·아산 ‘이용가능’ 충전소 중 아파트·사옥·학교·오피스텔처럼 외부인이 상시 쓰기 어려운 곳은 뺐습니다.</p>';
@@ -122,23 +125,33 @@ function evBreakdown(row) {
 
 /* ── 순위·필터 ─────────────────────────────────────────────────────────── */
 function computeRanks() {
-  // 최저가 TOP 5는 '선택한 지역 + 유종'만 기준으로 계산한다(검색·조건 칩과 무관).
+  // 최저가 TOP 5는 '지역 + 유종'만 기준으로 계산한다(검색·조건 칩과 무관).
+  // 전체 보기는 서북구·동남구·아산시를 각각 따로 정렬해 지역마다 1~5위(5곳씩, 총 15곳)를 강조한다.
   if (isEv()) { state.ranks = new Map(); state.topIds = new Set(); return; }
   const fuel = state.fuel;
-  const pool = state.rows.filter((row) => (state.region === 'all' || regionKey(row) === state.region) && priceOf(row, fuel) != null);
-  pool.sort((a, b) => priceOf(a, fuel) - priceOf(b, fuel) || String(a.name).localeCompare(String(b.name), 'ko'));
+  const regions = state.region === 'all' ? TOP_REGIONS : [state.region];
   const ranks = new Map();
-  let rank = 0, prev = null;
-  pool.forEach((row, i) => {
-    const price = priceOf(row, fuel);
-    if (prev === null || price !== prev) { rank = i + 1; prev = price; }
-    ranks.set(row.id, rank);
+  const topIds = new Set();
+  regions.forEach((region) => {
+    const pool = state.rows.filter((row) => regionKey(row) === region && priceOf(row, fuel) != null);
+    pool.sort((a, b) => priceOf(a, fuel) - priceOf(b, fuel) || String(a.name).localeCompare(String(b.name), 'ko'));
+    let rank = 0, prev = null;
+    pool.forEach((row, i) => {
+      const price = priceOf(row, fuel);
+      if (prev === null || price !== prev) { rank = i + 1; prev = price; }
+      ranks.set(row.id, rank);
+    });
+    // 지역별 상위 5곳(동점이면 같은 순위 번호) — 공동 순위가 5위 밖으로 번지지 않게 정확히 5곳만 강조한다.
+    pool.slice(0, TOP_N).forEach((row) => topIds.add(row.id));
   });
   state.ranks = ranks;
-  // 상위 5곳(동점이면 같은 순위 번호) — 공동 순위가 5위 밖으로 번지지 않게 정확히 5곳만 강조한다.
-  state.topIds = new Set(pool.slice(0, TOP_N).map((row) => row.id));
+  state.topIds = topIds;
 }
 function topRank(row) { return state.topIds.has(row.id) ? state.ranks.get(row.id) : null; }
+function topBadgeHtml(row, rank) {
+  const short = REGION_SHORT[regionKey(row)] || '';
+  return `<em class="top-badge">${short ? `${short} ` : ''}${rank}위</em>`;
+}
 function matches(row) {
   const query = state.search.trim().toLocaleLowerCase('ko-KR');
   if (state.region !== 'all' && regionKey(row) !== state.region) return false;
@@ -291,7 +304,7 @@ function popupHtml(row) {
   if (row.self) badges.push('<span class="popup-badge">셀프</span>');
   if (row.open24) badges.push('<span class="popup-badge open24">24시간</span>');
   const updated = baseUpdated(row);
-  return `<div class="popup-head">${isTop ? `<em class="top-badge">TOP ${rank}</em>` : ''}<div class="popup-title">${escapeHtml(row.name)}</div></div>
+  return `<div class="popup-head">${isTop ? topBadgeHtml(row, rank) : ''}<div class="popup-title">${escapeHtml(row.name)}</div></div>
     <div class="popup-brand">${escapeHtml(row.brand || '주유소')} · ${escapeHtml(regionLabel(row))}</div>
     <div class="popup-prices">${priceRows}</div>
     ${updated ? `<div class="popup-updated">가격 기준 ${escapeHtml(fmtShort(updated))}</div>` : ''}
@@ -362,7 +375,7 @@ function renderDetail(row) {
   }).join('');
   const updated = baseUpdated(row);
   detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">FUEL INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(row.brand || '주유소')}</span></div>
-    ${(isTop || tags.length) ? `<div class="detail-tags">${isTop ? `<em class="top-badge">최저가 ${rank}위</em>` : ''}${tags.join('')}</div>` : ''}
+    ${(isTop || tags.length) ? `<div class="detail-tags">${isTop ? topBadgeHtml(row, rank) : ''}${tags.join('')}</div>` : ''}
     <section class="price-panel" aria-label="유가"><div class="price-panel-head"><h3>유가 (원/ℓ)</h3><span class="price-panel-state">${escapeHtml(FUELS[state.fuel].label)} 최저가순</span></div><div class="price-grid">${cells}</div><p class="price-note">가격은 주유소가 오피넷에 신고한 시점 기준이라 실제 주유 가격과 다를 수 있습니다.</p></section>
     <div class="detail-grid">
       <div class="detail-field"><span class="detail-label">지역</span><span class="detail-value">${escapeHtml(regionLabel(row))}</span></div>
@@ -417,9 +430,9 @@ function renderRows(rows) {
     const meta = price != null
       ? `<span class="result-price">${NUMBER.format(price)}<small>원</small></span><span class="result-fuel">${fuelLabel}</span>`
       : `<span class="result-price is-none">${fuelLabel} 미판매</span>`;
-    const aria = `${row.name}, ${fuelLabel} ${price != null ? NUMBER.format(price) + '원' : '미판매'}${isTop ? `, 최저가 ${rank}위` : ''}`;
+    const aria = `${row.name}, ${fuelLabel} ${price != null ? NUMBER.format(price) + '원' : '미판매'}${isTop ? `, ${REGION_SHORT[regionKey(row)] || ''} 최저가 ${rank}위` : ''}`;
     return `<button class="result-item${row.id === state.selectedId ? ' is-selected' : ''}" type="button" data-id="${escapeHtml(row.id)}" aria-label="${escapeHtml(aria)}">
-      <span><span class="result-name">${isTop ? `<em class="top-badge">TOP ${rank}</em>` : ''}<span>${escapeHtml(row.name)}</span></span><span class="result-address">${escapeHtml(row.address)}</span>${tags.length ? `<span class="result-tags">${tags.join('')}</span>` : ''}</span>
+      <span><span class="result-name">${isTop ? topBadgeHtml(row, rank) : ''}<span>${escapeHtml(row.name)}</span></span><span class="result-address">${escapeHtml(row.address)}</span>${tags.length ? `<span class="result-tags">${tags.join('')}</span>` : ''}</span>
       <span class="result-meta">${meta}${dist ? `<span class="result-dist">${dist}</span>` : ''}</span>
     </button>`;
   }).join('');
@@ -446,7 +459,7 @@ function updateSummary(rows) {
   if (query) parts.push(`검색 “${query}”`);
   $('#results-summary').textContent = parts.join(' · ');
   const sortLabel = $('#fuel-sort-label');
-  if (sortLabel) sortLabel.textContent = isEv() ? '급속 보유 · 충전기 많은 순' : `${FUELS[state.fuel].label} 최저가순 · TOP 5 강조`;
+  if (sortLabel) sortLabel.textContent = isEv() ? '급속 보유 · 충전기 많은 순' : `${FUELS[state.fuel].label} 최저가순 · ${state.region === 'all' ? '구별 TOP 5 강조' : 'TOP 5 강조'}`;
   const searchInput = $('#fuel-search');
   if (searchInput) searchInput.placeholder = isEv() ? '충전소명·주소·동·운영기관 검색 (예: 불당동, 공영주차장)' : '주유소명·주소·동 검색 (예: 불당동, 성환)';
 }
@@ -484,7 +497,7 @@ function syncModeChrome() {
   if (legend) {
     legend.innerHTML = ev
       ? '<span class="legend-item"><i class="legend-pin ev-fast">⚡</i>급속 보유(대수)</span><span class="legend-item"><i class="legend-pin ev-slow"></i>완속만(대수)</span>'
-      : '<span class="legend-item"><i class="legend-pin"></i>일반 주유소</span><span class="legend-item"><i class="legend-pin is-top"><b>1</b></i>최저가 TOP 5</span>';
+      : '<span class="legend-item"><i class="legend-pin"></i>일반 주유소</span><span class="legend-item"><i class="legend-pin is-top"><b>1</b></i>지역별 최저가 TOP 5</span>';
   }
   const mapEl = $('#fuel-map');
   if (mapEl) mapEl.setAttribute('aria-label', ev ? '천안·아산 전기차충전소 위치 지도' : '천안·아산 주유소 위치와 가격 지도');

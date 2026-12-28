@@ -33,6 +33,23 @@ EXCLUDED_SAMPLE = ('두정역푸르지오아파트', '천안초등학교', '천�
 LEFTOVER_KEYWORDS = ('아파트', '초등학교', '중학교', '고등학교', '오피스텔')
 ERRORS = []
 FAILS = []
+
+
+def region_top_ids(fuel):
+    """전체 보기 TOP 5 강조 대상 — 서북구·동남구·아산시를 각각 따로 정렬해 지역마다 5곳(총 15곳)."""
+    ids = set()
+    for region in ('서북구', '동남구', '아산시'):
+        pool = [row for row in FUEL_ITEMS
+                if (row.get('district') or row.get('region')) == region
+                and isinstance((row.get('prices') or {}).get(fuel), (int, float))
+                and (row.get('prices') or {}).get(fuel) > 0]
+        pool.sort(key=lambda r: (r['prices'][fuel], str(r.get('name') or '')))
+        ids.update(row['id'] for row in pool[:5])
+    return ids
+
+
+TOP_GASOLINE_IDS = region_top_ids('gasoline')
+SELF_TOP_GASOLINE = sum(1 for row in FUEL_ITEMS if row.get('self') and row['id'] in TOP_GASOLINE_IDS)
 MAP_INSTRUMENT = """document.addEventListener('DOMContentLoaded',()=>{
   if(!window.L)return;const factory=window.L.map;
   window.L.map=function(...args){const map=factory.apply(this,args);window.__fuelMap=map;return map;};
@@ -119,8 +136,13 @@ def main():
                   and page.get_attribute('[data-fuel="ev"]', 'aria-pressed') == 'false')
             check('주유 조건 칩(셀프·24시간) 표시 · 전기차 조건 칩 숨김',
                   page.locator('#fuel-cond-chips').is_visible() and page.locator('#ev-cond-chips').is_hidden())
-            check('최저가 TOP 5 배지 표시', page.locator('#result-list .top-badge').count() == 5,
-                  f"배지 {page.locator('#result-list .top-badge').count()}개")
+            badges = page.locator('#result-list .top-badge')
+            badge_texts = badges.all_inner_texts()
+            check('지역별 최저가 TOP 5 배지 15곳 표시(서북·동남·아산 각 5곳)',
+                  badges.count() == 15
+                  and all(sum(1 for t in badge_texts if t.startswith(short + ' ')) == 5
+                          for short in ('서북', '동남', '아산')),
+                  f"배지 {badges.count()}개")
             check('주유소 통계 표시', '주유소' in page.locator('#fuelStats').inner_text(),
                   page.locator('#fuelStats').inner_text())
             check('자료 출처에 오피넷 표시', '오피넷' in page.locator('.fuel-srcbar').inner_text())
@@ -133,10 +155,10 @@ def main():
             # 앱의 셀프 조건은 헤더 통계(셀프 186곳)와 같이 휘발유 가격 미신고 셀프 매장(㈜삼화에너지 아산)도 포함한다.
             self_expected = sum(1 for row in FUEL_ITEMS if row.get('self'))
             page.wait_for_timeout(300)
-            check('셀프 조건 필터(검색·조건과 무관하게 TOP 5 유지)',
+            check('셀프 조건 필터(검색·조건과 무관하게 지역별 TOP 5 강조 유지)',
                   page.locator('#result-list .result-item').count() <= self_expected
-                  and page.locator('#result-list .top-badge').count() == 5,
-                  f'{page.locator("#result-list .result-item").count()}곳')
+                  and page.locator('#result-list .top-badge').count() == SELF_TOP_GASOLINE,
+                  f'{page.locator("#result-list .result-item").count()}곳 · 배지 {page.locator("#result-list .top-badge").count()}개')
             page.click('[data-condition="self"]')
             page.click('[data-fuel="diesel"]')
             page.wait_for_timeout(400)
@@ -223,7 +245,7 @@ def main():
             page.click('[data-fuel="gasoline"]')
             page.wait_for_function(f"() => document.querySelectorAll('#result-list .result-item').length === {TOTAL_FUEL}")
             check('휘발유로 돌아오면 기존 목록·TOP 5 복귀',
-                  page.locator('#result-list .top-badge').count() == 5
+                  page.locator('#result-list .top-badge').count() == 15
                   and page.locator('#ev-cond-chips').is_hidden()
                   and page.locator('#fuel-cond-chips').is_visible())
             check('휘발유 복귀 시 통계·범례·목록 제목도 복귀',
