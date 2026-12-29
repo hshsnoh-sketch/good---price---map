@@ -197,8 +197,8 @@
       "applyUrl": "https://nanumnews.or.kr/event/event.html",
       "announceDate": "2027-01-08",
       "announceNote": "2027.1.8(금) 웹진 공지",
-      "completed": false,
-      "verifiedAt": "2026-12-29T08:27:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-29T10:45:00+09:00",
       "source": "사랑의열매 웹진 12월호 참여 이벤트 페이지"
     },
     {
@@ -215,8 +215,8 @@
       "applyUrl": "https://form.naver.com/response/KR6kMKBvSHQ",
       "announceDate": "2027-01-08",
       "announceNote": "2027.1.8(금)까지 당첨자 개별 연락",
-      "completed": false,
-      "verifiedAt": "2026-12-29T08:27:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-29T10:45:00+09:00",
       "source": "순천시 공식 네이버폼 (설문 안내·응모 같은 폼)"
     },
     {
@@ -233,8 +233,8 @@
       "applyUrl": "https://form.naver.com/response/D25PZOD6WD3",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2026-12-29T08:27:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-29T10:45:00+09:00",
       "source": "국립순천대학교 글로컬대학사업단 공지"
     },
     {
@@ -251,8 +251,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeHKSbxKjcdCf2s5UIxBi5b5FTiA30epXVzxa7X8l-MZTXGSg/viewform",
       "announceDate": "2027-01-05",
       "announceNote": "2027.1.5(화) 당첨자 개별 연락·발송",
-      "completed": false,
-      "verifiedAt": "2026-12-29T08:27:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-29T10:45:00+09:00",
       "source": "제주관광공사 공식 구글폼 (조사 안내·응모 같은 폼)"
     },
     {
@@ -269,8 +269,8 @@
       "applyUrl": "https://form.naver.com/response/JF5JNqldAvq",
       "announceDate": "2027-01-25",
       "announceNote": "2027.1.25(월) 당첨자 선정 (기프티콘 순차 발송)",
-      "completed": false,
-      "verifiedAt": "2026-12-29T08:27:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-29T10:45:00+09:00",
       "source": "독립기념관 소식지 2026 Vol.442 겨울호 웹진 이벤트 페이지"
     }
   ]
