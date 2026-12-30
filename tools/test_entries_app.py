@@ -11,6 +11,7 @@ import os
 import socketserver
 import threading
 import time
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
@@ -148,20 +149,21 @@ def main():
 
             # ── 데이터만 바꿔도 화면이 따라오는지(합성 피드) ──
             ctx, page, errors = open_page(browser, 1440, 1000)
+            kst_today = datetime.now(timezone(timedelta(hours=9))).date()
             synthetic = {
                 'updatedAt': '2026-12-08T07:30:00+09:00',
                 'items': [
                     {'id': 'past', 'title': '테스트기관 · 지난 퀴즈', 'event': '지난 퀴즈', 'org': '테스트기관',
-                     'type': 'quiz', 'prize': None, 'deadline': '2026-01-01', 'deadlineNote': '1.1 마감',
+                     'type': 'quiz', 'prize': None, 'deadline': (kst_today - timedelta(days=30)).isoformat(), 'deadlineNote': '지난 마감',
                      'url': 'https://example.com/notice', 'applyUrl': 'https://example.com/apply',
                      'completed': False, 'verifiedAt': '2026-12-08T07:00:00+09:00'},
                     {'id': 'today-past', 'title': '테스트기관 · 오늘 지난 설문', 'event': '오늘 지난 설문', 'org': '테스트기관',
-                     'type': 'survey', 'deadline': '2026-12-08T00:01+09:00', 'deadlineNote': '오늘 00:01 마감',
+                     'type': 'survey', 'deadline': kst_today.isoformat() + 'T00:01+09:00', 'deadlineNote': '오늘 00:01 마감',
                      'url': 'https://example.com/notice2', 'applyUrl': 'https://example.com/apply2',
                      'completed': False, 'verifiedAt': '2026-12-08T07:00:00+09:00'},
                     {'id': 'future', 'title': '테스트기관 · 살아 있는 설문', 'event': '살아 있는 설문', 'org': '테스트기관',
-                     'type': 'survey', 'prize': '커피 (10명)', 'deadline': '2026-12-30',
-                     'deadlineNote': '12.30까지', 'url': 'https://example.com/notice3',
+                     'type': 'survey', 'prize': '커피 (10명)', 'deadline': (kst_today + timedelta(days=5)).isoformat(),
+                     'deadlineNote': '5일 뒤까지', 'url': 'https://example.com/notice3',
                      'applyUrl': 'https://example.com/apply3', 'completed': True,
                      'verifiedAt': '2026-12-08T07:00:00+09:00'},
                     {'id': 'nodeadline', 'title': '테스트기관 · 마감 미확인 퀴즈', 'event': '마감 미확인 퀴즈', 'org': '테스트기관',
@@ -169,7 +171,7 @@ def main():
                      'url': 'https://example.com/notice4', 'applyUrl': 'https://example.com/apply4',
                      'completed': False, 'verifiedAt': '2026-12-08T07:00:00+09:00'},
                     {'id': 'broken', 'title': '테스트기관 · 링크 없는 항목', 'event': '링크 없는 항목', 'org': '테스트기관',
-                     'type': 'quiz', 'deadline': '2026-12-31', 'completed': False,
+                     'type': 'quiz', 'deadline': (kst_today + timedelta(days=30)).isoformat(), 'completed': False,
                      'verifiedAt': '2026-12-08T07:00:00+09:00'},
                 ],
             }
