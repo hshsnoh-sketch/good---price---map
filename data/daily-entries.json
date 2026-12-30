@@ -71,8 +71,8 @@
       "applyUrl": "https://happyedu.moe.go.kr/happy/happyEventPopup.do?nttId=44319",
       "announceDate": null,
       "announceNote": "공지에 없음 (당첨자 개별 연락)",
-      "completed": false,
-      "verifiedAt": "2026-12-26T08:13:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-30T10:40:00+09:00",
       "source": "행복한교육 2026년 겨울호 이벤트 공지"
     },
     {
@@ -215,8 +215,8 @@
       "applyUrl": "https://form.naver.com/response/HGXHQpO0R8Z",
       "announceDate": null,
       "announceNote": "공지에 없음 (2027년 1월 중 배송)",
-      "completed": false,
-      "verifiedAt": "2026-12-30T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-30T10:40:00+09:00",
       "source": "국립농업박물관 누리집 공지(2026.12.14) · 네이버 폼 확인"
     },
     {
@@ -233,8 +233,8 @@
       "applyUrl": "https://form.naver.com/response/FJ79E5yC8NY",
       "announceDate": "2027-01-14",
       "announceNote": "2027.1.14(목) 당첨자 발표",
-      "completed": false,
-      "verifiedAt": "2026-12-30T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-30T10:40:00+09:00",
       "source": "KIGAM 지질자원사람 12월호 이벤트 배너 · 네이버 폼 확인"
     },
     {
@@ -251,8 +251,8 @@
       "applyUrl": "https://form.naver.com/response/6WbAiHeF2vl",
       "announceDate": null,
       "announceNote": "《미디어 이슈&트렌드》 78호 웹진 발표",
-      "completed": false,
-      "verifiedAt": "2026-12-30T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-30T10:40:00+09:00",
       "source": "KCA 웹진 77호 이벤트 페이지 · 네이버 폼 확인"
     },
     {
@@ -269,8 +269,8 @@
       "applyUrl": "https://ehistory.cafe24.com/wp/bio202612/",
       "announceDate": "2027-03-15",
       "announceNote": "2027.3.15(월) 발표",
-      "completed": false,
-      "verifiedAt": "2026-12-30T08:25:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-30T10:40:00+09:00",
       "source": "생물지기 웹진 vol.18 이벤트 페이지(biowebzine.com, http만 지원) · 응모란 확인"
     }
   ]
