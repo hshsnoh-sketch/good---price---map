@@ -1050,12 +1050,12 @@ def check_events():
             errors.append('site.css 9탭 모바일 가로 스크롤 스타일 누락: ' + need)
     if 'repeat(8,' in site_css or 'repeat(8,' in css:
         errors.append('8탭 그리드 규칙이 남아 있음')
-    # 데이터 분포: 전체 74 / 공연 28 · 전시 22 · 축제·행사 10(+아파트 8) · 체험 6 (2026-12-30: 만료 2건 정리 · 신불당아트센터 4건 추가 · 환상적 리얼리즘 운영시간 수정)
-    if not isinstance(data, list) or len(data) != 74:
-        errors.append('events.json 항목 수가 74가 아님: %r' % (len(data) if isinstance(data, list) else type(data)))
+    # 데이터 분포: 전체 72 / 공연 25 · 전시 22 · 축제·행사 10(+아파트 8) · 체험 7 (2026-12-31: 만료 4건 정리 · 갤러리현 최혜원 개인전·옹기발효음식 체험 1월 추가)
+    if not isinstance(data, list) or len(data) != 72:
+        errors.append('events.json 항목 수가 72가 아님: %r' % (len(data) if isinstance(data, list) else type(data)))
     counts = Counter(x.get('category') for x in data)
     apt = [x for x in data if x.get('sub_category') == '아파트 행사']
-    if counts.get('공연') != 28 or counts.get('전시') != 22 or counts.get('축제·행사') != 18 or counts.get('체험') != 6:
+    if counts.get('공연') != 25 or counts.get('전시') != 22 or counts.get('축제·행사') != 18 or counts.get('체험') != 7:
         errors.append('events.json 구분 분포 오류: %r' % dict(counts))
     if len(apt) != 8:
         errors.append('아파트 행사 수가 8이 아님: %d' % len(apt))
