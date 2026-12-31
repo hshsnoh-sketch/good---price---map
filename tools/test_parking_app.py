@@ -76,7 +76,7 @@ def main():
             check('상단 지도 탭 9개 및 순서', labels == ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모', '공연·행사'], str(labels))
             check('상단 아홉 탭 한 줄·화면 넘침 없음', len(tops) == 9 and len(set(tops)) == 1 and widths['scroll'] <= widths['client'] + 1, f'top={tops}, width={widths}')
             check('공통 제목·부제 표시', page.locator('.unified-brand-title').inner_text().strip() == '천안ㆍ아산 우리동네 한곳에'
-                  and page.locator('.unified-brand-meta').inner_text().strip() == '2026.12')
+                  and page.locator('.unified-brand-meta').inner_text().strip() == '2027.01')
             check('전체 레코드 렌더링(천안 57 + 아산 26 + 운영자 확인 1)', TOTAL == 84 and page.locator('#result-list .result-item').count() == TOTAL)
             cluster_pins = page.evaluate("() => [...Object.values(window.__parkingMap._layers)].filter(x=>x._topClusterLevel)[0]?._topClusterLevel.getAllChildMarkers().length")
             check('좌표 확인 시설만 지도 핀 표시', len(WITH_COORDS) == TOTAL

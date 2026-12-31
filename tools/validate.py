@@ -348,7 +348,7 @@ def main():
             errors.append(f'상세 음식 종류 옵션 없음: {category}')
 
     # 탭 라벨이 index.html에 모두 있는지(요약본이 빠지지 않게)
-    for label in ('착한가격 (최대 15%)', '온누리 앱 (10%)', '통신사 할인',
+    for label in ('착한가격 (지역화폐 최대 11%)', '온누리 앱 (구매 5%+환급)', '통신사 할인',
                   '다자녀·임산부 (5~50%·무료)', '전통시장 (온누리 10%)'):
         if label not in html:
             errors.append(f"index.html 탭 라벨 없음: {label}")
@@ -369,8 +369,8 @@ def main():
     if 'href="./events/"' not in html:
         errors.append('index.html 상단 탭에 공연·행사 지도 링크 없음')
     if '<span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>' not in html \
-            or '<span class="unified-brand-meta">2026.12</span>' not in html:
-        errors.append('index.html 공통 제목(천안ㆍ아산 우리동네 한곳에 · 2026.12) 없음')
+            or '<span class="unified-brand-meta">2027.01</span>' not in html:
+        errors.append('index.html 공통 제목(천안ㆍ아산 우리동네 한곳에 · 2027.01) 없음')
     if 'href="site.css?v=' not in html:
         errors.append('index.html 공통 탭 스타일(site.css) 링크 없음')
     _i_money = html.find('data-mode="money"')
@@ -757,15 +757,15 @@ def main():
         errors.append('index.html <title>에 새 제목 없음')
     if '<h1 class="unified-page-title">천안·아산 우리동네 할인 지도</h1>' not in html:
         errors.append('index.html 헤더 제목 오류')
-    if '2026.12' not in html:
-        errors.append('index.html 상단 2026.12 부제 없음')
-    if '천안사랑카드 · 아산페이(최대 15%) · 온누리(' not in html:
+    if '2027.01' not in html:
+        errors.append('index.html 상단 2027.01 부제 없음')
+    if '천안사랑카드(11%) · 아산페이(10%·1월 +1%) · 온누리(' not in html:
         errors.append('index.html 부제(할인 항목) 없음')
     if '통신사(SKT·KT·LG) · 다자녀·임산부' not in html:
         errors.append('index.html 부제 뒷부분 없음')
     if '다자녀·임산부 한눈에' in html:
         errors.append('index.html 부제에 정리한 꼬리말(한눈에)이 남아 있음')
-    if '<b id="onnuriRate">' in html or '<span id="onnuriRate">10</span>%' not in html:
+    if '<b id="onnuriRate">' in html or '<span id="onnuriRate">5</span>%' not in html:
         errors.append('index.html 부제 온누리 요율이 주변 글자와 같은 굵기로 표기되지 않음')
     head = html.split('<section class="controls"')[0]
     if '157·158·154' in head:

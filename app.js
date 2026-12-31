@@ -3,10 +3,12 @@
   'use strict';
 
   // ── 설정 ───────────────────────────────────────────────
-  // 온누리상품권 디지털(앱·카드) 충전 할인율.
-  // 2026-12-10~12-31 중기부 연말 특별할인 10%(예산 소진 시 조기 종료) · 상시 7% · 지류 5%.
-  const ONNURI_RATE = 10;
-  const CHAKHAN_RATE = 15;
+  // 온누리상품권 디지털(앱·카드) 구매 할인율 — 2027.01.01 중기부 제도 개편.
+  // 구매 할인 5% + 사용처별 자동 환급(전통시장 5%·비수도권 골목상권 3%·수도권 골목상권 2%) → 합산 전통시장 10%·비수도권 8%·수도권 7%. 지류는 환급 없음.
+  const ONNURI_RATE = 5;
+  const ONNURI_MARKET_TOTAL = 10;
+  // 천안사랑카드 2027년 캐시백 11%(월 40만원까지) · 아산페이 10% 선할인 + 2027년 1월 1% 추가 캐시백.
+  const CHAKHAN_RATE = 11;
   const LIST_PAGE = 50;          // 검색 결과 한 번에 보여 줄 최대 건수
 
   const S = {
@@ -466,12 +468,12 @@
 
   function renderNotice() {
     const map = {
-      all: '<b>15%</b>는 카드 가맹 등록 업소만 · <b>온누리</b> 점포는 건물 위치 · 주소 미확인 점포는 구역 핀 + 반경 200m · <b>다자녀·임산부</b>는 방문 전 확인',
-      chakhan: '<b>15%</b>는 천안사랑카드·아산페이 가맹 등록 업소만 받습니다(조건부).',
-      onnuri: '<b>온누리</b> 점포는 건물 단위 핀 · 주소를 확인하지 못한 점포는 구역 핀(반경 200m 원)으로 안내합니다. 디지털 충전 할인은 <b>2026.12.10~12.31 연말 특별 10%</b>(예산 소진 시 조기 종료 · 상시 7% · 지류 5%).',
+      all: '<b>최대 11%</b>는 천안사랑카드(11%)·아산페이(10%, 1월 +1% 캐시백) 가맹 등록 업소만 · <b>온누리</b> 점포는 건물 위치 · 주소 미확인 점포는 구역 핀 + 반경 200m · <b>다자녀·임산부</b>는 방문 전 확인',
+      chakhan: '<b>최대 11%</b>는 천안사랑카드(11%)·아산페이(10% + 1월 한 달 1% 캐시백) 가맹 등록 업소만 받습니다(조건부). 착한가격업소 추가 5% 캐시백은 2026.12.31까지로, 2027년 연장 여부는 미확인입니다.',
+      onnuri: '<b>온누리</b> 점포는 건물 단위 핀 · 주소를 확인하지 못한 점포는 구역 핀(반경 200m 원)으로 안내합니다. 2027.01.01부터 디지털 온누리상품권은 <b>구매 할인 5% + 사용처별 자동 환급</b>(전통시장 +5% → 합산 10% · 비수도권 골목상권 +3% → 8% · 수도권 골목상권 +2% → 7%)입니다. 설·추석에는 전통시장 환급률이 10%로 올라 최대 15%, 지류는 환급 대상이 아닙니다.',
       telecom: '<b>등급별 할인율·조건</b>은 2026-12-03 공식 멤버십 페이지 기준입니다. 결제 전 앱에서 내 등급 기준을 확인하세요.',
       family: '<b>다자녀·임산부</b> 할인은 대부분 증빙서류(주민등록등본·가족관계증명서·산모수첩)가 필요합니다.',
-      market: '<b>온누리 가맹 전통시장</b>입니다. 시장 안 모든 점포가 가맹점은 아니며, 디지털 12.31까지 특별 10%(상시 7%)·지류 사용 여부는 점포에서 확인하세요.'
+      market: '<b>온누리 가맹 전통시장</b>입니다. 시장 안 모든 점포가 가맹점은 아니며, 2027년 디지털 온누리상품권은 구매 할인 5% + 전통시장 환급 5%(합산 10%, 설·추석 최대 15%)입니다. 지류 사용 여부는 점포에서 확인하세요.'
     };
     $('#notice').innerHTML = map[S.benefit] || '';
     const hint = {
@@ -496,7 +498,7 @@
     const d = distTo(s);
     const both = !!s.onnuri;
     const badges = [];
-    badges.push(`<span class="badge ${both ? 'badge--both' : 'badge--chakhan'}" title="${esc(s.pay)} 가맹 등록 업소만 15% (조건부)">${both ? '중복 · ' : ''}착한가격 · 조건부 최대 ${CHAKHAN_RATE}%</span>`);
+    badges.push(`<span class="badge ${both ? 'badge--both' : 'badge--chakhan'}" title="${esc(s.pay)} 가맹 등록 업소만 최대 ${CHAKHAN_RATE}% (조건부)">${both ? '중복 · ' : ''}착한가격 · 조건부 최대 ${CHAKHAN_RATE}%</span>`);
     if (both) badges.push('<span class="badge badge--onnuri">온누리</span>');
     if (s.price == null) badges.push('<span class="badge badge--paper">가격 미확인</span>');
 
@@ -610,14 +612,14 @@
       <div class="card-main" role="button" tabindex="0" data-zone="${z.id}">
         <div class="c-top">
           <h3 class="c-name">${esc(m.name)}</h3>
-          <span class="badge badge--onnuri">온누리 ${ONNURI_RATE}%</span>
+          <span class="badge badge--onnuri">온누리 ${ONNURI_MARKET_TOTAL}%</span>
           <span class="badge badge--paper">${esc(z.cat)}</span>
         </div>
         <p class="c-sub">${esc(zArea(z))} · ${esc(m.note)}</p>
         <p class="c-meta"><span>${esc(z.addr)}</span></p>
         <div class="c-price c-price--text">전통시장<small>구역 내 점포 목록</small></div>
       </div>
-      <p class="warn">농할·수산대전 환급 행사는 2026-12-02·11-29 종료 · 온누리 디지털은 12.31까지 특별 10%(상시 7% · 지류 5%)</p>
+      <p class="warn">농할·수산대전 환급 행사는 2026-12-02·11-29 종료 · 2027년 온누리 디지털은 구매 5% + 전통시장 환급 5%(합산 10%)</p>
       <div class="card-acts">
         <button class="act" data-zone="${z.id}">점포 목록</button>
         <a class="act act--nav" href="${naverUrl(z.name, z.addr, z.lat, z.lng, null, `${z.gu || ''} ${z.dong || ''}`)}" target="_blank" rel="noopener">네이버 지도</a>
@@ -968,7 +970,7 @@
     <div class="pop">
       <h3>${esc(p.name)}</h3>
       <div class="p-badges">
-        <span class="badge badge--onnuri">온누리 ${ONNURI_RATE}%</span>
+        <span class="badge badge--onnuri">온누리 ${ONNURI_RATE}%+환급</span>
         <span class="badge ${p.digital ? 'badge--digital' : 'badge--paper'}">${p.digital ? '디지털(앱)' : '지류만'}</span>
         ${p.item ? `<span class="badge badge--paper">${esc(p.item)}</span>` : ''}
       </div>
@@ -1322,7 +1324,7 @@
         <li><b>온누리</b> — 주소·건물 위치가 확인된 점포와 시장·상점가 구역 위치를 구분해 표시합니다. 구역 안 모든 점포가 가맹점은 아닙니다.</li>
         <li><b>통신사 혜택</b> — 브랜드·등급별 조건이 다르므로 결제 전 멤버십 앱에서 확인해 주세요.</li>
         <li><b>다자녀·임산부 혜택</b> — 증빙 조건이 있을 수 있으며, 방문 전 시설에 확인해 주세요.</li>
-        <li>온누리 디지털(앱·카드) 충전 할인은 2026.12.10~12.31 중기부 연말 특별할인으로 ${ONNURI_RATE}%입니다(예산 소진 시 조기 종료 · 상시 7% · 지류 5%). 할인율과 한도는 바뀔 수 있습니다.</li>
+        <li>2027.01.01부터 디지털 온누리상품권은 구매 할인 ${ONNURI_RATE}% + 사용처별 자동 환급(전통시장 +5% → 합산 10% · 비수도권 골목상권 +3% → 8% · 수도권 골목상권 +2% → 7%)입니다. 설·추석에는 전통시장 최대 15%, 지류는 환급 대상이 아닙니다. 환급률과 한도는 바뀔 수 있습니다.</li>
         <li>영업시간은 공개 원자료에 없어 화면에 표시하지 않습니다.</li>
         <li>지역화폐 가맹 여부는 업소별로 다를 수 있으니 결제 전에 확인해 주세요.</li>
       </ul>
@@ -1415,9 +1417,9 @@
     chakhan: ['badge--chakhan', '착한가격']
   };
   const DISC_LABEL = {
-    chakhan: '착한가격업소 (지역화폐 가맹 시 최대 15%)',
-    onnuri: `온누리상품권 가맹 (${ONNURI_RATE}%)`,
-    century: `백년가게 (온누리 가맹 시 ${ONNURI_RATE}%)`
+    chakhan: '착한가격업소 (지역화폐 가맹 시 최대 11%)',
+    onnuri: `온누리상품권 가맹 (구매 ${ONNURI_RATE}% + 사용처별 환급)`,
+    century: `백년가게 (온누리 가맹 시 구매 ${ONNURI_RATE}% + 환급)`
   };
 
   function hmatch(hay, t) { return String(hay || '').toLowerCase().includes(t); }
@@ -1646,9 +1648,9 @@
       return '<p class="t-disc"><span class="badge badge--nodel">할인 연동 없음 (일반 맛집)</span></p>';
     }
     const label = {
-      chakhan: '💸 착한가격 (최대 15%)',
-      onnuri: `💸 온누리 (${ONNURI_RATE}%)`,
-      century: `💸 백년가게 (온누리 ${ONNURI_RATE}%)`
+      chakhan: '💸 착한가격 (최대 11%)',
+      onnuri: `💸 온누리 (구매 ${ONNURI_RATE}% + 환급)`,
+      century: `💸 백년가게 (온누리 구매 ${ONNURI_RATE}% + 환급)`
     };
     return `<p class="t-disc">${ds.map(d => `<span class="badge badge--disc">${esc(label[d] || d)}</span>`).join('')}</p>`;
   }

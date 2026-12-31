@@ -113,7 +113,7 @@ def main():
                 check(tag + ' 한 줄(요소 높이차 ≤ 28)', info['lines'] <= 28, info['lines'])
                 check(tag + ' 푸터 높이 ≤ 44', info['height'] <= 44, info['height'])
                 check(tag + ' 가로 넘침 없음', info['docScroll'] <= info['docClient'], info)
-                check(tag + ' 문구 일치', info['text'] == '© 2026 천안·아산 생활지도 · 안내 · 출처 · 수정·제보', info['text'])
+                check(tag + ' 문구 일치', info['text'] == '© 2027 천안·아산 생활지도 · 안내 · 출처 · 수정·제보', info['text'])
                 check(tag + ' 버튼 터치 높이 ≥ 28 · 폭 ≥ 34',
                       all(b['h'] >= 28 and b['w'] >= 34 for b in info['btns']), info['btns'])
                 n_wrap = page.evaluate("""() => {

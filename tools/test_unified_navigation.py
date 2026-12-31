@@ -98,7 +98,7 @@ def main():
                 hrefs = page.locator('.modes .mode').evaluate_all(
                     "els => els.map(x => x.getAttribute('href')).filter(Boolean)")
                 check(labels == LABELS, f'{rel}: 탭 라벨·순서 {labels}')
-                check(brand == '천안ㆍ아산 우리동네 한곳에' and date == '2026.12', f'{rel}: 공통 제목·부제 ({brand} / {date})')
+                check(brand == '천안ㆍ아산 우리동네 한곳에' and date == '2027.01', f'{rel}: 공통 제목·부제 ({brand} / {date})')
                 check(font == '34px' and weight == '850', f'{rel}: PC 제목 글꼴 {font}/{weight}')
                 check(css == 200, f'{rel}: site.css 로드 (HTTP {css})')
                 check(hrefs == LINKED[rel], f'{rel}: 탭 링크 {hrefs}')
