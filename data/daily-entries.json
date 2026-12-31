@@ -143,8 +143,8 @@
       "applyUrl": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=385",
       "announceDate": "2027-01-04",
       "announceNote": "1.4(월) 당첨자 발표 (공휴일이면 다음날, 개별 문자)",
-      "completed": false,
-      "verifiedAt": "2026-12-31T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-31T10:45:00+09:00",
       "source": "대구광역시청 금주의 QUIZ 이벤트 페이지 (참여기간 매주 월~일, 발표 월요일, 참가자격 대한민국 국민 누구나)"
     },
     {
@@ -161,8 +161,8 @@
       "applyUrl": "https://www.nodam.kr/plus/",
       "announceDate": "2027-01-29",
       "announceNote": "2027.1.29(금) nodam.kr 발표 · 당첨자 개별 SMS/DM 연락",
-      "completed": false,
-      "verifiedAt": "2026-12-31T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-31T10:45:00+09:00",
       "source": "보건복지부 국민참여이벤트 공지(2026.12.1~2027.1.8) · 금연캠페인 누리집 nodam.kr/plus 미니테스트 응모란 확인"
     },
     {
@@ -179,8 +179,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform",
       "announceDate": null,
       "announceNote": "2027년 1월호 강서구보에 발표",
-      "completed": false,
-      "verifiedAt": "2026-12-31T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-31T10:45:00+09:00",
       "source": "https://ddalkak.work/events/bsgangseo-gubo-quiz-2612"
     },
     {
@@ -215,8 +215,8 @@
       "applyUrl": "https://www.icouncil.go.kr/quiz/quizEntryRegForm.do?quiz_seq=80",
       "announceDate": null,
       "announceNote": "《인천의정소식》 167호(1·2월호) 발간 시 개별 안내",
-      "completed": false,
-      "verifiedAt": "2026-12-31T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-31T10:45:00+09:00",
       "source": "《인천의정소식》 제166호(11·12월호) 독자 이벤트 페이지 · 응모 서식 확인"
     },
     {
@@ -233,8 +233,8 @@
       "applyUrl": "https://form.naver.com/response/4YFsW9kHEbL",
       "announceDate": null,
       "announceNote": "《미디어 이슈&트렌드》 78호 웹진(2027년 2월) 발표",
-      "completed": false,
-      "verifiedAt": "2026-12-31T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2026-12-31T10:45:00+09:00",
       "source": "KCA 《미디어 이슈&트렌드》 77호 웹진 만족도 조사 네이버 폼 확인"
     }
   ]
