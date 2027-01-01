@@ -251,8 +251,8 @@
       "applyUrl": "https://form.naver.com/response/3MpgPjaaFIb",
       "announceDate": "2027-01-06",
       "announceNote": "2027-01-06(수) 당첨자 발표 · 모바일 교환권 개별 발송",
-      "completed": false,
-      "verifiedAt": "2027-01-01T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-01T10:45:00+09:00",
       "source": "https://ddalkak.work/events/ictr-highlights-report-survey-2612"
     },
     {
@@ -269,8 +269,8 @@
       "applyUrl": "https://www.dongnae.go.kr/index.dongnae?cpath=&menuCd=DOM_000000104001009000",
       "announceDate": null,
       "announceNote": "동래고을 367호 및 동래구 홈페이지 발표",
-      "completed": false,
-      "verifiedAt": "2027-01-01T08:15:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-01T10:45:00+09:00",
       "source": "부산광역시 동래구 홈페이지 구민참여 > 동래고을 얼쑤동래퀴즈"
     }
   ]
