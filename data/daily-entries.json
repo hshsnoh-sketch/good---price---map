@@ -197,8 +197,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdSkvKzwvrY3O0rTYwO4cr0GV595I_cgC6MEWEx0QG-C82gPg/viewform",
       "announceDate": "2027-01-08",
       "announceNote": "1.8(금) 발표 (i-Tube 공식 블로그)",
-      "completed": false,
-      "verifiedAt": "2027-01-02T08:10:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-02T10:50:00+09:00",
       "source": "i-Tube 공식 블로그 2026-12-30 게시 「2026 i-Tube 2차 만족도 조사 이벤트」"
     },
     {
@@ -215,8 +215,8 @@
       "applyUrl": "https://form.naver.com/response/JYEFNB3PWv4",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2027-01-02T08:10:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-02T10:50:00+09:00",
       "source": "모두의 광장(소통24) 국민참여 일정 2026-12-28 게시 「국민 눈높이 기준 예산 운용 적정성 평가」"
     },
     {
@@ -233,8 +233,8 @@
       "applyUrl": "https://form.naver.com/response/CGHggrazAZM",
       "announceDate": null,
       "announceNote": "2027년 2월호 《행복나눔》 게재",
-      "completed": false,
-      "verifiedAt": "2027-01-02T08:10:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-02T10:50:00+09:00",
       "source": "대구 북구 소식지 《행복나눔》 2027년 1월호(통권 611호) 퀴즈퀴즈 코너"
     },
     {
@@ -251,8 +251,8 @@
       "applyUrl": "https://dong.daegu.kr/portal/quiz/quizView.do?mid=0201041000&token=1794327030130",
       "announceDate": "2027-01-25",
       "announceNote": "1.25(월) 발표 (팔공메아리 퀴즈 페이지)",
-      "completed": false,
-      "verifiedAt": "2027-01-02T08:10:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-02T10:50:00+09:00",
       "source": "대구 동구청 팔공메아리 퀴즈 이벤트 페이지 (응모기간 2026-12-24~2027-01-10)"
     },
     {
@@ -269,8 +269,8 @@
       "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSc62OGvC-7vGvK540F4ITuiWipXQTQXmqUhyZB22_aXVV0sNg/viewform",
       "announceDate": null,
       "announceNote": "공지에 없음",
-      "completed": false,
-      "verifiedAt": "2027-01-02T08:10:00+09:00",
+      "completed": true,
+      "verifiedAt": "2027-01-02T10:50:00+09:00",
       "source": "한국항공협회·항공일자리센터 「하늘을 위한 초록빛 선택, SAF」 퀴즈 이벤트 페이지 (2026-12-31 09:00 공개)"
     }
   ]
